@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks';
 import data from '../../data/part5/log.json';
+import { Checks, Rule } from './Rule.jsx';
 
-const { questions, fixes } = data;
+const { checks, questions, fixes } = data;
 const STATES = { kept: 'Still good', fixed: 'Fixed', broke: 'Broken by the change', bad: 'Still bad' };
 const state = (q, f) => (q.runs.base.ok ? (q.runs[f].ok ? 'kept' : 'broke') : q.runs[f].ok ? 'fixed' : 'bad');
 const MARK = { kept: '\u2713', fixed: '+', broke: '!', bad: '\u2715' };
@@ -26,9 +27,10 @@ export default function FixBoard() {
         <div class="sample">
           <p class="case">{STATES[state(q, f)]}</p>
           <p class="ask">{q.q}</p>
-          <p class="sub">A good answer: {q.want}</p>
-          <p class={`check ${q.runs.base.ok ? '' : 'no'}`}><span>{q.runs.base.ok ? '\u2713' : '\u2715'}</span><span class="grow"><strong>Before:</strong> {q.runs.base.text}</span></p>
+          <Rule q={q} />
+          <p class={`check ${q.runs.base.ok ? '' : 'no'}`}><span>{q.runs.base.ok ? '\u2713' : '\u2715'}</span><span class="grow"><strong>Before:</strong> {q.runs.base.text}{q.runs.base.why && <small class="p5-why">{q.runs.base.why}</small>}</span></p>
           <p class={`check ${q.runs[f].ok ? '' : 'no'}`}><span>{q.runs[f].ok ? '\u2713' : '\u2715'}</span><span class="grow"><strong>After:</strong> {q.runs[f].text}</span></p>
+          <Checks names={checks} run={q.runs[f]} />
         </div>
       </>}
     </figure>

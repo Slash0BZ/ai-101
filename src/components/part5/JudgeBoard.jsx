@@ -29,7 +29,7 @@ export default function JudgeBoard() {
       <div class="p5-cells" role="group" aria-label="Verdicts">{CELLS.map(([id, label]) => <button type="button" key={id} class={id === 'caught' || id === 'right' ? 'ok' : ''} aria-pressed={id === cell} onClick={() => setCell(id)}><strong>{inCell(id).length}</strong>{label}</button>)}</div>
       <div class="five p5-list">
         {!inCell(cell).length && <p>None.</p>}
-        {inCell(cell).map((a) => <div key={a.id}><span class={a.ok ? 'ok' : ''} role="img" aria-label={a.ok ? 'We passed it' : 'We failed it'}>{a.ok ? '\u2713' : '\u2715'}</span><p>{a.q}<br /><strong>{a.text}</strong></p></div>)}
+        {inCell(cell).map((a) => <div key={a.id}><span class={a.ok ? 'ok' : ''} role="img" aria-label={a.ok ? 'We passed it' : 'We failed it'}>{a.ok ? '\u2713' : '\u2715'}</span><p>{a.q}<br /><strong>{a.text}</strong>{a.why && <small class="p5-why">{a.why}</small>}</p></div>)}
       </div>
     </figure>
   );

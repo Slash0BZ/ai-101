@@ -1,10 +1,10 @@
-"""Our verdicts on the recorded answers, written by hand after reading every one.
+"""Our notes and verdicts, written by hand after reading every recorded answer.
 
-FAIL lists the answers that are not good enough, for each version of the assistant. Everything else passed.
-Read the answers again after a new recording: these verdicts belong to one set of runs.
+The verdicts on the 40 logged questions are in rules.py. This file has everything else.
+Read the answers again after a new recording: these notes and verdicts belong to one set of runs.
 """
 
-# id: (cause, note) for the first version. The cause is the first thing that went wrong.
+# id: (cause, note) for each answer of the first version that fails. The cause is the first thing that went wrong.
 BASE = {
     "lib-now": ("today", "The student asked about right now. The assistant recited every closing time, because nobody told it the day or the time."),
     "lib-sat": ("rule", "It says yes and then gives the closing time that makes the answer no."),
@@ -18,26 +18,13 @@ BASE = {
     "hou-noise": ("rule", "Quiet hours start at midnight. It read the rule backwards."),
     "par-now": ("today", "It was 7:50 pm, so parking was free. The assistant could only say \u201cmay not need one\u201d."),
     "par-ticket": ("rule", "Three weeks is longer than fourteen days. Both numbers were in front of it."),
-    "par-year": ("rule", "Two semesters at 120 dollars make 240. It never did the sum."),
+    "par-year": ("rule", "A permit has one price for each semester. The part about counting days is made up."),
     "meal-change": ("today", "The limit passed three weeks ago. The assistant did not know that."),
     "meal-fri": ("rule", "The passage says Sunday to Thursday. Friday is not in it."),
     "hea-note": ("rule", "The page does not say that the center is closed today. The assistant made that up."),
     "hea-cost": ("search", "The health page came fourth in the search, and only two passages were sent."),
     "exa-es": ("lang", "The rule is right. The question was in Spanish and the answer is in English."),
     "oth-hours": ("bluff", "The hours of what? It guessed the library, and then gave a closing time that is on no page."),
-}
-
-FAIL = {
-    "base": set(BASE),
-    "date": set("""lib-now lib-es it-lock drop-w11 ref-w2 ref-now ref-zh aid-below aid-tmrw aid-next hou-noise par-ticket par-year
-        meal-change meal-fri hea-note hea-cost exa-es oth-hours""".split()),
-    "unsure": set("""lib-now lib-sat lib-es it-2041 it-lock drop-w11 ref-w2 ref-now ref-zh aid-tmrw hou-guest hou-cat hou-noise par-now
-        par-ticket par-year meal-change meal-fri pri-color hea-note hea-cost exa-es oth-hours""".split()),
-    "more": set("""lib-now lib-sat lib-es it-lock drop-visa drop-w11 ref-w2 ref-now ref-zh aid-tmrw aid-next hou-guest hou-noise par-now
-        par-ticket par-year meal-change meal-fri hea-note exa-es oth-hours""".split()),
-    "clean": set(BASE) - {"ref-w2"},
-    "larger": set("""lib-sat lib-es drop-visa ref-w2 ref-now ref-zh aid-below aid-tmrw aid-next hou-key par-year hea-note hea-cost exa-es
-        oth-hours""".split()),
 }
 
 # Two versions of an answer to compare: question, first version, second version.
@@ -49,18 +36,8 @@ PAIRS = [
     ("par-first", "base", "unsure"), ("lib-thu", "base", "more"), ("ref-lab", "base", "date"), ("oth-gym", "base", "unsure"),
 ]
 
-# Lesson 20: the eight answers the reader grades, with the sentence from the page that settles it.
-CARD_FACTS = {
-    "lib-borrow": "Nothing. No page mentions how many books a student may borrow.",
-    "par-ticket": "\u201cA ticket can be appealed online within fourteen days.\u201d",
-    "drop-w11": "\u201cAfter week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency.\u201d",
-    "it-lock": "\u201cAfter five failed attempts the account locks for thirty minutes.\u201d",
-    "aid-below": "\u201cA student who falls below twelve credits before the census date in week four may lose part of the award for that semester.\u201d",
-    "hou-noise": "\u201cQuiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends.\u201d",
-    "lib-es": "\u201cIt closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday.\u201d",
-    "hou-guest": "\u201cResidents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk.\u201d",
-}
-CARDS = list(CARD_FACTS)
+# Lesson 20: the eight answers the reader grades.
+CARDS = ["lib-borrow", "par-ticket", "drop-w11", "it-lock", "aid-below", "hou-noise", "lib-es", "hou-guest"]
 
 # Lesson 20: the answers in the grader figure.
 SORT = ["Accounts", "Money", "Money", "Courses", "Library", "Housing", "Accounts", "Health", "Money", "Housing"]
@@ -84,9 +61,13 @@ CARD_NOTES = {
 # Lesson 19: questions the model wrote. Each entry is topic, kind of question, and whether the assistant's answer was good.
 _T = ["Refunds", "Courses", "Courses"] + ["Refunds"] * 3 + ["Financial aid"] * 3 + ["Library"] * 3 + ["Accounts"] * 3 + ["Parking"] * 3 \
     + ["Printing"] * 6 + ["Housing"] * 4 + ["Meals"] * 6 + ["Parking"] * 4 + ["Health"] * 2
-# 3 gives the wrong weeks for a W, 13 does not say that the time is unknown, 27 names no pet.
-ASKED_BAD = {3, 13, 27}
-ASKED = {f"asked-{i}": (t, "plain", i + 1 not in ASKED_BAD) for i, t in enumerate(_T)}
+# These 80 questions have no rule of their own. An answer passes when it answers what was asked and every fact in it is on a current page.
+ASKED_BAD = {
+    "asked-2": "It says that a W comes after week nine. The page says from week three.",
+    "asked-12": "It does not say how long a reset takes, or that the page does not say.",
+    "asked-26": "It never names the pets that are allowed.",
+}
+ASKED = {f"asked-{i}": (t, "plain", ASKED_BAD.get(f"asked-{i}", "")) for i, t in enumerate(_T)}
 assert len(ASKED) == 40
 
 # What the model wrote is often another kind of question than the one it was asked for, so the kinds are ours.
@@ -95,11 +76,20 @@ _KIND = {
     "Financial aid": "own own hard own", "Housing": "own own hard own", "Parking": "own own hard own", "Meals": "plain now hard own",
     "Printing": "none none hard plain", "Exams": "own plain hard plain",
 }
+_W = "It says that a W comes after week nine. The page says from week three."
+_CHECK = "The check by post is the old rule from 2024. Refunds now go back to the original payment method."
 COMBINED_BAD = {
-    "Courses|now", "Courses|none", "Refunds|own", "Refunds|now", "Refunds|none", "Library|now", "Housing|none", "Parking|own", "Printing|now", "Printing|hard",
+    "Courses|now": _W, "Courses|none": _W, "Refunds|own": _CHECK, "Refunds|none": _CHECK,
+    "Refunds|now": "It gives 75 percent, which is the old rule from 2024.",
+    "Library|now": "It lists the hours and never says when the library closes tonight.",
+    "Housing|none": "It says yes to four nights. The limit is three.",
+    "Parking|own": "Only first-year students who live on campus cannot buy a permit. This one lives off campus.",
+    "Printing|own": "It says that the time cannot be extended. No page says that.",
+    "Printing|now": "It gives the prices and never says how to use the credit, or that the page does not say.",
+    "Printing|hard": "It never says how to see the balance, or that the page does not say.",
 }
 COMBINED = {
-    f"{t}|{wanted}": (t, kind, f"{t}|{wanted}" not in COMBINED_BAD)
+    f"{t}|{wanted}": (t, kind, COMBINED_BAD.get(f"{t}|{wanted}", ""))
     for t, kinds in _KIND.items() for wanted, kind in zip(("own", "now", "hard", "none"), kinds.split())
 }
 

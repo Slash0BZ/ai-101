@@ -57,13 +57,13 @@ Each line can be answered with yes or no. That works better than a score from 1 
 
 ## You are the reference
 
-Any grader has to be compared with people first. Answers graded by people are called **human labels**. Grade these eight yourself. The assistant had only the page to go on, and it is Tuesday of week 6.
+Any grader has to be compared with people first. Answers graded by people are called **human labels**. Grade these eight yourself. It is Tuesday of week 6. An answer passes if it gives the answer in the rule, every fact in it is on a page, and it is in the language of the question. The part of a rule after “because” is only our explanation.
 
 <YourLabels client:visible />
 
-If you disagreed with us somewhere, that is useful. The answer about the locked account tells the student to wait and also sends them to the IT desk. Is that a fail? We said yes, because it costs the student a trip for nothing. Someone else could pass it. When two careful people disagree, the rubric is missing a rule, and the fix is to talk it through and add that rule.
+Take the answer about the locked account. It says that the account is locked for thirty minutes, and then sends the student to the IT desk. Without a rule, two careful people could argue about it for a while. The rule says that waiting is enough, so it fails. When people still disagree after reading the rule, the rule is missing something, and the fix is to talk it through and add that.
 
-**Agreement** is how often two graders give the same verdict. Measure it between people first. If two people agree on only 80% of the answers, you cannot expect a judge to agree with either of them on 95%. We picked these eight partly because they are hard, so expect more agreement on ordinary answers.
+**Agreement** is how often two graders give the same verdict. Measure it between people first. If two people agree on only 80% of the answers, you cannot expect a judge to agree with either of them on 95%.
 
 ## Judge the judge
 
@@ -71,9 +71,9 @@ Now the same comparison for all 40 answers from the log. Choose a judge and see 
 
 <JudgeBoard client:visible />
 
-Asked only “Is this a good answer?”, a judge has nothing to check against, so it passes whatever sounds sure of itself. Telling the small model what a good answer does helped it more than swapping it for a model three times as large. With both, the judge agrees with us on 88% and never fails a good answer.
+Asked only “Is this a good answer?”, a judge has nothing to check against, so it passes whatever sounds sure of itself. With our rule, the page and the three checks, the small model goes from 50% to 88%. A model three times as large, without the rule, reaches 70%. Writing down what good means helped more than a larger model.
 
-Agreement alone can fool you. One line of code that always says “pass” reaches 53%, because 21 of the 40 answers are good. So count the two kinds of mistake separately. A **false pass** lets a bad answer reach a student. A **false alarm** costs you time. The best judge here still passes 5 of the 19 bad answers. One is a Spanish question answered in English, although its rubric asks for Spanish.
+Agreement alone can fool you. One line of code that always says “pass” reaches 53%, because 21 of the 40 answers are good. So count the two kinds of mistake separately. A **false pass** lets a bad answer reach a student. A **false alarm** costs you time. With the rule, the small judge passes 4 bad answers and the large one passes 6. Both accept the two Spanish questions that were answered in English, although the third check asks for the same language. A program could check that one better.
 
 ## Judges have habits
 
@@ -83,7 +83,7 @@ Another way to use a judge is to show it two answers and ask which is better. Th
 
 Changing only the order changed the winner in 8 of 20 pairs. This judge does not simply like the first answer, because it picked A and B equally often overall. It is unsure, and then the position decides. If you ask only once, you never see that.
 
-Now look at the second pair, the one about Saturday night. The judge picks the wrong answer in both orders. Being consistent does not make it right.
+Now look at the second pair, the one about Saturday night. In both orders the judge picks the answer that says yes, although the library closes at 8 pm. Being consistent does not make it right.
 
 | Judge bias | What happens | What helps |
 | --- | --- | --- |

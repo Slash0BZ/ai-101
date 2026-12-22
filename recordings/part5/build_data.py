@@ -1,6 +1,6 @@
 """Turn the recordings in ../out/part5 into the files that the figures read.
 
-The answers are copied as recorded. The verdicts and notes were written by hand after reading each one (see labels.py).
+The answers are copied as recorded. The verdicts were made by hand with the rules in rules.py, and the notes are in labels.py.
 Give part of a name to build only that file, such as: python build_data.py log
 """
 import json
@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE.parent))
 import labels  # noqa: E402
 import make_judges  # noqa: E402
 import make_other  # noqa: E402
+import rules  # noqa: E402
 from grade import right_answer  # noqa: E402
 from questions import KINDS, LOG, TOPICS  # noqa: E402
 
@@ -52,10 +53,6 @@ CAUSES = [
     ("bluff", "Should have asked or said it does not know"),
 ]
 TRACES = ["lib-thu", "meal-change", "ref-w2", "par-ticket", "hou-guest", "exa-es", "aid-tmrw", "hea-cost", "hou-noise", "aid-next"]
-GOOD_NOTES = {
-    "lib-thu": "Right, and the passage says so.",
-    "hou-guest": "Right. Friday to Monday is three nights, and it adds the step that people forget.",
-}
 FIXES = [
     ("date", "Tell it the date", "Adds the day, the time and the week to the prompt"),
     ("unsure", "Allow \u201cI do not know\u201d", "Adds a sentence for questions the passages do not answer"),
@@ -65,16 +62,28 @@ FIXES = [
 ]
 
 
+def graded(qid, version, text):
+    """An answer with the checks it fails and why."""
+    broke, why = rules.verdict(qid, version)
+    return {"text": flat(text), "ok": not broke, **({"broke": broke, "why": why} if broke else {})}
+
+
+def rule(qid):
+    return {"rule": rules.RULES[qid][0], "source": rules.source(qid)}
+
+
 def log():
     runs, found = load("log"), load("log-found")
     runs |= load("log-12b")
     questions = []
-    for qid, topic, kind, time, q, want in LOG:
-        cause, note = labels.BASE.get(qid, ("fine", GOOD_NOTES.get(qid, "")))
-        versions = {v: {"text": flat(runs[f"{qid}|{v}"][0]), "ok": qid not in labels.FAIL[v]} for v in labels.FAIL}
-        questions.append({"id": qid, "topic": topic, "kind": kind, "time": time, "q": q, "want": want, "cause": cause, "note": note, "runs": versions,
+    for qid, topic, kind, time, q in LOG:
+        cause, note = labels.BASE.get(qid, ("fine", ""))
+        assert (cause == "fine") == rules.passes(qid, "base"), qid
+        versions = {v: graded(qid, v, runs[f"{qid}|{v}"][0]) for v in rules.VERSIONS}
+        questions.append({"id": qid, "topic": topic, "kind": kind, "time": time, "q": q, **rule(qid), "cause": cause, "note": note, "runs": versions,
                           **({"found": [{k: f[k] for k in ("title", "text", "score")} for f in found[f"{qid}|base"]]} if qid in TRACES else {})})
     save("log", {
+        "checks": list(rules.CHECKS.values()),
         "causes": [{"id": i, "label": label} for i, label in CAUSES], "traces": TRACES,
         "fixes": [{"id": i, "name": n, "about": a} for i, n, a in FIXES], "questions": questions,
     })
@@ -82,11 +91,11 @@ def log():
 
 def sets():
     answers = load("log")
-    logged = [{"q": q, "topic": t, "kind": k, "a": flat(answers[f"{i}|base"][0]), "ok": i not in labels.FAIL["base"]} for i, t, k, _, q, _ in LOG]
+    logged = [{"q": q, "topic": t, "kind": k, "a": flat(answers[f"{i}|base"][0]), "why": rules.verdict(i, "base")[1]} for i, t, k, _, q in LOG]
     made = {}
     for name, marks in (("asked", labels.ASKED), ("combined", labels.COMBINED)):
         given, qs = load(name), json.loads((RAW / f"{name}-questions.json").read_text())
-        made[name] = [{"q": x["q"], "topic": marks[x["id"]][0], "kind": marks[x["id"]][1], "a": flat(given[f"{x['id']}|base"][0]), "ok": marks[x["id"]][2]} for x in qs]
+        made[name] = [{"q": x["q"], "topic": marks[x["id"]][0], "kind": marks[x["id"]][1], "a": flat(given[f"{x['id']}|base"][0]), "why": marks[x["id"]][2]} for x in qs]
     save("sets", {
         "topics": TOPICS,
         "kinds": [{"id": i, "name": n} for i, n in zip(KINDS, ["One fact", "Own case", "Today", "Hard to read", "Not covered"])],
@@ -108,21 +117,20 @@ def says_pass(runs, key):
 def judges():
     small, large, answers = load("judge-4b"), load("judge-12b"), load("log")
     example = make_judges.VAGUE.format(q="\u2026", a="\u2026")
-    rubric = make_judges.RUBRIC.format(q="\u2026", when="\u2026", want="\u2026", a="\u2026")
+    rubric = make_judges.RUBRIC.format(q="\u2026", when="\u2026", rule="\u2026", pages="\u2026", a="\u2026")
     save("judges", {
         "shown": "rubric4", "cards": labels.CARDS,
         "judges": [
             {"id": "always", "name": "Always says pass", "about": "Not a model, just one line of code"},
             {"id": "vague4", "name": "Small, no rubric", "about": "4 billion parameters, asked \u201cIs this a good answer?\u201d", "prompt": example},
-            {"id": "rubric4", "name": "Small, with a rubric", "about": "The same model, told what a good answer does", "prompt": rubric},
+            {"id": "rubric4", "name": "Small, with a rubric", "about": "The same model, given our rule and the page", "prompt": rubric},
             {"id": "vague12", "name": "Large, no rubric", "about": "12 billion parameters, asked \u201cIs this a good answer?\u201d", "prompt": example},
-            {"id": "rubric12", "name": "Large, with a rubric", "about": "The larger model, told what a good answer does", "prompt": rubric},
+            {"id": "rubric12", "name": "Large, with a rubric", "about": "The larger model, given our rule and the page", "prompt": rubric},
         ],
         "answers": [{
-            "id": i, "q": q, "text": flat(answers[f"{i}|base"][0]), "ok": i not in labels.FAIL["base"], "want": want,
-            **({"fact": labels.CARD_FACTS[i], "why": labels.CARD_NOTES.get(i) or labels.BASE[i][1]} if i in labels.CARDS else {}),
+            "id": i, "q": q, **graded(i, "base", answers[f"{i}|base"][0]), **(rule(i) if i in labels.CARDS else {}),
             "judges": {"vague4": says_pass(small, f"{i}|vague"), "rubric4": says_pass(small, f"{i}|rubric"), "vague12": says_pass(large, f"{i}|vague"), "rubric12": says_pass(large, f"{i}|rubric")},
-        } for i, _, _, _, q, want in LOG],
+        } for i, _, _, _, q in LOG],
     })
 
 

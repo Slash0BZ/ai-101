@@ -11,7 +11,7 @@ export default function Coverage() {
   const set = sets.find((x) => x.id === s);
   const at = (t, k) => set.questions.filter((q) => q.topic === t && q.kind === k);
   const filled = topics.reduce((n, t) => n + kinds.filter((k) => at(t, k.id).length).length, 0);
-  const good = set.questions.filter((q) => q.ok).length;
+  const good = set.questions.filter((q) => !q.why).length;
   const list = cell ? at(cell[0], cell[1]) : [];
   return (
     <figure class="lab not-content">
@@ -29,7 +29,7 @@ export default function Coverage() {
       </table>
       <div class="five p5-list" aria-live="polite">
         {!cell && <p>Tap a number to read the questions and the answers they got.</p>}
-        {list.map((q) => <div key={q.q}><span class={q.ok ? 'ok' : ''} role="img" aria-label={q.ok ? 'Good answer' : 'Bad answer'}>{q.ok ? '\u2713' : '\u2715'}</span><p>{q.q}<br /><strong>{q.a}</strong></p></div>)}
+        {list.map((q) => <div key={q.q}><span class={!q.why ? 'ok' : ''} role="img" aria-label={!q.why ? 'Good answer' : 'Bad answer'}>{!q.why ? '\u2713' : '\u2715'}</span><p>{q.q}<br /><strong>{q.a}</strong>{q.why && <small class="p5-why">{q.why}</small>}</p></div>)}
       </div>
     </figure>
   );

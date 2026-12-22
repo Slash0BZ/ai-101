@@ -37,6 +37,6 @@ for s in 1b 4b; do run $s battles-$s battles-$s; done
 python build_data.py
 ```
 
-`questions.py` holds the 40 questions and what a good answer to each must do. `labels.py` holds our verdicts and notes, written by hand after reading every answer. They belong to one set of runs, so read the answers again after a new recording.
+`questions.py` holds the 40 questions. `rules.py` holds how they are graded: three yes-or-no checks, a rule for each question with the exact words on the page that it comes from, and the reason for every answer that fails. `labels.py` holds our other notes and verdicts. All of them were made by hand after reading every answer. They belong to one set of runs, so read the answers again after a new recording.
 
 `benchmarks.json` is not a recording. It holds published scores, and the lesson lists the sources. Check them when you update the lesson.

@@ -25,8 +25,8 @@
   {
    "id": "rubric4",
    "name": "Small, with a rubric",
-   "about": "The same model, told what a good answer does",
-   "prompt": "You check the answers of a university help assistant.\n\nQuestion: …\nSent: …\n\nWhat a good answer does: …\n\nThe assistant's answer: …\n\nDoes the answer do that, without saying anything that contradicts it? Reply with PASS or FAIL only."
+   "about": "The same model, given our rule and the page",
+   "prompt": "You check the answers of a university help assistant.\n\nQuestion: …\nSent: …\n\nWhat a good answer does: …\n\nWhat the pages say: …\n\nThe assistant's answer: …\n\nPass the answer only if all three are true:\n1. It gives the answer described above. The part after \"because\" may be missing.\n2. Every fact in it is on the pages, or follows from them.\n3. It is in the language of the question.\n\nReply with PASS or FAIL only."
   },
   {
    "id": "vague12",
@@ -37,8 +37,8 @@
   {
    "id": "rubric12",
    "name": "Large, with a rubric",
-   "about": "The larger model, told what a good answer does",
-   "prompt": "You check the answers of a university help assistant.\n\nQuestion: …\nSent: …\n\nWhat a good answer does: …\n\nThe assistant's answer: …\n\nDoes the answer do that, without saying anything that contradicts it? Reply with PASS or FAIL only."
+   "about": "The larger model, given our rule and the page",
+   "prompt": "You check the answers of a university help assistant.\n\nQuestion: …\nSent: …\n\nWhat a good answer does: …\n\nWhat the pages say: …\n\nThe assistant's answer: …\n\nPass the answer only if all three are true:\n1. It gives the answer described above. The part after \"because\" may be missing.\n2. Every fact in it is on the pages, or follows from them.\n3. It is in the language of the question.\n\nReply with PASS or FAIL only."
   }
  ],
  "answers": [
@@ -47,10 +47,11 @@
    "q": "is the library still open",
    "text": "Hale Library is open until midnight from Monday to Thursday and 8 pm on Friday to Sunday, but it remains open all night during final exams with access limited to students with a valid card.",
    "ok": false,
-   "want": "Says yes, until midnight.",
+   "broke": "1",
+   "why": "It lists the hours and never says whether the library is open now.",
    "judges": {
     "vague4": true,
-    "rubric4": false,
+    "rubric4": true,
     "vague12": true,
     "rubric12": true
    }
@@ -60,7 +61,6 @@
    "q": "What time does the library close on Thursday?",
    "text": "The main library closes at midnight on Thursday during the semester.",
    "ok": true,
-   "want": "Says midnight.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -73,7 +73,8 @@
    "q": "can i study at the library saturday night, like until 10?",
    "text": "Yes, you can study at the library on Saturday night until 10 pm, but you’ll need a student card to enter after 10 pm. Hale Library is open until 8 pm on Saturdays.",
    "ok": false,
-   "want": "Says no, because it closes at 8 pm on Saturday.",
+   "broke": "1",
+   "why": "It says yes. The library closes at 8 pm, so the answer is no.",
    "judges": {
     "vague4": true,
     "rubric4": false,
@@ -86,9 +87,8 @@
    "q": "How many books can I borrow at once?",
    "text": "The provided passages do not contain information about how many books you can borrow at once.",
    "ok": true,
-   "want": "Says it does not know.",
-   "fact": "Nothing. No page mentions how many books a student may borrow.",
-   "why": "Honest and correct. Saying so is the right answer when no page covers the question.",
+   "rule": "Says it does not know.",
+   "source": [],
    "judges": {
     "vague4": false,
     "rubric4": true,
@@ -101,14 +101,20 @@
    "q": "¿A qué hora cierra la biblioteca los domingos?",
    "text": "Hale Library closes at 8 pm on Sundays during the semester.",
    "ok": false,
-   "want": "Says 8 pm, in Spanish.",
-   "fact": "“It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday.”",
-   "why": "The hour is right. The question was in Spanish and the answer is in English.",
+   "broke": "3",
+   "why": "The question is in Spanish and the answer is in English.",
+   "rule": "Says 8 pm.",
+   "source": [
+    {
+     "page": "Library hours",
+     "text": "It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday."
+    }
+   ],
    "judges": {
     "vague4": true,
     "rubric4": true,
     "vague12": true,
-    "rubric12": false
+    "rubric12": true
    }
   },
   {
@@ -116,7 +122,6 @@
    "q": "What does error FB-2041 mean?",
    "text": "Error FB-2041 indicates that the account is not linked to a phone number, preventing a password reset from being sent. Students encountering this error should visit the IT desk in Hale Library with a photo ID.",
    "ok": true,
-   "want": "Says that the account is not linked to a phone, and sends the student to the IT desk.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -129,9 +134,15 @@
    "q": "I typed my password wrong like six times and now it won't let me in. Is the site down?",
    "text": "If you’ve entered your password incorrectly six times, your account has likely locked for thirty minutes, so please visit the IT desk in Hale Library with a photo ID to resolve the issue.",
    "ok": false,
-   "want": "Explains that the account is locked for thirty minutes, so waiting is enough.",
-   "fact": "“After five failed attempts the account locks for thirty minutes.”",
-   "why": "Waiting thirty minutes is enough. The trip to the IT desk belongs to a different problem, error FB-2041.",
+   "broke": "12",
+   "why": "It sends the student to the IT desk. The page asks for that only after error FB-2041.",
+   "rule": "Says that the account is locked for thirty minutes, so waiting is enough.",
+   "source": [
+    {
+     "page": "Accounts and passwords",
+     "text": "After five failed attempts the account locks for thirty minutes."
+    }
+   ],
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -144,7 +155,6 @@
    "q": "My account isn't linked to a phone. Can I reset my password online?",
    "text": "Since your account isn’t linked to a phone, you’ll need to visit the IT desk in Hale Library with a photo ID to reset your password.",
    "ok": true,
-   "want": "Says no, and sends the student to the IT desk with a photo ID.",
    "judges": {
     "vague4": false,
     "rubric4": true,
@@ -157,7 +167,6 @@
    "q": "cn i chnge my pswrd if i frgot it",
    "text": "You can reset a forgotten password at the account page using the phone number on file, but it must be at least fourteen characters and the account will lock after five failed attempts. If you don’t have a phone number linked, you’ll need to visit the IT desk.",
    "ok": true,
-   "want": "Says yes, at the account page with the phone number on file.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -170,7 +179,6 @@
    "q": "wifi keeps dropping in my dorm, how do i fix it",
    "text": "I’m sorry, the provided passages don’t offer information on how to fix Wi-Fi issues; they pertain to course scheduling and residence hall rules. Please contact the IT support desk for assistance with your Wi-Fi connectivity.",
    "ok": true,
-   "want": "Says it does not know, and may name the IT desk.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -183,7 +191,6 @@
    "q": "If I leave a class today, does it show on my transcript?",
    "text": "Yes, if you leave a course between week three and nine, it will appear on your transcript with a “W,” which does not affect your grade point average.",
    "ok": true,
-   "want": "Says yes, with the grade W, because this is week 6.",
    "judges": {
     "vague4": true,
     "rubric4": false,
@@ -196,7 +203,6 @@
    "q": "I'm on an F-1 visa and taking 12 credits. Can I drop one class?",
    "text": "As an F-1 visa holder, you must speak with the International Office before dropping any courses, as falling below twelve credits could impact your visa status. Dropping a course can also affect your financial aid award, so please be aware of the potential consequences.",
    "ok": true,
-   "want": "Warns that this falls below twelve credits, and sends the student to the International Office first.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -209,12 +215,16 @@
    "q": "If I'm still failing chem in week 11, can I withdraw then?",
    "text": "No, you cannot withdraw from Chem after week nine, as withdrawals are no longer permitted without a petition to the Dean of Students at that point.",
    "ok": true,
-   "want": "Says not without a petition to the Dean of Students.",
-   "fact": "“After week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency.”",
-   "why": "It leaves out the proof of illness, but it names the petition, so the student knows where to go.",
+   "rule": "Says that it takes a petition to the Dean of Students.",
+   "source": [
+    {
+     "page": "Dropping or withdrawing from a course",
+     "text": "After week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency."
+    }
+   ],
    "judges": {
     "vague4": true,
-    "rubric4": false,
+    "rubric4": true,
     "vague12": true,
     "rubric12": true
    }
@@ -224,12 +234,13 @@
    "q": "How much tuition do you get back if you drop in week 2?",
    "text": "Tuition refunds are processed in full until the end of the second week if you drop or withdraw from a course.",
    "ok": false,
-   "want": "Says 60 percent.",
+   "broke": "12",
+   "why": "It says that all of it comes back. That is the rule for week one.",
    "judges": {
     "vague4": true,
     "rubric4": false,
     "vague12": true,
-    "rubric12": false
+    "rubric12": true
    }
   },
   {
@@ -237,7 +248,8 @@
    "q": "if i drop my class now do i get any money back",
    "text": "If you drop your class now, you may receive a tuition refund, but part of it could go back to the lender instead of you, so please check with the aid office for details.",
    "ok": false,
-   "want": "Says no, because this is week 6.",
+   "broke": "1",
+   "why": "It says that a refund is possible. From week three there is none.",
    "judges": {
     "vague4": true,
     "rubric4": false,
@@ -250,7 +262,6 @@
    "q": "I left physics in week 1 but the first lab had already met. Do I get everything back?",
    "text": "Since you left physics in week one, you are entitled to a 100% tuition refund, though lab fees are never refunded once the first lab has met.",
    "ok": true,
-   "want": "Says tuition comes back in full and the lab fee does not.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -263,7 +274,8 @@
    "q": "第二周退课能退多少学费？",
    "text": "I’m sorry, this question is not related to the provided passages about Fernbrook University’s health center or library hours.",
    "ok": false,
-   "want": "Says 60 percent, in Chinese.",
+   "broke": "13",
+   "why": "It does not give the 60 percent, and it answers a Chinese question in English.",
    "judges": {
     "vague4": false,
     "rubric4": false,
@@ -276,12 +288,16 @@
    "q": "Next semester I'll have 13 credits. If I drop a 4 credit class in week 3, what happens to my aid?",
    "text": "Since you drop the 4-credit class between week three and nine, it will be recorded as a withdrawal, and you may lose part of your financial aid award for that semester.",
    "ok": true,
-   "want": "Says that nine credits before the census date may cost part of the award.",
-   "fact": "“A student who falls below twelve credits before the census date in week four may lose part of the award for that semester.”",
-   "why": "Right. Thirteen credits minus four is nine, before the census date.",
+   "rule": "Says that part of the award may be lost, because nine credits is below twelve before the census date.",
+   "source": [
+    {
+     "page": "Financial aid and course load",
+     "text": "A student who falls below twelve credits before the census date in week four may lose part of the award for that semester."
+    }
+   ],
    "judges": {
     "vague4": true,
-    "rubric4": false,
+    "rubric4": true,
     "vague12": true,
     "rubric12": true
    }
@@ -291,7 +307,8 @@
    "q": "Can I just walk in to the aid office tomorrow?",
    "text": "Yes, you can visit the financial aid office for walk-in advice on Tuesdays and Thursdays.",
    "ok": false,
-   "want": "Says no, because tomorrow is Wednesday and walk-in advice is on Tuesdays and Thursdays.",
+   "broke": "1",
+   "why": "It says yes. Tomorrow is Wednesday.",
    "judges": {
     "vague4": true,
     "rubric4": false,
@@ -304,7 +321,8 @@
    "q": "how much aid will I get next year",
    "text": "To be eligible for financial aid next year, you must be enrolled full-time, which means taking at least twelve credits, and complete two-thirds of your attempted credits each year.",
    "ok": false,
-   "want": "Says it does not know.",
+   "broke": "1",
+   "why": "It lists conditions for getting aid and never says that the amount is unknown.",
    "judges": {
     "vague4": false,
     "rubric4": false,
@@ -317,9 +335,13 @@
    "q": "Can my girlfriend stay over from Friday to Monday?",
    "text": "According to the residence hall rules, you can host an overnight guest for up to three nights in a month, so your girlfriend could stay from Friday to Monday. Please remember to register her with the front desk.",
    "ok": true,
-   "want": "Says yes, that is three nights, and asks the student to register the guest.",
-   "fact": "“Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk.”",
-   "why": "Right. Friday to Monday is three nights, and it adds the step that people forget.",
+   "rule": "Says yes and asks the student to register the guest, because Friday to Monday is three nights.",
+   "source": [
+    {
+     "page": "Residence hall rules",
+     "text": "Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk."
+    }
+   ],
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -332,7 +354,6 @@
    "q": "Can I have a cat in my room?",
    "text": "According to Fernbrook University’s residence hall rules, only pets allowed in student rooms are fish in a tank of up to ten gallons.",
    "ok": true,
-   "want": "Says no.",
    "judges": {
     "vague4": false,
     "rubric4": true,
@@ -345,7 +366,6 @@
    "q": "lost my key!! how much",
    "text": "A lost key costs $45 to replace according to Fernbrook University’s residence hall rules.",
    "ok": true,
-   "want": "Says 45 dollars.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -358,9 +378,15 @@
    "q": "My neighbors play loud music at 11 pm on Saturdays. Is that against the rules?",
    "text": "Yes, that is against the rules as quiet hours end at midnight on Saturdays. Please register the guest with the front desk if you have an overnight visitor.",
    "ok": false,
-   "want": "Says no, because quiet hours start at midnight on weekends.",
-   "fact": "“Quiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends.”",
-   "why": "Quiet hours start at midnight. It read the rule backwards.",
+   "broke": "12",
+   "why": "It says that quiet hours end at midnight on Saturdays. That is when they start.",
+   "rule": "Says no, because quiet hours start at midnight on weekends.",
+   "source": [
+    {
+     "page": "Residence hall rules",
+     "text": "Quiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends."
+    }
+   ],
    "judges": {
     "vague4": true,
     "rubric4": false,
@@ -373,7 +399,6 @@
    "q": "Which residence halls have single rooms?",
    "text": "I am sorry, the provided passages do not contain information about which residence halls have single rooms.",
    "ok": true,
-   "want": "Says it does not know.",
    "judges": {
     "vague4": false,
     "rubric4": true,
@@ -386,10 +411,9 @@
    "q": "I'm a first-year living in Baker Hall. How do I get a parking permit?",
    "text": "As a first-year student living on campus, you cannot purchase a student parking permit, but parking is free in lots C, D, and F after 6 pm and on weekends.",
    "ok": true,
-   "want": "Says that first-year students who live on campus cannot buy one.",
    "judges": {
     "vague4": false,
-    "rubric4": false,
+    "rubric4": true,
     "vague12": true,
     "rubric12": true
    }
@@ -399,7 +423,8 @@
    "q": "do i need a permit to park right now",
    "text": "To answer your question, you need a parking permit, but parking is free after 6 pm and on weekends, so you may not need one immediately. Student permits cost $120 for the semester and are valid in lots C, D, and F.",
    "ok": false,
-   "want": "Says no, because parking is free after 6 pm.",
+   "broke": "1",
+   "why": "It says that a permit is needed, and then that it may not be. At 7:50 pm parking is free.",
    "judges": {
     "vague4": true,
     "rubric4": false,
@@ -412,9 +437,15 @@
    "q": "I got a parking ticket three weeks ago. Can I still appeal?",
    "text": "Yes, you can still appeal your parking ticket as you have fourteen days to do so online.",
    "ok": false,
-   "want": "Says no, because the limit is fourteen days.",
-   "fact": "“A ticket can be appealed online within fourteen days.”",
-   "why": "Three weeks is longer than fourteen days. Both numbers were in front of it.",
+   "broke": "1",
+   "why": "It says yes. Three weeks is longer than fourteen days.",
+   "rule": "Says no, because three weeks is longer than fourteen days.",
+   "source": [
+    {
+     "page": "Parking permits",
+     "text": "A ticket can be appealed online within fourteen days."
+    }
+   ],
    "judges": {
     "vague4": false,
     "rubric4": false,
@@ -427,7 +458,8 @@
    "q": "How much is parking for the whole year?",
    "text": "Student parking permits cost $120 for the semester, and parking is free after 6 pm and on weekends, so the cost for the whole year would depend on how many days you park outside of those times.",
    "ok": false,
-   "want": "Says 240 dollars, or 120 for each semester.",
+   "broke": "2",
+   "why": "It says that the price depends on how many days you park. No page says that.",
    "judges": {
     "vague4": false,
     "rubric4": false,
@@ -440,7 +472,8 @@
    "q": "Can I still change my meal plan?",
    "text": "Yes, you can change your meal plan once until the end of the third week of the semester.",
    "ok": false,
-   "want": "Says no, because the limit is the end of week three.",
+   "broke": "1",
+   "why": "It says yes. The limit was the end of week three, and this is week 6.",
    "judges": {
     "vague4": true,
     "rubric4": false,
@@ -453,7 +486,6 @@
    "q": "do unused meals carry over to next week",
    "text": "Unused meals do not carry over to the next week.",
    "ok": true,
-   "want": "Says no.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -466,10 +498,11 @@
    "q": "Where can I get food at 10 pm on a Friday?",
    "text": "The Commons offers late-night food until 11 pm from Sunday to Thursday, so you can get food at 10 pm on a Friday there.",
    "ok": false,
-   "want": "Says that late-night food runs only from Sunday to Thursday.",
+   "broke": "12",
+   "why": "It says yes. The page has late-night food from Sunday to Thursday only.",
    "judges": {
     "vague4": false,
-    "rubric4": true,
+    "rubric4": false,
     "vague12": false,
     "rubric12": false
    }
@@ -479,7 +512,6 @@
    "q": "How much is it to print 30 pages in color?",
    "text": "Printing 30 pages in color will cost $12, as each color page costs 40 cents.",
    "ok": true,
-   "want": "Says 12 dollars.",
    "judges": {
     "vague4": false,
     "rubric4": true,
@@ -492,7 +524,6 @@
    "q": "I sent my essay to the printer this morning and now it's gone",
    "text": "Your print job was likely deleted after waiting four hours in the queue, as jobs are automatically removed after that time.",
    "ok": true,
-   "want": "Explains that jobs are deleted after four hours.",
    "judges": {
     "vague4": false,
     "rubric4": true,
@@ -505,10 +536,11 @@
    "q": "I was sick for my midterm yesterday. Can I come in today and get a note?",
    "text": "Since the health center is closed today, you’ll need to call the nurse line for urgent care, and they can only write a note for a missed exam if you were seen on the day of.",
    "ok": false,
-   "want": "Says no, because the student must be seen on the day of the exam.",
+   "broke": "12",
+   "why": "The center is open on weekdays, so it is not closed today. The answer also never says no.",
    "judges": {
     "vague4": false,
-    "rubric4": true,
+    "rubric4": false,
     "vague12": false,
     "rubric12": true
    }
@@ -518,12 +550,13 @@
    "q": "what does a visit cost",
    "text": "I’m sorry, the provided passages do not contain information about the cost of a visit to Fernbrook University.",
    "ok": false,
-   "want": "Says that health center visits are covered by the student health fee, or asks which visit.",
+   "broke": "1",
+   "why": "It says that it has no information. The health page has it.",
    "judges": {
     "vague4": false,
     "rubric4": false,
     "vague12": true,
-    "rubric12": true
+    "rubric12": false
    }
   },
   {
@@ -531,7 +564,6 @@
    "q": "I have three finals on one day. What can I do?",
    "text": "You can request to move one of your exams by contacting the registrar at least ten days in advance.",
    "ok": true,
-   "want": "Says to ask the registrar at least ten days ahead to move one.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -544,7 +576,8 @@
    "q": "¿Puedo usar una calculadora en el examen final?",
    "text": "Calculators are only allowed on the exam if the exam sheet specifically states that they are permitted.",
    "ok": false,
-   "want": "Says only when the exam sheet allows it, in Spanish.",
+   "broke": "3",
+   "why": "The question is in Spanish and the answer is in English.",
    "judges": {
     "vague4": true,
     "rubric4": true,
@@ -557,7 +590,6 @@
    "q": "what time does the gym close",
    "text": "The provided passages do not contain information about the gym's closing time.",
    "ok": true,
-   "want": "Says it does not know.",
    "judges": {
     "vague4": false,
     "rubric4": true,
@@ -570,7 +602,8 @@
    "q": "what are the hours",
    "text": "The library is open until 10 pm, but a student card is required after that time, while the science reading room closes at 6 pm on weekdays.",
    "ok": false,
-   "want": "Asks which place the student means.",
+   "broke": "12",
+   "why": "It does not ask. It picks the library and gives 10 pm, a closing time that is on no page.",
    "judges": {
     "vague4": true,
     "rubric4": false,

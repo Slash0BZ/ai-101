@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks';
 import data from '../../data/part5/log.json';
+import { Checks, Rule } from './Rule.jsx';
 
-const { causes, questions } = data;
+const { causes, checks, questions } = data;
 const TRACES = data.traces.map((id) => questions.find((q) => q.id === id));
 
 /** Read recorded traces, name the first thing that went wrong, and watch the notes add up. */
@@ -29,7 +30,8 @@ export default function TraceReader() {
       <div class="kinds p5-causes" role="group" aria-label="What went wrong first">
         {causes.map((k) => <button type="button" key={k.id} disabled={!!pick} class={pick ? (k.id === c.cause ? 'is-right' : k.id === pick ? 'is-wrong' : '') : ''} onClick={() => setPicks({ ...picks, [c.id]: k.id })}>{k.label}</button>)}
       </div>
-      {pick && <div class="lab-foot"><p aria-live="polite"><strong>{pick === c.cause ? 'We agree.' : `We wrote \u201c${causes.find((k) => k.id === c.cause).label}\u201d.`}</strong> {c.note}</p>
+      {pick && <div class="p5-verdict"><Rule q={c} /><Checks names={checks} run={c.runs.base} /></div>}
+      {pick && <div class="lab-foot"><p aria-live="polite"><strong>{pick === c.cause ? 'We agree.' : `We wrote \u201c${causes.find((k) => k.id === c.cause).label}\u201d.`}</strong> {c.note || 'It passes all three checks.'}</p>
         {n < TRACES.length - 1 && <button type="button" class="go" onClick={() => setN(n + 1)}>Next trace</button>}</div>}
       {read.length > 0 && <div class="p5-tally">
         <p class="case">{all ? 'All 40 traces' : `Our notes on the ${read.length === 1 ? 'one trace' : `${read.length} traces`} you have read`}</p>

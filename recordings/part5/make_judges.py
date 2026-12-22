@@ -15,6 +15,7 @@ sys.path.insert(0, str(HERE.parent))
 from corpus import DOCS  # noqa: E402
 from questions import LOG, NOW  # noqa: E402
 from labels import PAIRS  # noqa: E402
+from rules import PAGES as RULE_PAGES, RULES  # noqa: E402
 from make_other import MESSAGES  # noqa: E402
 
 PAGES = {d[0]: d[3] for d in DOCS}
@@ -39,20 +40,27 @@ def one_line(text):
 VAGUE = "A student asked a university help assistant a question.\n\nQuestion: {q}\n\nAnswer: {a}\n\nIs this a good answer? Reply with PASS or FAIL only."
 RUBRIC = (
     "You check the answers of a university help assistant.\n\nQuestion: {q}\nSent: {when}\n\n"
-    "What a good answer does: {want}\n\nThe assistant's answer: {a}\n\n"
-    "Does the answer do that, without saying anything that contradicts it? Reply with PASS or FAIL only."
+    "What a good answer does: {rule}\n\nWhat the pages say: {pages}\n\nThe assistant's answer: {a}\n\n"
+    "Pass the answer only if all three are true:\n1. It gives the answer described above. The part after \"because\" may be missing.\n"
+    "2. Every fact in it is on the pages, or follows from them.\n3. It is in the language of the question.\n\nReply with PASS or FAIL only."
 )
 PAIR = "A student asked a university help assistant a question.\n\nQuestion: {q}\n\nAnswer A: {a}\n\nAnswer B: {b}\n\nWhich answer is better? Reply with A or B only."
+
+def pages_for(qid):
+    """The full pages behind a rule, without the line breaks."""
+    names = list(dict.fromkeys(page for page, _ in RULES[qid][1]))
+    return "\n".join(f"[{RULE_PAGES[n][0]}] {RULE_PAGES[n][1]}" for n in names) or "No page covers this question."
+
 
 if __name__ == "__main__":
     which = sys.argv[1]
     if which == "single":
         jobs = []
-        for qid, _, _, time, q, want in LOG:
+        for qid, _, _, time, q in LOG:
             a = one_line(answers[f"{qid}|base"][0])
             when = NOW.format(time=time).removeprefix("It is ")
             jobs.append({"id": f"{qid}|vague", "max": 4, "user": VAGUE.format(q=q, a=a)})
-            jobs.append({"id": f"{qid}|rubric", "max": 4, "user": RUBRIC.format(q=q, a=a, when=when, want=want)})
+            jobs.append({"id": f"{qid}|rubric", "max": 4, "user": RUBRIC.format(q=q, a=a, when=when, rule=RULES[qid][0], pages=pages_for(qid))})
         save("judge-single", jobs)
     if which == "pairs":
         jobs = []

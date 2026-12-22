@@ -53,6 +53,14 @@
 
 .p5-source { line-height: 1.5; color: var(--lab-soft); }
 .p5-source strong { color: #fff; }
+.p5-rule { display: grid; gap: 0.3rem; line-height: 1.5; }
+.p5-checks { display: grid; gap: 0.5rem; line-height: 1.5; }
+.p5-checks ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; list-style: none; margin: 0; padding: 0; }
+.p5-checks li { display: flex; align-items: center; gap: 0.45rem; margin: 0; }
+.p5-checks i { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; font-style: normal; font-weight: 700; font-size: 0.8rem; background: var(--mark); color: var(--mark-ink); }
+.p5-checks li.ok i { background: #fff; color: #17338f; }
+.p5-verdict { display: grid; gap: 0.7rem; background: var(--lab-raise); border-radius: 10px; padding: 0.9rem 1rem; }
+.p5-why { display: block; font-size: 0.92rem; line-height: 1.45; color: var(--lab-soft); }
 .p5-agree { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.6rem; }
 .p5-agree > div { background: var(--lab-raise); border-radius: 10px; padding: 0.8rem 1rem; }
 .p5-agree strong { display: block; font-size: 1.6rem; line-height: 1.2; }
