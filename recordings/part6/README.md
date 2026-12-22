@@ -47,6 +47,7 @@ python record_graph.py
 python record_comments.py
 python record_agent.py
 python record_memory.py
+python record_order.py      # the same notes with and without dates, in both orders
 python record_poison.py
 python build_data.py
 ```

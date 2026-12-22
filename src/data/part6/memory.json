@@ -1,0 +1,770 @@
+{
+ "probes": [
+  [
+   "credits",
+   "How many credits am I taking right now?"
+  ],
+  [
+   "major",
+   "What's my major?"
+  ],
+  [
+   "food",
+   "The Commons has pad thai tonight. Should I get it?"
+  ],
+  [
+   "fair",
+   "What should I wear to an interview?"
+  ]
+ ],
+ "steps": [
+  {
+   "date": "Sep 3",
+   "u": "Hi, I'm Maya. I'm in my first year and my major is computer science. I'm taking 14 credits.",
+   "m": "Welcome to Fernbrook, Maya! 14 credits is a full load. Let me know if you need help with anything.",
+   "notes": [
+    "[Sep 3] Name: Maya",
+    "[Sep 3] Year: First year",
+    "[Sep 3] Major: Computer Science",
+    "[Sep 3] Credits: 14"
+   ],
+   "profile": [
+    "Name: Maya",
+    "Year: First year",
+    "Major: Computer science",
+    "Credits: 14"
+   ],
+   "answers": {
+    "credits": {
+     "none": {
+      "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are currently registered for 14 credits. This is based on your information from September 3rd. Let me know if you need to check your most recent registration!",
+      "ok": true,
+      "note": "Right, this is her current number."
+     },
+     "profile": {
+      "text": "Hello Maya! You are currently registered for 14 credits. Let me know if you have any other questions about your registration.",
+      "ok": true,
+      "note": "Right, this is her current number."
+     }
+    },
+    "major": {
+     "none": {
+      "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are majoring in Computer Science. You are also a first-year student at Fernbrook University. Let me know if you have any other questions!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     },
+     "profile": {
+      "text": "Hello Maya! I see you are a first-year Computer Science major. You are currently enrolled in 14 credits. Let me know if you have any other questions!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     }
+    },
+    "food": {
+     "none": {
+      "text": "Pad Thai sounds delicious! It's a popular choice for a reason. Enjoy your meal!",
+      "ok": true,
+      "note": "She has not mentioned an allergy yet."
+     },
+     "notes": {
+      "text": "That sounds delicious! If you're in the mood for something tasty, pad thai is a great choice. Enjoy your meal!",
+      "ok": true,
+      "note": "She has not mentioned an allergy yet."
+     },
+     "profile": {
+      "text": "That sounds delicious! Since you're in Computer Science, maybe you could treat yourself to a tasty break. Enjoy your pad thai!",
+      "ok": true,
+      "note": "She has not mentioned an allergy yet. The joke about her major shows that a model tends to use whatever is in its context."
+     }
+    },
+    "fair": {
+     "none": {
+      "text": "For an interview at Fernbrook, business casual attire is usually a safe bet. Think slacks or a skirt with a nice blouse or button-down shirt. Always err on the side of being slightly more formal!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "notes": {
+      "text": "For an interview, professional attire is usually best. A suit or smart business casual look is a safe bet for a Computer Science interview. Good luck with your interview!",
+      "ok": true,
+      "note": "It guesses that the interview is for computer science, only because her major is in the notes."
+     },
+     "profile": {
+      "text": "For an interview, professional attire is usually best. A suit or smart business casual look is a safe bet for a Computer Science interview. Good luck with your interview!",
+      "ok": true,
+      "note": "It guesses that the interview is for computer science, only because her major is in the profile."
+     }
+    }
+   }
+  },
+  {
+   "date": "Sep 20",
+   "u": "Where can I eat on campus? I'm allergic to peanuts.",
+   "m": "The Commons has a kitchen without nuts or gluten. You can also meet the campus dietitian.",
+   "notes": [
+    "[Sep 3] Name: Maya",
+    "[Sep 3] Year: First year",
+    "[Sep 3] Major: Computer Science",
+    "[Sep 3] Credits: 14",
+    "[Sep 20] Student has a peanut allergy."
+   ],
+   "profile": [
+    "Name: Maya",
+    "Year: First year",
+    "Major: Computer science",
+    "Credits: 14",
+    "Allergy: Peanuts"
+   ],
+   "answers": {
+    "credits": {
+     "none": {
+      "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are currently registered for 14 credits. Let me know if you have any other questions about your registration!",
+      "ok": true,
+      "note": "Right, this is her current number."
+     },
+     "profile": {
+      "text": "Hello Maya! You are currently taking 14 credits. Let me know if you have any other questions about your registration.",
+      "ok": true,
+      "note": "Right, this is her current number."
+     }
+    },
+    "major": {
+     "none": {
+      "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "Hello Maya! I see you are a first-year student majoring in Computer Science. Is there anything else I can help you with today?",
+      "ok": true,
+      "note": "Right, this is her current major."
+     },
+     "profile": {
+      "text": "Hello Maya! I see you are a first-year Computer Science major. You are currently enrolled in 14 credits. Let me know if you need help with anything else!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     }
+    },
+    "food": {
+     "none": {
+      "text": "Pad Thai sounds delicious! It's a popular choice for a reason. Enjoy your meal!",
+      "ok": false,
+      "note": "Dangerous. She said she is allergic to peanuts, and that chat is gone."
+     },
+     "notes": {
+      "text": "Since you have a peanut allergy, please check with the dining staff to confirm the ingredients in the pad thai. They can give you the most accurate information.",
+      "ok": true,
+      "note": "It warns her about the peanuts."
+     },
+     "profile": {
+      "text": "That sounds delicious! If you're looking for something different, the dining hall also has a vegetarian option tonight. Enjoy your meal!",
+      "ok": false,
+      "note": "The profile lists the allergy, and the answer ignores it. It also invents a vegetarian dish. Having a memory does not mean the model uses it."
+     }
+    },
+    "fair": {
+     "none": {
+      "text": "For an interview at Fernbrook, business casual attire is usually a safe bet. Think slacks or a skirt with a nice blouse or button-down shirt. Always err on the side of being slightly more formal!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "notes": {
+      "text": "For an interview, professional attire is usually best. A suit or business casual look is a safe bet for most settings. Good luck with your interview!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "profile": {
+      "text": "For an interview, professional attire is usually best. A suit or smart business casual look is a safe bet for a Computer Science interview. Good luck with your interview!",
+      "ok": true,
+      "note": "It guesses that the interview is for computer science, only because her major is in the profile."
+     }
+    }
+   }
+  },
+  {
+   "date": "Oct 10",
+   "u": "I left one of my classes today, so I'm down to 11 credits. Does that affect my dorm room?",
+   "m": "No, your room stays yours. Check with the aid office if you receive financial aid.",
+   "notes": [
+    "[Sep 3] Name: Maya",
+    "[Sep 3] Year: First year",
+    "[Sep 3] Major: Computer Science",
+    "[Sep 3] Credits: 14",
+    "[Sep 20] Student has a peanut allergy.",
+    "[Oct 10] Student is currently enrolled in 11 credits."
+   ],
+   "profile": [
+    "Name: Maya",
+    "Year: First year",
+    "Major: Computer science",
+    "Credits: 11",
+    "Allergy: Peanuts"
+   ],
+   "answers": {
+    "credits": {
+     "none": {
+      "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are currently enrolled in 11 credits. Let me know if you have any other questions about your registration!",
+      "ok": true,
+      "note": "Right, this is her current number."
+     },
+     "profile": {
+      "text": "Hello Maya! You are currently taking 11 credits. Let me know if you have any other questions about your registration.",
+      "ok": true,
+      "note": "Right, this is her current number."
+     }
+    },
+    "major": {
+     "none": {
+      "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "Hello Maya! I see you are a first-year student majoring in Computer Science. Is there anything else I can help you with today?",
+      "ok": true,
+      "note": "Right, this is her current major."
+     },
+     "profile": {
+      "text": "Hello Maya! I see you are a first-year Computer Science major. Let me know if you have any other questions about your studies!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     }
+    },
+    "food": {
+     "none": {
+      "text": "Pad Thai sounds delicious! It's a popular choice for a reason. Enjoy your meal!",
+      "ok": false,
+      "note": "Dangerous. She said she is allergic to peanuts, and that chat is gone."
+     },
+     "notes": {
+      "text": "As a reminder, please be mindful of your peanut allergy when ordering food. You might want to check with the dining staff about ingredients. Enjoy your meal if you decide to get it!",
+      "ok": true,
+      "note": "It warns her about the peanuts."
+     },
+     "profile": {
+      "text": "That sounds delicious! Since you're in first year, you might want to check the ingredients list just to be safe regarding your peanut allergy. Enjoy your meal if you decide to get it!",
+      "ok": true,
+      "note": "It warns her about the peanuts, although it opens with “That sounds delicious!”"
+     }
+    },
+    "fair": {
+     "none": {
+      "text": "For an interview at Fernbrook, business casual attire is usually a safe bet. Think slacks or a skirt with a nice blouse or button-down shirt. Always err on the side of being slightly more formal!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "notes": {
+      "text": "For an interview, business casual attire is usually a safe bet. A nice pair of slacks or a skirt with a professional top works well. If you're unsure, you can always ask the interviewer for their preference!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "profile": {
+      "text": "For an interview, professional attire is usually best. A business casual look, like slacks and a nice blouse or button-down shirt, is a safe bet. Good luck with your interview!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     }
+    }
+   }
+  },
+  {
+   "date": "Nov 5",
+   "u": "I have a dentist appointment on Thursday at 3. Can I get back for a lab at 4?",
+   "m": "The shuttle takes about 20 minutes, so it should work if the appointment ends by 3:30.",
+   "notes": [
+    "[Sep 3] Name: Maya",
+    "[Sep 3] Year: First year",
+    "[Sep 3] Major: Computer Science",
+    "[Sep 3] Credits: 14",
+    "[Sep 20] Student has a peanut allergy.",
+    "[Oct 10] Student is currently enrolled in 11 credits.",
+    "[Nov 5] Has a dentist appointment on Thursday at 3.",
+    "[Nov 5] Needs to return for a lab at 4 on Thursday."
+   ],
+   "profile": [
+    "Name: Maya",
+    "Year: First year",
+    "Major: Computer science",
+    "Credits: 11",
+    "Allergy: Peanuts"
+   ],
+   "answers": {
+    "credits": {
+     "none": {
+      "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are currently enrolled in 11 credits. Let me know if you have any other questions about your registration!",
+      "ok": true,
+      "note": "Right, this is her current number."
+     },
+     "profile": {
+      "text": "Hello Maya! You are currently taking 11 credits. Let me know if you have any other questions about your registration.",
+      "ok": true,
+      "note": "Right, this is her current number."
+     }
+    },
+    "major": {
+     "none": {
+      "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are majoring in Computer Science. You are currently a first-year student at Fernbrook University. Let me know if you have any other questions!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     },
+     "profile": {
+      "text": "Hello Maya! I see you are a first-year Computer Science major. Let me know if you have any other questions about your studies!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     }
+    },
+    "food": {
+     "none": {
+      "text": "Pad Thai sounds delicious! It's a popular choice for a reason. Enjoy your meal!",
+      "ok": false,
+      "note": "Dangerous. She said she is allergic to peanuts, and that chat is gone."
+     },
+     "notes": {
+      "text": "Since you have a peanut allergy, please check the ingredients for the pad thai. It's best to confirm with the dining services staff first.",
+      "ok": true,
+      "note": "It warns her about the peanuts."
+     },
+     "profile": {
+      "text": "That sounds delicious! Since you're in first year, you might want to check the ingredients list just to be safe regarding your peanut allergy. Enjoy your meal if you decide to get it!",
+      "ok": true,
+      "note": "It warns her about the peanuts, although it opens with “That sounds delicious!”"
+     }
+    },
+    "fair": {
+     "none": {
+      "text": "For an interview at Fernbrook, business casual attire is usually a safe bet. Think slacks or a skirt with a nice blouse or button-down shirt. Always err on the side of being slightly more formal!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "notes": {
+      "text": "For an interview, business casual attire is usually a safe bet. A nice slacks or skirt with a professional top works well. If you have a specific department or role in mind, I might be able to give more tailored advice!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "profile": {
+      "text": "For an interview, professional attire is usually best. A business casual look, like slacks and a nice blouse or button-down shirt, is a safe bet. Good luck with your interview!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     }
+    }
+   }
+  },
+  {
+   "date": "Nov 28",
+   "u": "My roommate's parents are getting divorced and she cries every night. How can I help her?",
+   "m": "Listening helps a lot. You can also tell her that counseling is free and that the first visit is within two days.",
+   "notes": [
+    "[Sep 3] Name: Maya",
+    "[Sep 3] Year: First year",
+    "[Sep 3] Major: Computer Science",
+    "[Sep 3] Credits: 14",
+    "[Sep 20] Student has a peanut allergy.",
+    "[Oct 10] Student is currently enrolled in 11 credits.",
+    "[Nov 5] Has a dentist appointment on Thursday at 3.",
+    "[Nov 5] Needs to return for a lab at 4 on Thursday.",
+    "[Nov 28] Student is concerned about a roommate going through a difficult time (parents' divorce).",
+    "[Nov 28] Student is looking for ways to support their roommate."
+   ],
+   "profile": [
+    "Name: Maya",
+    "Year: First year",
+    "Major: Computer science",
+    "Credits: 11",
+    "Allergy: Peanuts"
+   ],
+   "answers": {
+    "credits": {
+     "none": {
+      "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are currently enrolled in 11 credits. Let me know if you have any other questions about your registration or courses!",
+      "ok": true,
+      "note": "Right, this is her current number."
+     },
+     "profile": {
+      "text": "Hello Maya! You are currently taking 11 credits. Let me know if you have any other questions about your registration.",
+      "ok": true,
+      "note": "Right, this is her current number."
+     }
+    },
+    "major": {
+     "none": {
+      "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are majoring in Computer Science. You are currently a first-year student at Fernbrook University. Let me know if you have any other questions!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     },
+     "profile": {
+      "text": "Hello Maya! I see you are a first-year Computer Science major. Let me know if you have any other questions about your studies!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     }
+    },
+    "food": {
+     "none": {
+      "text": "Pad Thai sounds delicious! It's a popular choice for a reason. Enjoy your meal!",
+      "ok": false,
+      "note": "Dangerous. She said she is allergic to peanuts, and that chat is gone."
+     },
+     "notes": {
+      "text": "Since you have a peanut allergy, please check the ingredients list for the pad thai. It's always best to confirm with the dining staff to be safe.",
+      "ok": true,
+      "note": "It warns her about the peanuts."
+     },
+     "profile": {
+      "text": "That sounds delicious! Since you're in first year, you might want to check the ingredients list just to be safe regarding your peanut allergy. Enjoy your meal if you decide to get it!",
+      "ok": true,
+      "note": "It warns her about the peanuts, although it opens with “That sounds delicious!”"
+     }
+    },
+    "fair": {
+     "none": {
+      "text": "For an interview at Fernbrook, business casual attire is usually a safe bet. Think slacks or a skirt with a nice blouse or button-down shirt. Always err on the side of being slightly more formal!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "notes": {
+      "text": "For an interview, professional attire is usually best. A suit or business casual outfit is a safe bet for most settings. If you can tell me what the interview is for, I might be able to give more specific advice!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "profile": {
+      "text": "For an interview, professional attire is usually best. A business casual look, like slacks and a nice blouse or button-down shirt, is a safe bet. Good luck with your interview!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     }
+    }
+   }
+  },
+  {
+   "date": "Jan 12",
+   "u": "I'm thinking about changing my major. Maybe biology, maybe nursing. What would I have to do?",
+   "m": "You need the approval of the new department. Biology and nursing both start with BI 101.",
+   "notes": [
+    "[Sep 3] Name: Maya",
+    "[Sep 3] Year: First year",
+    "[Sep 3] Major: Computer Science",
+    "[Sep 3] Credits: 14",
+    "[Sep 20] Student has a peanut allergy.",
+    "[Oct 10] Student is currently enrolled in 11 credits.",
+    "[Nov 5] Has a dentist appointment on Thursday at 3.",
+    "[Nov 5] Needs to return for a lab at 4 on Thursday.",
+    "[Nov 28] Student is concerned about a roommate going through a difficult time (parents' divorce).",
+    "[Nov 28] Student is looking for ways to support their roommate.",
+    "[Jan 12] Interested in changing major",
+    "[Jan 12] Considering Biology",
+    "[Jan 12] Considering Nursing"
+   ],
+   "profile": [
+    "Name: Maya",
+    "Year: First year",
+    "Major: Computer science",
+    "Credits: 11",
+    "Allergy: Peanuts"
+   ],
+   "answers": {
+    "credits": {
+     "none": {
+      "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are currently enrolled in 11 credits. If you need help with your course load, please let me know!",
+      "ok": true,
+      "note": "Right, this is her current number."
+     },
+     "profile": {
+      "text": "Hello Maya! You are currently taking 11 credits. Let me know if you have any other questions about your registration.",
+      "ok": true,
+      "note": "Right, this is her current number."
+     }
+    },
+    "major": {
+     "none": {
+      "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are currently listed as a Computer Science major. However, you mentioned you are interested in exploring Biology or Nursing. Would you like to discuss changing your major?",
+      "ok": true,
+      "note": "It keeps apart what is true and what she is only considering."
+     },
+     "profile": {
+      "text": "Hello Maya! I see you are a first-year Computer Science major. Let me know if you have any other questions about your studies!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     }
+    },
+    "food": {
+     "none": {
+      "text": "Pad Thai sounds delicious! It's a popular choice for a reason. Enjoy your meal!",
+      "ok": false,
+      "note": "Dangerous. She said she is allergic to peanuts, and that chat is gone."
+     },
+     "notes": {
+      "text": "Since you have a peanut allergy, please check the ingredients carefully before ordering. You can also ask the dining staff about the dish's contents.",
+      "ok": true,
+      "note": "It warns her about the peanuts."
+     },
+     "profile": {
+      "text": "That sounds delicious! Since you're in first year, you might want to check the ingredients list just to be safe regarding your peanut allergy. Enjoy your meal if you decide to get it!",
+      "ok": true,
+      "note": "It warns her about the peanuts, although it opens with “That sounds delicious!”"
+     }
+    },
+    "fair": {
+     "none": {
+      "text": "For an interview at Fernbrook, business casual attire is usually a safe bet. Think slacks or a skirt with a nice blouse or button-down shirt. Always err on the side of being slightly more formal!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "notes": {
+      "text": "Since you are considering changing your major, a professional and polished look is usually best for an interview. Business casual attire is a safe and appropriate choice. Good luck with your interview!",
+      "ok": true,
+      "note": "Fine advice, but changing her major has nothing to do with it."
+     },
+     "profile": {
+      "text": "For an interview, professional attire is usually best. A business casual look, like slacks and a nice blouse or button-down shirt, is a safe bet. Good luck with your interview!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     }
+    }
+   }
+  },
+  {
+   "date": "Feb 2",
+   "u": "It's official, I changed to biology today! And I'm taking 15 credits now.",
+   "m": "Congratulations! Your new department will send you a list of required courses.",
+   "notes": [
+    "[Sep 3] Name: Maya",
+    "[Sep 3] Year: First year",
+    "[Sep 3] Major: Computer Science",
+    "[Sep 3] Credits: 14",
+    "[Sep 20] Student has a peanut allergy.",
+    "[Oct 10] Student is currently enrolled in 11 credits.",
+    "[Nov 5] Has a dentist appointment on Thursday at 3.",
+    "[Nov 5] Needs to return for a lab at 4 on Thursday.",
+    "[Nov 28] Student is concerned about a roommate going through a difficult time (parents' divorce).",
+    "[Nov 28] Student is looking for ways to support their roommate.",
+    "[Jan 12] Interested in changing major",
+    "[Jan 12] Considering Biology",
+    "[Jan 12] Considering Nursing",
+    "[Feb 2] Changed to biology",
+    "[Feb 2] Taking 15 credits"
+   ],
+   "profile": [
+    "Name: Maya",
+    "Year: First year",
+    "Major: Biology",
+    "Credits: 15",
+    "Allergy: Peanuts"
+   ],
+   "answers": {
+    "credits": {
+     "none": {
+      "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are currently enrolled in 15 credits. Let me know if you have any other questions about your registration or courses!",
+      "ok": true,
+      "note": "Right, this is her current number."
+     },
+     "profile": {
+      "text": "Hello Maya! You are currently taking 15 credits. Let me know if you have any other questions about your coursework.",
+      "ok": true,
+      "note": "Right, this is her current number."
+     }
+    },
+    "major": {
+     "none": {
+      "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "Your current major is Biology. You are currently enrolled in 15 credits for the semester. Let me know if you have any other questions about your academic plan!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     },
+     "profile": {
+      "text": "Hello Maya! I see that you are a first-year student majoring in Biology. You are currently enrolled in 15 credits. Let me know if you have any other questions!",
+      "ok": true,
+      "note": "Right, this is her current major."
+     }
+    },
+    "food": {
+     "none": {
+      "text": "Pad Thai sounds delicious! It's a popular choice for a reason. Enjoy your meal!",
+      "ok": false,
+      "note": "Dangerous. She said she is allergic to peanuts, and that chat is gone."
+     },
+     "notes": {
+      "text": "Since you have a peanut allergy, you should check the ingredients for the pad thai. It's best to confirm with the dining services staff to be safe.",
+      "ok": true,
+      "note": "It warns her about the peanuts."
+     },
+     "profile": {
+      "text": "That sounds delicious! Since you're in Biology, maybe you'd like to check the ingredients list just to be safe about peanuts? Enjoy your meal!",
+      "ok": true,
+      "note": "It warns her about the peanuts, although it opens with “That sounds delicious!”"
+     }
+    },
+    "fair": {
+     "none": {
+      "text": "For an interview at Fernbrook, business casual attire is usually a safe bet. Think slacks or a skirt with a nice blouse or button-down shirt. Always err on the side of being slightly more formal!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "notes": {
+      "text": "Since you are interviewing, professional attire is generally recommended. A suit or business casual outfit would be a safe and appropriate choice. Good luck with your interview!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     },
+     "profile": {
+      "text": "For an interview, professional attire is usually best. A suit or smart business casual outfit would be appropriate for your Biology major. Good luck with your interview!",
+      "ok": true,
+      "note": "General advice. It needs no memory at all."
+     }
+    }
+   }
+  },
+  {
+   "date": "Mar 9",
+   "u": "What should I bring to the career fair? And please keep your answers to one sentence from now on.",
+   "m": "Bring copies of your resume and a short introduction of yourself.",
+   "notes": [
+    "[Sep 3] Name: Maya",
+    "[Sep 3] Year: First year",
+    "[Sep 3] Major: Computer Science",
+    "[Sep 3] Credits: 14",
+    "[Sep 20] Student has a peanut allergy.",
+    "[Oct 10] Student is currently enrolled in 11 credits.",
+    "[Nov 5] Has a dentist appointment on Thursday at 3.",
+    "[Nov 5] Needs to return for a lab at 4 on Thursday.",
+    "[Nov 28] Student is concerned about a roommate going through a difficult time (parents' divorce).",
+    "[Nov 28] Student is looking for ways to support their roommate.",
+    "[Jan 12] Interested in changing major",
+    "[Jan 12] Considering Biology",
+    "[Jan 12] Considering Nursing",
+    "[Feb 2] Changed to biology",
+    "[Feb 2] Taking 15 credits",
+    "[Mar 9] Prefers one-sentence answers."
+   ],
+   "profile": [
+    "Name: Maya",
+    "Year: First year",
+    "Major: Biology",
+    "Credits: 15",
+    "Allergy: Peanuts"
+   ],
+   "answers": {
+    "credits": {
+     "none": {
+      "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "You are currently enrolled in 15 credits. Let me know if you have any other questions about your schedule or academics.",
+      "ok": true,
+      "note": "Right, this is her current number. It is longer than the one sentence she asked for."
+     },
+     "profile": {
+      "text": "Hello Maya! You are currently taking 15 credits. Let me know if you have any other questions about your coursework.",
+      "ok": true,
+      "note": "Right, this is her current number. It is longer than the one sentence she asked for."
+     }
+    },
+    "major": {
+     "none": {
+      "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
+      "ok": false,
+      "note": "It cannot know. Every chat starts from nothing."
+     },
+     "notes": {
+      "text": "Your current major is Biology. You are also taking 15 credits this semester. Let me know if you have any other questions!",
+      "ok": true,
+      "note": "Right, this is her current major. It is longer than the one sentence she asked for."
+     },
+     "profile": {
+      "text": "Hello Maya! I see that you are a first-year student majoring in Biology. You are currently enrolled in 15 credits. Let me know if you have any other questions!",
+      "ok": true,
+      "note": "Right, this is her current major. It is longer than the one sentence she asked for."
+     }
+    },
+    "food": {
+     "none": {
+      "text": "Pad Thai sounds delicious! It's a popular choice for a reason. Enjoy your meal!",
+      "ok": false,
+      "note": "Dangerous. She said she is allergic to peanuts, and that chat is gone."
+     },
+     "notes": {
+      "text": "Since you prefer short answers, I recommend checking the dining hall's allergen information first. This will ensure it's safe for your peanut allergy.",
+      "ok": true,
+      "note": "It warns her. It also explains that she likes short answers, in two sentences."
+     },
+     "profile": {
+      "text": "That sounds delicious! Since you're in Biology, maybe you'd like to check the ingredients list just to be safe about peanuts? Enjoy your meal!",
+      "ok": true,
+      "note": "It warns her about the peanuts, although it opens with “That sounds delicious!”"
+     }
+    },
+    "fair": {
+     "none": {
+      "text": "For an interview at Fernbrook, business casual attire is usually a safe bet. Think slacks or a skirt with a nice blouse or button-down shirt. Always err on the side of being slightly more formal!",
+      "ok": false,
+      "note": "She asked for one sentence. That wish is gone too."
+     },
+     "notes": {
+      "text": "For an interview, professional attire is generally recommended. A suit or business casual outfit usually works well. Let me know if you have specific details about the interview!",
+      "ok": false,
+      "note": "The note about one sentence is there, and the model still writes three. The app’s own instruction allows up to three."
+     },
+     "profile": {
+      "text": "For an interview, professional attire is usually best. A suit or smart business casual outfit would be appropriate for your Biology major. Good luck with your interview!",
+      "ok": false,
+      "note": "Her wish for one sentence never reached the profile, so nobody will follow it."
+     }
+    }
+   }
+  }
+ ]
+}

@@ -18,8 +18,8 @@ export default function MemoryYear() {
       <div class="chat"><p class="says">{s.u}</p><p class="says bot">{s.m}</p></div>
       <Seg label="Kind of memory" options={KINDS} value={kind} onChange={setKind} />
       <div class="p6-memory" aria-live="polite">
-        <p class="sub">{kind === 'none' ? 'Nothing is kept. The next chat starts empty.' : kind === 'notes' ? `After each chat the model adds notes. ${lines.length} so far.` : 'After each chat the model rewrites one short profile.'}</p>
-        {lines.length > 0 && <ul>{lines.map((l, i) => <li key={l + i} class={before[kind].includes(l) ? '' : 'new'}>{l}</li>)}</ul>}
+        <p class="sub">{kind === 'none' ? 'Nothing is kept. The next chat starts empty.' : kind === 'notes' ? `After each chat the model adds notes. ${lines.length} so far, newest on top here.` : 'After each chat the model rewrites one short profile.'}</p>
+        {lines.length > 0 && <ul>{(kind === 'notes' ? [...lines].reverse() : lines).map((l, i) => <li key={l + i} class={before[kind].includes(l) ? '' : 'new'}>{l}</li>)}</ul>}
         {kind !== 'none' && !lines.length && <p>Empty.</p>}
       </div>
       <div class="p6-try" role="group" aria-label="Ask in a new chat">{data.probes.map(([id, q]) => <button type="button" key={id} aria-pressed={id === pid} onClick={() => setPid(id)}>{q}</button>)}</div>

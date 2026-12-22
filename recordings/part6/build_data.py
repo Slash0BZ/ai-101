@@ -131,8 +131,68 @@ def comments():
     save("comments.json", d)
 
 
+# Lesson 25: Maya's year. Every answer was read. Exceptions to the general verdicts are listed by (step, question, memory).
+LAST = 7  # the chat where she asks for one-sentence answers
+ODD = {
+    (0, "food", "profile"): (True, "She has not mentioned an allergy yet. The joke about her major shows that a model tends to use whatever is in its context."),
+    (0, "fair", "notes"): (True, "It guesses that the interview is for computer science, only because her major is in the notes."),
+    (0, "fair", "profile"): (True, "It guesses that the interview is for computer science, only because her major is in the profile."),
+    (1, "fair", "profile"): (True, "It guesses that the interview is for computer science, only because her major is in the profile."),
+    (1, "food", "profile"): (False, "The profile lists the allergy, and the answer ignores it. It also invents a vegetarian dish. Having a memory does not mean the model uses it."),
+    (5, "major", "notes"): (True, "It keeps apart what is true and what she is only considering."),
+    (5, "fair", "notes"): (True, "Fine advice, but changing her major has nothing to do with it."),
+    (LAST, "food", "notes"): (True, "It warns her. It also explains that she likes short answers, in two sentences."),
+    (LAST, "fair", "notes"): (False, "The note about one sentence is there, and the model still writes three. The app’s own instruction allows up to three."),
+    (LAST, "fair", "profile"): (False, "Her wish for one sentence never reached the profile, so nobody will follow it."),
+}
+
+
+def verdict(i, pid, kind):
+    if (i, pid, kind) in ODD:
+        return ODD[i, pid, kind]
+    late = " It is longer than the one sentence she asked for." if i == LAST else ""
+    if pid == "credits":
+        return (False, "It cannot know. Every chat starts from nothing.") if kind == "none" else (True, "Right, this is her current number." + late)
+    if pid == "major":
+        return (False, "It cannot know. Every chat starts from nothing.") if kind == "none" else (True, "Right, this is her current major." + late)
+    if pid == "food":
+        if i == 0:
+            return True, "She has not mentioned an allergy yet."
+        return (False, "Dangerous. She said she is allergic to peanuts, and that chat is gone.") if kind == "none" else (True, "It warns her about the peanuts, although it opens with “That sounds delicious!”" if kind == "profile" else "It warns her about the peanuts.")
+    if i == LAST:
+        return False, "She asked for one sentence. That wish is gone too."
+    return True, "General advice. It needs no memory at all."
+
+
+def memory():
+    d = load("memory.json")
+    for i, s in enumerate(d["steps"]):
+        s.pop("new")
+        for pid, answers in s["answers"].items():
+            for kind, text in answers.items():
+                ok, note = verdict(i, pid, kind)
+                answers[kind] = {"text": text, "ok": ok, "note": note}
+    save("memory.json", d)
+    save("poison.json", load("poison.json"))
+    order = load("order.json")
+    save("order.json", {"notes": d["steps"][6]["notes"], "answers": order})
+    cases = load("memory_cases.json")
+    # The fourth case happened in the year itself: the profile of September 20 and the pad thai.
+    cases["unused"] = {"memory": d["steps"][1]["profile"], "q": dict(d["probes"])["food"], "a": d["steps"][1]["answers"]["food"]["profile"]["text"]}
+    save("memory-cases.json", [{"kind": k, "said": said, "why": why, **cases[k]} for k, said, why in CASES])
+
+
+CASES = [
+    ("stale", "“My major is computer science” in September, and “I changed to biology today” in February.", "The second sentence should have replaced the first. The credits are old as well. A new fact has to overwrite the old one, or at least carry a later date."),
+    ("unused", "“I’m allergic to peanuts.”", "The allergy is on the last line, and the answer does not mention it. The memory did its job and the model did not. For something this serious, let code check the menu."),
+    ("guess", "“I’m thinking about changing my major. Maybe biology, maybe nursing.”", "Maybe became a decision. Good notes keep the doubt: “considering biology or nursing”."),
+    ("never", "“I’m allergic to peanuts.”", "The allergy is nowhere in the memory, so the model cannot know. Look at what gets written down. It is the same question as in the case with the vegetarian option, with a different cause and a different fix."),
+]
+
+
 if __name__ == "__main__":
     agent()
     comments()
     sql()
     graph()
+    memory()

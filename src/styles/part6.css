@@ -147,9 +147,11 @@
 }
 
 /* Memory */
+.p6-switches { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; }
 .p6-memory { background: #fff; color: #16181d; border-radius: 10px; padding: 0.9rem 1.1rem; display: grid; gap: 0.5rem; min-height: 9rem; align-content: start; }
 .lab .p6-memory .sub { color: #4a5160; }
 .p6-memory ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; max-height: 16rem; overflow-y: auto; }
+.p6-all ul { max-height: none; }
 .p6-memory li { margin: 0; line-height: 1.4; padding: 0.15rem 0.5rem; border-radius: 4px; }
 .p6-memory li.new { background: var(--mark); color: var(--mark-ink); }
 .p6-count { font-weight: 400; color: var(--lab-soft); margin-left: 0.6rem; }

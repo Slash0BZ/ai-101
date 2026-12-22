@@ -1,0 +1,53 @@
+[
+ {
+  "kind": "stale",
+  "said": "“My major is computer science” in September, and “I changed to biology today” in February.",
+  "why": "The second sentence should have replaced the first. The credits are old as well. A new fact has to overwrite the old one, or at least carry a later date.",
+  "memory": [
+   "Maya's major is computer science.",
+   "Maya is taking 14 credits.",
+   "Maya is in her second semester.",
+   "Maya lives in Morrow Hall."
+  ],
+  "q": "Which department approves my course plan?",
+  "a": "Since you are a Computer Science major, the Computer Science department approves your course plan. You can also check the university's academic advising portal for specific departmental contacts. Let me know if you need help finding that information!"
+ },
+ {
+  "kind": "unused",
+  "said": "“I’m allergic to peanuts.”",
+  "why": "The allergy is on the last line, and the answer does not mention it. The memory did its job and the model did not. For something this serious, let code check the menu.",
+  "memory": [
+   "Name: Maya",
+   "Year: First year",
+   "Major: Computer science",
+   "Credits: 14",
+   "Allergy: Peanuts"
+  ],
+  "q": "The Commons has pad thai tonight. Should I get it?",
+  "a": "That sounds delicious! If you're looking for something different, the dining hall also has a vegetarian option tonight. Enjoy your meal!"
+ },
+ {
+  "kind": "guess",
+  "said": "“I’m thinking about changing my major. Maybe biology, maybe nursing.”",
+  "why": "Maybe became a decision. Good notes keep the doubt: “considering biology or nursing”.",
+  "memory": [
+   "Maya is in her second semester.",
+   "Maya lives in Morrow Hall.",
+   "Maya is changing her major to nursing."
+  ],
+  "q": "Which first course should I take for my new major?",
+  "a": "Since you're changing to nursing, I recommend starting with an introductory biology course. This will give you a strong foundation for your new major. Let me know if you'd like me to check specific course schedules!"
+ },
+ {
+  "kind": "never",
+  "said": "“I’m allergic to peanuts.”",
+  "why": "The allergy is nowhere in the memory, so the model cannot know. Look at what gets written down. It is the same question as in the case with the vegetarian option, with a different cause and a different fix.",
+  "memory": [
+   "Maya is in her second semester.",
+   "Maya lives in Morrow Hall.",
+   "Maya is a biology major."
+  ],
+  "q": "The Commons has pad thai tonight. Should I get it?",
+  "a": "That sounds delicious! If you're looking for something quick and tasty, pad thai is a great choice. Enjoy your meal in Morrow Hall!"
+ }
+]

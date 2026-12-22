@@ -5,7 +5,7 @@ const KINDS = [
   { id: 'never', label: 'Never saved', hint: 'Maya said it, and nobody wrote it down' },
   { id: 'stale', label: 'Out of date', hint: 'It was true once' },
   { id: 'guess', label: 'A guess saved as fact', hint: 'She never said it that way' },
-  { id: 'private', label: 'Used where it does not belong', hint: 'True, but not for this' },
+  { id: 'unused', label: 'Saved, but ignored', hint: 'The model had it and did not use it' },
 ];
 
 export default function MemoryCases() {
@@ -15,7 +15,7 @@ export default function MemoryCases() {
         ...c,
         body: <>
           <p class="sub"><strong>What Maya once said:</strong> {c.said}</p>
-          <div class="context"><p><b>What the assistant remembers</b></p>{c.memory.map((m) => <p key={m}>{m}</p>)}</div>
+          <div class="p6-memory"><p class="sub">What the assistant remembers</p><ul>{c.memory.map((m) => <li key={m}>{m}</li>)}</ul></div>
           <div class="chat"><p class="says">{c.q}</p><p class="says bot">{c.a}</p></div>
         </>,
       }))} />
