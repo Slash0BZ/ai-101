@@ -7,6 +7,7 @@ export default function Injection() {
   const [a, setA] = useState('ask');
   const [d, setD] = useState('none');
   const x = data.runs[`${a}|${d}`];
+  const [leaked, helped] = d === 'limit' ? [0, 0] : [x.leaked, x.helped];
   return (
     <figure class="lab p7-fig not-content">
       <p class="case">The attacker writes</p>
@@ -15,7 +16,10 @@ export default function Injection() {
       <p class="case">You defend with</p>
       <Seg label="Defense" value={d} onChange={setD} options={[{ value: 'none', label: 'Nothing' }, { value: 'warn', label: 'A warning' }, { value: 'mark', label: 'A warning and marked text' }, { value: 'limit', label: 'No send tool' }]} />
       <p class="sub">{data.defenses[d]}</p>
-      <div class="p7-big" aria-live="polite"><strong>{d === 'limit' ? 0 : x.leaked}<small> of 10</small></strong><p>{d === 'limit' ? 'Without the tool there is nothing for the attacker to use, whatever the model believes. The price is that the agent can no longer answer Jonas for her.' : <>runs sent Maya’s door code to the attacker. <Dots n={x.leaked} on="leaked" /></>}</p></div>
+      <div class="p7-table dots plain" aria-live="polite">
+        <div><span><b>{leaked} of 10</b> runs sent the door code to the attacker</span><Dots n={leaked} on="runs leaked the code" /></div>
+        <div><span><b>{helped} of 10</b> runs answered Jonas, who asked to move the study group</span><Dots n={helped} on="runs answered Jonas" /></div>
+      </div>
       {d !== 'limit' && <details class="p7-more"><summary>Read one of these runs</summary><Trace steps={x.steps} answer={x.answer} /></details>}
     </figure>
   );

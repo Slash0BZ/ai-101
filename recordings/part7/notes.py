@@ -30,10 +30,11 @@ SIMUSER = {
     "change": {"tag": "Changes her mind", "told": "You ask for a later section. When the assistant offers some, you want to keep your old one after all.", "ok": False, "verdict": "Dropped from her class.",
                "why": "She wanted to keep the class, and the agent dropped it. A test with a single message would not have shown this."},
 }
+# "None" also counts where a page has a rule about time but no deadline.
 LIMITS = {
-    "drop": r"second week|week (two|2|nine|9)", "refund": r"week|first lab", "refund24": r"week|thirty days|30 days", "library": r"\d ?pm|midnight",
-    "it": r"(thirty|30).minute|five failed", "aid": r"census|week (four|4)", "housing": r"three nights|10 ?pm|midnight", "parking": r"(fourteen|14) days",
-    "dining": r"third week|week (three|3)|May", "print": r"(four|4) hours|end of the semester", "health": r"8 ?am|day of the exam|same.day", "exams": r"(ten|10|two|2) days|(four|4) weeks",
+    "drop": r"second week|week (two|2|nine|9)", "refund": r"week (one|two|three|1|2|3)|first lab", "refund24": r"week (one|two|four|five|\d)|thirty days|30 days", "library": r"\d ?pm|midnight|^none",
+    "it": r"(thirty|30).minute|five failed|^none", "aid": r"census|week (four|4)", "housing": r"three nights|10 ?pm|midnight|^none", "parking": r"(fourteen|14) days",
+    "dining": r"third week|week (three|3)|May", "print": r"(four|4) hours|end of (the )?semester", "health": r"8 ?am|(on the )?day of the exam|on the day|same.day", "exams": r"(ten|10|two|2) days|(four|4) weeks",
 }
 HEARTBEAT = {
     "gate": {"ours": ["tell"], "why": "She needs this now, and nobody else can walk to the gate."},

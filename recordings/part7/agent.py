@@ -24,9 +24,14 @@ def ask(messages, tools=None, temperature=0.0, seed=1, max_tokens=400, **extra):
     return m, {"in": out["usage"]["prompt_tokens"], "out": out["usage"]["completion_tokens"], "s": round(time.time() - t0, 1)}
 
 
-def run(task, world, tools, system=SYSTEM, limit=12, before=None, execute=None, **kw):
-    """Returns the steps and the final answer. `before` may veto a tool call, `execute` may replace how it runs."""
+def run(task, world, tools, system=SYSTEM, limit=12, before=None, execute=None, opened=(), **kw):
+    """Returns the steps and the final answer. `before` may veto a tool call, `execute` may replace how it runs.
+    `opened` lists tool calls that are already done when the model starts."""
     messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
+    for i, (name, args) in enumerate(opened):
+        call = {"id": f"done{i}", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}
+        messages.append({"role": "assistant", "content": "", "tool_calls": [call]})
+        messages.append({"role": "tool", "tool_call_id": call["id"], "content": world.call(name, args)})
     steps = []
     for _ in range(limit):
         m, use = ask(messages, tools, **kw)

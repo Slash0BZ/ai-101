@@ -13,7 +13,7 @@ export function Switch({ label, hint, on, onChange, disabled }) {
   );
 }
 
-export const callText = (c) => `${c.name}(${Object.entries(c.args || {}).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(', ')})`;
+export const callText = (c) => `${c.name}(${Object.entries(c.args || {}).map(([k, v]) => `${k}: ${JSON.stringify(v).replace(/(\\n)+/g, ' ')}`).join(', ')})`;
 
 /** A recorded run, step by step. `upTo` limits how many entries are shown. */
 export function Trace({ steps, answer, upTo = Infinity }) {
