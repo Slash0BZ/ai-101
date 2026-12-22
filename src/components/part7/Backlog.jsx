@@ -29,7 +29,7 @@ export default function Backlog() {
       <div class="p7-stats" aria-live="polite">
         <p><b>{all.toLocaleString('en-US')}</b>lines written</p>
         <p><b><i class="p7-key ok" /> {known.toLocaleString('en-US')}</b>lines a person has read</p>
-        <p><b>{Math.round((1 - known / all) * 100)}%</b>that nobody has read</p>
+        <p><b><i class="p7-key bad" /> {Math.round((1 - known / all) * 100)}%</b>that nobody has read</p>
       </div>
     </figure>
   );

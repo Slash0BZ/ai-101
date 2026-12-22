@@ -49,7 +49,7 @@ export default function Fit() {
             <div key={d.name} class={ok ? 'ok' : ''}>
               <p><b>{d.name}</b><small>{d.about}, {d.gb.toLocaleString('en-US')} GB</small></p>
               <span class="p8-tank" aria-hidden="true"><i style={{ width: `${Math.min(100, (weights / d.gb) * 100)}%` }} /><i class="kv" style={{ width: `${Math.max(0, Math.min(100 - Math.min(100, (weights / d.gb) * 100), (cache / d.gb) * 100))}%` }} /></span>
-              <output>{ok ? <><b>Fits</b><small>{d.bw ? `up to ${speed >= 100 ? (Math.round(speed / 10) * 10).toLocaleString('en-US') : speed >= 10 ? Math.round(speed) : speed.toFixed(1)} tokens a second` : 'split over all eight'}</small></> : <><b>{'\u2715'} Too big</b><small>needs {(need / room).toFixed(1)} times the room</small></>}</output>
+              <output>{ok ? <><b>Fits</b><small>{d.bw ? `up to ${speed >= 100 ? (Math.round(speed / 10) * 10).toLocaleString('en-US') : speed >= 10 ? Math.round(speed) : speed.toFixed(1)} tokens a second` : 'split over all eight'}</small></> : <><b>{'\u2715'} Too big</b><small>{need / room < 1.1 ? 'just over the free memory' : `needs ${(need / room).toFixed(1)} times the room`}</small></>}</output>
             </div>
           );
         })}

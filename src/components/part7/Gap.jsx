@@ -25,6 +25,7 @@ export default function Gap() {
         <div class="eyes">{live ? <span class="all" /> : looks.map((l) => <i key={l} style={{ left: x(l) }} />)}</div>
         {EVENTS.map((e, i) => <div class="ev" key={e.t}><span class={`bar ${seen[i] === undefined ? 'missed' : ''}`} style={{ left: x(e.t), width: x(e.until - e.t) }} />{seen[i] !== undefined && <b style={{ left: x(Math.min(seen[i], END)) }} />}</div>)}
       </div>
+      <p class="legend" aria-hidden="true"><span><i class={live ? 'p7-look all' : 'p7-look'} />{live ? 'The agent is watching' : 'The agent looks'}</span><span><i />Something is on the screen</span><span><i class="p7-dot" />First seen</span></p>
       <ul class="p7-seen" aria-live="polite">
         {EVENTS.map((e, i) => <li key={e.t} class={seen[i] === undefined ? 'missed' : ''}><span>{e.name}</span><b>{seen[i] === undefined ? 'Never seen' : live ? 'Seen at once' : seen[i] === e.t ? 'Seen at once' : `Seen ${seen[i] - e.t} s later`}</b></li>)}
       </ul>

@@ -21,7 +21,7 @@ export default function Drift() {
       <div>
         <p class="case">Good answers</p>
         <svg class="p9-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Good answers fall from ${Math.round(rate(0))} percent in week 1 to ${Math.round(rate(weeks.length - 1))} percent in week ${weeks.length}, while the test set score stays at ${Math.round(rate(0))} percent`}>
-          {[0, 50, 100].map((v) => <g key={v}><line class="grid" x1="8" x2={W - 8} y1={y(v)} y2={y(v)} /><text x={W - 8} y={y(v) - 5} text-anchor="end">{v}%</text></g>)}
+          {[0, 50, 100].map((v) => <g key={v}><line class="grid" x1="8" x2={W - 8} y1={y(v)} y2={y(v)} /><text x={W - 8} y={y(v) + (v === 50 ? 18 : -5)} text-anchor="end">{v}%</text></g>)}
           <line class="test" x1={x(0)} x2={x(weeks.length - 1)} y1={y(rate(0))} y2={y(rate(0))} />
           <polyline points={line} />
           <circle cx={x(w)} cy={y(rate(w))} r="8" />

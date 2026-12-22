@@ -1,5 +1,6 @@
 /* Figures used in Part 4. */
 .p4-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.6rem; }
+.p4-tiles:has(> :nth-child(3):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
 .p4-tiles > div { background: var(--lab-raise); border-radius: 10px; padding: 0.7rem 1rem; }
 .p4-tiles p { color: var(--lab-soft); font-size: 0.95rem; }
 .p4-tiles strong { font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -81,7 +82,7 @@
 }
 
 /* Prompt parts */
-.p4-switches.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.p4-switches.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .p4-prompt { background: #fff; color: #16181d; border-radius: 10px; padding: 0.9rem 1rem; display: grid; gap: 0.7rem; font-size: 0.98rem; }
 .p4-prompt p { white-space: pre-wrap; line-height: 1.45; }
 .p4-prompt .added { border-left: 4px solid #1f4bd1; padding-left: 0.7rem; animation: pop 0.25s both; }

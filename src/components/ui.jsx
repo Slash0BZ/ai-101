@@ -18,7 +18,7 @@ export function Slider({ label, value, min, max, step, onInput, format = (v) => 
   return (
     <label class="slider">
       <span>{label} <output>{format(value)}</output></span>
-      <input type="range" min={min} max={max} step={step} value={value} onInput={(e) => onInput(Number(e.currentTarget.value))} />
+      <input type="range" min={min} max={max} step={step} value={value} style={{ '--at': `${((value - min) / (max - min)) * 100}%` }} onInput={(e) => onInput(Number(e.currentTarget.value))} />
     </label>
   );
 }

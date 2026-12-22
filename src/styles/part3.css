@@ -27,7 +27,7 @@
 .p3-cut { position: absolute; top: -1.6rem; bottom: 0; border-left: 3px solid var(--mark); padding-left: 0.45rem; z-index: 1; }
 .p3-cut b { color: var(--mark); font-size: 0.95rem; white-space: nowrap; background: var(--lab); }
 .p3-cut.left b { position: absolute; right: 0.7rem; top: 0; }
-.p3-p { position: absolute; bottom: -0.2rem; font-size: 0.88rem; font-weight: 650; background: var(--lab); padding: 0 0.25rem; color: var(--lab-soft); margin-left: 0.3rem; }
+.p3-p { position: absolute; z-index: 1; bottom: -0.2rem; font-size: 0.88rem; font-weight: 650; background: var(--lab); padding: 0 0.25rem; color: var(--lab-soft); margin-left: 0.3rem; }
 .p3-case { display: flex; gap: 0.8rem; align-items: center; }
 
 .p3-lanes { position: relative; display: grid; gap: 6px; }

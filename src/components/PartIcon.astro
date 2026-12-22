@@ -1,0 +1,33 @@
+---
+/** A small drawing for each part, in the colors of the figures. White is structure, yellow is the point of the part. */
+const { part } = Astro.props;
+const bars = [34, 20, 13, 8];
+const cells = [1, 1, 0, 1, 1, 1, 1, 0, 1];
+---
+<svg viewBox="0 0 64 64" aria-hidden="true">
+  {part === 1 && bars.map((w, i) => <rect x="13" y={14 + i * 10} width={w} height="6" rx="2" class={i === 0 ? 'y' : 'w'} />)}
+  {part === 2 && [0, 1, 2].map((i) => <path d={`M32 ${15 + i * 10} 51 ${24 + i * 10} 32 ${33 + i * 10} 13 ${24 + i * 10}Z`} class={i === 0 ? 'y edge' : 'w edge'} style={`order:${-i}`} />).reverse()}
+  {part === 3 && <>
+    <rect x="12" y="13" width="40" height="25" rx="4" class="line" /><circle cx="42" cy="21" r="3.5" class="y" /><path d="M16 34 26 22 33 30 37 26 45 34Z" class="w" />
+    {[5, 11, 7, 13, 6, 10, 4].map((h, i) => <rect x={13 + i * 5.8} y={48 - h / 2} width="3" height={h} rx="1.5" class="y" />)}
+  </>}
+  {part === 4 && [[18, 42], [32, 23], [46, 34]].map(([y, x]) => <><path d={`M12 ${y}H52`} class="line" /><circle cx={x} cy={y} r="5.5" class="y edge" /></>)}
+  {part === 5 && cells.map((ok, i) => <rect x={13 + (i % 3) * 13.5} y={13 + Math.floor(i / 3) * 13.5} width="11" height="11" rx="2.5" class={ok ? 'w' : 'y'} />)}
+  {part === 6 && <>
+    {[[17, 18], [45, 15], [50, 34], [15, 42], [40, 50]].map(([x, y]) => <><path d={`M31 31 ${x} ${y}`} class="line" /><circle cx={x} cy={y} r="4.5" class="w" /></>)}
+    <circle cx="31" cy="31" r="7" class="y" />
+  </>}
+  {part === 7 && <><path d="M46.7 21.6A18 18 0 1 0 50 32" class="line thick" /><path d="M51.5 13.5V25.5H39.5Z" class="w" /><circle cx="32" cy="32" r="6.5" class="y" /></>}
+  {part === 8 && <><path d="M13 12V51H53" class="line" /><path d="M17 17C22 40 32 44 51 45" class="line yl" /><circle cx="51" cy="45" r="4" class="w" /></>}
+  {part === 9 && <><path d="M32 11 50 17V31C50 42 42 49 32 53 22 49 14 42 14 31V17Z" class="line thick" /><path d="M23 32 30 39 42 25" class="line yl thick" /></>}
+  {part === 10 && <><path d="M10 45H54" class="line thick" /><path d="M19 45A13 13 0 0 1 45 45Z" class="y" />{[[32, 25, 32, 16], [16, 31, 10, 25], [48, 31, 54, 25]].map(([a, b, c, d]) => <path d={`M${a} ${b} ${c} ${d}`} class="line thick" />)}<path d="M20 52H44" class="line" /></>}
+</svg>
+<style>
+  svg { width: 100%; height: auto; display: block; background: var(--lab); border-radius: 12px; }
+  .w { fill: #fff; }
+  .y { fill: var(--mark); }
+  .edge { stroke: var(--lab); stroke-width: 2.5; }
+  .line { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .thick { stroke-width: 3.5; }
+  .yl { stroke: var(--mark); stroke-width: 4; }
+</style>

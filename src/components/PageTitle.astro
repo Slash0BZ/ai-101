@@ -1,12 +1,13 @@
 ---
-import { lessonBySlug } from '../course.mjs';
+import { lessonBySlug, parts } from '../course.mjs';
+import PartIcon from './PartIcon.astro';
 const { entry } = Astro.locals.starlightRoute;
 const d = entry.data as any;
 const lesson = lessonBySlug[entry.id.replace(/^lessons\//, '')];
 ---
 {lesson ? (
   <div class="lesson-head">
-    <p class="lesson-where">Part {lesson.part}, lesson {lesson.number}</p>
+    <div class="lesson-where"><PartIcon part={lesson.part} /><p>Part {lesson.part}, {parts[lesson.part - 1].name}<br />Lesson {lesson.number}</p></div>
     <h1 id="_top">{d.title}</h1>
     <p class="lesson-q">{d.question}</p>
   </div>

@@ -239,3 +239,5 @@
   .p2-trio .p2-big { font-size: 1.5rem; }
   .p2-grid16 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+@media (max-width: 34rem) { .p2-bands .tight { color: transparent; } }

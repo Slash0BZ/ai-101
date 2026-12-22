@@ -226,3 +226,7 @@
 .p7-chat > div { display: grid; gap: 0.5rem; }
 .p7-chat .did { display: flex; flex-wrap: wrap; gap: 5px; justify-self: end; }
 .lab .p7-chat .did code { font-size: 0.85rem; box-shadow: inset 0 0 0 1.5px var(--lab-line); border-radius: 6px; padding: 0.15rem 0.5rem; color: var(--lab-soft); }
+
+.legend .p7-look { width: 4px; height: 16px; background: var(--mark); }
+.legend .p7-look.all { width: 22px; height: 10px; }
+.legend .p7-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--mark); }

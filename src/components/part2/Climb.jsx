@@ -19,7 +19,7 @@ export default function Climb() {
         <select value={p} onChange={(e) => setP(Number(e.currentTarget.value))}>{NAMES.map((n, i) => <option value={i} key={n}>{n} …</option>)}</select>
       </label>
       <Slider label="After layer" min={0} max={36} step={1} value={l} onInput={setL} format={(v) => (v === 0 ? 'none' : `${v} of 36`)} />
-      <div class="p2-bands" aria-hidden="true">{bands.map((b) => <span key={b.from} class={b === here ? 'on' : ''} style={{ flexGrow: b.n }}>{b.n > 3 ? b.w.trim() : ''}</span>)}</div>
+      <div class="p2-bands" aria-hidden="true">{bands.map((b) => <span key={b.from} class={`${b === here ? 'on' : ''} ${b.w.trim().length > b.n ? 'tight' : ''}`} style={{ flexGrow: b.n }}>{b.n > 3 ? b.w.trim() : ''}</span>)}</div>
       <div class="bars" aria-live="polite">{rows[l].map(([w, s], i) => <div class={`bar ${i === 0 ? 'on' : ''}`} key={i}><code>{w.trim()}</code><span class="track"><span style={{ width: `${Math.max(s * 100, 0.4)}%` }} /></span><b>{pct(s)}</b></div>)}</div>
     </figure>
   );
