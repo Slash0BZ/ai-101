@@ -1,0 +1,26 @@
+ Correct
+ 正确
+
+ Your pick
+ 你选的
+
+Broken
+有问题
+
+Sound
+没问题
+
+This one is broken
+这份有问题
+
+You caught it.
+你看出来了。
+
+Look again.
+再看看。
+
+What to look for:
+判断方法：
+
+Start here. 
+先做这个。

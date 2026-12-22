@@ -1,0 +1,47 @@
+Write the code that sends a question and the campus pages to a model.
+写代码，把问题和学校页面一起发给模型。
+
+The goal is clear and the result can be tested. An agent does this in minutes.
+目标明确，结果也能测。Agent 几分钟就能做完。
+
+Decide how bad a wrong refund amount would be.
+判断退费金额说错了，后果有多严重。
+
+It depends on what the university owes its students. Nothing in the code says so.
+这取决于学校对学生负有什么责任，代码里找不到答案。
+
+Run 200 test questions and put the results in a table.
+跑 200 个测试问题，把结果整理成表格。
+
+Tedious, exact and easy to check. Hand it over.
+枯燥、精确、又容易核对，放心交出去。
+
+Choose which questions the test must contain.
+决定测试集里必须有哪些问题。
+
+An agent can draft a list. You know which students, and which mistakes, it left out.
+Agent 可以先拟一份。但漏掉了哪些学生、哪些错误，只有你看得出来。
+
+Rename a function that appears in 40 files.
+给一个出现在 40 个文件里的函数改名。
+
+Mechanical work. The tests tell you whether it went well.
+机械活。改得对不对，跑一遍测试就知道。
+
+Say whether 85% correct is good enough to launch.
+拍板 85% 的正确率够不够上线。
+
+The number is evidence. Accepting the other 15% is a decision, and someone has to own it.
+数字只是依据。接受剩下那 15% 的错误是一个决定，得有人为它负责。
+
+Who should do each job?
+这些活分别该谁来做？
+
+{done} of {JOBS.length}
+{done} / {JOBS.length}
+
+An agent
+Agent
+
+You
+你

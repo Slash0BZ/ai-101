@@ -1,13 +1,15 @@
 ---
 import { lessonBySlug, parts } from '../course.mjs';
 import PartIcon from './PartIcon.astro';
-const { entry } = Astro.locals.starlightRoute;
+const { entry, locale } = Astro.locals.starlightRoute;
+const zh = locale === 'zh';
 const d = entry.data as any;
-const lesson = lessonBySlug[entry.id.replace(/^lessons\//, '')];
+const lesson = lessonBySlug[entry.id.replace(/^(zh\/)?lessons\//, '')];
+const part = lesson && parts[lesson.part - 1];
 ---
 {lesson ? (
   <div class="lesson-head" data-part={lesson.part}>
-    <div class="lesson-where"><PartIcon part={lesson.part} /><p>Part {lesson.part}, {parts[lesson.part - 1].name}<br />Lesson {lesson.number}</p></div>
+    <div class="lesson-where"><PartIcon part={lesson.part} /><p>{zh ? `第 ${lesson.part} 部分：${part.nameZh}` : `Part ${lesson.part}, ${part.name}`}<br />{zh ? `第 ${lesson.number} 课` : `Lesson ${lesson.number}`}</p></div>
     <h1 id="_top">{d.title}</h1>
     <p class="lesson-q">{d.question}</p>
   </div>

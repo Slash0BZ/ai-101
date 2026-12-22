@@ -1,0 +1,20 @@
+Compare
+比较
+
+The query from “are” is compared with the key of every word so far. A higher score means a better match.
+拿 “are” 的 query，和目前每个词的 key 逐一比较。分数越高，说明越对得上。
+
+Turn into shares
+换算成占比
+
+Softmax, the same formula that turns scores into chances for the next token, makes them add up to 100%.
+还是用 softmax，就是把打分换算成下一个 token 概率的那个公式，让它们加起来等于 100%。
+
+Mix the values
+混合 value
+
+Each word hands over its value in proportion to its share. The result is added to “are”, which now carries information about “keys”.
+每个词按占比交出自己的 value，加到 “are” 上。现在 “are” 身上就带着 “keys” 的信息了。
+
+Step
+步骤

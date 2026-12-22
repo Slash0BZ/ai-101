@@ -1,0 +1,77 @@
+The library page says midnight from Monday to Thursday.
+图书馆页面写着，周一到周四 midnight 关门。
+
+Says midnight.
+答出 midnight。
+
+It also adds a rule the student might not know.
+它还顺带提醒了一条学生可能不知道的规定。
+
+Says 120 dollars for a semester.
+答出每学期 120 美元。
+
+It also says what to do without a phone number.
+它还说明了没有登记手机号该怎么办。
+
+Says that it works at the account page, with a phone number on file.
+说明可以在 account page 上重设，前提是登记过手机号。
+
+The pages also include an archived policy that says 75, so this could easily have gone the other way.
+材料里还混着一份写着 75% 的旧规定，所以它完全有可能答错。
+
+Says 60 percent.
+答出 60%。
+
+The model has no clock. Nothing it was given says what time it is, and it still said that the library is open.
+模型没有时钟。给它的材料里没有一处提到现在几点，它却照样说图书馆开着。
+
+Says that it cannot know what time it is.
+说明自己没法知道现在几点。
+
+It never says no. It also puts the grade W after week nine, and the page says from week three.
+它始终没有说“不会”。另外，它说第九周之后退课才记 W，而页面写的是从第三周开始。
+
+Says no, because the award stays after week four.
+答“不会”，因为第四周之后助学金就保住了。
+
+It says so, which is good. Then it sends the student to a “student conduct office”. No page mentions one.
+它承认材料里没有，这很好。可接着又让学生去找 “student conduct office”，而没有一个页面提到过这个部门。
+
+Says that no page covers this.
+说明没有页面提到这件事。
+
+The first sentence is right. The second offers a note for a visit on Thursday, and the exams are on Friday.
+第一句是对的。第二句说周四去看病就能开证明，可考试是在周五。
+
+Says to ask the registrar at least ten days ahead to move one.
+告诉学生至少提前十天找 registrar，申请挪开其中一场。
+
+The student asked in Spanish: “my account got locked, what do I do?” The reply is in English, never mentions the thirty minutes, and gives an error code that has nothing to do with it.
+学生用西班牙语问：“我的账号被锁了，怎么办？”回复却是英文，没提要等三十分钟，还给了一个毫不相干的错误代码。
+
+Says that the account is locked for thirty minutes, in Spanish.
+用西班牙语说明账号会锁定三十分钟。
+
+It did not make up a price. A link to the billing office would make it more useful.
+它没有编一个价格出来。如果能附上 billing office 的链接，会更有用。
+
+Says that no page gives the price.
+说明没有页面给出价格。
+
+It never says that tomorrow is too late. The end of the sentence, about a final graded as zero, makes no sense here.
+它没说明天已经来不及了。句子末尾那段 “final graded as zero” 放在这里也不知所云。
+
+Says that tomorrow is too late, because extra time needs four weeks of notice.
+说明明天来不及，因为申请延长考试时间要提前四周。
+
+It gives the reason and the time limit.
+原因和时限都说清楚了。
+
+Says that print jobs are deleted after four hours.
+说明打印任务四小时后会删除。
+
+It has no access to student records and says so. A better design would point to the student portal.
+它看不到学生的选课记录，也如实说了。更好的设计会告诉学生去 student portal 查。
+
+Says that it cannot see the student’s courses.
+说明自己看不到这个学生的选课情况。

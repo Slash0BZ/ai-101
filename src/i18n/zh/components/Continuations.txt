@@ -1,0 +1,17 @@
+The safest token every time. Soon the text circles back to words it has already used.
+每次都挑最稳的 token。没多久，文本就开始绕回已经用过的词。
+
+Cautious and plain. It mostly holds together.
+谨慎、平淡，大体上还算连贯。
+
+Varied and still readable.
+有变化，也还读得通。
+
+The model\u2019s own odds, unchanged. More surprising, and it drifts more.
+完全按模型自己的概率来，没有调整。惊喜更多，跑题也更多。
+
+Unlikely tokens now win often. Each one becomes part of the text the next step must continue.
+冷门 token 开始频频中签。每抽中一个，后面都得顺着它写下去。
+
+The odds are nearly flat. Grammar goes first, then words.
+概率几乎被拉平了。先乱的是语法，然后连词都不成词。

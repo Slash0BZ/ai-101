@@ -1,0 +1,47 @@
+The first day with real students
+开放第一天，真正的学生来了
+
+The demo
+Demo
+
+${good} of ${judged.length} answers passed
+${judged.length} 个回答里有 ${good} 个合格
+
+${day.length} questions came in
+收到 ${day.length} 个问题
+
+Does the answer pass all three checks?
+这个回答能通过三项检查吗？
+
+Yes, let it through
+能，发出去
+
+No, hold it back
+不能，拦下来
+
+Right.
+对。
+
+Look again.
+再看看。
+
+It passes all three.
+三项都通过。
+
+It does not pass.
+没有通过。
+
+Open it to students
+开放给学生
+
+Three questions, three good answers. Read each one, then let students in.
+三个问题，三个好回答。先逐个读一遍，再放学生进来。
+
+Next question
+下一个问题
+
+You judged all ${day.length}. ${good} passed and ${day.length - good} did not. The demo showed none of that.
+${day.length} 个全部判完：${good} 个合格，${day.length - good} 个不合格。这些问题，demo 里一个都没露出来。
+
+Judge each answer before you see the verdict.
+先自己判断，再看结论。

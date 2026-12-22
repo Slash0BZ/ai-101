@@ -3,6 +3,8 @@
 import { lessonBySlug } from '../course.mjs';
 const lesson = lessonBySlug[Astro.props.to];
 if (!lesson) throw new Error(`No lesson called ${Astro.props.to} in src/course.mjs`);
-const href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/lessons/${lesson.slug}/`;
+const zh = Astro.locals.starlightRoute.locale === 'zh';
+const title = zh ? lesson.titleZh : lesson.title;
+const href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}${zh ? '/zh' : ''}/lessons/${lesson.slug}/`;
 ---
-{lesson.live ? <a href={href}>{lesson.title}</a> : <span>“{lesson.title}”</span>}
+{lesson.live ? <a href={href}>{title}</a> : <span>“{title}”</span>}

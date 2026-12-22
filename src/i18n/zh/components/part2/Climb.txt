@@ -1,0 +1,11 @@
+Text so far
+目前的文本
+
+After layer
+停在第几层之后
+
+none
+还没开始
+
+${v} of 36
+${v} / 36

@@ -1,0 +1,35 @@
+Who or what
+指的是谁
+
+This head often finds the noun that a word belongs to. Try “he”, “are” and “it”.
+这个 head 往往能找到一个词对应的名词。试试 “he”、“are” 和 “it”。
+
+One word back
+前一个词
+
+This head always looks at the word just before. It ignores what the words mean.
+这个 head 永远看紧挨着的前一个词，不管它是什么意思。
+
+Seen before
+之前见过
+
+When a word comes up a second time, this head looks at what followed it the first time. Try the second “Dr” in the third sentence.
+一个词第二次出现时，这个 head 会去看它第一次出现后面跟着什么。试试第三句里的第二个 “Dr”。
+
+First word
+第一个词
+
+This head nearly always looks at the first word. Many heads do that when they have nothing to add.
+这个 head 几乎总是盯着第一个词。很多 head 没什么可贡献时都会这样。
+
+Sentence
+句子
+
+Attention head
+Attention head
+
+Tap a word
+点一个词
+
+From “<strong>{s.words[at].trim()}</strong>”, this head looks mostly at “<strong>{s.words[top].trim()}</strong>”{top === at ? ' itself' : ''}. Tap another word.
+从 “<strong>{s.words[at].trim()}</strong>” 出发，这个 head 主要在看{top === at ? '它自己' : <> “<strong>{s.words[top].trim()}</strong>”</>}。再点一个词试试。

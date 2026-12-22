@@ -1,0 +1,50 @@
+Read all the text so far
+读一遍目前的全部文本
+
+Score every possible token
+给每个可能的 token 打分
+
+Pick one
+挑一个
+
+Add it to the text
+接到文本后面
+
+Starting text
+开头
+
+Start a story
+讲个故事
+
+State a fact
+说个事实
+
+Undo
+撤销
+
+Start over
+重来
+
+The loop
+循环
+
+Pick ${t.trim()}, ${pct(p)}
+选 ${t.trim()}，${pct(p)}
+
+others
+其他
+
+Let chance pick
+让概率来选
+
+The model gave this exact continuation a <strong>1 in {Math.round(1 / chance).toLocaleString('en-US')}</strong> chance.
+模型恰好写出这一串的概率是 <strong>1/{Math.round(1 / chance).toLocaleString('en-US')}</strong>。
+
+Tap any token to choose it yourself, or let chance pick by weight.
+点一个 token 自己选，或者按概率随机抽一个。
+
+Write another
+再写一句
+
+Six tokens, six separate choices. The model gave this exact continuation a <strong>1 in {Math.round(1 / chance).toLocaleString('en-US')}</strong> chance.
+六个 token，六次独立的选择。模型恰好写出这一串的概率是 <strong>1/{Math.round(1 / chance).toLocaleString('en-US')}</strong>。

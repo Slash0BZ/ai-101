@@ -1,0 +1,50 @@
+Unlucky draw
+运气不好
+
+Wrong belief
+认知错误
+
+No idea
+完全不会
+
+Ottawa is the top token and the most common answer. The model leans the right way, and this one draw went elsewhere. Lowering the temperature fixes it.
+Ottawa 排第一，也是出现最多的回答。模型的倾向是对的，只是这一次抽到了别的。调低 temperature 就能解决。
+
+The model puts 77% on Istanbul. Lowering the temperature makes it worse: at zero it says Istanbul every single time. It needs the right fact in its context, or a better model.
+模型给了 Istanbul 77% 的概率。调低 temperature 只会更糟：到 0 的时候，它每次都会说 Istanbul。要解决，得把正确的事实放进 context，或者换一个更好的模型。
+
+Nothing scores above about 3%. The answers scatter because the model has no preferred answer at all. No setting helps. Give it a calculator, or use a model that can add.
+没有一个答案的概率明显超过 3%。答案四处散开，说明模型心里根本没有倾向。调什么设置都没用。给它一个计算器，或者换一个会做加法的模型。
+
+Case {n + 1} of {CASES.length}
+案例 {n + 1} / {CASES.length}
+
+The right answer is {c.truth}. You have one wrong answer and no explanation yet. Gather evidence, then decide.
+正确答案是 {c.truth}。现在你手上只有一个错误答案，还不知道原因。先收集证据，再下结论。
+
+Ask 20 more times
+再问 20 次
+
+Look at the scores
+看看打分
+
+Twenty recorded answers
+录下来的二十个回答
+
+(blank)
+（空白）
+
+Your diagnosis
+你的诊断
+
+Right.
+对。
+
+The answer is \u201c${KINDS.find((k) => k.id === c.kind).label}\u201d.
+答案是“${KINDS.find((k) => k.id === c.kind).label}”。
+
+Start again
+重新开始
+
+Next case
+下一个

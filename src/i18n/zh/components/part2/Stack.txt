@@ -1,0 +1,44 @@
+Tokens
+Token
+
+The text arrives as tokens, each one a number from the vocabulary.
+文本进来时已经切成 token，每个 token 对应词表里的一个编号。
+
+Embeddings
+Embedding
+
+one vector per token
+每个 token 一个向量
+
+Each token is looked up in a table and becomes a vector. In GPT-2 Large that is 1,280 numbers. Its position is added here too.
+拿每个 token 去查一张表，换成一个向量。GPT-2 Large 的向量有 1,280 个数字。位置信息也在这一步加进去。
+
+Attention
+Attention
+
+words read each other
+词与词互相参考
+
+Every token collects information from earlier tokens. GPT-2 Large has 20 heads in each layer, so 20 kinds of looking happen side by side.
+每个 token 从前面的 token 那里收集信息。GPT-2 Large 每层有 20 个 head，也就是同时有 20 种看法并排进行。
+
+Feed-forward
+Feed-forward
+
+each word is worked on alone
+单独处理每个词
+
+A small neural network processes each token by itself. Much of what the model knows about the world seems to be stored in these weights.
+一个小型 neural network 逐个处理每个 token。模型对世界的了解，似乎有很大一部分就存在这些 weight 里。
+
+Scores
+打分
+
+one per word in the vocabulary
+词表里每个词一个分数
+
+The last vector is compared with every token in the vocabulary. Softmax turns the scores into chances, and one token is drawn.
+用最后得到的向量去和词表里的每个 token 比较。Softmax 把分数换算成概率，然后抽出一个 token。
+
+One layer. GPT-2 Large repeats it 36 times.
+这是一层。GPT-2 Large 把它重复 36 次。

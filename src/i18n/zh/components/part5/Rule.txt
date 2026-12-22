@@ -1,0 +1,23 @@
+A good answer:
+合格的回答：
+
+From {'\u201c'}{s.page}{'\u201d'}:
+出自 {'\u201c'}{s.page}{'\u201d'}：
+
+<strong>The pages:</strong> No page covers this.
+<strong>页面内容：</strong>没有一页提到这件事。
+
+Gives the answer
+答到点上
+
+Every fact is on a page
+每个事实都有出处
+
+Same language as the question
+用提问的语言回答
+
+Yes
+是
+
+No
+否

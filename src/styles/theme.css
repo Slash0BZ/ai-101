@@ -70,3 +70,16 @@ h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
 .terms > div { padding: 0.8rem 0; border-top: 1px solid var(--sl-color-gray-5); }
 .terms dt { font-weight: 700; color: var(--sl-color-white); }
 .terms dd { margin: 0.15rem 0 0; line-height: 1.5; color: var(--sl-color-gray-2); }
+
+/* The Chinese version. Latin letters keep the course font, and Chinese characters use the reader's own system font. */
+:root:lang(zh) {
+  --sl-font: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC';
+  --sl-font-mono: 'Atkinson Hyperlegible Mono Variable', 'Atkinson Hyperlegible Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC';
+  --sl-line-height: 1.8;
+}
+:lang(zh) :is(h1, h2, h3) { letter-spacing: 0; }
+:lang(zh) .lesson-head h1, :lang(zh) .content-panel h1#_top { font-size: clamp(2.1rem, 5.5vw, 3rem); line-height: 1.2; }
+:lang(zh) .sl-markdown-content h2:not(:where(.not-content *)) { line-height: 1.3; }
+:lang(zh) :is(.lesson-q, .lede) { line-height: 1.6; }
+/* Slanted Chinese characters are hard to read. */
+:lang(zh) em { font-style: normal; font-weight: 600; }

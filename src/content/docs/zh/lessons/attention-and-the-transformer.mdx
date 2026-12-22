@@ -1,0 +1,112 @@
+---
+title: Attention 与 transformer
+description: 语言模型内部有什么，词与词怎么互相参考，答案又是怎么一层一层成形的。
+question: 从你发出文本，到模型给出下一个词，中间发生了什么？
+---
+
+import { Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Weights from '../../../../zh/components/part2/Weights.jsx';
+import Heads from '../../../../zh/components/part2/Heads.jsx';
+import Match from '../../../../zh/components/part2/Match.jsx';
+import Climb from '../../../../zh/components/part2/Climb.jsx';
+import Stack from '../../../../zh/components/part2/Stack.jsx';
+
+“Maya lent Leo her bike because he had missed the bus.” 你一眼就知道 “he” 是 Leo。模型拿到的却是一个个分开的 token，得先把它们联系起来，才能接着往下写。
+
+它靠很多个小步骤来完成这件事，每一步叫一层（layer）。如果是 open model，你可以在每一层之后停下来，看看它此刻会说什么。
+
+<Predict client:load
+  question="GPT-2 Large 有 36 层。我们给它 “The capital of Australia is”，每过一层就看一次它的最佳猜测。“Canberra” 第一次排到第一，是在哪里？"
+  options={['第 2 层之后。这种事实查一下就有了。', '第 26 层之后。', '最后一层之后才出现。']}
+  answer={1}
+>
+  <p>前 17 层，排第一的是 “not”、“currently”、“now” 这类词，语法上接得通，却什么也没说。从第 18 层起变成 “located”，到第 26 层之后，Canberra 才领先。</p>
+  <p>往下翻，你可以自己一层一层地看。</p>
+</Predict>
+
+## Weight
+
+**Neural network**（神经网络）就是一个很大的算式，里面有很多可以调的数字。它的基本步骤很简单：每个输入乘上一个数，再加起来。这些数就是 **weight**，模型学到的一切都存在里面。
+
+下面是一个最小但确实有用的例子：一个计算单元，三个 weight。你现在用手做的事，就是训练时自动完成的事。
+
+<Weights client:visible />
+
+把很多个这样的单元并排放在一起，都读同一份输入，就是一**层**。一层叠一层，每层都在上一层的结果上继续算，就成了一个网络。每层之后，算式里还要加一个小小的“弯折”，比如把负数一律变成 0。少了它，一百层能做的事并不比一层多。
+
+GPT-2 Large 有 7.74 亿个 weight。最大的 open model 已经超过一万亿个，做的仍然是乘法和加法。
+
+## Attention
+
+2017 年以前，大多数语言模型都是一个词一个词地读，边读边努力记住前文。后来有一篇论文 [Attention Is All You Need](https://arxiv.org/abs/1706.03762) 提出了新的设计，让每个词都能直接去看它前面的任何一个词。这个设计就是 **transformer**，此后几乎所有语言模型都建立在它之上。
+
+**Attention** 决定的是：每个词该从前面的每个词那里取多少信息。一整套这样的分配方案叫一个 **attention head**。下图是我们在 GPT-2 Large 里找到的四个 head，点一个词，看它在看哪里。
+
+<Heads client:visible />
+
+没有人给它们写过分工。是因为这样有助于预测下一个词，它们才在训练中慢慢固定到这些角色上。GPT-2 Large 一共有 720 个 head，只有少数能一句话说清在干什么，大多数说不清。
+
+右边的词始终是灰的。从左往右写的模型不能往后看，不然在训练时就等于偷看答案。
+
+### 一个词怎么找到它要的东西
+
+每个词都会乘上几组学来的 weight，得到三个向量。
+
+- **Query**：这个词在找什么。
+- **Key**：这个词能给别人提供什么。
+- **Value**：一旦被选中，它交出去的内容。
+
+可以想象在图书馆查书：query 是你输入的检索词，key 是目录里的条目，value 是书本身。下面取自前面第一个 head 的其中一行，看的是 “The keys to the old cabinet are on the table” 里的 “are”。
+
+<Match client:visible />
+
+离它最近的名词是 “cabinet”，胜出的却是 “keys”。正因为有这种联系，动词、代词和人名哪怕隔得很远也不会对错号。
+
+### 词的先后顺序
+
+这套办法有个漏洞：拿 query 和 key 做比较，完全看不出一个词站在什么位置。这样一来，“dog bites man” 和 “man bites dog” 就差不多了。所以模型还要加上 **position encoding**，把每个词的位置也揉进它的数字里。GPT-2 给每个位置学了一个向量。现在的模型大多用 **rotary position embedding**（RoPE）：根据位置把 query 和 key 旋转一个角度，这样匹配的时候，两个词相距多远也会算进去。
+
+## 一层一层往上走
+
+Attention 的结果会加到这个词的向量上。接着，一个小网络单独处理每个词，结果也加上去。这就是一层。下一层从更新过的向量继续。
+
+拖动滑块，看看 GPT-2 如果提前停下会说什么。
+
+<Climb client:visible />
+
+留意三个阶段。一开始，模型要么重复原词，要么给一些凑数的词。然后它找到了类型对的词，比如地名，或者厨房里的东西。到最后三分之一，才定下答案。在牛奶那个例子里，“fridge” 快到最后才胜出。
+
+最后几层常常让模型变得没那么确定。第 30 层之后，Canberra 有 59%，第 36 层之后只剩 22%，因为最后几层又把其他接法放了回来。
+
+更深的模型能做更多事，这是原因之一。<Lesson to="model-designs-today" /> 会再讲到它，那里有些模型会把同样几层反复跑好几遍。
+
+## 整台机器
+
+从文本到下一个 token，全部零件都在这里。逐个点开看看。
+
+<Stack client:visible />
+
+模型每写一个 token，就要把这一整套从头跑一遍。落到实际使用上，有两点很重要。
+
+- **文本越长越贵。** 每个词都要和前面每个词比一次，所以文本长一倍，比较次数大约变成四倍。系统怎么省掉其中大部分重复计算，见 <Lesson to="inside-inference" />。
+- **看 attention 看不出模型的理由。** 某个 head 在看 “keys”，这只是线索，算不上解释。几百个 head 是一起工作的。研究者目前能读懂多少，见 <Lesson to="alignment-and-interpretability" />。
+
+## 本课术语
+
+<Terms items={[
+  ['Neural network', '一个很大的算式，里面可调的数字是从例子里学来的。'],
+  ['Weights, or parameters', '就是那些可调的数字。模型学到的一切都在里面。'],
+  ['Layer', '计算中的一级。一个模型有几十层依次相连。'],
+  ['Transformer', '几乎所有语言模型背后的设计：一层层的 attention 加小网络。'],
+  ['Attention', '让每个词按学来的比例，从别的词那里取信息。'],
+  ['Attention head', '一套这样的比例。每一层都有好几个。'],
+  ['Query, key and value', '一个词在找什么、能提供什么、最后交出什么。'],
+  ['Position encoding', '告诉模型每个词站在哪个位置的部分。'],
+  ['Feed-forward network', '一层里单独处理每个词的那部分。'],
+  ['Causal mask', '一个词只能看它前面的词，这条规则就叫 causal mask。'],
+]} />
+
+## 数据从哪里来
+
+Attention 的占比和每一层之后的猜测，都录自 OpenAI 2019 年发布的 GPT-2 Large。现在的模型零件相同，只是数量更多。我们在这四个句子上比较了全部 720 个 head，挑出四个分工清楚的。要看前面某一层之后的猜测，我们把那一层的输出直接送进最后的打分步骤，这种方法叫 logit lens。靠前的猜测比较粗糙，因为训练时并没有要求这些层能这样读。Spam 的例子是我们编的玩具例子。

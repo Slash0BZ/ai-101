@@ -1,15 +1,17 @@
 ---
 import { parts } from '../course.mjs';
 import PartIcon from './PartIcon.astro';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const zh = Astro.locals.starlightRoute.locale === 'zh';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + (zh ? '/zh' : '');
+const title = (l) => (zh ? l.titleZh : l.title);
 ---
 <ol class="cmap not-content">
   {parts.map((p) => (
     <li>
       <div class="art"><PartIcon part={p.number} /></div>
-      <div class="about"><h3>{p.number}. {p.name}</h3><p>{p.about}</p></div>
+      <div class="about"><h3>{p.number}. {zh ? p.nameZh : p.name}</h3><p>{zh ? p.aboutZh : p.about}</p></div>
       <ul style={`--rows:${Math.ceil(p.lessons.length / 2)}`}>
-        {p.lessons.map((l) => <li>{l.live ? <a href={`${base}/lessons/${l.slug}/`}><b>{l.number}</b><span>{l.title}</span></a> : <div><b>{l.number}</b><span>{l.title}</span></div>}</li>)}
+        {p.lessons.map((l) => <li>{l.live ? <a href={`${base}/lessons/${l.slug}/`}><b>{l.number}</b><span>{title(l)}</span></a> : <div><b>{l.number}</b><span>{title(l)}</span></div>}</li>)}
       </ul>
     </li>
   ))}

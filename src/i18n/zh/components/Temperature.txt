@@ -1,0 +1,29 @@
+Opposite of hot
+热的反义词
+
+Capital of Canada
+加拿大首都
+
+Start a story
+讲个故事
+
+others
+其他
+
+never
+抽不到
+
+Draw 50 answers
+抽 50 次
+
+Each yellow dot is one draw. <strong>{show(top.t)}</strong> came up {draws[0]} times out of 50.
+每个黄点代表抽一次。50 次里，<strong>{show(top.t)}</strong> 出现了 {draws[0]} 次。
+
+At zero there is no draw. The top token wins every time.
+Temperature 为 0 时不再抽签，每次都是排第一的 token。
+
+Top-p has removed everything except <strong>{show(top.t)}</strong>, so every draw is the same.
+Top-p 把其他 token 都去掉了，只剩 <strong>{show(top.t)}</strong>，所以每次抽到的都一样。
+
+The runner-up scored {gap.toFixed(2)} below the leader. Divide by {t.toFixed(1)} and it becomes {(gap / t).toFixed(2)}, so it is {(100 / Math.exp(gap / t)).toFixed(0)}% as likely.
+第二名比第一名低 {gap.toFixed(2)} 分。除以 {t.toFixed(1)} 之后，差距变成 {(gap / t).toFixed(2)}，所以它被抽中的可能性是第一名的 {(100 / Math.exp(gap / t)).toFixed(0)}%。

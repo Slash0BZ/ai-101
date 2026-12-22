@@ -1,4 +1,5 @@
 import { existsSync, readdirSync } from 'node:fs';
+import { partsZh, titlesZh } from './i18n/zh/course.mjs';
 
 /** The whole course, in order. Numbers come from the position, so nothing else stores them. */
 const outline = [
@@ -79,8 +80,8 @@ let n = 0;
 
 /** A lesson is live as soon as its MDX file exists. */
 export const parts = outline.map(([name, about, lessons], i) => ({
-  number: i + 1, name, about,
-  lessons: Object.entries(lessons).map(([slug, title]) => ({ slug, title, number: ++n, part: i + 1, live: existsSync(`${dir}/${slug}.mdx`) })),
+  number: i + 1, name, about, nameZh: partsZh[i][0], aboutZh: partsZh[i][1],
+  lessons: Object.entries(lessons).map(([slug, title]) => ({ slug, title, titleZh: titlesZh[slug] ?? title, number: ++n, part: i + 1, live: existsSync(`${dir}/${slug}.mdx`) })),
 }));
 
 export const lessonBySlug = Object.fromEntries(parts.flatMap((p) => p.lessons).map((l) => [l.slug, l]));
@@ -89,10 +90,10 @@ const unknown = readdirSync(dir).map((f) => f.replace(/\.mdx$/, '')).filter((slu
 if (unknown.length) throw new Error(`Not in src/course.mjs: ${unknown.join(', ')}. A lesson's file name must be its slug there.`);
 
 export const sidebar = [
-  { label: 'Course map', link: '/' },
+  { label: 'Course map', translations: { 'zh-CN': '课程地图' }, link: '/' },
   ...parts.map((p) => ({
-    label: `Part ${p.number}: ${p.name}`,
-    items: p.lessons.filter((l) => l.live).map((l) => ({ label: `${l.number}. ${l.title}`, slug: `lessons/${l.slug}` })),
+    label: `Part ${p.number}: ${p.name}`, translations: { 'zh-CN': `${p.number}. ${p.nameZh}` },
+    items: p.lessons.filter((l) => l.live).map((l) => ({ label: `${l.number}. ${l.title}`, translations: { 'zh-CN': `${l.number}. ${l.titleZh}` }, slug: `lessons/${l.slug}` })),
   })).filter((g) => g.items.length),
 ];
 
