@@ -75,3 +75,6 @@ just over the free memory
 
 needs ${(need / room).toFixed(1)} times the room
 需要的空间是现有的 ${(need / room).toFixed(1)} 倍
+
+<i class="p8-w" />weights
+<i class="p8-w" />weight

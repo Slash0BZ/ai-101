@@ -17,15 +17,15 @@ export default function Bottleneck() {
   const [b, setB] = useState(1);
   const f = FIELDS.find((x) => x.value === id);
   const before = f.think + f.test, think = f.think / UP[a], test = f.test / b, after = think + test, gain = before / after;
-  const Row = ({ name, t, e }) => (
-    <div><b>{name}</b><span class="bar2"><i class="think" style={{ width: `${(t / before) * 100}%` }} /><i class="test" style={{ width: `${(e / before) * 100}%` }} /></span><output>{long(t + e)}</output></div>
+  const Row = ({ label, t, e }) => (
+    <div><b>{label}</b><span class="bar2"><i class="think" style={{ width: `${(t / before) * 100}%` }} /><i class="test" style={{ width: `${(e / before) * 100}%` }} /></span><output>{long(t + e)}</output></div>
   );
   return (
     <figure class="lab not-content">
       <Seg label="Field" value={id} onChange={setId} options={FIELDS} />
       <div class="p10-cycle">
-        <Row name="Before" t={f.think} e={f.test} />
-        <Row name="Now" t={think} e={test} />
+        <Row label="Before" t={f.think} e={f.test} />
+        <Row label="Now" t={think} e={test} />
       </div>
       <p class="legend"><span><i class="p10-k-goal2" />Thinking, coding and writing</span><span><i class="p10-k-main" />Waiting until {f.unit}</span></p>
       <div class="sliders">

@@ -14,7 +14,7 @@ Send the titles, open what is needed
 只发标题，需要哪页再打开
 
  in ${q.list.turns} calls
-，调用 {q.list.turns} 次
+，调用 ${q.list.turns} 次
 
 Opened:
 打开了：

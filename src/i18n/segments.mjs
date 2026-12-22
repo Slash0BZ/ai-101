@@ -41,7 +41,8 @@ export function segments(code) {
       case 'StringLiteral': case 'DirectiveLiteral':
         if (parent?.type === 'BinaryExpression' && ['===', '!==', 'in'].includes(parent.operator)) return;
         if (parent?.type === 'MemberExpression' || parent?.type === 'SwitchCase' || parent?.type === 'Directive') return;
-        if (key === 'key' || (parent?.type === 'ObjectProperty' && ['id', 'value', 'kind', 'cls'].includes(parent.key?.name))) return;
+        // An id is code, unless it is written like a label and shown to the reader.
+        if (key === 'key' || (parent?.type === 'ObjectProperty' && ['id', 'value', 'kind', 'cls'].includes(parent.key?.name) && !/^\p{Lu}/u.test(n.value))) return;
         return add(n.start + 1, n.end - 1);
       case 'TemplateLiteral':
         if (n.quasis.some((q) => LETTER.test(q.value.raw))) return add(n.start + 1, n.end - 1);

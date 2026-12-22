@@ -32,7 +32,7 @@ ${STEPS[v]} minutes
 ${STEPS[v]} 分钟
 
 hour
-小时
+1 小时
 
 ${STEPS[v] / 60} hours
 ${STEPS[v] / 60} 小时

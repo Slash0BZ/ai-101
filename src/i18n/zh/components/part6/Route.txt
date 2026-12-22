@@ -13,6 +13,9 @@ One result decides what to look for next
 Count, add up or compare records
 计数、求和或比较记录
 
+A knowledge graph
+Knowledge graph
+
 Follow links between known things
 顺着已知事物之间的关系走
 

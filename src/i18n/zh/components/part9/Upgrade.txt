@@ -1,6 +1,12 @@
 Is it right?
 答得对吗？
 
+right
+对
+
+wrong
+错
+
 answers are right
 个答对
 

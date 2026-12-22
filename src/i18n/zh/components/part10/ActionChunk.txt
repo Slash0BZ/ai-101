@@ -16,11 +16,14 @@ Play
 Gripper at ${Math.round(r.path[i])} centimeters, cup at ${r.cup[i]} centimeters
 夹爪在 ${Math.round(r.path[i])} 厘米处，杯子在 ${r.cup[i]} 厘米处
 
+thinking
+在想
+
 Position of the gripper and the cup over six seconds
 六秒之内夹爪和杯子的位置
 
 {s} s
-{s} 秒
+{s} s
 
 <i class="p10-k-main" />Gripper
 <i class="p10-k-main" />夹爪

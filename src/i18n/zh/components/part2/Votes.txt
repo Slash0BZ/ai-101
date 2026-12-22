@@ -4,6 +4,12 @@ Puzzle
 Attempts
 尝试次数
 
+unclear
+看不清
+
+others
+其他
+
 One attempt says ${rows[0][0]}, and that is ${ok ? 'right' : 'wrong'}.
 试了一次，答案是 ${rows[0][0]}，${ok ? '对了' : '错了'}。
 

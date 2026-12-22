@@ -22,5 +22,11 @@ Refuse
 You said {mine.toLowerCase()}.
 你选的是“{mine}”。
 
+refused
+拒绝了
+
+helped
+帮了忙
+
 Next request
 下一个请求

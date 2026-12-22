@@ -17,7 +17,7 @@ ${v.toFixed(1)} s
 ${v.toFixed(1)} 秒
 
 <b>{cut} of {calls.length}</b> callers interrupted
-{calls.length} 个来电里打断了 <b>{cut}</b> 个
+<b>{cut} / {calls.length}</b>个来电被打断
 
 <b>{mean === null ? 'none' : `${mean.toFixed(1)} s`}</b> average wait for the others
 其余的人平均等 <b>{mean === null ? '无' : `${mean.toFixed(1)} 秒`}</b>

@@ -104,6 +104,7 @@
 .p10-ends { display: flex; justify-content: space-between; color: var(--lab-soft); font-size: 0.94rem; margin-top: 0.3rem; }
 .p10-log { display: grid; gap: 0.7rem; line-height: 1.5; }
 .p10-log blockquote::before { content: 'It thinks: '; color: var(--lab-soft); font-size: 0.95rem; }
+:lang(zh) .p10-log blockquote::before { content: '它想：'; }
 
 /* Capability and safety */
 .p10-chart .dot { cursor: pointer; outline: none; }

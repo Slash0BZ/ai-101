@@ -37,6 +37,12 @@ ${(h / 8760).toFixed(1)} 年
 Field
 领域
 
+Before
+之前
+
+Now
+现在
+
 <i class="p10-k-goal2" />Thinking, coding and writing
 <i class="p10-k-goal2" />思考、写代码、写作
 

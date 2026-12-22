@@ -7,6 +7,9 @@ What the model gets
 A screenshot
 一张截图
 
+The accessibility tree
+Accessibility tree
+
 A student portal with five courses, a Drop button beside each, a form to add a course and two reminder checkboxes
 学生门户网站，有五门课，每门旁边有一个 Drop 按钮，还有一个加课的表单和两个提醒选项
 

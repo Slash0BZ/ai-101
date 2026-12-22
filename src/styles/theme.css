@@ -83,3 +83,5 @@ h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
 :lang(zh) :is(.lesson-q, .lede) { line-height: 1.6; }
 /* Slanted Chinese characters are hard to read. */
 :lang(zh) em { font-style: normal; font-weight: 600; }
+/* Short Chinese labels would otherwise break between any two characters. */
+:lang(zh) :is(.p5-verdicts th, .p6-result span) { white-space: nowrap; }
