@@ -30,7 +30,7 @@ export default function Denoise() {
       </div>
       <Slider label="Step" min={0} max={STEPS.length} step={1} value={n} onInput={(v) => { setN(v); setOn(false); }} format={(v) => (v === STEPS.length ? 'finished' : `${STEPS[v] + 1} of 30`)} />
       <div class="lab-foot"><button type="button" class="go" onClick={() => { if (last) setN(0); setOn(!on); }}>{on ? 'Pause' : last ? 'Play again' : 'Play'}</button>
-        <p>{STEPS[n] < 3 ? 'The guess is a blur, but the layout and the main colors are already there.' : STEPS[n] < 12 ? 'Shapes settle. From here on, the layout hardly changes.' : last ? 'Thirty steps from pure noise.' : 'Only texture and fine detail are still changing.'}</p></div>
+        <p>{STEPS[n] < 3 ? 'The guess is only a blur, but the bright and dark areas are already close to their final places.' : STEPS[n] < 12 ? 'Shapes settle. The layout is mostly fixed by now.' : last ? 'Thirty steps from pure noise.' : 'Only texture and fine detail are still changing.'}</p></div>
     </figure>
   );
 }

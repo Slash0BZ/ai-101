@@ -9,7 +9,7 @@ const PROMPTS = [
 ];
 const NOTE = {
   bike: ['The prompt is hardly followed. Only seed 3 has a bicycle, and a small one.', 'Bicycle, wall and door are all there. The pictures look like photographs, but the colors land on the wrong things: seed 1 has a red wall.', 'A common setting. The colors are stronger, and still mixed up: the bicycle of seed 2 has turned blue.', 'The prompt is pushed hard. Colors are harsh, and seed 1 looks like a cartoon. Only seed 3 gets every color right.'],
-  sign: ['The prompt is only a hint, and the lettering is noise.', 'There is a sign. The letters are not under control.', 'Closer, and still not reliable. This model learned what writing looks like, not how to spell.', 'More force does not teach it to spell.'],
+  sign: ['Seeds 2 and 3 have a sign, with marks that only look like letters.', 'Real letters now, in the wrong order. No seed spells the name.', 'Seed 2 comes close: LIBRARY is right, FERNBROOK is not. Seed 1 has lost its sign.', 'More force does not teach it to spell. Seed 2 got worse.'],
 };
 
 export default function Dials() {

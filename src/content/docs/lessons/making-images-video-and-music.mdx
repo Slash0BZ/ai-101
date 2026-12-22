@@ -31,7 +31,7 @@ The method is called **diffusion**. In training, the model sees real pictures wi
 
 <Denoise client:load />
 
-Watch the right side during the first steps. The model decides on the layout and the main colors almost at once, while the left side still looks like static. Details such as fur and wood grain come last.
+Watch the right side during the first steps. The model decides on the layout and the main colors within a few steps, while the left side still looks like static. Details such as fur and wood grain come last.
 
 A language model writes from left to right and cannot take a word back. A diffusion model works on the whole picture at the same time, from coarse to fine.
 
@@ -49,10 +49,11 @@ How hard should the model follow your words? At each step it makes two predictio
 
 <Dials client:visible />
 
-Look at three things.
+Look at four things.
 
 - **More guidance is not better.** Very low values ignore the request. Very high values follow it so hard that the picture looks fake.
 - **The seed matters as much as the words.** Before you rewrite a prompt, try it with a few seeds. Otherwise you may be judging your luck.
+- **Colors land on the wrong things.** The model knows that red, yellow and blue belong in the picture, but not reliably which one goes where.
 - **Writing is hard.** This model is from 2023. It learned what letters look like, but not spelling. The best models of December 2026, such as [GPT Image 2.6 and Nano Banana 3](https://www.teamday.ai/blog/best-ai-image-models-2026), can set a full poster, although you should still proofread it.
 
 ### What changed since 2023
@@ -112,7 +113,7 @@ We put a simple version of both into a generated picture. Then we did to it what
 
 <Mark client:visible />
 
-A mark that you find is good evidence. **A missing mark proves nothing**, as the last example shows. Watermarks in products are stronger than the simple one here, but enough editing still weakens them, and many open models add none.
+A mark that you find is good evidence. **A missing mark proves nothing**, as the last example shows. Our watermark is a simple, older one. Those in products are built to survive cropping and compression, but [redrawing the picture with an image model can still remove a watermark](https://arxiv.org/abs/2306.01953), and many open models add none.
 
 Marking is now also a legal matter. In the EU, [providers must mark generated content](https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems) in a way that machines can read, and anyone who publishes a deepfake must say so. The rules started in August 2026, with time until December for systems that already existed.
 
