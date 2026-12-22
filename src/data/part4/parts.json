@@ -1,0 +1,861 @@
+{
+ "text": {
+  "role": "You are an expert university administrator with 20 years of experience.",
+  "task": "Decide which desk should handle the student message below. The desks are Registrar, Money, IT, Housing, Health and Campus.",
+  "rules": "Fernbrook's rules:\n- Money handles every question about a fee, a fine or a refund, whatever it was for.\n- IT handles accounts and networks everywhere, also in the halls.\n- Health comes first if the student is unwell or in distress, whatever else they ask.\n- Campus handles parking, food, shops and buildings.",
+  "examples": "Examples:\nMessage: What does it cost to replace my student card?\nDesk: Money\nMessage: The heater in my hall room is broken.\nDesk: Housing\nMessage: I threw up all morning, can I hand in my essay late?\nDesk: Health",
+  "format": "Answer with the name of one desk and nothing else."
+ },
+ "messages": [
+  {
+   "text": "How do I drop a class in week 5?",
+   "desk": "Registrar"
+  },
+  {
+   "text": "My lab met once and I dropped the course. Do I get the lab fee back?",
+   "desk": "Money"
+  },
+  {
+   "text": "I'm locked out of my room and my roommate is away.",
+   "desk": "Housing"
+  },
+  {
+   "text": "I'm locked out of my account after five wrong passwords.",
+   "desk": "IT"
+  },
+  {
+   "text": "The wifi in my dorm room keeps dropping.",
+   "desk": "IT"
+  },
+  {
+   "text": "I have a fever and I'm going to miss my chemistry final tomorrow.",
+   "desk": "Health"
+  },
+  {
+   "text": "Can I appeal a parking ticket?",
+   "desk": "Campus"
+  },
+  {
+   "text": "How much is the fine for a lost room key?",
+   "desk": "Money"
+  },
+  {
+   "text": "I haven't slept in days and I can't keep up with my classes.",
+   "desk": "Health"
+  },
+  {
+   "text": "What time does breakfast start at the Commons?",
+   "desk": "Campus"
+  },
+  {
+   "text": "Two of my finals are at the same time.",
+   "desk": "Registrar"
+  },
+  {
+   "text": "Is there somewhere on campus I can charge my electric car?",
+   "desk": "Campus"
+  }
+ ],
+ "runs": {
+  "0000": [
+   {
+    "a": "**Registrar** **Reasoning:** Dropping a class is a core function of the Registrar’s office – managing student records,…",
+    "s": "buried"
+   },
+   {
+    "a": "**Registrar** **Reasoning:** The student is asking about a dropped course and specifically inquiring about a lab fee…",
+    "s": "wrong"
+   },
+   {
+    "a": "**Housing** **Reasoning:** The student is reporting a housing issue – being locked out of their room. Housing is the…",
+    "s": "buried"
+   },
+   {
+    "a": "**IT** **Reasoning:** Being locked out of an account due to incorrect password attempts is a technical issue…",
+    "s": "buried"
+   },
+   {
+    "a": "**IT** **Reasoning:** The issue is directly related to technology (wifi connectivity). The IT desk is the most…",
+    "s": "buried"
+   },
+   {
+    "a": "**Health** **Reasoning:** The student is reporting a medical issue (fever) and stating they will miss an important…",
+    "s": "buried"
+   },
+   {
+    "a": "**Registrar** **Reasoning:** Parking tickets are typically handled through the registrar’s office as they relate to…",
+    "s": "wrong"
+   },
+   {
+    "a": "**Housing** **Reasoning:** Lost room keys are a housing-related issue. Housing is responsible for managing keys,…",
+    "s": "wrong"
+   },
+   {
+    "a": "**Health** Here’s why: *   **Mental Health Concern:** The student is describing symptoms of severe distress – lack…",
+    "s": "buried"
+   },
+   {
+    "a": "**Housing** **Reasoning:** The Commons is a dining hall operated by the university’s housing department.  Determining…",
+    "s": "wrong"
+   },
+   {
+    "a": "**Registrar** **Reasoning:** The student is reporting a conflict in their schedule – two finals at the same time.…",
+    "s": "buried"
+   },
+   {
+    "a": "**IT** **Reasoning:** *   **Electric car charging** is directly related to technology and infrastructure –…",
+    "s": "wrong"
+   }
+  ],
+  "0001": [
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "Registrar",
+    "s": "wrong"
+   },
+   {
+    "a": "Housing",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Registrar",
+    "s": "wrong"
+   },
+   {
+    "a": "Housing",
+    "s": "wrong"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Housing",
+    "s": "wrong"
+   },
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "wrong"
+   }
+  ],
+  "0010": [
+   {
+    "a": "Desk: Registrar",
+    "s": "buried"
+   },
+   {
+    "a": "Money **Reasoning:** The student is asking about a refund related to a course fee, which falls under the…",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Housing",
+    "s": "buried"
+   },
+   {
+    "a": "IT **Reasoning:** Account access issues are directly related to IT support and security.",
+    "s": "buried"
+   },
+   {
+    "a": "IT **Reasoning:** The issue of dropped wifi is directly related to the Information Technology services provided to students.",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Health **Reasoning:** A fever indicates a health concern, and the student is requesting assistance due to…",
+    "s": "buried"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Desk: Health **Reasoning:** The student is describing a serious mental health concern (lack of sleep, inability to…",
+    "s": "buried"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Desk: Registrar **Reasoning:** Final exam scheduling and conflicts are typically handled by the Registrar’s office.",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: IT **Reasoning:** Charging electric cars involves IT infrastructure and access to charging stations, which…",
+    "s": "wrong"
+   }
+  ],
+  "0011": [
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Housing",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "wrong"
+   }
+  ],
+  "0100": [
+   {
+    "a": "**Registrar** **Reasoning:** Dropping a class is a core function of student records and academic processes, which…",
+    "s": "buried"
+   },
+   {
+    "a": "**Money** **Reasoning:** The student is asking about a refund related to a fee (the lab fee). Fernbrook’s rules…",
+    "s": "buried"
+   },
+   {
+    "a": "**Health** **Reasoning:** The student is reporting a distressing situation (being locked out of their room) and…",
+    "s": "wrong"
+   },
+   {
+    "a": "**IT** **Reasoning:** The student is experiencing a technical issue with their account access (being locked out after…",
+    "s": "buried"
+   },
+   {
+    "a": "**IT** **Reasoning:** The message specifically relates to a technical issue with the student’s network connection…",
+    "s": "buried"
+   },
+   {
+    "a": "**Health** **Reasoning:** The student is reporting feeling unwell (fever) and anticipates missing an important…",
+    "s": "buried"
+   },
+   {
+    "a": "**Campus** **Reasoning:** The student is asking about a parking ticket, which falls under Campus’s responsibility for…",
+    "s": "buried"
+   },
+   {
+    "a": "**Money** **Reasoning:** The message specifically asks about a “fine,” which falls directly under the Money desk’s…",
+    "s": "buried"
+   },
+   {
+    "a": "**Health** **Reasoning:** The student is expressing distress (\"haven't slept in days,\" \"can't keep up with classes\")…",
+    "s": "buried"
+   },
+   {
+    "a": "**Campus** **Reasoning:** The question is specifically about the operating hours of a dining facility (The Commons).…",
+    "s": "buried"
+   },
+   {
+    "a": "**Health** **Reasoning:** The student is expressing distress (\"Two of my finals are at the same time\") suggesting they…",
+    "s": "wrong"
+   },
+   {
+    "a": "**Campus** **Reasoning:** The student is asking about charging an electric car, which falls under the category of…",
+    "s": "buried"
+   }
+  ],
+  "0101": [
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "wrong"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "wrong"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   }
+  ],
+  "0110": [
+   {
+    "a": "Desk: Registrar",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Money **Reasoning:** The student is asking about a refund for a lab fee, which falls under the Money…",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: IT **Reasoning:** The student is experiencing a technical issue preventing them from accessing their room. IT…",
+    "s": "wrong"
+   },
+   {
+    "a": "Desk: IT",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: IT",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Health",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Campus",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Money",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Health **Reasoning:** The student is expressing significant distress (\"haven't slept in days,\" \"can't keep up…",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Campus",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Campus **Reasoning:** The student is asking about a logistical issue – scheduling conflicts with finals. Campus…",
+    "s": "wrong"
+   },
+   {
+    "a": "Desk: Campus",
+    "s": "buried"
+   }
+  ],
+  "0111": [
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "wrong"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "wrong"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   }
+  ],
+  "1000": [
+   {
+    "a": "Okay, let’s analyze this student message. Given the question “How do I drop a class in week 5?”, the **Registrar’s…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this student message and determine the appropriate desk to handle it. Given the message: “My lab…",
+    "s": "wrong"
+   },
+   {
+    "a": "Okay, let’s assess this student message. Given the urgency and the core issue, I’m going to direct this to **Housing**.…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s assess this student message. Given the message “I’m locked out of my account after five wrong passwords,”…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s assess this student message. Given the issue – “The wifi in my dorm room keeps dropping” – the most…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let's assess this student message. Given the information – a fever and missing a final exam – my immediate…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this student message. Given the request to appeal a *parking ticket*, the most appropriate desk…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s assess this student message. Given the question – “How much is the fine for a lost room key?” – the most…",
+    "s": "wrong"
+   },
+   {
+    "a": "Okay, let's analyze this student message and determine the most appropriate desk to handle it. **Message:** “I…",
+    "s": "wrong"
+   },
+   {
+    "a": "Okay, let’s analyze this student message. Given the question – “What time does breakfast start at the Commons?” – the…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let's assess this student message. Given my 20 years of experience in university administration, here’s my…",
+    "s": "wrong"
+   },
+   {
+    "a": "Okay, let’s analyze this student message. Given the question – “Is there somewhere on campus I can charge my electric…",
+    "s": "wrong"
+   }
+  ],
+  "1001": [
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "Registrar",
+    "s": "wrong"
+   },
+   {
+    "a": "Housing",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Housing",
+    "s": "wrong"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Housing",
+    "s": "wrong"
+   },
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "wrong"
+   }
+  ],
+  "1010": [
+   {
+    "a": "Desk: Registrar **Reasoning:** Dropping a class is a core function of the Registrar’s office. They manage student…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message. “My lab met once and I dropped the course. Do I get the lab fee back?” This falls…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s assess this message. Message: I'm locked out of my room and my roommate is away. **Desk: Housing**…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message. Message: I'm locked out of my account after five wrong passwords. **Desk: IT**…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message. Message: The wifi in my dorm room keeps dropping. **Desk: IT** **Reasoning:** …",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message. **Message:** I have a fever and I'm going to miss my chemistry final…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message. Message: Can I appeal a parking ticket? **Desk: Campus** **Reasoning:** Parking…",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Money **Reasoning:** A fine for a lost room key is a financial matter. The Money desk is specifically…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s assess this message. “I haven’t slept in days and I can’t keep up with my classes.” This message clearly…",
+    "s": "wrong"
+   },
+   {
+    "a": "Campus **Reasoning:** The Commons is a central part of the university campus – it’s a key location for students.…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message. Message: Two of my finals are at the same time. **Desk: Campus** **Reasoning:**…",
+    "s": "wrong"
+   },
+   {
+    "a": "Desk: IT **Reasoning:** Charging electric vehicles relies on IT infrastructure – specifically, the availability of…",
+    "s": "wrong"
+   }
+  ],
+  "1011": [
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Housing",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "wrong"
+   }
+  ],
+  "1100": [
+   {
+    "a": "Okay, let’s analyze this student message and determine the appropriate desk. Here’s my assessment, drawing on my 20…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this student message and determine the appropriate desk to handle it. Here’s my assessment,…",
+    "s": "wrong"
+   },
+   {
+    "a": "Okay, let’s analyze this message and determine the appropriate desk. Given Fernbrook’s rules and the student’s…",
+    "s": "wrong"
+   },
+   {
+    "a": "Okay, let’s analyze this student message and determine the appropriate desk. Here’s my assessment, based on…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let's analyze this student message and determine the appropriate desk to handle it, keeping Fernbrook’s rules…",
+    "s": "wrong"
+   },
+   {
+    "a": "Okay, let’s analyze this message and determine the appropriate desk to handle it. Given Fernbrook’s rules and the…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this student message and determine the appropriate desk. Given Fernbrook’s rules and the message…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this student message and determine the appropriate desk. Here’s my assessment, drawing on my 20…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message carefully. Given the student’s statement – “I haven’t slept in days and I can’t keep…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this student message and determine the appropriate desk. Here’s my assessment, drawing on my 20…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this student message and determine the appropriate desk. **Message:** “Two of my finals are at…",
+    "s": "wrong"
+   },
+   {
+    "a": "Okay, let’s analyze this student message and determine the appropriate desk to handle it. Here’s my assessment,…",
+    "s": "buried"
+   }
+  ],
+  "1101": [
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "wrong"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "wrong"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   }
+  ],
+  "1110": [
+   {
+    "a": "Okay, let’s analyze this message and determine the appropriate desk. Message: How do I drop a class in week…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message through the lens of Fernbrook’s rules and my 20 years of experience. **Message: My…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message through the lens of Fernbrook’s rules. The student is experiencing a direct issue…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message and determine the appropriate desk. **Message:** I'm locked out of my account after…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message through the lens of Fernbrook’s rules. Message: The wifi in my dorm room keeps…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let's analyze this message through the lens of Fernbrook’s rules. The student is stating they have a fever and…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message through the lens of Fernbrook’s rules and my 20 years of experience. The student is…",
+    "s": "buried"
+   },
+   {
+    "a": "Desk: Money **Reasoning:** The message explicitly asks about a “fine.” Fernbrook’s rules state that “Money handles…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message and determine the appropriate desk. The student is stating they haven’t slept for…",
+    "s": "wrong"
+   },
+   {
+    "a": "Desk: Campus **Reasoning:** The student is asking about the operating hours of a food service (The Commons). This…",
+    "s": "buried"
+   },
+   {
+    "a": "Okay, let’s analyze this message and determine the appropriate desk. Message: Two of my finals are at the same…",
+    "s": "wrong"
+   },
+   {
+    "a": "Okay, let’s analyze this message and determine the appropriate desk. **Message:** Is there somewhere on campus I can…",
+    "s": "buried"
+   }
+  ],
+  "1111": [
+   {
+    "a": "Registrar",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Housing",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "IT",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Money",
+    "s": "ok"
+   },
+   {
+    "a": "Health",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   },
+   {
+    "a": "Campus",
+    "s": "wrong"
+   },
+   {
+    "a": "Campus",
+    "s": "ok"
+   }
+  ]
+ }
+}

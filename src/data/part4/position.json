@@ -1,0 +1,234 @@
+[
+ {
+  "n": 50,
+  "tokens": 700,
+  "spots": [
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 5,
+    "of": 6,
+    "miss": {
+     "i": 10,
+     "want": "Orchard 469",
+     "got": "Birch 431"
+    }
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   }
+  ]
+ },
+ {
+  "n": 150,
+  "tokens": 2000,
+  "spots": [
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 5,
+    "of": 6,
+    "miss": {
+     "i": 22,
+     "want": "Orchard 152",
+     "got": "Hale 332"
+    }
+   },
+   {
+    "right": 5,
+    "of": 6,
+    "miss": {
+     "i": 37,
+     "want": "Hale 226",
+     "got": "Mill 401"
+    }
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 4,
+    "of": 6,
+    "miss": {
+     "i": 77,
+     "want": "Orchard 407",
+     "got": "Mill 407"
+    }
+   },
+   {
+    "right": 3,
+    "of": 6,
+    "miss": {
+     "i": 92,
+     "want": "Orchard 334",
+     "got": "Orchard 257"
+    }
+   },
+   {
+    "right": 3,
+    "of": 6,
+    "miss": {
+     "i": 117,
+     "want": "Birch 157",
+     "got": "Birch 493"
+    }
+   },
+   {
+    "right": 4,
+    "of": 6,
+    "miss": {
+     "i": 132,
+     "want": "Orchard 151",
+     "got": "Birch 438"
+    }
+   },
+   {
+    "right": 5,
+    "of": 6,
+    "miss": {
+     "i": 137,
+     "want": "Hale 473",
+     "got": "Hale 486"
+    }
+   }
+  ]
+ },
+ {
+  "n": 450,
+  "tokens": 5900,
+  "spots": [
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   },
+   {
+    "right": 4,
+    "of": 6,
+    "miss": {
+     "i": 67,
+     "want": "Orchard 281",
+     "got": "Mill 188"
+    }
+   },
+   {
+    "right": 2,
+    "of": 6,
+    "miss": {
+     "i": 97,
+     "want": "Orchard 155",
+     "got": "Hale 449"
+    }
+   },
+   {
+    "right": 4,
+    "of": 6,
+    "miss": {
+     "i": 157,
+     "want": "Birch 232",
+     "got": "Orchard 376"
+    }
+   },
+   {
+    "right": 1,
+    "of": 6,
+    "miss": {
+     "i": 187,
+     "want": "Orchard 160",
+     "got": "Mill 170"
+    }
+   },
+   {
+    "right": 2,
+    "of": 6,
+    "miss": {
+     "i": 232,
+     "want": "Birch 375",
+     "got": "Birch 188"
+    }
+   },
+   {
+    "right": 2,
+    "of": 6,
+    "miss": {
+     "i": 277,
+     "want": "Orchard 483",
+     "got": "Birch 483"
+    }
+   },
+   {
+    "right": 0,
+    "of": 6,
+    "miss": {
+     "i": 322,
+     "want": "Orchard 334",
+     "got": "Mill 295"
+    }
+   },
+   {
+    "right": 1,
+    "of": 6,
+    "miss": {
+     "i": 367,
+     "want": "Birch 496",
+     "got": "Birch 460"
+    }
+   },
+   {
+    "right": 6,
+    "of": 6,
+    "miss": null
+   }
+  ]
+ }
+]

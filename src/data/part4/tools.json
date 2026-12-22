@@ -1,0 +1,42 @@
+{
+ "ask": "Is there still a seat in BIO 110?",
+ "sent": "find_seats\n  Look up how many seats are free in a course this semester.\n  course (string): Course code, such as MATH 240\n\nenroll\n  Enroll the signed-in student in a course.\n  course (string): Course code, such as MATH 240",
+ "call": "{\n  \"name\": \"find_seats\",\n  \"arguments\": {\"course\": \"BIO 110\"}\n}",
+ "results": [
+  {
+   "id": "seats",
+   "label": "3 seats",
+   "result": "{\n  \"course\": \"BIO 110\",\n  \"seats\": 3\n}",
+   "answer": "Yes, there are 3 seats left in BIO 110.",
+   "note": "Correct, and the number comes from your database."
+  },
+  {
+   "id": "full",
+   "label": "0 seats",
+   "result": "{\n  \"course\": \"BIO 110\",\n  \"seats\": 0,\n  \"waitlist\": 12\n}",
+   "answer": "No, there are no seats left in BIO 110.",
+   "note": "Correct. In other runs it also mentioned the waitlist."
+  },
+  {
+   "id": "error",
+   "label": "An error",
+   "result": "{\n  \"error\": \"The registration system timed out.\"\n}",
+   "answer": "The registration system timed out. Please try again later.",
+   "note": "The model passes the error on. Nobody was told something false."
+  },
+  {
+   "id": "empty",
+   "label": "Nothing",
+   "result": "{}",
+   "answer": "No, there are no seats left in BIO 110.",
+   "note": "An empty result does not mean that the course is full. The model filled the gap. If a lookup finds nothing, let your code say so in words."
+  },
+  {
+   "id": "wrong",
+   "label": "Another course",
+   "result": "{\n  \"course\": \"BIO 101\",\n  \"seats\": 3\n}",
+   "answer": "Yes, there are 3 seats left in BIO 101.",
+   "note": "Look at the course code. The lookup returned a different course, and the model repeated it without a word."
+  }
+ ]
+}

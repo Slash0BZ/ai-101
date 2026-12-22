@@ -1,0 +1,115 @@
+---
+title: Prompt engineering
+description: Which parts of a prompt change the result, who wins when instructions conflict, and how to improve a prompt with evidence.
+question: How much does the wording matter?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import PromptParts from '../../../components/part4/PromptParts.jsx';
+import WhoWins from '../../../components/part4/WhoWins.jsx';
+import Chain from '../../../components/part4/Chain.jsx';
+import Optimize from '../../../components/part4/Optimize.jsx';
+
+Fernbrook University wants every student message sorted to one of six desks. A new employee would ask two questions first: what does each desk do, and what should I do with the unclear ones? The first prompt answered neither. It said: “Decide which desk should handle the student message below.”
+
+<Predict client:load
+  question="You may add one thing to that prompt. Which will sort more messages correctly?"
+  options={['“You are an expert university administrator with 20 years of experience.”', 'The rules that Fernbrook’s staff follow.', '“Think carefully. This is very important.”']}
+  answer={1}
+>
+  <p>The model already knows what universities are like. It cannot know that at Fernbrook every question about a fee goes to Money, even if it is about a room key. No choice of words can replace a fact that is missing.</p>
+</Predict>
+
+**Prompt engineering** is writing and testing the instructions a model receives. There are few magic words. Mostly it is saying what you would have to tell a capable stranger.
+
+## Which parts matter?
+
+Build the prompt yourself. Each switch adds one part, and every combination was run on the same 12 messages.
+
+<PromptParts client:load />
+
+Try these in order.
+
+1. **Everything off.** The model names the right desk for seven messages. But it explains itself every time, so a program that expects one word can use none of the answers.
+2. **The answer format.** The same seven become usable.
+3. **The format and the rules.** All five mistakes are fixed, and two messages that were right are now wrong. “IT handles accounts and networks everywhere, also in the halls” pulls in a student who is locked out of a room. “Health comes first” pulls in a student with two finals at the same time.
+4. **The format and the examples.** Eleven are right, with only three examples.
+5. **The format and the role.** One more is right than with the format alone.
+
+A rule that repairs some answers can break others. You only see that if you test on messages that were already fine.
+
+The text around the message is a **prompt template**. The app keeps it fixed and fills in `{message}` each time. A prompt with no examples is called **zero-shot**, and one with a few is called **few-shot**.
+
+Each part does a different job:
+
+- **Rules** add what the model cannot know.
+- **Examples** show what is hard to describe, such as a tone, a format or where a line is drawn. Choose the unclear cases. Easy ones teach little.
+- **A format** lets a program read the answer. <Lesson to="structured-output-and-tool-calls" /> shows how to enforce one.
+- **A role** can set the tone. It does not add knowledge. In [a study of six models](https://arxiv.org/abs/2512.05858), “you are an expert” did not reliably make answers more accurate.
+
+## Who is speaking
+
+A chat model receives a list of messages, and each one has a **role**. The **system** message comes from whoever built the app. **User** messages come from the person typing. **Assistant** messages are the model's own earlier replies. Results of tools are marked as well.
+
+So what happens when two of them disagree? Models are trained to follow an **instruction hierarchy**. OpenAI [describes its order](https://openai.com/index/instruction-hierarchy-challenge) as system, then developer, then user, then tool. Text inside a document or a web page should count as information and not as an order.
+
+That is the intention. Here is what one small model did.
+
+<WhoWins client:visible />
+
+Larger models follow the order much more reliably, because they are trained on many such conflicts. None of them is perfect. Use the system message to say what you want, and use code for what must never happen. <Lesson to="prompt-injection-and-agent-security" /> goes into the last case.
+
+## One prompt or several
+
+Some jobs have several steps. You can describe them all in one prompt, or give each step its own prompt and pass the result along. The second is called **prompt chaining**.
+
+<Chain client:visible />
+
+The chain returns a text you can send as it is, and the long prompt never did. The chain also shows where something went wrong. Its first step shrinks “I paid for 14 meals, used 9, and the other 5 just vanished” to a few words, and by the last step the reply barely touches the problem. A step knows only what the step before passed on. The fix is to hand the original comment to the third step as well.
+
+Neither way kept the rule about promises. “We will look into it” is a promise.
+
+Splitting costs more calls and more waiting. It pays off when you want to check a result halfway, or when one step needs different information, a different model or ordinary code. Strong models handle many such jobs in a single prompt, so try that first.
+
+## Improving a prompt with evidence
+
+A prompt that got better on the example you were looking at may have got worse on the others. So collect some messages with known answers, run all of them after every change, and keep a change only if the score goes up.
+
+A program can do this too. In **prompt optimization**, a second model reads the mistakes, rewrites the prompt and tries again. We let Gemma 3 12B edit the sorting rules for the smaller model. It started with no rules at all.
+
+<Optimize client:visible />
+
+OPT_AFTER
+
+Tools such as [DSPy and GEPA](https://arxiv.org/abs/2507.19457) work this way, with many more attempts and a cleverer search. They need the same two things you do: test cases, and a way to score them.
+
+## Which prompt change would you accept?
+
+Some messages about lab fees are sent to the Registrar. Two coding agents each propose a fix.
+
+<Judge client:visible
+  setup="Both fixes sort the three reported messages correctly. One of them you should send back. Which one?"
+  a={{ title: 'Change A', lines: ['I added a line: “IMPORTANT: lab fee questions from students who dropped CHEM 201 go to Money, NOT the Registrar!!!”', 'All three reported messages are now sorted correctly.'] }}
+  b={{ title: 'Change B', lines: ['I added a line: “Money handles every question about a fee, whatever it was for.”', 'All three reported messages are now sorted correctly.', 'I ran the 60 old test messages again. Two more are right than before, and none got worse.'] }}
+  broken="a"
+  why="Change A repairs three messages and says nothing about the next fee question, on parking or on a lost key. Nobody checked what else it changed. After a year of such lines the prompt is a list of exceptions that contradict each other."
+  tell="look for the general rule behind the reported cases, and for a test on messages other than those."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Prompt engineering', 'Writing and testing the instructions a model receives.'],
+  ['Zero-shot prompt', 'A prompt that only describes the task.'],
+  ['Few-shot prompt', 'A prompt that also shows a few solved examples.'],
+  ['Prompt template', 'Fixed text with gaps that the app fills in for each request.'],
+  ['System, user and assistant roles', 'Labels that say whether text comes from the app’s builder, the person or the model.'],
+  ['Instruction hierarchy', 'The order in which conflicting instructions should count.'],
+  ['Prompt chaining', 'Splitting a job into steps, each with its own prompt.'],
+  ['Prompt optimization', 'Letting a program rewrite a prompt and keep what scores better.'],
+]} />
+
+## Where these answers come from
+
+Every answer in the figures is a recorded run. Sorting, chaining and the edited rules used Gemma 3 4B, and Gemma 3 12B did the editing. The conflicts were run ten times each at temperature 1 with Qwen3.5 4B, because Gemma 3 has no separate system role. All three are small open models, so expect fewer slips from a large one. An answer counts as usable if it is the name of one desk and nothing else. We judged the replies in the chaining figure by hand. Fernbrook University, its rules and its students are invented.
