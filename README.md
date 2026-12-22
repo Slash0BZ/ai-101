@@ -4,7 +4,7 @@ An interactive course on how modern AI systems work, for computer science underg
 
 [DESIGN.md](DESIGN.md) explains who the course is for, what it has to do and why it is designed this way. Read it before you add or change a lesson.
 
-The course has 50 lessons in ten parts. All of them are on the [course map](https://slash0bz.github.io/ai-101/).
+The course has 50 lessons in ten parts. All of them are on the [course map](https://slash0bz.github.io/ai-101/), in English and in [Chinese](https://slash0bz.github.io/ai-101/zh/).
 
 ## Run it locally
 
@@ -26,6 +26,9 @@ npm run dev
 | `src/components/` | The interactive figures |
 | `src/data/` | Recorded model output that the figures show |
 | `src/styles/` | The look of the site |
+| `src/content/docs/zh/` | The Chinese lessons, one MDX file for each English one |
+| `src/i18n/` | The Chinese text of the figures, and the code that merges it in |
+| `scripts/` | Tools for the Chinese version |
 | `recordings/` | The scripts that produced `src/data/` |
 
 ## How a lesson is built
@@ -51,6 +54,8 @@ Add `src/content/docs/lessons/<slug>.mdx`, with the slug and title from `src/cou
 
 Shared building blocks are in `src/components/ui.jsx` (`Predict`, `Judge`, `NextStep`, `Terms`, `Seg`, `Slider`) and `src/styles/figures.css`. The Part 1 lessons and "RAG end to end" show how they are used.
 
+Then add the Chinese lesson, as described in "The Chinese version".
+
 ### Working on several parts at once
 
 Each part keeps its files to itself, so that parts can be built side by side. For part 7:
@@ -65,3 +70,27 @@ Each part keeps its files to itself, so that parts can be built side by side. Fo
 Leave the shared files alone: `src/course.mjs`, `ui.jsx`, `figures.css`, `theme.css`, `package.json` and the files of other parts. If a part needs a variation of a shared component, make a copy in its own folder. Part 1 and "RAG end to end" are older than this rule, so their figures and data sit directly in `src/components/` and `src/data/`.
 
 Every push to `main` publishes the site. Work on a branch named after the part, such as `part7`. Before merging, rebase on `main` and run `npm run build`.
+
+## The Chinese version
+
+Every lesson also exists in Chinese under `/zh/`, and the language picker in the header switches between the two. [src/i18n/zh/STYLE.md](src/i18n/zh/STYLE.md) says who it is for and how to write it. Read it first: technical terms stay in English, and the text is rewritten in Chinese, not translated sentence by sentence.
+
+| What | Where |
+| --- | --- |
+| Lesson text | `src/content/docs/zh/lessons/<slug>.mdx`. Import figures from `src/zh/components/` instead of `src/components/`. |
+| Lesson and part titles | `src/i18n/zh/course.mjs` |
+| Text inside figures | `src/i18n/zh/components/` and `src/i18n/zh/data/`: the English line, then the Chinese line |
+
+A figure has one source, in `src/components/`. The build copies it to `src/zh/` with the Chinese text put in. That folder is generated and not in git, so never edit it.
+
+When an English lesson changes, make the same change in its Chinese file. When the text in a figure changes, the build warns about each Chinese line that no longer matches and shows the English until you fix it:
+
+```
+node scripts/zh.mjs check              # which translations no longer match the English
+node scripts/zh.mjs list part3/Turns   # every text in a figure, numbered, with its Chinese
+node scripts/zh.mjs fill               # reads "@part3/Turns", then lines such as "3|中文"
+node scripts/zh.mjs missing            # text without Chinese; most of it is meant to stay English
+node scripts/check-pages.mjs           # compares each Chinese lesson with the English one
+```
+
+Keep every `{…}` and `${…}` exactly as it is in the English.

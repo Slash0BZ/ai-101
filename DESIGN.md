@@ -24,6 +24,7 @@ The course prepares these students to become great AI engineers. Coding agents w
 8. **Make it look good and make it interactive.** Layouts and visualizations are there to build intuition and understanding.
 9. **Publish it as static pages** from this repository. Each part goes live when it is ready.
 10. **Favor no single AI provider.** Take examples from several.
+11. **Offer the whole course in Chinese too.** It is for Chinese American readers who are fluent in English and read faster in Chinese. Technical terms stay in English. The rest says the same thing in native Chinese and is not a plain translation.
 
 ## How the lessons meet these requirements
 
@@ -40,6 +41,7 @@ The course prepares these students to become great AI engineers. Coding agents w
 | "Know whether it works" comes before retrieval and agents. | Readers can tell better from worse before they meet larger systems. |
 | Agent security comes right after "The harness". | Readers know the risks before they meet computer use and agents that run on their own. |
 | Agent frameworks are explained by what they do, without tutorials. | Readers learn the names and the role, not one library's code (requirements 2 and 5). |
+| Recorded prompts and model answers stay in English in the Chinese version. | They are evidence, and a translation would no longer show what the model wrote (requirement 11). |
 | Products and frontier models are examples, with a date and a source. | The lesson still holds when the product changes. |
 
 The 50 lessons, in order, are in [`src/course.mjs`](src/course.mjs).
