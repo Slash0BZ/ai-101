@@ -6,7 +6,7 @@ const { levels, tests, weights } = data;
 
 export default function Quantize() {
   const [l, setL] = useState(3);
-  const [q, setQ] = useState(0);
+  const [q, setQ] = useState(1);
   const v = levels[l];
   const base = levels[0];
   const test = tests[q];

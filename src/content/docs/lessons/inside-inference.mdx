@@ -48,7 +48,7 @@ During decode, the computer fetches all the weights to write a single token. It 
 
 <BatchSpeed client:visible />
 
-The total output of a server is its **throughput**. The wait of one person is **latency**. Batching raises the first and costs a little of the second, and the operator chooses the balance. It is the main reason why a shared service can be so much cheaper than a machine of your own.
+The total output of a server is its **throughput**. The wait of one person is **latency**. Batching raises the first and makes each person wait longer, and the operator chooses the balance. It is the main reason why a shared service can be so much cheaper than a machine of your own.
 
 Requests do not arrive together, and they do not end together. Compare two ways to fill the places in a batch. Each block is one request, and its width is the number of tokens it writes.
 
@@ -64,7 +64,7 @@ A weight is usually stored in 16 bits. **Quantization** rounds the weights so th
 
 Halving the file to 8 bits cost nothing on our 60 questions. The 4-bit version got six fewer right. It says that you may keep a hamster in your room, which the page it was given forbids, and it names a man as the first woman to win a Nobel Prize. Both answers read as smoothly as the correct ones, so you will not notice the damage by chatting with the model. Large models usually lose less than a small one like this. Test the exact version you plan to run, on your own task.
 
-The speed depends on the chip too. On our processor the 8-bit file wrote about twice as fast as the 16-bit one, and going below 8 bits brought no clear gain, because odd sizes take time to unpack.
+The speed depends on the chip too. On our processor the 8-bit file wrote about twice as fast as the 16-bit one, and going below 8 bits brought no clear gain, because tightly packed numbers take time to unpack.
 
 Other formats work the same way with different names. Files called Q4_K_M are 4-bit versions for laptops. FP8 and NVFP4 are 8-bit and 4-bit formats that recent NVIDIA GPUs calculate with directly.
 
