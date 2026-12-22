@@ -1,0 +1,26 @@
+${Math.round(s * 1000)} ms
+${Math.round(s * 1000)} 毫秒
+
+${s.toFixed(1)} s
+${s.toFixed(1)} 秒
+
+${Math.floor(s / 60)} min ${Math.round(s % 60)} s
+${Math.floor(s / 60)} 分 ${Math.round(s % 60)} 秒
+
+${v.toLocaleString('en-US')} tokens
+${v.toLocaleString('en-US')} 个 token
+
+Answer
+回答
+
+Prefill takes ${secs(a)} and decode takes ${secs(b)}
+Prefill 用 ${secs(a)}，decode 用 ${secs(b)}
+
+<strong>{secs(a)}</strong>prefill, all {read.toLocaleString('en-US')} tokens in big steps
+<strong>{secs(a)}</strong>prefill，{read.toLocaleString('en-US')} 个 token 分几大步读完
+
+<strong>{secs(b)}</strong>decode, {write.toLocaleString('en-US')} steps, one token each
+<strong>{secs(b)}</strong>decode，{write.toLocaleString('en-US')} 步，每步一个 token
+
+<strong>{secs(a + b)}</strong>until the answer is complete
+<strong>{secs(a + b)}</strong>后回答完成

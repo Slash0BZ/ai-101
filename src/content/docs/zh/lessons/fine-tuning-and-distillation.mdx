@@ -1,0 +1,128 @@
+---
+title: Fine-tuning 与 distillation
+description: 怎么用例子来改变一个模型，什么时候这样做比更好的 prompt 或搜索更划算，以及模型在途中可能丢掉什么。
+question: 什么时候该改动模型本身？这样做要冒什么风险？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Approach from '../../../../zh/components/part8/Approach.jsx';
+import StudentCurve from '../../../../zh/components/part8/StudentCurve.jsx';
+import LoraSize from '../../../../zh/components/part8/LoraSize.jsx';
+import Forget from '../../../../zh/components/part8/Forget.jsx';
+import Merge from '../../../../zh/components/part8/Merge.jsx';
+
+Prompt 是告诉模型该做什么，**fine-tuning** 是让它练。你给它看做得好的例子，训练一点点调整模型的 weight，直到它答得跟例子一样。之后哪怕 prompt 很短，它的表现也不同了。
+
+拿 <Lesson to="choosing-a-model" /> 里最小的那个模型来说，就是 2.7 亿参数的 Gemma 3。它的任务是把学生留言分成六类。60 条里它对了 9 条，因为几乎什么它都说是 “Courses”。
+
+<Predict client:load
+  question="我们让这个小模型练了 240 个例子，在没有 GPU 的处理器上大约花了半分钟。之后 60 条里它对了几条？"
+  options={['15 条左右，它太小了，干不了这个。', '30 条左右。', '56 条。']}
+  answer={2}
+>
+  <p>60 条对了 56 条，原来是 9 条。需要的那些词，模型早就认识，只是从来没有人教它在这件事上怎么用。</p>
+</Predict>
+
+## 先问一句，真的需要吗？
+
+模型做错事时，有三样工具可以修，各修各的问题。Prompt 给的是指令，搜索（retrieval）给的是事实，fine-tuning 给的是习惯：一种格式、一种语气、一种判断方式。
+
+<Approach client:visible />
+
+| | Prompt | Retrieve | Fine-tune |
+| --- | --- | --- | --- |
+| 能修什么 | 不清楚的指令 | 缺少的或会变的事实 | Prompt 没法让它稳定做到的习惯 |
+| 试一次要多久 | 几分钟 | 几天 | 几天到几周，大部分花在准备例子上 |
+| 以后要改 | 改文字 | 改文档 | 重新训练 |
+| 能不能给出来源 | 不能 | 能 | 不能 |
+
+最常见的错误，是拿公司文档去 fine-tune，想让模型“知道”里面的内容。文档的文风它学得很快，事实却记得不牢，而且它说不出现在给你的是哪一种。
+
+## 让大模型教小模型
+
+例子从哪里来？可以自己动手写。我们改为请一个更大的模型来写。Gemma 3 4B 围绕 48 个主题写了学生留言，然后另起一步，在不告诉它主题的情况下让它分类。两步结果一致的 276 条留了下来。由模型做出来的例子叫 **synthetic data**。
+
+用大模型的输出来训练小模型，叫 **distillation**。大的那个是 **teacher**，小的那个是 **student**。选一选给 student 多少个例子。
+
+<StudentCurve client:visible />
+
+十二个例子让 student 从 9 涨到 33，六十个涨到 53，再往后每一步带来的越来越少。这种曲线很典型，所以先用几十个好例子试试，看能走多远，再决定要不要收集几千个。
+
+Teacher 60 条对了 59 条。“Can I renew my loan online?” 它归到了 Money，而我们指的是图书馆借书。训练完成的 student 犯了同样的错。Student 没有别的地方可以知道真相，所以在复制 teacher 之前，先检查它是怎么做的。
+
+被丢掉的那些留言也值得一看。比如给“加一门课”这个主题，teacher 写过 “this website is so confusing, what do i do?”，不知道主题的话谁也没法分类。多一步快速检查，就把这些挡在了教材之外。
+
+Distillation 到处都是。大型 AI 公司的很多又小又快的模型，都是跟自家更大的模型学的。它也是争端所在，因为只要模型对公众开放，任何人都能收集它的回答。2026 年 2 月，Anthropic 说有三家公司用[大约 24,000 个假账号和 1600 万次对话](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks)，拿 Claude 来训练自己的模型。很多 provider 在条款里禁止这样做，所以拿托管的模型当 teacher 之前，先读条款。
+
+## 只训练一小部分
+
+改动大模型的每一个 weight，要占用大量内存，最后还多出一份完整的副本。大多数人用的是 **LoRA**，全称 low-rank adaptation。原来的 weight 冻结不动。在每张大的 weight 表旁边，训练加上两条细长的新数值。把两条相乘，就得到对整张表的一个小修正。
+
+<LoraSize client:visible />
+
+这两条叫 **adapter**，单独存成一个小文件。一份模型可以配很多 adapter，比如每个客户一个，拿掉 adapter，就分毫不差地回到原来的模型。上面画的两条比实际宽，不然你会看不见。
+
+你还会碰到 **QLoRA**，它把冻结的 weight 存成 4 bit，这样更大的模型也能装进一块 GPU。
+
+## 模型忘掉了什么
+
+练一项任务，可能会损害其他能力，这叫 **catastrophic forgetting**。我们拿同样的 240 条留言，用三种方式训练同一个小模型，再问它 30 个跟分类毫无关系的简单问题。
+
+<Forget client:visible />
+
+**用 adapter 的那个学会了任务，还是造成了损害。** 简单问题答对的从 22 个掉到 12 个。读几个就会发现，大多只有一个词。因为它练过的全是一个词的回答。
+
+**马虎的那个彻底废了。** 所有 weight 都可以随便动，训练又多了一倍。问它法国的首都，它说 “Accounts”。
+
+**最后一个用上了解决办法。** 我们混进了 30 个普通问题，答案由模型自己在训练之前写好。分类只少了两分，普通问题一分没丢。
+
+所以，要在专门的例子里混进普通的，分数一不涨就停，还要去测你*没有*训练的东西。最后这个测试，正是大家常常跳过的。
+
+## 把能力加在一起
+
+如果第二个 adapter 教的是另一项能力，一个模型能不能两样都会？可以把两次训练造成的变化加起来，这叫 **model merging**。不需要重新训练，只是在 weight 上做算术。我们又训练了一个 adapter，把时间写成日历格式，然后把两者混在一起。
+
+<Merge client:visible />
+
+日历占 40% 时，合并后的模型 40 条日历全写对了，60 条留言分对了 46 条。论各自的专长，它比不上任何一个 adapter；要两样都会，它比哪一个都强。对半分的话，分类就掉到 32。好的比例在哪里，事先没有什么能告诉你，所以大家会试很多种混法，每种都测一遍。反正不用训练，很便宜。
+
+## 在哪里做
+
+训练代码很少需要自己写。[Together、Fireworks 和 Tinker](https://agentpedia.codes/blog/best-fine-tuning-post-training-platforms-2026) 这类服务按 token 收费，帮你调开源模型；Unsloth 和 Axolotl 这类工具则在你自己的 GPU 上做。
+
+托管的闭源模型在往反方向走。OpenAI 在 2026 年 12 月 15 日[关闭了自助 fine-tuning 服务](https://developers.openai.com/api/docs/deprecations)。几年前需要调模型的很多工作，现在靠更好的 prompt 和更大的 context window 就能完成。剩下的主要是小的开源模型，专做一件事，量又非常大，这也正是 fine-tuning 最擅长的。
+
+调过的模型也会把你绑住。更好的基础模型出来时，你的例子和测试集可以带走，训练却得重做一遍。这两样都要留好，它们比 weight 更值钱。
+
+## 可以上线了吗？
+
+两个 coding agent 各 fine-tune 了一个小模型来分类留言。
+
+<Judge client:visible
+  setup="两份报告的分数差不多，其中一个分数不可信。哪一个？"
+  a={{ title: '报告 A', lines: ['我用一个大模型生成了 2,000 条留言，拿其中 1,800 条来训练。', '在另外 200 条上测试，模型对了 97%。', '它可以取代大模型了。'] }}
+  b={{ title: '报告 B', lines: ['我用 1,800 条生成的留言训练，在 200 条由员工分好类的真实留言上测试。', '它对了 94%。大模型在同样的 200 条上是 96%。', '我们的 30 个常识问题，它仍然能答对 28 个，和训练之前一样。'] }}
+  broken="a"
+  why="报告 A 的测试留言和训练集出自同一个生成器。Student 学会的是那个生成器的写法。真实的学生写法不同，而且 teacher 犯的错，现在全都算成了正确。报告 B 用的是真实的留言和真实的标签，还检查了有没有造成损害。"
+  tell="问一问测试集从哪里来。如果教材和考卷出自同一个模型，这个分数说明不了真实使用时会怎样。"
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Fine-tuning', '用你自己任务的例子，继续训练一个已经做好的模型。'],
+  ['Distillation', '用大模型的输出来训练小模型。'],
+  ['Teacher and student', '制作例子的大模型，和跟着学的小模型。'],
+  ['Synthetic data', '由模型而不是人做出来的训练或测试例子。'],
+  ['LoRA', '冻结模型，只训练每一层旁边两条细长数值的 fine-tuning。'],
+  ['Adapter', 'LoRA 产出的小文件，可以加上、拿掉或替换。'],
+  ['Catastrophic forgetting', '学新能力时丢掉旧能力。'],
+  ['Model merging', '把几个训练过的版本的 weight 合成一个模型。'],
+]} />
+
+## 数据从哪里来
+
+这里的一切都是用 Gemma 3 实测的，它是 Google 的一个开源模型系列。Student 有 2.7 亿参数，teacher 有 40 亿。Adapter 的 rank 是 8，在四个处理器核心上训练 40 到 80 步，每步 16 个例子。60 条测试留言是手工写的，标签也是手工标的，前 20 条就是 “Choosing a model” 那一课里的。给出每一类的完整说明，让 teacher 去分这 60 条，它对了 59 条。
+
+只有 60 条留言，差两三条可能只是偶然。LoRA 大小那张图假设每一层有六张 weight 表各配一个修正，用 16 bit 存储。

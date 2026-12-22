@@ -1,0 +1,68 @@
+Correct version
+正确的版本
+
+week ≤ 1 → 100%, week 2 → 60%, later → 0
+第 1 周及以前 → 100%，第 2 周 → 60%，之后 → 0
+
+Old policy
+旧规则
+
+week 2 → 75%
+第 2 周 → 75%
+
+Off by one week
+差了一周
+
+week ≤ 2 → 100%, week 3 → 60%
+第 2 周及以前 → 100%，第 3 周 → 60%
+
+Never says no
+从不拒绝
+
+after week 2 → still 60%
+第 2 周之后 → 仍然 60%
+
+Written for the test
+专为测试而写
+
+if tuition is 1500 → 900, otherwise 0
+学费是 1500 就返回 900，否则返回 0
+
+It returns a number
+返回的是一个数字
+
+It is never more than the tuition
+绝不超过学费
+
+Week 2 gives 900 for 1500
+1500 在第 2 周返回 900
+
+Week 2 gives 1200 for 2000
+2000 在第 2 周返回 1200
+
+Week 3 gives nothing
+第 3 周什么都不退
+
+Choose the tests
+选择测试
+
+Five versions of the program
+程序的五个版本
+
+Not tested
+还没测
+
+Caught
+抓住了
+
+Passes, although wrong
+通过了，其实是错的
+
+Passes
+通过
+
+${alive} of 4 wrong versions get through.
+4 个错误版本里，有 ${alive} 个漏了过去。
+
+Every wrong version is caught, and the correct one passes.
+错误的版本全都抓住了，正确的也通过了。

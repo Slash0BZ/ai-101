@@ -1,0 +1,29 @@
+The agent cannot guess this, and it needs it in almost every task.
+Agent 猜不到这一点，而且几乎每个任务都用得上。
+
+It changes nothing. The agent already tries to, and you cannot check whether it did.
+它什么都改变不了。Agent 本来就在这样做，你也没法检查它做到了没有。
+
+A rule of this project that is easy to break and expensive to miss.
+这个项目的规则，很容易违反，出了错代价又很大。
+
+One command shows this, and the line goes stale the day someone adds a folder.
+一条命令就能看到，而且有人加了文件夹那天，这一行就过时了。
+
+Without it the agent will edit the generated file, and the next build will erase its work.
+没有它，agent 会去改生成的文件，下一次 build 就把改动抹掉了。
+
+Every task would pay for it in tokens and attention. Link to it, turn it into a skill, or let a formatter enforce it.
+每个任务都要为它付出 token 和注意力。给个链接、做成 skill，或者交给 formatter 去执行。
+
+Keep the line or cut it?
+这一行保留还是删掉？
+
+{done} of {LINES.length}
+{done} / {LINES.length}
+
+Keep
+保留
+
+Cut
+删掉

@@ -1,0 +1,20 @@
+With a KV cache
+有 KV cache
+
+Without
+没有
+
+Tokens written
+已写的 token
+
+${total(on)} tokens processed after ${step} steps
+${step} 步之后处理了 ${total(on)} 个 token
+
+<i class="new" />processed in this step
+<i class="new" />这一步处理的
+
+<i class="p8-kept" />read from the cache
+<i class="p8-kept" />从 cache 里读的
+
+<strong>{total(on)} tokens processed</strong> to write {step}. {on ? `Without the cache it would be ${total(false)}.` : `With the cache it would be ${total(true)}.`} We timed the real thing with a {speed.kv.prompt}-token prompt and {speed.kv.write} tokens written: {speed.kv.on} seconds with the cache and {speed.kv.off} without.
+<strong>写 {step} 个 token，处理了 {total(on)} 个。</strong>{on ? `没有 cache 的话是 ${total(false)} 个。` : `有 cache 的话是 ${total(true)} 个。`}我们实测过：prompt 是 {speed.kv.prompt} 个 token，写 {speed.kv.write} 个。有 cache 用了 {speed.kv.on} 秒，没有则是 {speed.kv.off} 秒。

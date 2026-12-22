@@ -1,0 +1,8 @@
+Requests at once
+同时处理的请求
+
+Nine requests finish after ${end} steps
+九个请求在 ${end} 步之后全部完成
+
+<strong>All nine are done after {end} steps.</strong> The GPU's places were {Math.round(used * 100)}% full. {cont ? 'When a request finishes, the next one takes its place at the following step.' : slots === 1 ? 'With one request at a time, everyone else waits in line.' : 'Short requests finish early, and their places stay empty until the longest one is done.'}
+<strong>{end} 步之后九个全部完成。</strong>GPU 的位置有 {Math.round(used * 100)}% 的时间是满的。{cont ? '一个请求完成，下一步就由下一个补上它的位置。' : slots === 1 ? '一次只处理一个请求，其他人都在排队。' : '短的请求早早结束，位置却一直空着，直到最长的那个完成。'}

@@ -1,0 +1,35 @@
+One sentence
+一句话
+
++ the policy
++ 规则
+
++ edge cases
++ 边界情况
+
++ tests to run
++ 可运行的测试
+
+What the model is told
+告诉模型什么
+
+The eight checks below run after each version. Failures go back to the model, at most twice.
+每写一版，下面八项检查都跑一遍。没通过的发回给模型，最多两次。
+
+programs pass
+个程序通过
+
+ of 10
+ / 10
+
+programs pass all eight checks.
+个程序通过全部八项检查。
+
+Read the programs
+读一读这些程序
+
+Ten programs
+十个程序
+
+Program ${i + 1}, ${r.ok.filter(Boolean).length} of 8 checks pass
+程序 ${i + 1}，8 项检查通过 ${r.ok.filter(Boolean).length} 项

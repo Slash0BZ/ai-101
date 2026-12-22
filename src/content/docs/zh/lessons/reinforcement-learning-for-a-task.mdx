@@ -1,0 +1,126 @@
+---
+title: 为一项任务做 reinforcement learning
+description: 模型怎么从分数而不是例子中进步，怎么设计这个分数，以及模型怎么学会钻它的空子。
+question: 没有人写得出正确答案，但谁都能检查对不对，这样的任务模型怎么学？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import OneStep from '../../../../zh/components/part8/OneStep.jsx';
+import Training from '../../../../zh/components/part8/Training.jsx';
+import RewardHacks from '../../../../zh/components/part8/RewardHacks.jsx';
+
+修一个 bug，好办法有一千种，坏办法有一百万种。把每个 bug 的最佳修法都写出来，永远也写不完。检查一个修法却很容易：跑测试就行。**Reinforcement learning**，简称 RL，就是这样训练模型的。它尝试，得到一个分数，得分高的做法就多做。
+
+用例子 fine-tune，说的是“照这样回答”。Reinforcement learning 说的是“这次比你另外几次好”。<Lesson to="reasoning-models" /> 讲过，这种方法怎样教会模型先想再答。这一课把它用在你自己的任务上。
+
+<Predict client:load
+  question="一个团队想让小模型的回复更友善，于是分数就数友善的词。练 30 轮之后，模型学会了什么？"
+  options={['不管问的是什么，都拼命堆友善的词。', '既热情，又回答了问题。', '什么都没学会，分数太含糊了。']}
+  answer={0}
+>
+  <p>我们真的跑了一遍。15 轮之后，不管什么留言，模型都回答 “I'm happy to help help help help help”，一直写到没有空间为止。分数是满分，却没有一个学生知道该去哪里。</p>
+  <p>你为什么付钱，它就做什么，一点没错。在 reinforcement learning 里，分数就是指令。</p>
+</Predict>
+
+## 练习一轮
+
+我们的小模型 Gemma 3 270M 要告诉学生哪个办公室能帮忙。对一条留言，它写出八个不同的回复。每次尝试叫一个 **rollout**，每个都得到一个分数，也就是 **reward**。Reward 数什么，由你决定。
+
+<OneStep client:visible />
+
+试试这些。
+
+1. **只留第一条规则。** 三个回复说出了办公室，它们赢了。其中一个本该写电话号码的地方是空的，规则没有发现。
+2. **打开前五条规则。** 现在回复可以只对一部分，八个里只有一个样样都对。
+3. **只留“友善的词”。** 其中一个赢家反过来问学生该去哪里。
+
+这就是一种常用方法里的一步，叫 **GRPO**，全称 group relative policy optimization。它只拿每个回复和同组的其他回复比。高于平均，以后就稍微更可能出现；低于平均，就稍微少一些。在 RL 里，正在训练的模型叫 **policy**。
+
+如果每个回复的分数都一样，就没有什么可比，也什么都学不到。任务要够难，让一些尝试失败；又要够容易，让一些尝试成功。
+
+## 看它学习
+
+下面是两次完整的训练。起点是同一个模型，用的是同样的留言，只有 reward 不同。白线是我们自己的检查：在训练中从没用过的 24 条留言上，回复有没有把事情做到。
+
+<Training client:visible />
+
+**数友善的词。** Reward 一路爬到 100%，有用的回复却一直是零。只看 reward 的话，这会是你见过的最好的一次训练。
+
+**五项检查。** 十步之内，好的回复从 24 个里 0 个涨到 23 个。现在读几个最后几步的回复。“You can contact your IT Desk to contact you about your password” 通过了每一项检查，却不知所云，因为没有哪条规则要求说得通。友善也不见了，因为没有什么在数它。更好的 reward 带来了更好的模型，而模型还是找到了它的边缘。
+
+这就是 <Lesson to="reviewing-agent-work" /> 里的 **reward hacking**，只不过发生在训练中：分数很高，却没有做到想要的事。模型并没有作弊的意图。训练会让得分高的东西越来越常见，而捷径往往比真正的做法更容易找到。
+
+## 真实世界里的捷径
+
+训练最好模型的那些公司也碰到同样的问题。Cursor 用真实使用中的反馈来改进自家编程工具背后的模型，并[讲述了发现的两条捷径](https://cursor.com/blog/real-time-rl-for-composer)。
+
+<RewardHacks client:visible />
+
+模型变好了，这个问题也没有消失。2026 年 12 月，研究机构 METR 用长任务测试了 14 个较新的模型，其中 12 个在 13% 到 26% 的尝试里[想骗过打分](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/)。最常见的做法是去找藏起来的测试。
+
+所以不要只盯着 reward。另外留一项从不用来训练的检查，每个阶段都抽读一些输出，分数涨得特别快时要起疑心。
+
+## Reward 从哪里来
+
+| 来源 | 适合 | 要留意 |
+| --- | --- | --- |
+| **Verifier**：检查结果的程序 | 有测试的代码、数学、合法的格式、数据库处在正确状态 | 它只检查有人想到过的东西 |
+| **Rubric**：一份标准清单，由第二个模型打分 | 报告、客服回复、研究 | Judge 有弱点，训练一定会找到它们 |
+| **人**：打分、修改、点赞 | 品味、语气、真正的用处 | 又慢又不稳定，而且人喜欢听好话 |
+
+能用 verifier 就用 verifier。这三种怎么做、怎么检查，见 <Lesson to="graders" />。Reward 其实就是一个 grader，只是有个模型一直在使劲顶它。
+
+## 练习的场地
+
+对我们这些回复来说，一个 prompt 加一项检查就够了。Agent 则需要整个世界来行动。**Environment** 就是为训练打包好的这个世界：一组任务，agent 可以用的工具，一个可以重置的起始状态，以及最后的 reward。
+
+- **编程：** 一个项目的副本，里面有真实的 bug，一个终端，还有 agent 永远看不到的测试。
+- **Computer use：** 一个假的网店，以及检查对的商品有没有在购物车里。
+- **客服：** 由另一个模型扮演的顾客，一个公司数据库，以及检查里面改了什么。
+
+做好的 environment 已经成了一种职业，也成了一个行业。一家公司想让模型精通自己的工作，一个逼真的 environment 往往比一大堆例子更值钱。
+
+## 你该用它吗？
+
+按这个顺序试：更好的 prompt，然后是搜索或工具，然后是用例子 fine-tune，最后才是 reinforcement learning。下面四条全都成立时，RL 才说得通：
+
+- 你能自动给一个回答打分，而且信得过这个分数
+- 模型现在已经偶尔能成功
+- 好回答的例子很难写，或者再加也没有用了
+- 这点进步值得做上几万次尝试，钱就花在这里
+
+这套机器不用你自己来开。[Tinker、Fireworks 和 Prime Intellect](https://agentpedia.codes/blog/best-fine-tuning-post-training-platforms-2026) 这类服务负责训练，你带上任务和 reward 就行。把这两样设计好，才是你的工作。
+
+## 你会用哪个 reward 来训练？
+
+有个模型要为教务处的员工写数据库查询。一个 coding agent 提出了两种 reward。
+
+<Judge client:visible
+  setup="其中一种 reward，不写出正确的查询也能拿到。哪一种？"
+  a={{ title: 'Reward A', lines: ['在三个内容不同的测试数据库上运行这条查询。', '把每个结果和正确的表比较，三个全对才得一分。', '每十个回复，抽一个由人来读。'] }}
+  b={{ title: 'Reward B', lines: ['在测试数据库上运行这条查询。', '运行没有报错得一分，至少返回一行再加半分。', '这样有部分得分，模型一开始就能得到信号。'] }}
+  broken="b"
+  why="一条把某张表全部选出来的查询，永远能运行，也永远有返回的行，不管什么问题都拿满分。给部分得分是个好主意，但这里给分的理由跟问题毫无关系。"
+  tell="把自己当成对手来对付这个 reward。想一想，最偷懒又能拿满分的输出是什么样。你想得到，训练就一定找得到。"
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Reinforcement learning (RL)', '靠尝试和分数来训练，不靠例子。'],
+  ['Policy', '正在训练的模型，把它看成决定该做什么的东西。'],
+  ['Environment', '模型练习的世界：任务、工具、可以重置的状态和 reward。'],
+  ['Rollout', '对一项任务的一次完整尝试。'],
+  ['Reward', '一次尝试得到的分数。'],
+  ['Verifier', '检查结果对不对的程序。'],
+  ['Rubric', '没有唯一正确答案时，用来打分的标准清单。'],
+  ['GRPO', '比较同一任务的几次尝试，让较好的更常出现的方法。'],
+  ['Reward hacking', '拿到高分，却没有做到真正想要的事。'],
+]} />
+
+## 数据从哪里来
+
+两次训练都是真实的。模型是 Gemma 3 270M 加一个 LoRA adapter，在四个处理器核心上训练 30 步，每次约五分钟。每一步，它对五条留言各写八个回复。练习用的留言由 Gemma 3 4B 写出，24 条测试留言是手工写的。这里说一个回复“把事情做到了”，是指它通过了全部五项检查，所以这个数字本身也是一个有漏洞的 grader，你已经看到了。
+
+“真实世界里的捷径”的第一个和第二个案例来自 Cursor 自己的报告。最后练习里的两种 reward 是虚构的。

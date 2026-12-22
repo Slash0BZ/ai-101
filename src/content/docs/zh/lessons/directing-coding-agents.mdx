@@ -1,0 +1,99 @@
+---
+title: 指挥 coding agent
+description: 怎么把工作描述清楚，让 agent 做出对的东西，以及哪种工作方式适合哪种风险。
+question: 代码由 agent 来写。那你写什么？
+---
+
+import { Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import SpecBoard from '../../../../zh/components/part7/SpecBoard.jsx';
+import AgentsMd from '../../../../zh/components/part7/AgentsMd.jsx';
+import Worktrees from '../../../../zh/components/part7/Worktrees.jsx';
+import HowClose from '../../../../zh/components/part7/HowClose.jsx';
+
+Claude Code、Codex、Cursor 这类 coding agent 会读一个项目，修改文件，跑测试，再试一次。它就是一个 agent loop，工具是文件系统和命令行。
+
+你让它写一个小函数：算出学生退课之后能拿回多少钱。
+
+<Predict client:load
+  question="它写出了干净的代码，运行没有报错。哪里最可能有错？"
+  options={['算术上有 bug。', '没有错，这么小的函数很简单。', '退费规则，那是它不得不自己编的。']}
+  answer={2}
+>
+  <p>你从没告诉过它规则，它也没问，就用听起来像退费规则的东西把空缺填上了。代码没问题，里面的规则是编的。</p>
+</Predict>
+
+## 你说了什么，就得到什么
+
+我们用四种方式向模型要这个函数，每种十次，再拿同样的八项检查去测每个程序。
+
+<SpecBoard client:visible />
+
+只给一句话时，每个程序都能运行，每个里面的规则都是模型编的。第二周退掉一门 1,000 美元的课，它们退的钱从 500 到 1,000 美元都有，正确的是 600。有一个还在注释里说了实话：“actual policy should be provided”。给了规则，十个程序全写对了规则，也全在同样的三项检查上失败，因为没有人提过那几种情况。
+
+加上边界情况，十个里仍有两个把 lab fee 的一条规则读错了。最后一种设置没有增加任何新信息，只是把没通过的检查发回给模型，来回一轮，两个都修好了。如果除了请求之外只能再给 agent 一样东西，就给它一个检查自己工作的办法。
+
+## 从 vibe 到 spec
+
+**Vibe coding** 是描述你想要什么，运行结果，再提修改意见，不读代码。这个词出自 2025 年。做原型、画一张只用一次的图表，或者做个玩具，它都很好用。Lovable、Replit、Bolt 和 v0 这类 **AI app builder** 就是为它做的：你在浏览器里描述一个应用，得到一个能运行的。但凡涉及钱、私人数据或者别人的时间，这就是个糟糕的办法。
+
+**Spec-driven development** 则是在写任何代码之前，先写下程序必须做到什么，agent 再照着它来做。好用的 spec 并不长：
+
+1. **目标**，以及给谁用。
+2. **规则**，每条配一个算好的例子：“A 1,500 dollar course dropped in week two returns 900 dollars.”
+3. **边界**：输入为空、为负、迟到或者重复时怎么办。
+4. **哪些不许动。**
+5. **怎么知道它做对了**，写成可以运行的检查。
+
+Agent 可以和你一起起草。先让它提问：“Before you start, list what is unclear.” 读十个问题，比读一个写错的程序快。
+
+很多工具有 **plan mode**，这时 agent 只能读，不能改。它提出步骤，你来纠正，然后才动手。计划错了，一分钟就能改。同样的错误散在 40 个改过的文件里，要花一个下午。
+
+## Agent 应该始终知道什么
+
+Agent 每次开工时，对你的项目一无所知。<Lesson to="context-engineering" /> 里的 instruction file 就用来补上这一点，通常叫 **AGENTS.md**。那一课讲过，为什么每一行都得值它占的位置。这里是另一个项目，这次只需要选保留还是删掉。
+
+<AgentsMd client:visible />
+
+保留的，应该是 agent 自己查不出来、又会弄错的东西。这种文件到底有多大帮助，各项研究说法不一。前面那一课提到的研究没有发现成功率明显提高，成本却多了约 20%。[另一项研究看了 124 次代码改动](https://arxiv.org/abs/2601.20404)，发现有这个文件的 agent 少花 29% 的时间，完成的任务差不多一样多。两项都没有发现它能让 agent 在任务本身上强很多，所以要在自己的项目上测。好的文件是从错误里长出来的：agent 在同一件事上错了两次，就加一行。
+
+## 同时用好几个 agent
+
+你可以让好几个 agent 同时做一个项目。它们要是共用一个文件夹，就会互相绊脚。
+
+<Worktrees client:visible />
+
+**Worktree** 是 Git 的一项功能，让一个 branch 有自己的文件夹。只要一条命令，大多数 coding agent 现在也能自己设好。
+
+**Background agent** 更进一步。它在云端有自己的电脑，你忙别的时它在工作，最后带着一个 pull request 回来。Stripe 在 2026 年 2 月说，他们[每周合并 1,300 多个这样的改动](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2)，全部由 agent 写，全部由人 review。每个 agent 拿到一台干净的机器，接触不到真实的客户数据。测试失败两次，就由人接手。
+
+## Software factory
+
+**Software factory** 把这些环节连起来：需求进来，agent 计划、编写、测试、review，做好的改动出去。人设计的是流水线，不是代码。Addy Osmani [把它分成两种](https://addyosmani.com/blog/software-factories/)：light factory 在上线之前有人看结果，dark factory 没有人看。
+
+安全公司 StrongDM [用的是第二种](https://simonwillison.net/2026/Feb/7/software-factory/)。它规定代码不许由人来写，也不许由人来 review。相应地，它在两方面投入很大：coding agent 永远看不到的测试，以及产品要对接的外部服务的可运行副本。大多数团队没有这样的测试就去尝试，得到的是一堆谁也看不懂的代码。
+
+## 哪种方式合适？
+
+要盯得多紧，取决于两个问题。点一个格子。
+
+<HowClose client:visible />
+
+如果还没有人说得清哪里不对，比如“网站感觉很慢”，这个任务就不在这张图上。先让 agent 去测量，报告它发现了什么。然后由你选定要修哪一处，那才是一个可以放进图里的任务。
+
+## 本课术语
+
+<Terms items={[
+  ['Coding agent', '会读 codebase、修改它并运行它的 agent。'],
+  ['Vibe coding', '靠描述和试用来开发，不读代码。'],
+  ['Spec-driven development', '先写下程序必须做到什么，再让 agent 照着做。'],
+  ['AGENTS.md', '项目里的一个指令文件，每个 agent 开工时都会读。'],
+  ['Plan mode', 'Agent 可以读、可以提议，但还不能改任何东西。'],
+  ['Worktree', '给一个 branch 单独的文件夹，让 agent 互不干扰。'],
+  ['Background agent', '在自己的机器上工作、做完交回改动的 agent。'],
+  ['Software factory', '从需求到成品软件，由 agent 组成的流水线。'],
+]} />
+
+## 这些程序从哪里来
+
+程序由 Gemma 4 E4B 写成，它是 Google 的一个小的开源模型。每十个里，第一个 temperature 为 0，其他为 1。我们用同样的八项检查测了全部程序。更大的模型更能照着 spec 做，但你没提到的规则，哪个模型都不可能知道。

@@ -1,0 +1,23 @@
+The {group.office} handles this. The model must tell the student so in one short sentence.
+这件事归 {group.office} 管。模型必须用一句简短的话告诉学生。
+
+What the reward counts
+Reward 数什么
+
+no change
+不变
+
+\u25b2 more likely
+\u25b2 更可能出现
+
+\u25bc less likely
+\u25bc 更少出现
+
+With no rule there is no reward, and the model learns nothing.
+没有规则就没有 reward，模型什么都学不到。
+
+<strong>Every reply scored the same.</strong> There is nothing to compare, so this group teaches nothing.
+<strong>每个回复得分都一样。</strong> 没有什么可比，所以这一组什么都教不了。
+
+<strong>The group average is {mean.toFixed(2)}.</strong> Replies above it become more likely and replies below it less likely.
+<strong>这一组的平均分是 {mean.toFixed(2)}。</strong> 高于它的回复以后更可能出现，低于它的更少出现。

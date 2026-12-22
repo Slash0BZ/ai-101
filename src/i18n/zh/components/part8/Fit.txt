@@ -1,0 +1,77 @@
+117B, sparse
+117B，sparse
+
+gpt-oss-120b, a mixture of experts
+gpt-oss-120b，一个 mixture of experts
+
+671B, sparse
+671B，sparse
+
+DeepSeek-V3.2, a mixture of experts
+DeepSeek-V3.2，一个 mixture of experts
+
+Phone
+手机
+
+Laptop
+笔记本电脑
+
+MacBook Pro, M5 Pro
+MacBook Pro，M5 Pro
+
+Gaming card
+游戏显卡
+
+Data center GPU
+数据中心 GPU
+
+Newest GPU
+最新的 GPU
+
+Server, 8 GPUs
+服务器，8 块 GPU
+
+8 of the H200
+8 块 H200
+
+Model
+模型
+
+Bits per weight
+每个 weight 用几个 bit
+
+${b}-bit
+${b} bit
+
+Context per user
+每个用户的 context
+
+${v},000 tokens
+${v},000 个 token
+
+Users at once
+同时在线的用户
+
+<strong>{m.name} needs {gb(need)} GB:</strong> {gb(weights)} GB of weights and {gb(cache)} GB of KV cache.
+<strong>{m.name} 需要 {gb(need)} GB：</strong>weight 占 {gb(weights)} GB，KV cache 占 {gb(cache)} GB。
+
+{d.about}, {d.gb.toLocaleString('en-US')} GB
+{d.about}，{d.gb.toLocaleString('en-US')} GB
+
+Fits
+放得下
+
+up to ${speed >= 100 ? (Math.round(speed / 10) * 10).toLocaleString('en-US') : speed >= 10 ? Math.round(speed) : speed.toFixed(1)} tokens a second
+每秒最多 ${speed >= 100 ? (Math.round(speed / 10) * 10).toLocaleString('en-US') : speed >= 10 ? Math.round(speed) : speed.toFixed(1)} 个 token
+
+split over all eight
+分到全部八块上
+
+{'\u2715'} Too big
+{'\u2715'} 放不下
+
+just over the free memory
+只比空闲内存多一点
+
+needs ${(need / room).toFixed(1)} times the room
+需要的空间是现有的 ${(need / room).toFixed(1)} 倍

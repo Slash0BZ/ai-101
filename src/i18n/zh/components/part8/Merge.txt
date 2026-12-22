@@ -1,0 +1,17 @@
+{v} of {n}
+{v} / {n}
+
+Mix
+混合比例
+
+${Math.round((1 - s.w) * 100)}% sorting, ${Math.round(s.w * 100)}% calendar
+${Math.round((1 - s.w) * 100)}% 分类，${Math.round(s.w * 100)}% 日历
+
+Sort a message
+给一条留言分类
+
+Write a calendar entry
+写一条日历
+
+(empty)
+（空）

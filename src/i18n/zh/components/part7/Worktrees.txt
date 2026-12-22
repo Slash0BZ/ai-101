@@ -1,0 +1,89 @@
+Agent A starts to rename a function in enroll.py.
+Agent A 开始给 enroll.py 里的一个函数改名。
+
+enroll.py, half renamed
+enroll.py，名字改了一半
+
+waiting
+候补中
+
+Agent B opens the same file to add a waiting list.
+Agent B 打开同一个文件，要加候补名单。
+
+Agent B runs the tests. They fail, because A is not finished.
+Agent B 跑测试，没通过，因为 A 还没改完。
+
+tests fail
+测试失败
+
+B sees errors that it did not cause.
+B 看到的错误不是自己造成的。
+
+Agent B “fixes” the failure by undoing the rename.
+Agent B 为了“修好”测试，把改名撤销了。
+
+rename undone
+改名被撤销
+
+tests pass
+测试通过
+
+B is happy. A’s work is gone.
+B 很满意。A 的工作没了。
+
+Agent A runs its tests and starts over.
+Agent A 跑了测试，只好重来。
+
+back to the start
+回到起点
+
+Two agents, and slower than one.
+两个 agent，比一个还慢。
+
+Each agent gets its own copy of the folder, on its own branch.
+每个 agent 有自己的一份文件夹，在自己的 branch 上。
+
+copy A, clean
+副本 A，干净
+
+copy B, clean
+副本 B，干净
+
+Agent A renames the function. Agent B adds the waiting list.
+Agent A 改函数名，Agent B 加候补名单。
+
+half renamed
+改名改到一半
+
+half built
+功能做到一半
+
+Neither sees the other’s unfinished work.
+谁也看不到对方没做完的工作。
+
+Each runs the tests in its own copy.
+各自在自己的副本里跑测试。
+
+A is merged first.
+先合并 A。
+
+B is brought up to date, tested again, and merged.
+B 更新到最新，再测一遍，然后合并。
+
+One clash over the new name shows up here, where it can be seen and fixed.
+关于新名字的一处冲突在这里出现，看得见，也改得了。
+
+Folders
+文件夹
+
+One shared folder
+共用一个文件夹
+
+One worktree each
+各用一个 worktree
+
+Start again
+重新开始
+
+Next step
+下一步

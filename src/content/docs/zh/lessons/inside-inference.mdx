@@ -1,0 +1,127 @@
+---
+title: Inference 内部
+description: 从发出 prompt 到读到回答，中间发生了什么，以及让它又快又便宜的那些技术。
+question: 你等回答的时候，计算机在做什么？怎样让它更快？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Prefill from '../../../../zh/components/part8/Prefill.jsx';
+import KvGrid from '../../../../zh/components/part8/KvGrid.jsx';
+import BatchSpeed from '../../../../zh/components/part8/BatchSpeed.jsx';
+import Batching from '../../../../zh/components/part8/Batching.jsx';
+import Quantize from '../../../../zh/components/part8/Quantize.jsx';
+import Speculate from '../../../../zh/components/part8/Speculate.jsx';
+
+你把一份十页的报告贴进 chatbot，请它写个摘要。先是一小会儿什么都没有，然后文字以稳定的速度流出来。停顿和流出，是两种不同的工作。像这样运行一个训练好的模型，叫 **inference**。
+
+<Predict client:load
+  question="模型读一个 1,000 个 token 的 prompt，写一个 100 个 token 的回答。哪一部分花的时间更长？"
+  options={['写，虽然写的少得多。', '读，读的是写的十倍。', '差不多。']}
+  answer={0}
+>
+  <p>是写。在我们的测试机上，读 1,000 个 token 用了 1.4 秒，写 100 个用了 2.2 秒。</p>
+  <p>整个 prompt 一开始就知道，所以模型可以同时处理其中很多 token。回答只能一个 token 一个 token 地写，因为每一个都取决于前一个。</p>
+</Predict>
+
+## 两个阶段
+
+读 prompt 叫 **prefill**，写回答叫 **decode**。Prefill 决定你要等多久才看到第一个词，也就是 **time to first token**。Decode 决定之后的词来得多快。
+
+<Prefill client:visible />
+
+拖慢这两个阶段的东西不一样。Prefill 让计算单元一直很忙，所以算得快就有用。Decode 大部分时间花在从内存里取 weight，每个 token 取一遍，所以内存快才有用。最大的那些服务把两个阶段放在[两组不同的 GPU](https://zhuoqidev.com/en/posts/llm-inference-engine-selection/) 上跑，这叫 **disaggregated serving**。
+
+## 同样的工作不做两遍
+
+写一个 token 时，模型要回头看前面的每一个 token。它从每个 token 那里需要的是两串数字，叫 **key** 和 **value**。它们来自 attention 那一步，<Lesson to="attention-and-the-transformer" /> 讲过。旧 token 的 key 和 value 永远不变，所以模型把它们存起来。存的地方就是 **KV cache**。
+
+<KvGrid client:visible />
+
+没有这个 cache，文字越长，每个新 token 的工作量就越大。有了它，每一步只处理一个 token。代价是内存：每个开着的对话都在 GPU 上占着自己的一份 cache，长对话占得很多。
+
+Cache 也可以共用。很多请求开头的指令都一样时，服务器把那一部分留着，跳过它的 prefill。在账单上你会看到它，叫 **prompt caching**，见 <Lesson to="cost-latency-and-caching" />。
+
+## 同时服务很多人
+
+Decode 的时候，计算机把全部 weight 取一遍，只为写一个 token。同一趟里，它本来可以顺便给别人也写一个。把几个请求放在一起处理，叫 **batching**。
+
+<BatchSpeed client:visible />
+
+一台服务器的总产出是 **throughput**，一个人等的时间是 **latency**。Batching 提高前者，同时让每个人多等一会儿，怎么平衡由运营的人来定。共用的服务能比你自己的机器便宜这么多，主要就是因为它。
+
+请求不会同时来，也不会同时结束。比较两种填满 batch 位置的办法。每一块是一个请求，宽度是它要写的 token 数。
+
+<Batching client:visible />
+
+正经的 serving engine 都用 **continuous batching**。要是哪天看到一个自制的服务器，先攒够请求，再一组一组固定地跑，第一个该换掉的就是它。
+
+## 用更小的数来存
+
+一个 weight 通常用 16 bit 存储。**Quantization** 把 weight 四舍五入，让它们用 8 bit、4 bit 甚至更少就放得下。文件变小了。而 decode 等的就是内存，所以文件小了往往也更快。
+
+<Quantize client:visible />
+
+把文件减半到 8 bit，在我们的 60 道题上没有任何损失。4 bit 版本少对了六道。它说你可以在房间里养仓鼠，而它拿到的那一页明明禁止；它还把一位男士说成第一位获得诺贝尔奖的女性。两个回答读起来都和正确的一样顺，所以光跟模型聊天，你发现不了这种损伤。大模型的损失通常比这种小模型小。打算用哪个版本，就在自己的任务上测哪个版本。
+
+速度也要看芯片。在我们的处理器上，8 bit 文件写的速度大约是 16 bit 的两倍，低于 8 bit 就没有明显的好处了，因为压得很紧的数字，解开也要花时间。
+
+其他格式道理相同，只是名字不同。叫 Q4_K_M 的文件是给笔记本电脑用的 4 bit 版本。FP8 和 NVFP4 是 8 bit 和 4 bit 的格式，较新的 NVIDIA GPU 可以直接拿它们来计算。
+
+## 提前猜
+
+文字里有很多地方很好猜，**speculative decoding** 就利用这一点。一个又小又快的模型，叫 **draft model**，先猜出后面几个 token。大模型再用一步把这些猜测全部检查一遍，速度就像读 prompt 里的几个 token。它一路保留，直到第一个自己不会那样写的地方，在那里换上自己的 token。
+
+<Speculate client:visible />
+
+得到的回答，和大模型单独写的一模一样。猜错只损失一点时间，绝不损失质量。能快多少，取决于文字。改写代码时，大部分内容已经在 prompt 里，很好猜：每次猜四个，35 个 token 只要大模型跑 7 次。故事就难多了。70 个 token 要跑 31 次，再往前多猜几乎没有好处。
+
+较新的模型往往不需要另外的 draft model。它们自带一些小部件，能提前猜好几个 token，这种方法叫 **multi-token prediction**。这一类里有个方法叫 P-EAGLE，在[一项公开测试](https://developers.redhat.com/articles/2026/09/03/speeding-llm-inference-p-eagle-vllm-speculators)中，大模型接受第一个猜测的比例是 75%，第四个是 20%。所以往前猜得越远，很快就越不划算。
+
+## 这些事谁来替你做
+
+这些东西你很少需要自己写。**Serving engine** 是负责加载模型、做 cache、batching 和猜测的程序。
+
+| Engine | 在哪里会碰到 |
+| --- | --- |
+| **vLLM** | 在 GPU 上跑开源模型的常见选择 |
+| **SGLang** | 差不多，很擅长重复利用相同的 prompt，做 agent 的人爱用 |
+| **TensorRT-LLM** | NVIDIA 自家的，专为它的 GPU 调过 |
+| **llama.cpp**，以及基于它的 Ollama | 笔记本电脑和小机器，模型用一种叫 GGUF 的文件格式。这一课用的就是它。 |
+
+你的部分是选设置、测量，以及看出哪个数字不可能是对的。
+
+## 你会让它上线吗？
+
+有人让一个 coding agent 把校园助手变快。它试了两种改动，各写了一份报告。
+
+<Judge client:visible
+  setup="其中一份报告支持不了自己的结论。哪一份？"
+  a={{ title: '报告 A：4 bit 的 weight', lines: ['4 bit 版本每秒写的 token 是原来的 1.7 倍，占的内存不到一半。', '我从自己的清单里挑了五个问题来问，回答读起来都不错。', '质量没有变化，所以我建议上线。'] }}
+  b={{ title: '报告 B：speculative decoding', lines: ['用上 draft model，一次只有一个用户时，每秒的 token 是原来的 1.6 倍。', '同时有 40 个用户时，只剩 1.1 倍，因为 GPU 本来就很忙。', '我们平时大约就是 40 个。我建议先不开。'] }}
+  broken="a"
+  why="Quantization 改变了模型，所以可能改变回答。五个随手挑的问题证明不了什么。应该把整个测试集在两个版本上都跑一遍，先看难题。报告 B 在真实的负载下测量，并且照着证据来下结论。"
+  tell="问一问这种加速会不会改变输出。Cache、batching 和 speculative decoding 不应该改变。Quantization、换小模型和缩短 prompt 都会，每一样都需要做质量测试。"
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Inference', '运行一个训练好的模型来得到回答。'],
+  ['Prefill', '读 prompt。它决定第一个 token 要等多久。'],
+  ['Decode', '写回答，一次一个 token。'],
+  ['KV cache', '存下来的旧 token 的 key 和 value，这样就不用算第二遍。'],
+  ['Batching', '在同一步里处理好几个请求。'],
+  ['Continuous batching', '一个请求结束，马上让下一个补上 batch 里的空位。'],
+  ['Throughput', '所有人加起来，每秒多少 token。'],
+  ['Latency', '一个人要等多久。'],
+  ['Quantization', '用更少的 bit 存 weight。更小，往往也更快，但质量有些风险。'],
+  ['Speculative decoding', '小模型先猜，大模型用一步检查所有的猜测。'],
+  ['Serving engine', '为很多用户运行模型的程序，比如 vLLM 或 SGLang。'],
+]} />
+
+## 数据从哪里来
+
+模型是 Gemma 3 1B，用 llama.cpp 在四个处理器核心上运行。没有用 GPU，所以这里的秒数比真实的服务器长得多。读、写和 batching 的速度是 8 bit 版本的。Cache 的比较和 speculative decoding 用的是 16 bit 版本，draft model 是 Gemma 3 270M。
+
+60 道题就是 <Lesson to="choosing-a-model" /> 里去掉计算题之后的那些。Weight 那张图用了 32 个真实的 weight，按相等的间隔四舍五入。真实的格式要聪明一点：它们给每一小组 weight 单独选刻度，并让模型的某些部分保留更多 bit，所以 2 bit 的文件并没有小到八分之一。Batching 的时间线是用我们编的九个请求长度算出来的，最后练习里的两份报告是虚构的。

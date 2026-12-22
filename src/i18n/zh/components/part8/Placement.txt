@@ -1,0 +1,59 @@
+Pay per token, run nothing
+按 token 付钱，什么都不用自己跑
+
+Your own GPUs
+自己的 GPU
+
+Rented or bought, busy or idle
+租的或买的，忙不忙都要花钱
+
+On the device
+在设备上
+
+Phone, laptop, car or camera
+手机、笔记本电脑、汽车或摄像头
+
+Device first, cloud for the rest
+先用设备，其余交给云
+
+Two students are launching a tutoring app next month.
+两个学生下个月要推出一个辅导 app。
+
+They expect somewhere between 50 and 5,000 questions a day, and the quality of the explanations is the product.
+他们估计每天的提问在 50 到 5,000 之间，而讲解的质量就是这个产品。
+
+Traffic is unknown and may be tiny, and quality comes first. Paying per token costs almost nothing while nobody shows up, and they can switch models in an afternoon.
+流量说不准，可能很小，而且质量第一。没人来的时候，按 token 付钱几乎不花什么，要换模型也只要一个下午。
+
+A keyboard suggests the next few words as you type.
+键盘在你打字时建议后面几个词。
+
+It runs on every key press, has to work on a plane, and sees everything you write.
+每按一次键它就运行一次，在飞机上也得能用，而且你写的一切它都看得到。
+
+A round trip to a server is too slow for every key press and fails without a connection. The task is small, so a small model is enough, and private messages never leave the phone.
+每按一次键都跟服务器来回一趟太慢，没有网络就完全不行。任务很小，小模型就够了，私人消息也从不离开手机。
+
+A hospital group turns recorded visits into draft notes in 40 clinics, all day long.
+一家医院集团要把 40 间诊所的问诊录音变成病历草稿，从早到晚不停。
+
+Its contracts say that patient recordings may not leave its own network.
+它的合同规定，病人的录音不得离开自己的网络。
+
+The rule about data decides it, and steady traffic makes it affordable: the GPUs are busy all day. An open-weight model on the hospital\u2019s own machines fits. A hosted service with the right contract could be an option elsewhere, but not under this rule.
+关于数据的规定就决定了答案，而稳定的流量让它负担得起：GPU 整天都在忙。在医院自己的机器上跑一个 open-weight 模型正合适。换个地方，签了合适合同的托管服务也许可以，但在这条规定下不行。
+
+A phone assistant gets mostly small requests, such as setting timers and summarizing a message.
+一个手机助手收到的大多是小请求，比如设定时器、总结一条消息。
+
+About one in ten is hard, such as planning a five-day trip.
+大约十个里有一个很难，比如安排一次五天的旅行。
+
+The small requests can be handled on the phone, fast and free. The hard ones need a model that does not fit there. The difficult part is the router that decides which is which, and it needs its own tests.
+小请求可以在手机上处理，又快又免费。难的需要一个手机上放不下的模型。难点在于那个判断哪个是哪个的 router，它需要自己的测试。
+
+Where should the model run?
+模型该在哪里运行？
+
+Where to run it
+在哪里运行

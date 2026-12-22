@@ -1,0 +1,44 @@
+Change {i + 1} of {diffs.length}
+第 {i + 1} 个改动，共 {diffs.length} 个
+
+{done.filter(right).length} of {done.length} judged right
+{done.length} 个里判断对了 {done.filter(right).length} 个
+
+Change to ${d.file}
+对 ${d.file} 的改动
+
+Looks good, merge it
+没问题，合并
+
+Or tap the line that worries you.
+或者点一下让你担心的那一行。
+
+Yes.
+对。
+
+Look again.
+再看看。
+
+An AI reviewer {d.bad.length ? 'found this problem' : 'approved this change'}
+AI reviewer {d.bad.length ? '发现了这个问题' : '批准了这个改动'}
+
+When told what the change was for
+告诉它改动的目的时
+
+right
+对
+
+When shown only the change
+只给它看改动时
+
+When asked: “Whose transcripts can a signed-in student download?”
+问它 “Whose transcripts can a signed-in student download?” 时
+
+One comment, when told: “{d.told.sample}”
+告诉它目的时的一条评论：“{d.told.sample}”
+
+Start again
+重新开始
+
+Next change
+下一个改动

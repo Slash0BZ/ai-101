@@ -1,0 +1,17 @@
+Tokens a second, by requests served at once
+每秒的 token 数，按同时服务的请求数排列
+
+Requests at once
+同时服务的请求
+
+${x.n} at once: ${x.total} tokens a second in total, ${x.each} each
+同时 ${x.n} 个：每秒共 ${x.total} 个 token，每人 ${x.each} 个
+
+<i class="p8-w" />all requests together
+<i class="p8-w" />所有请求合计
+
+<i class="new" />one request
+<i class="new" />一个请求
+
+<strong>{r.n} at once:</strong> {r.total} tokens a second in total, {r.each} for each person. {n > 0 && `That is ${(r.total / rows[0].total).toFixed(1)} times the output of the same machine, and each answer comes at ${Math.round((r.each / rows[0].each) * 100)}% of the speed.`}
+<strong>同时 {r.n} 个：</strong>每秒共 {r.total} 个 token，每人 {r.each} 个。{n > 0 && `同一台机器，总产出是原来的 ${(r.total / rows[0].total).toFixed(1)} 倍，每个回答的速度是原来的 ${Math.round((r.each / rows[0].each) * 100)}%。`}

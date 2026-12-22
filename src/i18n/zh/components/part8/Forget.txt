@@ -1,0 +1,17 @@
+{v} of {n}
+{v} / {n}
+
+Version of the model
+模型的版本
+
+Sort messages, the new task
+给留言分类，新任务
+
+Simple questions, not trained
+简单问题，没有训练过
+
+Ask it something else
+问它点别的
+
+(empty)
+（空）
