@@ -1,0 +1,422 @@
+[
+ {
+  "id": "sort|0",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: My advisor says I need one more elective. How do I add it?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|1",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: The portal says I'm locked out for thirty minutes\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|2",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: why was i charged twice this month\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|3",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: My roommate keeps playing music at 2 am\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|4",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Is there somewhere quiet to read on Sunday evening?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|5",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: I've had a fever since Tuesday\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|6",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Can I take statistics next fall instead?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|7",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: I got a new phone and now the login code never arrives\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|8",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: My scholarship hasn't shown up yet\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|9",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: The heater in my room is broken\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|10",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Do I have to pay if I return a book late?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|11",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Where do I get a flu shot?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|12",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: I want out of chemistry before it hits my transcript\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|13",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: I can't remember the answer to my security question\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|14",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Who do I ask about paying in installments?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|15",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Can my sister sleep over this weekend?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|16",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: The book I need is checked out until March\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|17",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: I think I sprained my ankle at practice\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|18",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Two of my lectures are at the same time\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|19",
+  "n": 10,
+  "t": 1,
+  "max": 8,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Someone else is using my email address to send messages\n\nReply with the group name only."
+ },
+ {
+  "id": "find|0",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nQuestion: What time does the library close on Wednesday?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|1",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nQuestion: Which entrance is used late at night during finals?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|2",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nQuestion: When does the science reading room close on Friday?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|3",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nQuestion: What time does the library close on Sunday?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|4",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nReset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nQuestion: How long must a new password be?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|5",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nReset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nQuestion: I see error FB-2014. What should I do?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|6",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nReset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nQuestion: I see error FB-2041. What should I do?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|7",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nEvery meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan.\n\nQuestion: Until when can I change my meal plan?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|8",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nEvery meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan.\n\nQuestion: When do dining dollars expire?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|9",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nEvery meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan.\n\nQuestion: Do unused meals roll over to next week?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|10",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nStudent permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to four hours.\n\nQuestion: How long do I have to appeal a ticket?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|11",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nStudent permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to four hours.\n\nQuestion: I'm a first-year living on campus. Can I buy a permit?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|12",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nStudent permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to four hours.\n\nQuestion: Do I need a permit to park on Saturday?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|13",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nEach student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\nQuestion: How much does a color page cost?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|14",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nEach student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\nQuestion: I sent a print job five hours ago. Is it still there?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|15",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nThe health center sees students by appointment on weekdays from 9 am to 5 pm. Visits are covered by the student health fee. Same-day appointments open at 8 am by phone. For urgent care at night, call the nurse line. The center can write a note for a missed exam only if the student was seen on the day of the exam.\n\nQuestion: Can I get a note for an exam I missed yesterday if I come in today?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|16",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nFinal exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days. Calculators are allowed only when the exam sheet says so. Extra time is arranged through the Access Office, which needs four weeks of notice.\n\nQuestion: How early must I ask to move one of three exams on one day?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|17",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nFinal exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days. Calculators are allowed only when the exam sheet says so. Extra time is arranged through the Access Office, which needs four weeks of notice.\n\nQuestion: How much notice does the Access Office need?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|18",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nQuiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons are the only pets allowed in student rooms. A lost key costs 45 dollars to replace.\n\nQuestion: May I keep a hamster in my room?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "find|19",
+  "n": 10,
+  "t": 1,
+  "max": 60,
+  "user": "Page:\nQuiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons are the only pets allowed in student rooms. A lost key costs 45 dollars to replace.\n\nQuestion: When do quiet hours start on Saturday?\n\nAnswer from the page in one short sentence."
+ },
+ {
+  "id": "know|0",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "What is the capital of Burkina Faso? Answer in one short sentence."
+ },
+ {
+  "id": "know|1",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Which element has the symbol W? Answer in one short sentence."
+ },
+ {
+  "id": "know|2",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Who wrote the novel Things Fall Apart? Answer in one short sentence."
+ },
+ {
+  "id": "know|3",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "In what year did the Berlin Wall fall? Answer in one short sentence."
+ },
+ {
+  "id": "know|4",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "What is the longest river in Asia? Answer in one short sentence."
+ },
+ {
+  "id": "know|5",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Who painted The Night Watch? Answer in one short sentence."
+ },
+ {
+  "id": "know|6",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "What port does HTTPS use by default? Answer in one short sentence."
+ },
+ {
+  "id": "know|7",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "What is the capital of Mongolia? Answer in one short sentence."
+ },
+ {
+  "id": "know|8",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Which planet has the moon Titan? Answer in one short sentence."
+ },
+ {
+  "id": "know|9",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Who proved Fermat's Last Theorem? Answer in one short sentence."
+ },
+ {
+  "id": "know|10",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "What is the currency of Vietnam? Answer in one short sentence."
+ },
+ {
+  "id": "know|11",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Which country was formerly called Ceylon? Answer in one short sentence."
+ },
+ {
+  "id": "know|12",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Who composed The Rite of Spring? Answer in one short sentence."
+ },
+ {
+  "id": "know|13",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "What is the smallest prime number greater than 90? Answer in one short sentence."
+ },
+ {
+  "id": "know|14",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "In what year did the Titanic sink? Answer in one short sentence."
+ },
+ {
+  "id": "know|15",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Who invented the World Wide Web? Answer in one short sentence."
+ },
+ {
+  "id": "know|16",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "What is the capital of Kazakhstan? Answer in one short sentence."
+ },
+ {
+  "id": "know|17",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Which language has the most native speakers? Answer in one short sentence."
+ },
+ {
+  "id": "know|18",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "Who was the first woman to win a Nobel Prize? Answer in one short sentence."
+ },
+ {
+  "id": "know|19",
+  "n": 10,
+  "t": 1,
+  "max": 40,
+  "user": "What does the S in HTTPS stand for? Answer in one short sentence."
+ }
+]

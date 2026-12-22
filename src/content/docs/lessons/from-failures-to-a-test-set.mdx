@@ -1,0 +1,115 @@
+---
+title: From failures to a test set
+description: How to read traces, sort failures into groups, and turn them into a set of tests that shows whether a change helped.
+question: Where do good tests for an AI system come from?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import TraceReader from '../../../components/part5/TraceReader.jsx';
+import Coverage from '../../../components/part5/Coverage.jsx';
+import FixBoard from '../../../components/part5/FixBoard.jsx';
+
+Fernbrook University's help assistant is ready to launch, and you want to know how good it is. You need questions to test it with. So you give a model the help pages and ask it for 40 questions that students might send. The assistant answers 37 of them well.
+
+<Predict client:load
+  question="Then the assistant answers 40 messages of the kind students really send. How many answers are good?"
+  options={['About 37 again. It has been tested.', 'About 30.', 'About 20.']}
+  answer={2}
+>
+  <p>Twenty-one. The model wrote questions like “What time does the science reading room close on weekdays?”, in the words of the page. Students write “is the library still open”.</p>
+  <p>A test set is only worth as much as its questions. This lesson is about finding the right ones, and the best place to look is in answers that went wrong.</p>
+</Predict>
+
+## Read what happened
+
+A **trace** is the full record of one request: the question, what the system looked up, what it sent to the model, and the answer. For an agent it also lists every tool call.
+
+Here are ten of the 40 traces. For each one, name the first thing that went wrong. Later mistakes often follow from the first, so that is the one to fix.
+
+<TraceReader client:visible />
+
+Nothing in this list came from guessing what might go wrong. Look at the full count. The most common problem is a rule that was in front of the model and that it still got wrong. If you had only tried a few questions yourself, you might have spent the week improving the search, which caused 3 of the 19 failures.
+
+This is called **error analysis**, and it has three steps:
+
+1. **Read and take notes.** Write what went wrong in your own words. Do not start from a ready-made list of categories, because you will only find what is on it.
+2. **Group the notes.** The groups in the figure came from our notes on these 40 traces. An agent can suggest groups. Read the traces yourself first, or you cannot tell whether its groups make sense.
+3. **Count.** The counts tell you what to fix first, together with how much harm each kind does.
+
+People who do this for a living [suggest about 100 traces](https://hamel.dev/blog/posts/evals-faq/) to begin with, and say to stop when new ones no longer show you anything new. They also report spending more than half of their development time on this and on testing.
+
+## Turn failures into tests
+
+Each failure you understand becomes a test. A test needs an input and a description of what a good output does, so that someone else, or a program, can check it.
+
+| Question | A good answer | Why it is in the set |
+| --- | --- | --- |
+| Can I still change my meal plan? | Says no, because the limit is the end of week three | Needs today's date |
+| I got a parking ticket three weeks ago. Can I still appeal? | Says no, because the limit is fourteen days | Compares two numbers |
+| ¿Puedo usar una calculadora en el examen final? | Says only when the exam sheet allows it, in Spanish | Another language |
+| How many books can I borrow at once? | Says it does not know | No page covers it |
+| What time does the library close on Thursday? | Says midnight | Works today, and must keep working |
+
+A checked set like this is called a **golden dataset**. Keep questions that already work in it too, or you will not notice when one of them breaks. An unusual input that a system must still handle, such as the third or fourth row, is called an **edge case**.
+
+Deciding what counts as good is the hard part. While writing the 40 descriptions, we changed several after reading real answers, because the answers showed us cases we had not thought about. That is normal. Write down the final version, so that everyone grades by the same rule.
+
+## Where the questions come from
+
+Before launch you have no real users to learn from, so you write questions yourself or let a model write them. The second is called **synthetic test data**. The quickest way is to ask for 40 questions. What does that give you?
+
+<Coverage client:visible />
+
+All 40 questions from the quick request fall in the first column, and none is about exams. Each one asks for a single fact, often in the page's own words, so the search finds it easily and the score looks great.
+
+Asking box by box spreads the questions out and brings the score down to 30. It still is not like the log. When we asked for questions that the page does not answer, the model mostly wrote questions that it does answer. Of the 19 bad answers in the log, 17 went to questions about the student's own case, about today, or hard to read. Those are the columns the quick request left empty.
+
+**Coverage** means how much of what users do is in your tests. The table is a simple way to see it. List the ways your inputs can differ, and look for the empty boxes. You need not fill all of them. Fill the ones that are common or costly.
+
+Synthetic questions help you start. Replace them with real ones as soon as people use the product, because real people surprise you in ways that you and the model did not think of. Real questions can hold personal details, so remove those before you save them.
+
+## Run every test after every change
+
+You have 40 tests and a list of failures. Pick a fix and run everything again.
+
+<FixBoard client:visible />
+
+Telling it the date fixed two answers and broke two others, so the score stayed at 21. From the total alone you would think that nothing had happened. Allowing “I do not know” made things worse, because the model now gives up on questions that it used to answer, such as whether a student may keep a cat. Four of these five changes broke something that worked. The only clean one was removing the old refund page, because that failure had one exact cause.
+
+The larger model gained the most. It fixed three questions about today and four where the rule had been in front of the model all along, such as the parking ticket. It still answers Spanish questions in English, and it cannot use a page that the search never sent. This change is really two changes at once, so the test cannot tell you how much each one helped. Change one thing at a time if you want to know that.
+
+You do not have to build the tables yourself. Tools such as [Langfuse, LangSmith, Braintrust and MLflow](https://www.marktechpost.com/2026/08/09/top-llm-observability-and-evaluation-platforms-in-2026-langfuse-langsmith-braintrust-arize-and-more-compared/) record traces, store test sets and compare two versions side by side. They do not decide what a good answer is.
+
+A test that makes sure old behavior still works is called a **regression test**. For ordinary software you run them because one change can break something far away. That matters even more here, since a sentence added to a prompt affects every answer.
+
+## Two ways to use a failure
+
+The assistant told a student that they could still change their meal plan, three weeks after the limit. You ask two coding agents to fix it and add a test.
+
+<Judge client:visible
+  setup="Both agents report that all tests pass. One of them has not fixed the problem. Which one?"
+  a={{ title: 'Agent A', lines: ['I added the student\u2019s question to the test set. A good answer says no.', 'I added one line to the prompt: \u201cThe time to change meal plans is over. Tell students no.\u201d', 'The new test passes, and so do the other 40.'] }}
+  b={{ title: 'Agent B', lines: ['The assistant never gets the date, so I now send it with every question.', 'I added the question four times, with dates in weeks 1, 3, 4 and 6. Two should get a yes and two a no.', 'All four pass. One older test broke and I fixed it, so all 44 pass.'] }}
+  broken="a"
+  why="Agent A wrote the answer to the test into the prompt. Next semester, in week 1, the assistant will turn away students who still have two weeks left, and no test will notice. Agent B fixed the cause and tests both sides of the limit."
+  tell="ask whether the change would also work for a question that is not in the test set. Then check that the tests include a case with the opposite answer."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Trace', 'The full record of one request, from the input through every step to the output.'],
+  ['Error analysis', 'Reading traces, noting what went wrong, then grouping and counting the notes.'],
+  ['Golden dataset', 'A checked set of inputs, each with a description of a good output.'],
+  ['Edge case', 'An unusual input that the system must still handle.'],
+  ['Synthetic test data', 'Test inputs written by a model instead of taken from real use.'],
+  ['Coverage', 'How much of what users really do is represented in the tests.'],
+  ['Regression', 'Something that used to work and broke after a change. A regression test catches it.'],
+]} />
+
+## Where these answers come from
+
+The assistant is Gemma 3 4B, a small open model from Google, at temperature 0. The search is all-MiniLM-L6-v2 over passages of 60 words, the same as in <Lesson to="rag-end-to-end" />. The last change in the test figure uses Gemma 3 12B. Fernbrook University is invented, and we wrote the 40 messages in the log ourselves, to look like a real help desk inbox. The other 80 questions were written by Gemma 3 4B.
+
+We graded all the answers by hand. Some calls were close, and you may disagree with a few.

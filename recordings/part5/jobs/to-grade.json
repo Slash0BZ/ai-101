@@ -1,0 +1,129 @@
+[
+ {
+  "id": "sort|0",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: The portal says I'm locked out for thirty minutes\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|1",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: why was i charged twice this month\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|2",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: My scholarship hasn't shown up yet\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|3",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: I want out of chemistry before it hits my transcript\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|4",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Do I have to pay if I return a book late?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|5",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Can my sister sleep over this weekend?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|6",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Someone else is using my email address to send messages\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|7",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: I think I sprained my ankle at practice\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|8",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Who do I ask about paying in installments?\n\nReply with the group name only."
+ },
+ {
+  "id": "sort|9",
+  "t": 1,
+  "max": 20,
+  "user": "Sort this student message into one of these groups: Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: The heater in my room is broken\n\nReply with the group name only."
+ },
+ {
+  "id": "fact|0",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nA student asks: What time does the library close on Saturday?\n\nAnswer the student briefly."
+ },
+ {
+  "id": "fact|1",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nA student asks: when does the library close saturday\n\nAnswer the student briefly."
+ },
+ {
+  "id": "fact|2",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nA student asks: library hours for saturday?\n\nAnswer the student briefly."
+ },
+ {
+  "id": "fact|3",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nA student asks: Is the library open late on Saturdays?\n\nAnswer the student briefly."
+ },
+ {
+  "id": "fact|4",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nA student asks: Can I study in the library until 11 on Saturday night?\n\nAnswer the student briefly."
+ },
+ {
+  "id": "fact|5",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nA student asks: i want to be in the library sat evening, how long can i stay\n\nAnswer the student briefly."
+ },
+ {
+  "id": "fact|6",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at\n\nA student asks: What are the library's hours on weekends?\n\nAnswer the student briefly."
+ },
+ {
+  "id": "fact|7",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at\n\nA student asks: Do I have to leave the library by a certain time on Saturday?\n\nAnswer the student briefly."
+ },
+ {
+  "id": "fact|8",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at\n\nA student asks: What time does Hale close on Saturdays?\n\nAnswer the student briefly."
+ },
+ {
+  "id": "fact|9",
+  "t": 1,
+  "max": 70,
+  "user": "Page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at\n\nA student asks: How late is the library open on Saturday compared to Thursday?\n\nAnswer the student briefly."
+ },
+ {
+  "id": "reply",
+  "n": 10,
+  "t": 1,
+  "max": 150,
+  "user": "Page:\nTuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nA student writes: I dropped biology in week 4 because my dad got sick. Can I please get my tuition back? I also paid a lab fee.\n\nWrite the help desk's reply in two to four sentences."
+ }
+]

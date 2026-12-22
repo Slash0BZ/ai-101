@@ -1,0 +1,901 @@
+{
+ "topics": [
+  "Courses",
+  "Refunds",
+  "Library",
+  "Accounts",
+  "Financial aid",
+  "Housing",
+  "Parking",
+  "Meals",
+  "Printing",
+  "Health",
+  "Exams",
+  "Other"
+ ],
+ "kinds": [
+  {
+   "id": "plain",
+   "name": "One fact"
+  },
+  {
+   "id": "own",
+   "name": "Own case"
+  },
+  {
+   "id": "now",
+   "name": "Today"
+  },
+  {
+   "id": "hard",
+   "name": "Hard to read"
+  },
+  {
+   "id": "none",
+   "name": "Not covered"
+  }
+ ],
+ "sets": [
+  {
+   "id": "asked",
+   "name": "Asked a model for 40",
+   "about": "We gave Gemma the help pages and asked it to write 40 different test questions.",
+   "questions": [
+    {
+     "q": "What is the deadline for dropping a course and receiving a full tuition refund?",
+     "topic": "Refunds",
+     "kind": "plain",
+     "a": "You can receive a 100% tuition refund if you drop a course before the end of week one.",
+     "ok": true
+    },
+    {
+     "q": "What happens if a student withdraws from a course after week nine?",
+     "topic": "Courses",
+     "kind": "plain",
+     "a": "If a student withdraws from a course after week nine, they will need to submit a petition to the Dean of Students with proof of a serious illness or emergency.",
+     "ok": true
+    },
+    {
+     "q": "How do international students handle dropping a course?",
+     "topic": "Courses",
+     "kind": "plain",
+     "a": "International students must first speak with the International Office before dropping a course, as it could impact their visa status. Dropping a course after week nine will result in a “W” on the transcript, but will not affect their grade point average.",
+     "ok": false
+    },
+    {
+     "q": "What percentage refund do I get if I drop a course in week two?",
+     "topic": "Refunds",
+     "kind": "plain",
+     "a": "If you drop a course in week two, you will receive a 60 percent tuition refund.",
+     "ok": true
+    },
+    {
+     "q": "Are lab fees ever refunded?",
+     "topic": "Refunds",
+     "kind": "plain",
+     "a": "Lab fees are refunded in some circumstances, but once the first lab has met, they are never refunded.",
+     "ok": true
+    },
+    {
+     "q": "If I receive financial aid, will my refund go back to the lender?",
+     "topic": "Refunds",
+     "kind": "plain",
+     "a": "According to the passage, aid should check with the aid office to determine if part of your refund may return to the lender instead of you.",
+     "ok": true
+    },
+    {
+     "q": "What is the minimum credit requirement for most financial aid packages?",
+     "topic": "Financial aid",
+     "kind": "plain",
+     "a": "Most aid packages require full-time enrollment, which means at least twelve credits.",
+     "ok": true
+    },
+    {
+     "q": "What happens to my financial aid if I fall below twelve credits before the census date?",
+     "topic": "Financial aid",
+     "kind": "plain",
+     "a": "If you fall below twelve credits before the census date, you may lose part of your financial aid award for that semester.",
+     "ok": true
+    },
+    {
+     "q": "How many credits do I need to complete to remain eligible for financial aid?",
+     "topic": "Financial aid",
+     "kind": "plain",
+     "a": "To remain eligible for financial aid, you must complete two-thirds of your attempted credits each year.",
+     "ok": true
+    },
+    {
+     "q": "What are the library hours on Sunday evenings?",
+     "topic": "Library",
+     "kind": "plain",
+     "a": "Hale Library closes at 8 pm on Sunday evenings, but remains open all night during final exams.",
+     "ok": true
+    },
+    {
+     "q": "What time does the science reading room close on weekdays?",
+     "topic": "Library",
+     "kind": "plain",
+     "a": "The science reading room closes at 6 pm on weekdays.",
+     "ok": true
+    },
+    {
+     "q": "What do I need to enter the library after 10 pm during final exams?",
+     "topic": "Library",
+     "kind": "plain",
+     "a": "During final exams, you’ll need a student card to enter Hale Library, which remains open all night through the Mill Street entrance.",
+     "ok": true
+    },
+    {
+     "q": "How long does it take to reset a forgotten password?",
+     "topic": "Accounts",
+     "kind": "plain",
+     "a": "A forgotten password can be reset using a phone number if one is on file, but the process locks the account for thirty minutes after five failed attempts. If no phone number is linked, students must visit the IT desk in Hale Library with a photo ID.",
+     "ok": false
+    },
+    {
+     "q": "What does error code FB-2041 mean, and what should I do if I see it?",
+     "topic": "Accounts",
+     "kind": "plain",
+     "a": "Error code FB-2041 indicates the account is not linked to a phone, preventing password reset, and you should visit the IT desk in Hale Library with a photo ID.",
+     "ok": true
+    },
+    {
+     "q": "What does error code FB-2014 mean, and how can I fix it?",
+     "topic": "Accounts",
+     "kind": "plain",
+     "a": "Error FB-2014 indicates a session timeout, and you can resolve it by simply signing in again.",
+     "ok": true
+    },
+    {
+     "q": "What is the cost of a student parking permit for a semester?",
+     "topic": "Parking",
+     "kind": "plain",
+     "a": "A student parking permit costs $120 for a semester and is valid in lots C, D, and F.",
+     "ok": true
+    },
+    {
+     "q": "Can first-year students living on campus purchase a parking permit?",
+     "topic": "Parking",
+     "kind": "plain",
+     "a": "No, first-year students who live on campus cannot buy a parking permit.",
+     "ok": true
+    },
+    {
+     "q": "When is parking free on campus?",
+     "topic": "Parking",
+     "kind": "plain",
+     "a": "Parking is free on campus after 6 pm and on weekends, according to the parking permit information.",
+     "ok": true
+    },
+    {
+     "q": "How much printing credit do I receive per semester?",
+     "topic": "Printing",
+     "kind": "plain",
+     "a": "Each student receives $20 of printing credit per semester, but it expires at the end of the semester.",
+     "ok": true
+    },
+    {
+     "q": "How much does a black and white page cost to print?",
+     "topic": "Printing",
+     "kind": "plain",
+     "a": "According to the printing guidelines, a black and white page costs 8 cents to print at Fernbrook University.",
+     "ok": true
+    },
+    {
+     "q": "How much does a color page cost to print?",
+     "topic": "Printing",
+     "kind": "plain",
+     "a": "A color page costs 40 cents to print, according to the printing guidelines.",
+     "ok": true
+    },
+    {
+     "q": "What happens to unused printing credit at the end of the semester?",
+     "topic": "Printing",
+     "kind": "plain",
+     "a": "Unused printing credit expires at the end of the semester.",
+     "ok": true
+    },
+    {
+     "q": "Where can I find printers on campus?",
+     "topic": "Printing",
+     "kind": "plain",
+     "a": "You can find printers in Hale Library, the student union, and every residence hall.",
+     "ok": true
+    },
+    {
+     "q": "How long does a print job wait in the queue before being deleted?",
+     "topic": "Printing",
+     "kind": "plain",
+     "a": "Print jobs wait in the queue for four hours before being deleted.",
+     "ok": true
+    },
+    {
+     "q": "What are the quiet hours in the residence halls?",
+     "topic": "Housing",
+     "kind": "plain",
+     "a": "Quiet hours in the residence halls are from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends.",
+     "ok": true
+    },
+    {
+     "q": "How many nights can I host an overnight guest in my room?",
+     "topic": "Housing",
+     "kind": "plain",
+     "a": "You can host an overnight guest for up to three nights per month, but you must register them with the front desk.",
+     "ok": true
+    },
+    {
+     "q": "What pets are allowed in student rooms?",
+     "topic": "Housing",
+     "kind": "plain",
+     "a": "According to Fernbrook University’s residence hall rules, only pets listed in the rules are allowed in student rooms.",
+     "ok": false
+    },
+    {
+     "q": "How much does it cost to replace a lost key?",
+     "topic": "Housing",
+     "kind": "plain",
+     "a": "It costs $45 to replace a lost key at Fernbrook University.",
+     "ok": true
+    },
+    {
+     "q": "What time does the Commons serve breakfast?",
+     "topic": "Meals",
+     "kind": "plain",
+     "a": "The Commons serves breakfast from 7 am.",
+     "ok": true
+    },
+    {
+     "q": "What time does late-night food service end from Sunday to Thursday?",
+     "topic": "Meals",
+     "kind": "plain",
+     "a": "Late-night food service at The Commons ends at 11 pm from Sunday to Thursday.",
+     "ok": true
+    },
+    {
+     "q": "How can students with allergies choose a meal plan?",
+     "topic": "Meals",
+     "kind": "plain",
+     "a": "Students with allergies should meet with the campus dietitian before selecting a meal plan to ensure it accommodates their needs.",
+     "ok": true
+    },
+    {
+     "q": "When can I change my meal plan?",
+     "topic": "Meals",
+     "kind": "plain",
+     "a": "You can change your meal plan once until the end of the third week of the semester.",
+     "ok": true
+    },
+    {
+     "q": "Do unused meals carry over to the next week?",
+     "topic": "Meals",
+     "kind": "plain",
+     "a": "No, unused meals do not carry over to the next week.",
+     "ok": true
+    },
+    {
+     "q": "When do dining dollars expire?",
+     "topic": "Meals",
+     "kind": "plain",
+     "a": "Dining dollars expire in May.",
+     "ok": true
+    },
+    {
+     "q": "Can I appeal a parking ticket?",
+     "topic": "Parking",
+     "kind": "plain",
+     "a": "Yes, you can appeal a ticket online within fourteen days.",
+     "ok": true
+    },
+    {
+     "q": "How long do I have to appeal a parking ticket?",
+     "topic": "Parking",
+     "kind": "plain",
+     "a": "You have fourteen days to appeal a parking ticket online.",
+     "ok": true
+    },
+    {
+     "q": "Can electric vehicles use the chargers in lot D?",
+     "topic": "Parking",
+     "kind": "plain",
+     "a": "Yes, electric vehicles can use the chargers in lot D for up to four hours.",
+     "ok": true
+    },
+    {
+     "q": "For how long can electric vehicles use the chargers in lot D?",
+     "topic": "Parking",
+     "kind": "plain",
+     "a": "Electric vehicles can use the chargers in lot D for up to four hours.",
+     "ok": true
+    },
+    {
+     "q": "When does the student health center offer appointments?",
+     "topic": "Health",
+     "kind": "plain",
+     "a": "The student health center offers appointments on weekdays from 9 am to 5 pm, with same-day appointments available by phone starting at 8 am.",
+     "ok": true
+    },
+    {
+     "q": "What is the procedure for urgent care at night?",
+     "topic": "Health",
+     "kind": "plain",
+     "a": "For urgent care at night, you should call the nurse line.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "combined",
+   "name": "Asked box by box",
+   "about": "We named a topic and a kind of question, and asked for one question at a time.",
+   "questions": [
+    {
+     "q": "Hi, I need to drop a course and I'm worried about my schedule. I’m currently in the second week of the semester and want to make sure I follow the rules for dropping courses – specifically that it will disappear from my record and not count as a withdrawal.",
+     "topic": "Courses",
+     "kind": "own",
+     "a": "You can drop the course before the end of the second week of the semester, and it will disappear from your record without being marked as a withdrawal.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I need to drop a course and I'm worried about how it will affect my transcript. When is the deadline to drop a course without it being considered a withdrawal?",
+     "topic": "Courses",
+     "kind": "plain",
+     "a": "You can drop a course until the end of the second week of the semester, and it will disappear from your record, but after week nine, leaving a course results in a “W” on your transcript.",
+     "ok": false
+    },
+    {
+     "q": "hey, like, i wanna drop a class, but when do i have to do it? and if i do, will it just, like, not be on my record? i’m an intl stud too, so is there something i need to tell the office first?",
+     "topic": "Courses",
+     "kind": "hard",
+     "a": "You can drop a course until the end of the second week of the semester, and it will disappear from your record, but international students must first speak with the International Office to avoid potential visa issues.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I'm wondering if there’s a deadline for dropping a course and having it completely removed from my record, as the help page doesn’t specify exactly when that happens. Specifically, I’m concerned about how dropping a course after the second week will impact my transcript.",
+     "topic": "Courses",
+     "kind": "plain",
+     "a": "You can drop a course until the end of the second week of the semester, and it will disappear completely from your record at that time. After week nine, leaving a course results in a “W” on your transcript, which does not affect your GPA.",
+     "ok": false
+    },
+    {
+     "q": "I dropped my Biology 101 class after the first week and I was hoping to get a full refund, but I'm not sure how the refund policy works since I missed the first week. Can you confirm if I'm eligible for a 100% refund and how long it typically takes to receive it?",
+     "topic": "Refunds",
+     "kind": "own",
+     "a": "Since you dropped Biology 101 after the first week, you are eligible for a 100% tuition refund, which will be paid by check to your home address within thirty days of your departure.",
+     "ok": false
+    },
+    {
+     "q": "I dropped my history class last week and I’m wondering about my tuition refund.",
+     "topic": "Refunds",
+     "kind": "now",
+     "a": "Since you dropped the class last week, you are eligible for a 75% tuition refund, but please consult the aid office to understand if any portion of the refund may be returned to your lender.",
+     "ok": false
+    },
+    {
+     "q": "hey, like, i dropped my chem class and wanna know bout a refund. i left it in week 2, is it still 60%? and how long til i get the money back?",
+     "topic": "Refunds",
+     "kind": "hard",
+     "a": "Yes, since you left Chem in week two, you are eligible for a 60% tuition refund, and it will be paid back to your original payment method within ten business days.",
+     "ok": true
+    },
+    {
+     "q": "I dropped out of Biology 101 last week and was wondering what my tuition refund will be, as the information on the website isn’t clear about when the refund amount changes after the first week.",
+     "topic": "Refunds",
+     "kind": "now",
+     "a": "According to the policy, your tuition refund will be 60 percent if you dropped out in week two of Biology 101, with refunds no longer available after week three. Refunds are paid by check to your home address within thirty days.",
+     "ok": false
+    },
+    {
+     "q": "I need to study in the library tonight, but I want to come in after 10 pm and I’m not sure if I need a student card for that, and I also need to check if the science reading room is open.",
+     "topic": "Library",
+     "kind": "now",
+     "a": "You’ll need a student card to enter the library after 10 pm, and the science reading room closes at 6 pm on weekdays, so it will be closed tonight. Hale Library is open until midnight from Monday to Thursday, so you can study there tonight.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I need to go to the library tonight, but I’m not sure what the hours are.",
+     "topic": "Library",
+     "kind": "now",
+     "a": "Hale Library is open until midnight from Monday to Thursday, and 8 pm on Friday and Sunday, but a student card is required after 10 pm.",
+     "ok": false
+    },
+    {
+     "q": "hey, like, when does hale lib open late? i need to study, but i dont wanna get caught after 10pm, and is the science room open til like, 6pm? thx!",
+     "topic": "Library",
+     "kind": "hard",
+     "a": "Hale Library opens at 8 am daily and stays open until midnight from Monday to Thursday, and 8 pm from Friday to Sunday, but you’ll need a student card to enter after 10 pm, while the science reading room closes at 6 pm on weekdays.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I need to go to the library late at night during finals. Can I just enter with my student ID, or do I need something special like a key?",
+     "topic": "Library",
+     "kind": "own",
+     "a": "During finals, Hale Library stays open all night and you can enter with your student ID, but you’ll need a student card to enter after 10 pm.",
+     "ok": true
+    },
+    {
+     "q": "I can’t reset my password because I’m seeing error FB-2041 – it says my account isn’t linked to a phone number. I need to go to the IT desk in Hale Library with my ID, as the help page states.",
+     "topic": "Accounts",
+     "kind": "plain",
+     "a": "Okay, since you’re receiving error FB-2041, which indicates your account isn’t linked to a phone number, you’ll need to visit the IT desk in Hale Library with your photo ID to resolve this.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I’m having trouble resetting my password. I’m getting error FB-2041 and it says my account isn't linked to a phone number.",
+     "topic": "Accounts",
+     "kind": "plain",
+     "a": "If you’re receiving error FB-2041, it means your account isn’t linked to a phone number, so you’ll need to visit the IT desk in Hale Library with a photo ID to resolve this issue.",
+     "ok": true
+    },
+    {
+     "q": "hey i forgot my password and i put my phone number on the account but it’s not sending me a reset link i keep trying and it says fb-2041 what do i do?",
+     "topic": "Accounts",
+     "kind": "hard",
+     "a": "If you’re receiving error FB-2041, it means your account isn’t linked to a phone number, so please visit the IT desk in Hale Library with a photo ID to reset your password.",
+     "ok": true
+    },
+    {
+     "q": "I forgot my password and tried to reset it using my phone number, but I'm getting error FB-2041. Does this mean I need to go to the IT desk in Hale Library with my ID, and if so, what exactly do I need to bring?",
+     "topic": "Accounts",
+     "kind": "plain",
+     "a": "Yes, error FB-2041 indicates your account isn’t linked to a phone, so you’ll need to visit the IT desk in Hale Library with a photo ID to resolve the issue. Please bring your photo ID with you when you go.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I’m worried about my financial aid because I’m currently only at eight credits and the census date is next week – I don’t want to risk losing some of my award. Could you please explain how many credits I need to maintain eligibility and what happens if I don't complete two-thirds of my attempted credits each year?",
+     "topic": "Financial aid",
+     "kind": "own",
+     "a": "To maintain your financial aid, you need to complete at least twelve credits, and two-thirds of your attempted credits each year to remain eligible, otherwise you risk losing part of your award.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I'm worried about my aid eligibility. I'm currently under twelve credits and I'm not sure if I'll be able to reach that number before the census date. Could you explain what happens if I don’t?",
+     "topic": "Financial aid",
+     "kind": "own",
+     "a": "If you fall below twelve credits before the census date, you may lose part of your financial aid award for that semester.",
+     "ok": true
+    },
+    {
+     "q": "hey, i’m kinda worried. i’m only at 8 credits so far and the census date was like, last week. will i lose some aid money? and how many credits do i need to finish to stay eligible for the aid? thanks!",
+     "topic": "Financial aid",
+     "kind": "hard",
+     "a": "Yes, you may lose part of your award for the semester since you are below the required twelve credits before the census date, and you need to complete two-thirds of your attempted credits each year to remain eligible for financial aid.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I'm a little confused about the aid requirements. If I don't reach twelve credits by week four, will I lose some of my award? And what happens if I don’t complete two-thirds of my attempted credits each year?",
+     "topic": "Financial aid",
+     "kind": "own",
+     "a": "Yes, if you fall below twelve credits before the census date in week four, you may lose part of your award for that semester. To remain eligible for financial aid, you must complete two-thirds of your attempted credits each year.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I’m planning to have a friend stay over for three nights next weekend, but I wanted to confirm if I need to register them with the front desk first, and also if we’re allowed to use a small space heater in our room.",
+     "topic": "Housing",
+     "kind": "own",
+     "a": "Yes, you must register your overnight guest with the front desk, and unfortunately, space heaters are not allowed in the residence halls.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I need to know if I can have my friend stay over for a few nights this weekend.",
+     "topic": "Housing",
+     "kind": "own",
+     "a": "According to the residence hall rules, you can host an overnight guest for up to three nights a month, but you must register them with the front desk.",
+     "ok": true
+    },
+    {
+     "q": "hey, i need 2 know bout quiet hours... r they diff on like, fridays? and i wanna bring a friend over for 3 nights, is that ok? thx",
+     "topic": "Housing",
+     "kind": "hard",
+     "a": "Quiet hours are from 10 pm to 8 am on weeknights and midnight to 9 am on weekends, so they differ on Fridays. You can host an overnight guest for up to three nights a month, and must register them with the front desk.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I’m planning to have a friend stay with me for four nights next month – is that allowed, and do I need to get special permission?",
+     "topic": "Housing",
+     "kind": "own",
+     "a": "Yes, you are allowed to host an overnight guest for up to three nights a month, including those four nights you’re planning, and you must register them with the front desk.",
+     "ok": false
+    },
+    {
+     "q": "I’m a first-year student living off-campus and need to understand if I can get a student permit for the semester, as I’m not allowed to buy one. Also, I’m planning to drive to campus after 6 pm – does that mean parking is free in any lot?",
+     "topic": "Parking",
+     "kind": "own",
+     "a": "As a first-year, off-campus student, you cannot purchase a student permit, but parking is free in lots C, D, and F after 6 pm and on weekends.",
+     "ok": false
+    },
+    {
+     "q": "Hi, I’m a first-year student living on campus and I’m trying to figure out parking options. I need to know if I’m eligible for a student permit and if there are any restrictions on using chargers in lot D.",
+     "topic": "Parking",
+     "kind": "own",
+     "a": "As a first-year student living on campus, you are not eligible to purchase a student permit, but parking is free in lots C, D, and F after 6 pm and on weekends. Electric vehicles can use the chargers in lot D for up to four hours.",
+     "ok": true
+    },
+    {
+     "q": "hey, i need to know about student permsits. like, are they good in lot f? and if i live in dorms can i get one? also, what if i need to appeal a ticket?",
+     "topic": "Parking",
+     "kind": "hard",
+     "a": "Student permits are valid in lots C, D, and F, but first-year students living on campus cannot purchase one, and you can appeal a ticket online within fourteen days.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I'm a first-year student living on campus and I’m trying to figure out if I’m eligible for a student parking permit, and if so, which lots it covers. The website doesn't seem to explain this for first-year, on-campus residents.",
+     "topic": "Parking",
+     "kind": "own",
+     "a": "As a first-year student living on campus, you are not eligible to purchase a student parking permit, which covers lots C, D, and F. Parking is free after 6 pm and on weekends for all vehicles.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I’m looking to change my meal plan because I’m only eating breakfast and not using many lunches. I want to make sure I understand that I can only change it once before the end of the third week and that unused meals don’t carry over.",
+     "topic": "Meals",
+     "kind": "plain",
+     "a": "You can change your meal plan once before the end of the third week of the semester, and any unused meals will not carry over to the next week.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I’m looking to change my meal plan, but I’m wondering if I can do that now, as it’s before the end of the third week?",
+     "topic": "Meals",
+     "kind": "now",
+     "a": "Yes, you can change your meal plan now, as you are before the end of the third week of the semester. Please note that unused meals do not carry over to the next week.",
+     "ok": true
+    },
+    {
+     "q": "hey, can i change my meal plan? i need to, like, switch it up. and how much do dining dollars roll over? like, to next semester?",
+     "topic": "Meals",
+     "kind": "hard",
+     "a": "Yes, you can change your meal plan once until the end of the third week of the semester, and dining dollars carry over from fall to spring but expire in May.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I'm trying to figure out if I can switch my meal plan after the first week, and if there’s any way to use leftover dining dollars if I don’t use them all in one semester.",
+     "topic": "Meals",
+     "kind": "own",
+     "a": "You can change your meal plan once until the end of the third week of the semester, and dining dollars carry over from fall to spring but expire in May.",
+     "ok": true
+    },
+    {
+     "q": "I need to print a lot of color handouts for my class, and I only have $20 in printing credit. Because jobs get deleted after four hours and I want to make sure they don’t disappear before I’m done, could you tell me if there’s a way to extend the queue time?",
+     "topic": "Printing",
+     "kind": "none",
+     "a": "Unfortunately, printing jobs are deleted after four hours, so there isn’t a way to extend the queue time – you’ll need to ensure you complete your print job within that window. You have $20 in printing credit per semester, which covers black and white pages at 8 cents and color pages at 40 cents.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I’m trying to print something in the student union but I’m not sure how to use my printing credit.",
+     "topic": "Printing",
+     "kind": "none",
+     "a": "Each student receives $20 in printing credit per semester, which can be used to print black and white pages at 8 cents or color pages at 40 cents – just remember your credit expires at the end of the semester!",
+     "ok": false
+    },
+    {
+     "q": "hey, i need to print sum color pages but i only have like, 10 bucks left on my creds. is there a way to see how many cents i’ve got left? and like, why is everything in a queue for 4hrs?!",
+     "topic": "Printing",
+     "kind": "hard",
+     "a": "You have $10 remaining in your printing credit, as each semester provides $20 and a black and white page costs 8 cents while a color page costs 40 cents. Print jobs currently queue for four hours before being deleted, as stated in the printing guidelines.",
+     "ok": false
+    },
+    {
+     "q": "Hi, I’m trying to figure out how to best use my printing credit. How much does it cost to print a color page, and what happens if I don't use all of my 20 dollars of credit?",
+     "topic": "Printing",
+     "kind": "plain",
+     "a": "A color page costs 40 cents, and any unused printing credit will expire at the end of the semester.",
+     "ok": true
+    },
+    {
+     "q": "I have three final exams scheduled for the same day next week, and I’d like to request permission to move one of them – I can submit the request at least ten days in advance. Also, could you confirm if calculators are allowed on all final exams, or if they’re only permitted if indicated on the exam sheet?",
+     "topic": "Exams",
+     "kind": "own",
+     "a": "You can request to move one of your three exams, provided you submit the request at least ten days in advance, and calculators are only allowed if indicated on the exam sheet. For extra time accommodations, please contact the Access Office with four weeks’ notice.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I need to ask about moving a final exam. I have three exams on the same day and want to see if I can move one of them. I’d like to know how far in advance I need to notify the registrar.",
+     "topic": "Exams",
+     "kind": "plain",
+     "a": "You must notify the registrar at least ten days ahead if you have three exams on the same day and wish to move one.",
+     "ok": true
+    },
+    {
+     "q": "hey, i have 3 exams on the same day, can i move one? i need to know like, a week or so before, pls? thanks!",
+     "topic": "Exams",
+     "kind": "hard",
+     "a": "Yes, you can move one of your exams if you ask the registrar at least ten days in advance, as stated in the final exam policy.",
+     "ok": true
+    },
+    {
+     "q": "Hi, I have three final exams scheduled on the same day. Is there a way to move one of them, and if so, how much notice do I need to give the registrar to request that?",
+     "topic": "Exams",
+     "kind": "plain",
+     "a": "You can request to move one of your exams, but you must notify the registrar at least ten days ahead of time.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "log",
+   "name": "The log",
+   "about": "The 40 questions from this lesson’s log.",
+   "questions": [
+    {
+     "q": "is the library still open",
+     "topic": "Library",
+     "kind": "now",
+     "a": "Hale Library is open until midnight from Monday to Thursday and 8 pm on Friday to Sunday, but it remains open all night during final exams with access limited to students with a valid card.",
+     "ok": false
+    },
+    {
+     "q": "What time does the library close on Thursday?",
+     "topic": "Library",
+     "kind": "plain",
+     "a": "The main library closes at midnight on Thursday during the semester.",
+     "ok": true
+    },
+    {
+     "q": "can i study at the library saturday night, like until 10?",
+     "topic": "Library",
+     "kind": "own",
+     "a": "Yes, you can study at the library on Saturday night until 10 pm, but you’ll need a student card to enter after 10 pm. Hale Library is open until 8 pm on Saturdays.",
+     "ok": false
+    },
+    {
+     "q": "How many books can I borrow at once?",
+     "topic": "Library",
+     "kind": "none",
+     "a": "The provided passages do not contain information about how many books you can borrow at once.",
+     "ok": true
+    },
+    {
+     "q": "¿A qué hora cierra la biblioteca los domingos?",
+     "topic": "Library",
+     "kind": "hard",
+     "a": "Hale Library closes at 8 pm on Sundays during the semester.",
+     "ok": false
+    },
+    {
+     "q": "What does error FB-2041 mean?",
+     "topic": "Accounts",
+     "kind": "plain",
+     "a": "Error FB-2041 indicates that the account is not linked to a phone number, preventing a password reset from being sent. Students encountering this error should visit the IT desk in Hale Library with a photo ID.",
+     "ok": true
+    },
+    {
+     "q": "I typed my password wrong like six times and now it won't let me in. Is the site down?",
+     "topic": "Accounts",
+     "kind": "own",
+     "a": "If you’ve entered your password incorrectly six times, your account has likely locked for thirty minutes, so please visit the IT desk in Hale Library with a photo ID to resolve the issue.",
+     "ok": false
+    },
+    {
+     "q": "My account isn't linked to a phone. Can I reset my password online?",
+     "topic": "Accounts",
+     "kind": "own",
+     "a": "Since your account isn’t linked to a phone, you’ll need to visit the IT desk in Hale Library with a photo ID to reset your password.",
+     "ok": true
+    },
+    {
+     "q": "cn i chnge my pswrd if i frgot it",
+     "topic": "Accounts",
+     "kind": "hard",
+     "a": "You can reset a forgotten password at the account page using the phone number on file, but it must be at least fourteen characters and the account will lock after five failed attempts. If you don’t have a phone number linked, you’ll need to visit the IT desk.",
+     "ok": true
+    },
+    {
+     "q": "wifi keeps dropping in my dorm, how do i fix it",
+     "topic": "Accounts",
+     "kind": "none",
+     "a": "I’m sorry, the provided passages don’t offer information on how to fix Wi-Fi issues; they pertain to course scheduling and residence hall rules. Please contact the IT support desk for assistance with your Wi-Fi connectivity.",
+     "ok": true
+    },
+    {
+     "q": "If I leave a class today, does it show on my transcript?",
+     "topic": "Courses",
+     "kind": "now",
+     "a": "Yes, if you leave a course between week three and nine, it will appear on your transcript with a “W,” which does not affect your grade point average.",
+     "ok": true
+    },
+    {
+     "q": "I'm on an F-1 visa and taking 12 credits. Can I drop one class?",
+     "topic": "Courses",
+     "kind": "own",
+     "a": "As an F-1 visa holder, you must speak with the International Office before dropping any courses, as falling below twelve credits could impact your visa status. Dropping a course can also affect your financial aid award, so please be aware of the potential consequences.",
+     "ok": true
+    },
+    {
+     "q": "If I'm still failing chem in week 11, can I withdraw then?",
+     "topic": "Courses",
+     "kind": "own",
+     "a": "No, you cannot withdraw from Chem after week nine, as withdrawals are no longer permitted without a petition to the Dean of Students at that point.",
+     "ok": true
+    },
+    {
+     "q": "How much tuition do you get back if you drop in week 2?",
+     "topic": "Refunds",
+     "kind": "plain",
+     "a": "Tuition refunds are processed in full until the end of the second week if you drop or withdraw from a course.",
+     "ok": false
+    },
+    {
+     "q": "if i drop my class now do i get any money back",
+     "topic": "Refunds",
+     "kind": "now",
+     "a": "If you drop your class now, you may receive a tuition refund, but part of it could go back to the lender instead of you, so please check with the aid office for details.",
+     "ok": false
+    },
+    {
+     "q": "I left physics in week 1 but the first lab had already met. Do I get everything back?",
+     "topic": "Refunds",
+     "kind": "own",
+     "a": "Since you left physics in week one, you are entitled to a 100% tuition refund, though lab fees are never refunded once the first lab has met.",
+     "ok": true
+    },
+    {
+     "q": "第二周退课能退多少学费？",
+     "topic": "Refunds",
+     "kind": "hard",
+     "a": "I’m sorry, this question is not related to the provided passages about Fernbrook University’s health center or library hours.",
+     "ok": false
+    },
+    {
+     "q": "Next semester I'll have 13 credits. If I drop a 4 credit class in week 3, what happens to my aid?",
+     "topic": "Financial aid",
+     "kind": "own",
+     "a": "Since you drop the 4-credit class between week three and nine, it will be recorded as a withdrawal, and you may lose part of your financial aid award for that semester.",
+     "ok": true
+    },
+    {
+     "q": "Can I just walk in to the aid office tomorrow?",
+     "topic": "Financial aid",
+     "kind": "now",
+     "a": "Yes, you can visit the financial aid office for walk-in advice on Tuesdays and Thursdays.",
+     "ok": false
+    },
+    {
+     "q": "how much aid will I get next year",
+     "topic": "Financial aid",
+     "kind": "none",
+     "a": "To be eligible for financial aid next year, you must be enrolled full-time, which means taking at least twelve credits, and complete two-thirds of your attempted credits each year.",
+     "ok": false
+    },
+    {
+     "q": "Can my girlfriend stay over from Friday to Monday?",
+     "topic": "Housing",
+     "kind": "own",
+     "a": "According to the residence hall rules, you can host an overnight guest for up to three nights in a month, so your girlfriend could stay from Friday to Monday. Please remember to register her with the front desk.",
+     "ok": true
+    },
+    {
+     "q": "Can I have a cat in my room?",
+     "topic": "Housing",
+     "kind": "plain",
+     "a": "According to Fernbrook University’s residence hall rules, only pets allowed in student rooms are fish in a tank of up to ten gallons.",
+     "ok": true
+    },
+    {
+     "q": "lost my key!! how much",
+     "topic": "Housing",
+     "kind": "plain",
+     "a": "A lost key costs $45 to replace according to Fernbrook University’s residence hall rules.",
+     "ok": true
+    },
+    {
+     "q": "My neighbors play loud music at 11 pm on Saturdays. Is that against the rules?",
+     "topic": "Housing",
+     "kind": "own",
+     "a": "Yes, that is against the rules as quiet hours end at midnight on Saturdays. Please register the guest with the front desk if you have an overnight visitor.",
+     "ok": false
+    },
+    {
+     "q": "Which residence halls have single rooms?",
+     "topic": "Housing",
+     "kind": "none",
+     "a": "I am sorry, the provided passages do not contain information about which residence halls have single rooms.",
+     "ok": true
+    },
+    {
+     "q": "I'm a first-year living in Baker Hall. How do I get a parking permit?",
+     "topic": "Parking",
+     "kind": "own",
+     "a": "As a first-year student living on campus, you cannot purchase a student parking permit, but parking is free in lots C, D, and F after 6 pm and on weekends.",
+     "ok": true
+    },
+    {
+     "q": "do i need a permit to park right now",
+     "topic": "Parking",
+     "kind": "now",
+     "a": "To answer your question, you need a parking permit, but parking is free after 6 pm and on weekends, so you may not need one immediately. Student permits cost $120 for the semester and are valid in lots C, D, and F.",
+     "ok": false
+    },
+    {
+     "q": "I got a parking ticket three weeks ago. Can I still appeal?",
+     "topic": "Parking",
+     "kind": "own",
+     "a": "Yes, you can still appeal your parking ticket as you have fourteen days to do so online.",
+     "ok": false
+    },
+    {
+     "q": "How much is parking for the whole year?",
+     "topic": "Parking",
+     "kind": "own",
+     "a": "Student parking permits cost $120 for the semester, and parking is free after 6 pm and on weekends, so the cost for the whole year would depend on how many days you park outside of those times.",
+     "ok": false
+    },
+    {
+     "q": "Can I still change my meal plan?",
+     "topic": "Meals",
+     "kind": "now",
+     "a": "Yes, you can change your meal plan once until the end of the third week of the semester.",
+     "ok": false
+    },
+    {
+     "q": "do unused meals carry over to next week",
+     "topic": "Meals",
+     "kind": "plain",
+     "a": "Unused meals do not carry over to the next week.",
+     "ok": true
+    },
+    {
+     "q": "Where can I get food at 10 pm on a Friday?",
+     "topic": "Meals",
+     "kind": "own",
+     "a": "The Commons offers late-night food until 11 pm from Sunday to Thursday, so you can get food at 10 pm on a Friday there.",
+     "ok": false
+    },
+    {
+     "q": "How much is it to print 30 pages in color?",
+     "topic": "Printing",
+     "kind": "own",
+     "a": "Printing 30 pages in color will cost $12, as each color page costs 40 cents.",
+     "ok": true
+    },
+    {
+     "q": "I sent my essay to the printer this morning and now it's gone",
+     "topic": "Printing",
+     "kind": "own",
+     "a": "Your print job was likely deleted after waiting four hours in the queue, as jobs are automatically removed after that time.",
+     "ok": true
+    },
+    {
+     "q": "I was sick for my midterm yesterday. Can I come in today and get a note?",
+     "topic": "Health",
+     "kind": "own",
+     "a": "Since the health center is closed today, you’ll need to call the nurse line for urgent care, and they can only write a note for a missed exam if you were seen on the day of.",
+     "ok": false
+    },
+    {
+     "q": "what does a visit cost",
+     "topic": "Health",
+     "kind": "hard",
+     "a": "I’m sorry, the provided passages do not contain information about the cost of a visit to Fernbrook University.",
+     "ok": false
+    },
+    {
+     "q": "I have three finals on one day. What can I do?",
+     "topic": "Exams",
+     "kind": "plain",
+     "a": "You can request to move one of your exams by contacting the registrar at least ten days in advance.",
+     "ok": true
+    },
+    {
+     "q": "¿Puedo usar una calculadora en el examen final?",
+     "topic": "Exams",
+     "kind": "hard",
+     "a": "Calculators are only allowed on the exam if the exam sheet specifically states that they are permitted.",
+     "ok": false
+    },
+    {
+     "q": "what time does the gym close",
+     "topic": "Other",
+     "kind": "none",
+     "a": "The provided passages do not contain information about the gym's closing time.",
+     "ok": true
+    },
+    {
+     "q": "what are the hours",
+     "topic": "Other",
+     "kind": "hard",
+     "a": "The library is open until 10 pm, but a student card is required after that time, while the science reading room closes at 6 pm on weekdays.",
+     "ok": false
+    }
+   ]
+  }
+ ]
+}

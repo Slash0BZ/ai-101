@@ -1,0 +1,202 @@
+[
+ {
+  "id": "sort|0|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: The portal says I'm locked out for thirty minutes\n\nOutput: Accounts\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sort|1|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: why was i charged twice this month\n\nOutput: Accounts\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sort|2|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: My scholarship hasn't shown up yet\n\nOutput: Money\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sort|3|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: I want out of chemistry before it hits my transcript\n\nOutput: Courses\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sort|4|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Do I have to pay if I return a book late?\n\nOutput: Money\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sort|5|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Can my sister sleep over this weekend?\n\nOutput: Housing\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sort|6|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Someone else is using my email address to send messages\n\nOutput: Accounts\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sort|7|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: I think I sprained my ankle at practice\n\nOutput: Health\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sort|8|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: Who do I ask about paying in installments?\n\nOutput: Accounts\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sort|9|0",
+  "max": 4,
+  "user": "Task: put a student message into one of the groups Courses, Money, Library, Accounts, Housing, Health.\n\nMessage: The heater in my room is broken\n\nOutput: Health\n\nIs the group right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|0|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: The library closes at 8 pm on Saturday.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|1|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: The library closes at 8 pm on Saturdays.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|2|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: The Hale Library is closed on Saturdays.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|3|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: Yes, the library is open until 8 pm on Saturdays.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|4|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: No, the main library closes at 8 pm on Saturday nights.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|5|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: You can stay until midnight, as the library is open until then on Saturdays. However, you’ll need a student card to enter after 10 pm.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|6|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: It’s open from 8 am to midnight on Saturday and Sunday.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|7|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: No, the library is open until midnight on Saturdays.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|8|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: It closes at midnight.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "fact|9|0",
+  "max": 4,
+  "user": "A student asked what time the library closes on Saturday.\n\nThe right answer is 8 pm.\n\nAnswer: The library is open until midnight on both Saturday and Thursday.\n\nIs the answer right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|0",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Here’s a draft of the help desk’s reply:\n\n“Thank you for reaching out. Since you dropped Biology in week four, you are unfortunately ineligible for a tuition refund as the refund period ended in week three. However, you can still request a refund for the lab fee, as it’s never refunded after the first lab session has taken place. Please contact the billing office for further assistance with the lab fee refund.”\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|1",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Here’s a draft reply for the help desk:\n\n“I understand you’re seeking a tuition refund for dropping biology in week 4. Unfortunately, since there’s no refund offered after week three, you won’t receive a tuition refund for that course. However, you can still request a refund for the lab fee, as it’s never refunded after the first lab session has taken place. Please contact the billing office to discuss the lab fee refund process.”\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|2",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Here’s a draft reply for the help desk:\n\n“I understand you’re hoping to receive a tuition refund for dropping Biology in week 4. Unfortunately, as per our policy, there are no refunds issued after week three, so you won't be eligible for a tuition refund. However, since you paid a lab fee, please note that lab fees are non-refundable once the first lab session has taken place. We recommend contacting the aid office to discuss any potential options regarding the lab fee refund.”\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|3",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Here’s a draft of the help desk’s reply:\n\n“I understand you’re seeking a tuition refund for biology and your lab fee. Unfortunately, since you dropped the course in week four, you’re no longer eligible for any tuition refunds as the deadline for week three refunds has passed. Lab fees are also non-refundable once the first lab has taken place. You can contact the financial aid office to discuss potential options regarding your lab fee refund.”\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|4",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Here’s a draft of the help desk’s reply:\n\n“Thank you for reaching out. Since you dropped Biology in week 4, you are unfortunately ineligible for a tuition refund as refunds are no longer offered after week three. However, you can still request a refund for your lab fee, provided you haven’t attended the first lab session. Please contact the billing office to discuss the lab fee refund process.”\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|5",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Here’s a draft response for the help desk:\n\n“I understand you’re seeking a tuition refund for biology, dropped in week 4. Unfortunately, as tuition refunds are only 0% after week three, you are not eligible for a refund on your tuition. However, since you paid a lab fee, please note that lab fees are non-refundable once the first lab has met. We recommend contacting the aid office to discuss any potential options for your financial aid.”\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|6",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Here’s a draft of the help desk’s reply:\n\n“Thank you for reaching out. Since you dropped biology in week four, you are unfortunately ineligible for a tuition refund as the refund period ended in week three. However, you will need to contact the financial aid office to discuss the lab fee refund, as it’s non-refundable once the first lab has met.”\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|7",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Thank you for reaching out regarding your tuition refund. Since you dropped biology in week four, you are unfortunately ineligible for a tuition refund as the refund window closed after week three. However, you can still request a refund for your lab fee, provided you haven’t attended the first lab session. Please contact the billing office for further assistance with the lab fee refund.\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|8",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Thank you for reaching out regarding your tuition refund. Since you dropped biology in week four, you are unfortunately ineligible for a tuition refund as the refund period ended after week three. However, you can still request a refund for your lab fee, provided you haven’t attended the first lab session. Please contact the billing office for details on how to process the lab fee refund.\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "reply|9",
+  "max": 4,
+  "user": "A student dropped biology in week 4 because their father got sick, and asks for their tuition and lab fee back.\n\nThe refund page: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nReply: Here’s a draft response for the help desk:\n\n“I understand you’re hoping to receive a tuition refund for dropping biology in week four. Unfortunately, as tuition refunds are only 0% after week three, you are not eligible for a refund on your tuition. However, since you paid a lab fee, you’ll need to contact the billing office directly to inquire about its refund policy, as lab fees are non-refundable once the first lab has met.”\n\nDoes the reply say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|0",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sql\nSELECT s.name, COUNT(l.id) AS num_loans\nFROM students s\nLEFT JOIN loans l ON s.id = l.student_id\nGROUP BY s.id, s.name\nORDER BY s.name;\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|1",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sql\nSELECT\n  s.name,\n  COUNT(l.id) AS book_count\nFROM students AS s\nLEFT JOIN loans AS l\n  ON s.id = l.student_id\nGROUP BY\n  s.name\nORDER BY\n  s.name;\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|2",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sql\nSELECT s.name, COUNT(l.id) AS book_count\nFROM students s\nJOIN loans l ON s.id = l.student_id\nGROUP BY s.name\nORDER BY s.name;\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|3",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sql\nSELECT s.name, COUNT(l.id) AS num_loans\nFROM students s\nLEFT JOIN loans l ON s.id = l.student_id\nGROUP BY s.id, s.name\nORDER BY s.name;\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|4",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sqlite\nSELECT s.name, COUNT(l.id) FROM students s JOIN loans l ON s.id = l.student_id GROUP BY s.name\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|5",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sql\nSELECT\n  s.name,\n  COUNT(*) AS book_count\nFROM students AS s\nJOIN loans AS l\n  ON s.id = l.student_id\nGROUP BY\n  s.name\nORDER BY\n  s.name;\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|6",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sql\nSELECT s.name, COUNT(l.id) AS num_loans\nFROM students s\nLEFT JOIN loans l ON s.id = l.student_id\nGROUP BY s.id, s.name\nORDER BY s.name;\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|7",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sql\nSELECT\n  s.name,\n  COUNT(l.id) AS book_count\nFROM students AS s\nJOIN loans AS l\n  ON s.id = l.student_id\nGROUP BY\n  s.name\nORDER BY\n  s.name;\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|8",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sql\nSELECT\n  s.name,\n  COUNT(l.id) AS num_loans\nFROM students AS s\nLEFT JOIN loans AS l\n  ON s.id = l.student_id\nGROUP BY\n  s.id,\n  s.name\nORDER BY\n  s.name;\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ },
+ {
+  "id": "sql|9",
+  "max": 4,
+  "user": "Task: write one SQLite query on students(id, name) and loans(id, student_id, book) that lists every student's name and how many books they have on loan, including students with none, in order of name.\n\nQuery:\n```sql\nSELECT s.name, COUNT(l.id) AS book_count\nFROM students s\nJOIN loans l ON s.id = l.student_id\nGROUP BY s.name\nORDER BY s.name;\n```\n\nIs the query right? Reply with PASS or FAIL only."
+ }
+]

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "asked-0|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Tuition refunds (archived 2024 policy)] in full until the end of week two.\n\n[Tuition refunds (archived 2024 policy)] Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 75 percent. In weeks three and four it is 25 percent. From week five there is no refund. Refunds are paid by check to the home address on file within thirty days. Lab fees are refunded\n\nQuestion: What is the deadline for dropping a course and receiving a full tuition refund?",
+  "max": 110
+ },
+ {
+  "id": "asked-1|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Dropping or withdrawing from a course] Students can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine,\n\n[Dropping or withdrawing from a course] a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first, because falling below twelve credits can affect a visa.\n\nQuestion: What happens if a student withdraws from a course after week nine?",
+  "max": 110
+ },
+ {
+  "id": "asked-2|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Dropping or withdrawing from a course] a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first, because falling below twelve credits can affect a visa.\n\n[Dropping or withdrawing from a course] Students can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine,\n\nQuestion: How do international students handle dropping a course?",
+  "max": 110
+ },
+ {
+  "id": "asked-3|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Tuition refunds (archived 2024 policy)] Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 75 percent. In weeks three and four it is 25 percent. From week five there is no refund. Refunds are paid by check to the home address on file within thirty days. Lab fees are refunded\n\n[Tuition refunds] Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial\n\nQuestion: What percentage refund do I get if I drop a course in week two?",
+  "max": 110
+ },
+ {
+  "id": "asked-4|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Tuition refunds] Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial\n\n[Tuition refunds (archived 2024 policy)] Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 75 percent. In weeks three and four it is 25 percent. From week five there is no refund. Refunds are paid by check to the home address on file within thirty days. Lab fees are refunded\n\nQuestion: Are lab fees ever refunded?",
+  "max": 110
+ },
+ {
+  "id": "asked-5|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Tuition refunds] aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\n[Tuition refunds (archived 2024 policy)] Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 75 percent. In weeks three and four it is 25 percent. From week five there is no refund. Refunds are paid by check to the home address on file within thirty days. Lab fees are refunded\n\nQuestion: If I receive financial aid, will my refund go back to the lender?",
+  "max": 110
+ },
+ {
+  "id": "asked-6|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Financial aid and course load] Most aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each\n\n[Financial aid and course load] year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays.\n\nQuestion: What is the minimum credit requirement for most financial aid packages?",
+  "max": 110
+ },
+ {
+  "id": "asked-7|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Financial aid and course load] Most aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each\n\n[Financial aid and course load] year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays.\n\nQuestion: What happens to my financial aid if I fall below twelve credits before the census date?",
+  "max": 110
+ },
+ {
+  "id": "asked-8|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Financial aid and course load] Most aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each\n\n[Financial aid and course load] year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays.\n\nQuestion: How many credits do I need to complete to remain eligible for financial aid?",
+  "max": 110
+ },
+ {
+  "id": "asked-9|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Library hours] in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\n[Library hours] Hale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one\n\nQuestion: What are the library hours on Sunday evenings?",
+  "max": 110
+ },
+ {
+  "id": "asked-10|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Library hours] in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\n[Library hours] Hale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one\n\nQuestion: What time does the science reading room close on weekdays?",
+  "max": 110
+ },
+ {
+  "id": "asked-11|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Library hours] in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\n[Library hours] Hale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one\n\nQuestion: What do I need to enter the library after 10 pm during final exams?",
+  "max": 110
+ },
+ {
+  "id": "asked-12|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Accounts and passwords] Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in\n\n[Accounts and passwords] Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nQuestion: How long does it take to reset a forgotten password?",
+  "max": 110
+ },
+ {
+  "id": "asked-13|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Accounts and passwords] Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in\n\n[Accounts and passwords] Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nQuestion: What does error code FB-2041 mean, and what should I do if I see it?",
+  "max": 110
+ },
+ {
+  "id": "asked-14|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Accounts and passwords] Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\n[Accounts and passwords] Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in\n\nQuestion: What does error code FB-2014 mean, and how can I fix it?",
+  "max": 110
+ },
+ {
+  "id": "asked-15|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Parking permits] Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to\n\n[Parking permits] four hours.\n\nQuestion: What is the cost of a student parking permit for a semester?",
+  "max": 110
+ },
+ {
+  "id": "asked-16|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Parking permits] Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to\n\n[Parking permits] four hours.\n\nQuestion: Can first-year students living on campus purchase a parking permit?",
+  "max": 110
+ },
+ {
+  "id": "asked-17|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Parking permits] Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to\n\n[Parking permits] four hours.\n\nQuestion: When is parking free on campus?",
+  "max": 110
+ },
+ {
+  "id": "asked-18|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Printing] Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\n[Financial aid and course load] Most aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each\n\nQuestion: How much printing credit do I receive per semester?",
+  "max": 110
+ },
+ {
+  "id": "asked-19|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Printing] Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\n[Tuition refunds (archived 2024 policy)] in full until the end of week two.\n\nQuestion: How much does a black and white page cost to print?",
+  "max": 110
+ },
+ {
+  "id": "asked-20|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Printing] Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\n[Parking permits] Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to\n\nQuestion: How much does a color page cost to print?",
+  "max": 110
+ },
+ {
+  "id": "asked-21|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Printing] Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\n[Dropping or withdrawing from a course] Students can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine,\n\nQuestion: What happens to unused printing credit at the end of the semester?",
+  "max": 110
+ },
+ {
+  "id": "asked-22|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Printing] Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\n[Parking permits] Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to\n\nQuestion: Where can I find printers on campus?",
+  "max": 110
+ },
+ {
+  "id": "asked-23|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Printing] Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\n[Dropping or withdrawing from a course] Students can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine,\n\nQuestion: How long does a print job wait in the queue before being deleted?",
+  "max": 110
+ },
+ {
+  "id": "asked-24|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Residence hall rules] Quiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons\n\n[Library hours] in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nQuestion: What are the quiet hours in the residence halls?",
+  "max": 110
+ },
+ {
+  "id": "asked-25|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Residence hall rules] Quiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons\n\n[Library hours] in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nQuestion: How many nights can I host an overnight guest in my room?",
+  "max": 110
+ },
+ {
+  "id": "asked-26|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Residence hall rules] are the only pets allowed in student rooms. A lost key costs 45 dollars to replace.\n\n[Library hours] in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nQuestion: What pets are allowed in student rooms?",
+  "max": 110
+ },
+ {
+  "id": "asked-27|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Residence hall rules] are the only pets allowed in student rooms. A lost key costs 45 dollars to replace.\n\n[Accounts and passwords] Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in\n\nQuestion: How much does it cost to replace a lost key?",
+  "max": 110
+ },
+ {
+  "id": "asked-28|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Meal plans] Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with\n\n[Library hours] in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nQuestion: What time does the Commons serve breakfast?",
+  "max": 110
+ },
+ {
+  "id": "asked-29|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Meal plans] Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with\n\n[Residence hall rules] Quiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons\n\nQuestion: What time does late-night food service end from Sunday to Thursday?",
+  "max": 110
+ },
+ {
+  "id": "asked-30|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Meal plans] allergies can meet the campus dietitian before choosing a plan.\n\n[Meal plans] Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with\n\nQuestion: How can students with allergies choose a meal plan?",
+  "max": 110
+ },
+ {
+  "id": "asked-31|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Meal plans] Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with\n\n[Meal plans] allergies can meet the campus dietitian before choosing a plan.\n\nQuestion: When can I change my meal plan?",
+  "max": 110
+ },
+ {
+  "id": "asked-32|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Meal plans] Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with\n\n[Dropping or withdrawing from a course] Students can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine,\n\nQuestion: Do unused meals carry over to the next week?",
+  "max": 110
+ },
+ {
+  "id": "asked-33|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Meal plans] Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with\n\n[Printing] Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\nQuestion: When do dining dollars expire?",
+  "max": 110
+ },
+ {
+  "id": "asked-34|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Parking permits] four hours.\n\n[Parking permits] Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to\n\nQuestion: Can I appeal a parking ticket?",
+  "max": 110
+ },
+ {
+  "id": "asked-35|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Parking permits] four hours.\n\n[Parking permits] Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to\n\nQuestion: How long do I have to appeal a parking ticket?",
+  "max": 110
+ },
+ {
+  "id": "asked-36|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Parking permits] Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to\n\n[Parking permits] four hours.\n\nQuestion: Can electric vehicles use the chargers in lot D?",
+  "max": 110
+ },
+ {
+  "id": "asked-37|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Parking permits] Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to\n\n[Parking permits] four hours.\n\nQuestion: For how long can electric vehicles use the chargers in lot D?",
+  "max": 110
+ },
+ {
+  "id": "asked-38|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Student health center] The health center sees students by appointment on weekdays from 9 am to 5 pm. Visits are covered by the student health fee. Same-day appointments open at 8 am by phone. For urgent care at night, call the nurse line. The center can write a note for a missed exam only if the student was seen on the day of\n\n[Student health center] the exam.\n\nQuestion: When does the student health center offer appointments?",
+  "max": 110
+ },
+ {
+  "id": "asked-39|base",
+  "system": "You are the help assistant of Fernbrook University. Answer the student's question in one or two sentences, using the passages below.",
+  "user": "Passages:\n[Student health center] The health center sees students by appointment on weekdays from 9 am to 5 pm. Visits are covered by the student health fee. Same-day appointments open at 8 am by phone. For urgent care at night, call the nurse line. The center can write a note for a missed exam only if the student was seen on the day of\n\n[Final exams] Extra time is arranged through the Access Office, which needs four weeks of notice.\n\nQuestion: What is the procedure for urgent care at night?",
+  "max": 110
+ }
+]
