@@ -1,0 +1,1196 @@
+{
+ "open": 58,
+ "rows": [
+  {
+   "id": "sunday",
+   "q": "I got error FB-2041 and it's Sunday, 9 pm. Can I still get it fixed tonight?",
+   "need": [
+    15,
+    8
+   ],
+   "once": {
+    "facts": "Error FB-2041 means the account is not linked to a phone, and the solution is to visit the IT desk in Hale Library with a photo ID.",
+    "text": "The passage states you must visit the IT desk, but it does not specify their hours for Sunday at 9 pm.",
+    "sent": 235,
+    "seen": [
+     15,
+     16,
+     17
+    ],
+    "ok": false,
+    "note": "It could not know the opening hours, because the search only found pages about error codes. It said so."
+   },
+   "loop": {
+    "facts": "Error FB-2041 requires visiting the IT desk in Hale Library with a photo ID. Hale Library closes at 8 pm on Sunday.",
+    "text": "You must visit the IT desk in Hale Library with a photo ID to resolve FB-2041. Since the library closes at 8 pm on Sunday, you cannot get it fixed tonight.",
+    "sent": 485,
+    "steps": [
+     {
+      "facts": "The help pages do not contain information regarding error code FB-2041 or support hours for Sunday at 9 pm.",
+      "q": "FB-2041 support hours",
+      "seen": [
+       15,
+       8,
+       29
+      ]
+     }
+    ],
+    "ok": true,
+    "note": "The first page sent it to the library, and its own search brought back the opening hours."
+   },
+   "all": {
+    "facts": "",
+    "text": "The error FB-2041 means the account is not linked to a phone, requiring a visit to the IT desk in Hale Library with a photo ID.\nI do not know if the IT desk is open tonight.",
+    "sent": 2269,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": false,
+    "note": "Both facts were in the text. The model did not connect the IT desk with the library's opening hours."
+   }
+  },
+  {
+   "id": "visa",
+   "q": "I'm an international student with 14 credits. Is it safe to leave CS 210 in week 5?",
+   "need": [
+    55,
+    27
+   ],
+   "once": {
+    "facts": "International students must keep twelve credits each semester. Speak with the International Office before leaving any course, because it can affect a visa. Most aid packages require at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award.",
+    "text": "You must speak with the International Office before leaving any course as it can affect your visa. I do not know if leaving CS 210 in week 5 is safe for your specific situation.",
+    "sent": 229,
+    "seen": [
+     27,
+     55,
+     23
+    ],
+    "ok": false,
+    "note": "CS 210 is 4 credits, so 14 becomes 10, below the required 12. Both facts were there and the model did not do the sum."
+   },
+   "loop": {
+    "facts": "International students must keep twelve credits each semester. Leaving a course can affect a visa, and the student is currently taking 14 credits. The specific policy for dropping CS 210 in week 5 is not provided.",
+    "text": "You must speak with the International Office before leaving any course, as it can affect your visa status.",
+    "sent": 499,
+    "steps": [
+     {
+      "facts": "The student is an international student with 14 credits. The question is about the safety of dropping CS 210 in week 5. No information is available regarding the drop/withdrawal deadlines or policies for CS 210.",
+      "q": "CS 210 drop deadline international student",
+      "seen": [
+       55,
+       28,
+       27
+      ]
+     }
+    ],
+    "ok": false,
+    "note": "It had both facts after one search and never worked out that 14 minus 4 is below 12."
+   },
+   "all": {
+    "facts": "",
+    "text": "The passages state international students must keep twelve credits each semester and advise speaking with the International Office before leaving any course. I do not know if leaving CS 210 in week 5 is safe for your specific situation.",
+    "sent": 2269,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": false,
+    "note": "The needed facts were all there. It never worked out that 14 minus 4 is below 12."
+   }
+  },
+  {
+   "id": "laptop",
+   "q": "Which building do I go to if I want to borrow a laptop?",
+   "need": [
+    22,
+    15
+   ],
+   "once": {
+    "facts": "The IT desk lends laptops for up to seven days.",
+    "text": "You should go to the IT desk to borrow a laptop.",
+    "sent": 223,
+    "seen": [
+     22,
+     11,
+     9
+    ],
+    "ok": false,
+    "note": "It names the desk and not the building, which was the question."
+   },
+   "loop": {
+    "facts": "The help pages state that the IT desk lends laptops, but they do not specify which building the IT desk is located in.",
+    "text": "The IT desk lends laptops for up to seven days. I do not know which building the IT desk is in.",
+    "sent": 4258,
+    "steps": [
+     {
+      "facts": "The help pages mention the library and technology services, but do not specify which building houses the laptop borrowing service.",
+      "q": "laptop borrowing location",
+      "seen": [
+       22,
+       11,
+       33
+      ]
+     },
+     {
+      "facts": "The results mention borrowing a laptop from the IT desk, but do not specify which building the IT desk is located in.",
+      "q": "IT desk building",
+      "seen": [
+       33,
+       22,
+       9
+      ]
+     },
+     {
+      "facts": "The results confirm the IT desk lends laptops, but they do not state which building the IT desk is located in.",
+      "q": "IT desk location",
+      "seen": [
+       33,
+       22,
+       20
+      ]
+     },
+     {
+      "facts": "The results confirm the IT desk lends laptops, but they do not specify which building the IT desk is located in.",
+      "q": "IT desk building location",
+      "seen": [
+       9,
+       33,
+       22
+      ]
+     },
+     {
+      "facts": "The results confirm the IT desk lends laptops, but they do not specify which building the IT desk is located in.",
+      "q": "IT desk building",
+      "seen": [
+       33,
+       22,
+       9
+      ]
+     },
+     {
+      "facts": "The results confirm the IT desk lends laptops, but they do not specify which building the IT desk is located in.",
+      "q": "IT desk building",
+      "seen": [
+       33,
+       22,
+       9
+      ]
+     }
+    ],
+    "ok": false,
+    "note": "It searched for the building six times in almost the same words. The page that says Hale Library is about an error code, and it never came up."
+   },
+   "all": {
+    "facts": "",
+    "text": "The IT desk lends laptops for up to seven days.\nThe passage does not specify the building where the IT desk is located.",
+    "sent": 2256,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": false,
+    "note": "The building is named on the page about error FB-2041. The model overlooked it."
+   }
+  },
+  {
+   "id": "token",
+   "q": "I lost my hardware token for signing in, and it's Friday at 9 pm. Can I buy a new one now?",
+   "need": [
+    20,
+    15,
+    8
+   ],
+   "once": {
+    "facts": "Tokens cost 15 dollars at the IT desk.",
+    "text": "The passages do not specify the operating hours of the IT desk. You should check the university's posted hours for the IT desk.",
+    "sent": 215,
+    "seen": [
+     20,
+     33,
+     13
+    ],
+    "ok": false,
+    "note": "It has the desk but not the hours."
+   },
+   "loop": {
+    "facts": "Tokens cost 15 dollars at the IT desk, and the Hale Library closes at 8 pm on Friday. It is not stated if the IT desk is open at 9 pm on Friday.",
+    "text": "I do not know if the IT desk is open to purchase a new hardware token at 9 pm on Friday.",
+    "sent": 472,
+    "steps": [
+     {
+      "facts": "The help pages do not contain information about purchasing hardware tokens outside of business hours.",
+      "q": "hardware token purchase hours",
+      "seen": [
+       20,
+       8,
+       10
+      ]
+     }
+    ],
+    "ok": false,
+    "note": "It had the library hours on screen, but nothing told it that the IT desk is in the library. It gave up after one search."
+   },
+   "all": {
+    "facts": "",
+    "text": "The cost of a hardware token is 15 dollars at the IT desk.\nThe passages do not state the operating hours of the IT desk on Friday at 9 pm.",
+    "sent": 2269,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": false,
+    "note": "The three facts are on three different pages, and the model did not put them together."
+   }
+  },
+  {
+   "id": "color",
+   "q": "How much is a color page?",
+   "need": [
+    21
+   ],
+   "once": {
+    "facts": "A color page costs 40 cents.",
+    "text": "A color page costs 40 cents.",
+    "sent": 203,
+    "seen": [
+     21,
+     13,
+     17
+    ],
+    "ok": true,
+    "note": "One passage holds the answer."
+   },
+   "loop": {
+    "facts": "A color page costs 40 cents.",
+    "text": "A color page costs 40 cents.",
+    "sent": 419,
+    "steps": [
+     {
+      "facts": "No information found regarding the cost of a color page.",
+      "q": "color page price",
+      "seen": [
+       21,
+       11,
+       13
+      ]
+     }
+    ],
+    "ok": true,
+    "note": "Right, with one search. The loop adds cost and nothing else."
+   },
+   "all": {
+    "facts": "A black and white page costs 8 cents and a color page costs 40 cents.",
+    "text": "A color page costs 40 cents.",
+    "sent": 2249,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": true,
+    "note": "Right, but it read every page for one number."
+   }
+  },
+  {
+   "id": "shuttle",
+   "q": "It's 1 am during finals and I'm in Hale. My car is in lot F. Which door do I leave by, and is there a ride?",
+   "need": [
+    9,
+    39
+   ],
+   "once": {
+    "facts": "Night shuttle runs between Hale Library, the residence halls and lot F every twenty minutes from 9 pm to 2 am. During the two weeks of final exams the building stays open all night. After 10 pm the only entrance is on Mill Street, and a student card is needed.",
+    "text": "You should use the Mill Street entrance, and there is a night shuttle available every twenty minutes.",
+    "sent": 233,
+    "seen": [
+     39,
+     9,
+     8
+    ],
+    "ok": true,
+    "note": "Both passages were found with one search, because the question mentions finals, Hale and lot F."
+   },
+   "loop": {
+    "facts": "A free shuttle runs between Hale Library, the residence halls, and lot F every twenty minutes from 9 pm to 2 am. After 10 pm, the only entrance to Hale is on Mill Street, and a student card is needed. The specific door to leave by is not provided.",
+    "text": "You should leave by the Mill Street entrance, as the building is open all night during finals. A free shuttle runs every twenty minutes to get you from lot F.",
+    "sent": 5114,
+    "steps": [
+     {
+      "facts": "The user is in Hale, their car is in lot F, and it is 1 am during finals. Missing: Specific door to leave by and information about available rides.",
+      "q": "Hale lot F late night transport",
+      "seen": [
+       39,
+       9,
+       37
+      ]
+     },
+     {
+      "facts": "A free shuttle runs between Hale Library, the residence halls, and lot F every twenty minutes from 9 pm to 2 am. The only entrance to Hale after 10 pm is on Mill Street, requiring a student card. Missing: Which specific door in Hale the student should leave by.",
+      "q": "Hale entrance door after 10 pm",
+      "seen": [
+       9,
+       8,
+       39
+      ]
+     },
+     {
+      "facts": "A free shuttle runs between Hale Library, the residence halls, and lot F every twenty minutes from 9 pm to 2 am. After 10 pm, the only entrance to Hale is on Mill Street, and a student card is needed. Missing: The specific door to leave by.",
+      "q": "Hale Mill Street entrance door",
+      "seen": [
+       9,
+       8,
+       39
+      ]
+     },
+     {
+      "facts": "A free shuttle runs between Hale Library, the residence halls, and lot F every twenty minutes from 9 pm to 2 am. After 10 pm, the only entrance to Hale is on Mill Street, and a student card is needed. Missing: The specific door to leave by.",
+      "q": "Hale Mill Street entrance door",
+      "seen": [
+       9,
+       8,
+       39
+      ]
+     },
+     {
+      "facts": "A free shuttle runs between Hale Library, the residence halls, and lot F every twenty minutes from 9 pm to 2 am. After 10 pm, the only entrance to Hale is on Mill Street, and a student card is needed. Missing: The specific door to leave by.",
+      "q": "Hale Mill Street entrance door",
+      "seen": [
+       9,
+       8,
+       39
+      ]
+     },
+     {
+      "facts": "A free shuttle runs between Hale Library, the residence halls, and lot F every twenty minutes from 9 pm to 2 am. After 10 pm, the only entrance to Hale is on Mill Street, and a student card is needed. Missing: The specific door to leave by.",
+      "q": "Hale Mill Street entrance door",
+      "seen": [
+       9,
+       8,
+       39
+      ]
+     }
+    ],
+    "ok": true,
+    "note": "It had both facts after the first search and kept looking for a detail that no page contains."
+   },
+   "all": {
+    "facts": "",
+    "text": "During finals, the only entrance after 10 pm is on Mill Street, and a student card is needed. A free shuttle runs between Hale Library and lot F every twenty minutes from 9 pm to 2 am.",
+    "sent": 2277,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": true,
+    "note": "Both facts were there and it used them."
+   }
+  },
+  {
+   "id": "vpn",
+   "q": "I'm at home and need an article from a library database. What do I install, and what do I need to sign in?",
+   "need": [
+    19,
+    20
+   ],
+   "once": {
+    "facts": "Library databases and lab servers open only from the campus network. Install the VPN client called Burrow to reach them from home.",
+    "text": "You need to install the VPN client called Burrow to access the library databases from home. The passages do not specify what you need to sign in with.",
+    "sent": 220,
+    "seen": [
+     19,
+     12,
+     8
+    ],
+    "ok": false,
+    "note": "Half an answer. The rule about two-step sign-in was not among the three passages."
+   },
+   "loop": {
+    "facts": "To access library databases from home, you must install the VPN client called Burrow. Sign-in requires a second step, either the FernKey app or a hardware token.",
+    "text": "Install the Burrow VPN client to connect to the campus network. You will need either the FernKey app or a hardware token to sign in.",
+    "sent": 916,
+    "steps": [
+     {
+      "facts": "Fernbrook University provides remote access to library databases. The specific software to install and login credentials are not provided.",
+      "q": "remote access library database installation login",
+      "seen": [
+       50,
+       19,
+       39
+      ]
+     },
+     {
+      "facts": "Library databases and lab servers are only accessible from the campus network, requiring the installation of the VPN client called Burrow. The required sign-in information is not provided.",
+      "q": "VPN client login credentials",
+      "seen": [
+       19,
+       13,
+       20
+      ]
+     }
+    ],
+    "ok": true,
+    "note": "The first search gave the VPN client, and the second found what is needed to sign in."
+   },
+   "all": {
+    "facts": "",
+    "text": "To access library databases from home, you must install the VPN client called Burrow. You need to sign in with your student account.",
+    "sent": 2270,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": false,
+    "note": "It left out the second step of signing in, although the page was there."
+   }
+  },
+  {
+   "id": "dropds",
+   "q": "How many credits do I lose if I leave DS 210 and CS 201?",
+   "need": [
+    57,
+    56
+   ],
+   "once": {
+    "facts": "DS 210 is 3 credits. CS 201 is 4 credits.",
+    "text": "You would lose a total of 7 credits by leaving both courses.",
+    "sent": 225,
+    "seen": [
+     56,
+     57,
+     55
+    ],
+    "ok": true,
+    "note": "Three credits and four credits make seven."
+   },
+   "loop": {
+    "facts": "DS 210 is 3 credits and CS 201 is 4 credits, but the help pages do not state how many credits are lost if a student leaves these courses.",
+    "text": "I do not have information on the specific credit loss policy for leaving these courses.",
+    "sent": 473,
+    "steps": [
+     {
+      "facts": "The help pages do not contain information about the credit loss for leaving DS 210 and CS 201.",
+      "q": "credit loss DS 210 CS 201",
+      "seen": [
+       56,
+       57,
+       55
+      ]
+     }
+    ],
+    "ok": false,
+    "note": "It found both courses with their credits, then looked for a policy instead of adding 3 and 4."
+   },
+   "all": {
+    "facts": "",
+    "text": "I do not have the facts to answer this question.\nThe passages do not specify how leaving a course affects the credits lost.",
+    "sent": 2263,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": false,
+    "note": "Both numbers were in the text. The model did not add them."
+   }
+  },
+  {
+   "id": "heater",
+   "q": "My heater is broken. Can I use my own space heater until it's fixed, and who do I call?",
+   "need": [
+    32,
+    35
+   ],
+   "once": {
+    "facts": "Report a leak, a broken heater or a dead light on the maintenance page. Urgent problems are handled the same day at extension 4400. Candles, hot plates and space heaters are not allowed in residence halls.",
+    "text": "You should report the broken heater on the maintenance page, and you cannot use your own space heater. Urgent problems can be handled the same day at extension 4400.",
+    "sent": 218,
+    "seen": [
+     35,
+     45,
+     32
+    ],
+    "ok": true,
+    "note": "Both rules were found."
+   },
+   "loop": {
+    "facts": "Students can report a broken heater on the maintenance page, and urgent problems are handled the same day at extension 4400. The pages do not state if personal space heaters are allowed.",
+    "text": "You should report the broken heater on the maintenance page. For urgent issues, call extension 4400.",
+    "sent": 464,
+    "steps": [
+     {
+      "facts": "The help pages do not contain information about whether students can use personal space heaters or who to call about a broken heater.",
+      "q": "heater repair contact",
+      "seen": [
+       35,
+       45,
+       22
+      ]
+     }
+    ],
+    "ok": false,
+    "note": "It searched for the repair, stopped, and never checked whether space heaters are allowed."
+   },
+   "all": {
+    "facts": "",
+    "text": "Candles, hot plates and space heaters are not allowed in residence halls.\nYou should report the broken heater on the maintenance page or call extension 4400 for urgent problems.",
+    "sent": 2266,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": true,
+    "note": "Both rules were there and it used them."
+   }
+  },
+  {
+   "id": "dog",
+   "q": "Can I bring my dog to lectures?",
+   "need": [],
+   "once": {
+    "facts": "Fish in a tank of up to ten gallons are the only pets allowed in student rooms. Trained service animals are welcome everywhere on campus.",
+    "text": "Only fish in a tank are allowed as pets in rooms, but trained service animals are welcome everywhere on campus.",
+    "sent": 204,
+    "seen": [
+     31,
+     36,
+     46
+    ],
+    "ok": true,
+    "note": "No page covers dogs in lectures, and it stays close to what the pages do say."
+   },
+   "loop": {
+    "facts": "Only trained service animals are welcome everywhere on campus; fish in a tank of up to ten gallons are the only pets allowed in student rooms. No specific policy regarding non-service animals in lectures was found.",
+    "text": "Only trained service animals are welcome everywhere on campus. Fernbrook University does not specify a policy for other pets in lectures.",
+    "sent": 4321,
+    "steps": [
+     {
+      "facts": "No specific policy regarding bringing dogs to lectures was found.",
+      "q": "pet policy lectures",
+      "seen": [
+       31,
+       57,
+       56
+      ]
+     },
+     {
+      "facts": "Only trained service animals are welcome everywhere on campus; fish in a tank of up to ten gallons are the only pets allowed in student rooms. No information was found regarding pets in lectures.",
+      "q": "dog policy lectures",
+      "seen": [
+       31,
+       57,
+       0
+      ]
+     },
+     {
+      "facts": "Only trained service animals are welcome everywhere on campus; fish in a tank of up to ten gallons are the only pets allowed in student rooms. No information was found regarding pets in lectures.",
+      "q": "campus pet policy",
+      "seen": [
+       26,
+       31,
+       36
+      ]
+     },
+     {
+      "facts": "Only trained service animals are welcome everywhere on campus; fish in a tank of up to ten gallons are the only pets allowed in student rooms. No information was found regarding pets in lectures.",
+      "q": "lecture animal policy",
+      "seen": [
+       31,
+       0,
+       43
+      ]
+     },
+     {
+      "facts": "Only trained service animals are welcome everywhere on campus; fish in a tank of up to ten gallons are the only pets allowed in student rooms. No information was found regarding pets in lectures.",
+      "q": "service animal lecture policy",
+      "seen": [
+       31,
+       0,
+       43
+      ]
+     },
+     {
+      "facts": "Only trained service animals are welcome everywhere on campus; fish in a tank of up to ten gallons are the only pets allowed in student rooms. No information was found regarding pets in lectures.",
+      "q": "lecture pet rules",
+      "seen": [
+       31,
+       36,
+       0
+      ]
+     }
+    ],
+    "ok": true,
+    "note": "Right to say that no rule exists, but it took six searches to accept that."
+   },
+   "all": {
+    "facts": "",
+    "text": "I do not have information regarding whether you can bring a dog to lectures.\nThe passages mention that trained service animals are welcome everywhere on campus.",
+    "sent": 2250,
+    "seen": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ],
+    "ok": true,
+    "note": "It says that no page covers this, and adds the rule on service animals."
+   }
+  }
+ ]
+}

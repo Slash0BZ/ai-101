@@ -1,0 +1,138 @@
+"""Add the hand-written verdicts to the recordings and write the files that the figures read.
+
+Read the answers again after a new recording. The verdicts belong to one exact run.
+"""
+
+import json
+from pathlib import Path
+
+OUT = Path(__file__).parent.parent / "out" / "part6"
+DATA = Path(__file__).parent.parent.parent / "src" / "data" / "part6"
+load = lambda name: json.load(open(OUT / name))
+
+
+def save(name, data):
+    json.dump(data, open(DATA / name, "w"), ensure_ascii=False, indent=1)
+
+
+# Lesson 24: SQL. (question, was the model given the notes, is the result right, why)
+SQL = [
+    ("titles", False, True, "One table, one condition, and the column names say what they mean."),
+    ("majors", False, False, "Majors are stored as codes such as “CS”, so “Computer Science” matches nobody. The database did not complain. Zero was simply the count."),
+    ("gpa", True, True, "It looks complicated, but each part is needed. It turns letters into numbers and leaves out courses that are not finished."),
+    ("withdraw", True, False, "The query looks at spring 2025. The current term is fall 2026, so last spring was 2026. Nothing in the result hints at the wrong year."),
+    ("now", True, True, "It picks the course, the current term and only enrolled students. Without the filter on status, students who withdrew would count too."),
+    ("nomath", True, False, "It checks which students have a major other than math. The question was about courses they took."),
+]
+
+
+def cell(result):
+    if "error" in result:
+        return "Error: " + result["error"]
+    if not result["rows"]:
+        return "No rows"
+    return ", ".join(str(r[0]) for r in result["rows"])
+
+
+def sql():
+    d = load("sql.json")
+    rows = {r["id"]: r for r in d["rows"]}
+    cases = []
+    for qid, notes, ok, why in SQL:
+        r = rows[qid]
+        run = r["notes" if notes else "schema"]
+        cases.append({"id": qid, "q": r["q"], "notes": notes, "sql": run["sql"], "result": cell(run["result"]), "gold": cell(r["gold"]), "ok": ok, "why": why})
+    save("sql.json", {"schema": d["schema"], "notes": d["notes"], "cases": cases})
+
+
+# Lesson 24: the graph.
+GRAPH = {
+    "robotics": (False, "The search found four passages and stopped at CS 210 and MA 210. It never saw that those two have prerequisites of their own, CS 110 and MA 120, so the answer is incomplete."),
+    "keller": (False, "The passage that links Ana Ruiz to the Rover Lab was not among the four, so the model could not connect the building to a course. It said so, which is better than guessing."),
+    "teacher": (True, "One passage holds the whole answer, so a plain search is enough and the graph adds nothing."),
+}
+
+
+def graph():
+    d = load("graph.json")
+    for q in d["questions"]:
+        q["ok"], q["note"] = GRAPH[q["id"]]
+    save("graph.json", d)
+
+
+# Lesson 24: ten questions, three ways. (right?, note)
+AGENT = {
+    "sunday": {
+        "once": (False, "It could not know the opening hours, because the search only found pages about error codes. It said so."),
+        "loop": (True, "The first page sent it to the library, and its own search brought back the opening hours."),
+        "all": (False, "Both facts were in the text. The model did not connect the IT desk with the library's opening hours."),
+    },
+    "visa": {
+        "once": (False, "CS 210 is 4 credits, so 14 becomes 10, below the required 12. Both facts were there and the model did not do the sum."),
+        "loop": (False, "It had both facts after one search and never worked out that 14 minus 4 is below 12."),
+        "all": (False, "The needed facts were all there. It never worked out that 14 minus 4 is below 12."),
+    },
+    "laptop": {
+        "once": (False, "It names the desk and not the building, which was the question."),
+        "loop": (False, "It searched for the building six times in almost the same words. The page that says Hale Library is about an error code, and it never came up."),
+        "all": (False, "The building is named on the page about error FB-2041. The model overlooked it."),
+    },
+    "token": {
+        "once": (False, "It has the desk but not the hours."),
+        "loop": (False, "It had the library hours on screen, but nothing told it that the IT desk is in the library. It gave up after one search."),
+        "all": (False, "The three facts are on three different pages, and the model did not put them together."),
+    },
+    "color": {
+        "once": (True, "One passage holds the answer."),
+        "loop": (True, "Right, with one search. The loop adds cost and nothing else."),
+        "all": (True, "Right, but it read every page for one number."),
+    },
+    "shuttle": {
+        "once": (True, "Both passages were found with one search, because the question mentions finals, Hale and lot F."),
+        "loop": (True, "It had both facts after the first search and kept looking for a detail that no page contains."),
+        "all": (True, "Both facts were there and it used them."),
+    },
+    "vpn": {
+        "once": (False, "Half an answer. The rule about two-step sign-in was not among the three passages."),
+        "loop": (True, "The first search gave the VPN client, and the second found what is needed to sign in."),
+        "all": (False, "It left out the second step of signing in, although the page was there."),
+    },
+    "dropds": {
+        "once": (True, "Three credits and four credits make seven."),
+        "loop": (False, "It found both courses with their credits, then looked for a policy instead of adding 3 and 4."),
+        "all": (False, "Both numbers were in the text. The model did not add them."),
+    },
+    "heater": {
+        "once": (True, "Both rules were found."),
+        "loop": (False, "It searched for the repair, stopped, and never checked whether space heaters are allowed."),
+        "all": (True, "Both rules were there and it used them."),
+    },
+    "dog": {
+        "once": (True, "No page covers dogs in lectures, and it stays close to what the pages do say."),
+        "loop": (True, "Right to say that no rule exists, but it took six searches to accept that."),
+        "all": (True, "It says that no page covers this, and adds the rule on service animals."),
+    },
+}
+
+
+def agent():
+    rows = load("agent.json")
+    for r in rows:
+        for way, (ok, note) in AGENT[r["id"]].items():
+            r[way].update(ok=ok, note=note)
+    save("agent.json", {"open": 58, "rows": rows})
+
+
+def comments():
+    d = json.load(open(DATA / "comments.json"))
+    d["all"] = d["all"].replace("**", "")
+    d["noteTop"] = "Dinner hours come first, because one comment about them was in the sample. Eleven comments about the internet became “poor signal”, in second place."
+    d["noteAll"] = "Counting all 40 gives the clear winner. Second place is wrong, though: four comments were sorted under the wrong topic, such as “open a second register at lunch” under registration. Sorted by hand, food comes second."
+    save("comments.json", d)
+
+
+if __name__ == "__main__":
+    agent()
+    comments()
+    sql()
+    graph()

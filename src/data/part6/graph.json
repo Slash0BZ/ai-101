@@ -1,0 +1,213 @@
+{
+ "passages": [
+  "CS 110 Introduction to Programming has no prerequisite. It is taught by Omar Haddad.",
+  "CS 210 Data Structures requires CS 110. It is taught by Lena Fisk.",
+  "CS 201 Computer Organization requires CS 110. It is taught by Omar Haddad.",
+  "MA 120 Calculus has no prerequisite. It is taught by Pia Lund.",
+  "MA 210 Linear Algebra requires MA 120. It is taught by Pia Lund.",
+  "CS 340 Machine Learning requires CS 210 and MA 210. It is taught by Ana Ruiz.",
+  "CS 330 Operating Systems requires CS 201 and CS 210. It is taught by Tomas Berg.",
+  "CS 480 Robotics requires CS 340. It is taught by Ana Ruiz.",
+  "CS 455 Computer Security requires CS 330. It is taught by Tomas Berg.",
+  "Ana Ruiz leads the Rover Lab.",
+  "Tomas Berg leads the Systems Lab.",
+  "Lena Fisk works in the Learning Center.",
+  "The Rover Lab is in Keller Hall.",
+  "The Systems Lab is in Dunn Hall.",
+  "The Learning Center is in Hale Library.",
+  "Keller Hall will be closed for repairs in March."
+ ],
+ "facts": [
+  {
+   "s": "CS 110",
+   "r": "taught by",
+   "o": "Omar Haddad",
+   "from": 0
+  },
+  {
+   "s": "CS 210",
+   "r": "requires",
+   "o": "CS 110",
+   "from": 1
+  },
+  {
+   "s": "CS 210",
+   "r": "taught by",
+   "o": "Lena Fisk",
+   "from": 1
+  },
+  {
+   "s": "CS 201",
+   "r": "requires",
+   "o": "CS 110",
+   "from": 2
+  },
+  {
+   "s": "CS 201",
+   "r": "taught by",
+   "o": "Omar Haddad",
+   "from": 2
+  },
+  {
+   "s": "MA 120",
+   "r": "taught by",
+   "o": "Pia Lund",
+   "from": 3
+  },
+  {
+   "s": "MA 210",
+   "r": "requires",
+   "o": "MA 120",
+   "from": 4
+  },
+  {
+   "s": "MA 210",
+   "r": "taught by",
+   "o": "Pia Lund",
+   "from": 4
+  },
+  {
+   "s": "CS 340",
+   "r": "requires",
+   "o": "CS 210",
+   "from": 5
+  },
+  {
+   "s": "CS 340",
+   "r": "requires",
+   "o": "MA 210",
+   "from": 5
+  },
+  {
+   "s": "CS 340",
+   "r": "taught by",
+   "o": "Ana Ruiz",
+   "from": 5
+  },
+  {
+   "s": "CS 330",
+   "r": "requires",
+   "o": "CS 201",
+   "from": 6
+  },
+  {
+   "s": "CS 330",
+   "r": "requires",
+   "o": "CS 210",
+   "from": 6
+  },
+  {
+   "s": "CS 330",
+   "r": "taught by",
+   "o": "Tomas Berg",
+   "from": 6
+  },
+  {
+   "s": "CS 480",
+   "r": "requires",
+   "o": "CS 340",
+   "from": 7
+  },
+  {
+   "s": "CS 480",
+   "r": "taught by",
+   "o": "Ana Ruiz",
+   "from": 7
+  },
+  {
+   "s": "CS 455",
+   "r": "requires",
+   "o": "CS 330",
+   "from": 8
+  },
+  {
+   "s": "CS 455",
+   "r": "taught by",
+   "o": "Tomas Berg",
+   "from": 8
+  },
+  {
+   "s": "Ana Ruiz",
+   "r": "leads",
+   "o": "Rover Lab",
+   "from": 9
+  },
+  {
+   "s": "Tomas Berg",
+   "r": "leads",
+   "o": "Systems Lab",
+   "from": 10
+  },
+  {
+   "s": "Lena Fisk",
+   "r": "works in",
+   "o": "Learning Center",
+   "from": 11
+  },
+  {
+   "s": "Rover Lab",
+   "r": "located in",
+   "o": "Keller Hall",
+   "from": 12
+  },
+  {
+   "s": "Systems Lab",
+   "r": "located in",
+   "o": "Dunn Hall",
+   "from": 13
+  },
+  {
+   "s": "Learning Center",
+   "r": "located in",
+   "o": "Hale Library",
+   "from": 14
+  },
+  {
+   "s": "Keller Hall",
+   "r": "closed in",
+   "o": "March",
+   "from": 15
+  }
+ ],
+ "questions": [
+  {
+   "id": "robotics",
+   "q": "I have not taken any courses yet. Which courses must I finish before I can take CS 480 Robotics?",
+   "top": [
+    7,
+    0,
+    5,
+    3
+   ],
+   "text": "You must finish CS 340 before taking CS 480 Robotics. CS 340 requires CS 210 and MA 210.",
+   "ok": false,
+   "note": "The search found four passages and stopped at CS 210 and MA 210. It never saw that those two have prerequisites of their own, CS 110 and MA 120, so the answer is incomplete."
+  },
+  {
+   "id": "keller",
+   "q": "Which courses are taught by someone whose lab is in Keller Hall?",
+   "top": [
+    12,
+    14,
+    13,
+    11
+   ],
+   "text": "The provided passages do not state which courses are taught by someone whose lab is in Keller Hall. The Rover Lab is in Keller Hall.",
+   "ok": false,
+   "note": "The passage that links Ana Ruiz to the Rover Lab was not among the four, so the model could not connect the building to a course. It said so, which is better than guessing."
+  },
+  {
+   "id": "teacher",
+   "q": "Who teaches CS 210 Data Structures?",
+   "top": [
+    1,
+    2,
+    0,
+    5
+   ],
+   "text": "Lena Fisk teaches CS 210 Data Structures.",
+   "ok": true,
+   "note": "One passage holds the whole answer, so a plain search is enough and the graph adds nothing."
+  }
+ ]
+}

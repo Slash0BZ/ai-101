@@ -11,7 +11,7 @@ export default function SqlCheck() {
     <figure class="lab not-content">
       <div class="lab-top"><p class="case">Query {n + 1} of {data.cases.length}</p></div>
       <p class="tape small">{c.q}</p>
-      <pre class="typed">{c.sql}</pre>
+      <pre class="typed p6-sql">{c.sql}</pre>
       <p class="p6-result"><span>Result</span><b>{c.result}</b></p>
       <details class="p6-schema"><summary>What the model knew about the tables</summary><pre class="typed">{data.schema}{c.notes ? `\n\n${data.notes}` : ''}</pre></details>
       <div class="kinds pair" role="group" aria-label="Your decision">
