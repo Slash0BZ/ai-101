@@ -8,9 +8,7 @@ export const collections = {
     loader: docsLoader(),
     schema: docsSchema({
       extend: z.object({
-        /** Shown in the lesson header. */
-        part: z.string().optional(),
-        lesson: z.number().optional(),
+        /** Shown under the lesson title. */
         question: z.string().optional(),
       }),
     }),

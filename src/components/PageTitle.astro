@@ -1,10 +1,12 @@
 ---
+import { lessonBySlug } from '../course.mjs';
 const { entry } = Astro.locals.starlightRoute;
 const d = entry.data as any;
+const lesson = lessonBySlug[entry.id.replace(/^lessons\//, '')];
 ---
-{d.lesson ? (
+{lesson ? (
   <div class="lesson-head">
-    <p class="lesson-where">{d.part}, lesson {d.lesson}</p>
+    <p class="lesson-where">Part {lesson.part}, lesson {lesson.number}</p>
     <h1 id="_top">{d.title}</h1>
     <p class="lesson-q">{d.question}</p>
   </div>

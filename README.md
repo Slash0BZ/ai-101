@@ -2,7 +2,7 @@
 
 An interactive course on how modern AI systems work, for computer science undergraduates who can program a little and have never studied AI. Coding agents will write most of the code, so the course teaches readers to judge whether it is right and to choose what to do next.
 
-The course has 50 lessons in ten parts. Part 1 (lessons 1 to 5) and lesson 23, "RAG end to end", are ready.
+The course has 50 lessons in ten parts. The [course map](https://slash0bz.github.io/ai-101/) shows which ones are ready.
 
 ## Run it locally
 
@@ -19,6 +19,7 @@ npm run dev
 
 | Path | What it holds |
 | --- | --- |
+| `src/course.mjs` | The course: every part and lesson, in order, with its title and slug |
 | `src/content/docs/lessons/` | One MDX file per lesson |
 | `src/components/` | The interactive figures |
 | `src/data/` | Recorded model output that the figures show |
@@ -32,6 +33,29 @@ A lesson opens with a question to answer before reading on, explains the topic a
 - Use the standard term first, then explain it.
 - Add a quiz (`Judge` or `NextStep`) only when it teaches something the figures do not. Vary which answer is right.
 - Include current products and frontier models as examples, with a date and a source.
-- Name other lessons by topic, not by number, because numbers change.
+- Name other lessons by title, not by number, because numbers change.
+
+- To name another lesson, use `<Lesson to="its-slug" />` from `src/components/Lesson.astro`. It turns into a link when that lesson is published.
 
 Numbers and answers in the figures come from real model runs. See [recordings/README.md](recordings/README.md).
+
+## Add a lesson
+
+Add `src/content/docs/lessons/<slug>.mdx`, with the slug and title from `src/course.mjs`. The front matter needs `title`, `description` and `question`. The course map, the sidebar and the lesson number update by themselves. Restart `npm run dev` to see a new lesson in the sidebar.
+
+Shared building blocks are in `src/components/ui.jsx` (`Predict`, `Judge`, `NextStep`, `Terms`, `Seg`, `Slider`) and `src/styles/figures.css`. The Part 1 lessons and "RAG end to end" show how they are used.
+
+### Working on several parts at once
+
+Each part keeps its files to itself, so that parts can be built side by side. For part 7:
+
+| What | Where |
+| --- | --- |
+| Figures | `src/components/part7/` |
+| Recorded data | `src/data/part7/` |
+| Styles | `src/styles/part7.css`, loaded automatically. Styles apply to the whole site, so start every class name with `p7-` |
+| Recording scripts and how to run them | `recordings/part7/`, with its own `README.md` |
+
+Leave the shared files alone: `src/course.mjs`, `ui.jsx`, `figures.css`, `theme.css`, `package.json` and the files of other parts. If a part needs a variation of a shared component, make a copy in its own folder. Part 1 and "RAG end to end" are older than this rule, so their figures and data sit directly in `src/components/` and `src/data/`.
+
+Every push to `main` publishes the site. Work on a branch named after the part, such as `part7`. Before merging, rebase on `main` and run `npm run build`.

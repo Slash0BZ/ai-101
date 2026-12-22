@@ -1,26 +1,13 @@
 ---
+import { parts } from '../course.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const live: Record<number, string> = { 1: 'what-an-ai-engineer-does', 2: 'one-token-at-a-time', 3: 'tokens-and-the-context-window', 4: 'choosing-a-model', 5: 'how-models-fail', 23: 'rag-end-to-end' };
-const parts: [string, string, string[]][] = [
-  ['Meet the model', 'What it does, and how it goes wrong', ['What an AI engineer does', 'One token at a time', 'Tokens and the context window', 'Choosing a model', 'How models fail']],
-  ['How models are built', 'From raw text to a reasoning model', ['Meaning as position', 'Attention and the transformer', 'Pretraining and scale', 'Post-training', 'Reasoning models', 'Model designs today']],
-  ['Images, video and voice', 'Models that see, draw, listen and speak', ['How models see', 'Making images, video and music', 'Voice, from pipelines to full duplex']],
-  ['Steer the model', 'Prompts, tool calls, context and cost', ['Prompts as specifications', 'Structured output and tool calls', 'Context engineering', 'Cost, latency and caching']],
-  ['Know whether it works', 'Tests, graders and benchmarks', ['From failures to a test set', 'Graders', 'Can you trust the score?']],
-  ['Give it knowledge', 'Search, RAG and memory', ['Search for models', 'RAG end to end', 'Agentic search, SQL and graphs', 'Memory']],
-  ['Agents', 'Models that act, from tools to always-on helpers', ['The agent loop', 'Tools, MCP and skills', 'The harness', 'Many agents, long jobs', 'Computer use, from screenshots to live control', 'Always-on agents', 'Evaluating agents', 'Directing coding agents', 'Reviewing agent work']],
-  ['Train and serve', 'Changing a model and running it', ['Fine-tuning and distillation', 'Reinforcement learning for a task', 'Inside inference', 'Hosting: cloud, your own GPUs or the device']],
-  ['Ship and protect', 'A real product with real users', ['Architecture of an AI product', 'Interfaces for AI', 'Monitoring and feedback', 'Prompt injection and agent security', 'Privacy, copyright and the law']],
-  ['The frontier', 'Where the field is going', ['World models', 'Robots and physical AI', 'Continual learning', 'AI for science and research', 'Alignment and interpretability', 'How capable, how safe, who gets access', 'Put it all together']],
-];
-let n = 0;
 ---
 <ol class="cmap not-content">
-  {parts.map(([name, ask, lessons], i) => (
+  {parts.map((p) => (
     <li>
-      <div><h3>{i + 1}. {name}</h3><p>{ask}</p></div>
+      <div><h3>{p.number}. {p.name}</h3><p>{p.about}</p></div>
       <ul>
-        {lessons.map((l) => { n += 1; return live[n] ? <li class="live"><a href={`${base}/lessons/${live[n]}/`}><b>{n}</b>{l}</a></li> : <li><b>{n}</b>{l}</li>; })}
+        {p.lessons.map((l) => l.live ? <li class="live"><a href={`${base}/lessons/${l.slug}/`}><b>{l.number}</b>{l.title}</a></li> : <li><b>{l.number}</b>{l.title}</li>)}
       </ul>
     </li>
   ))}

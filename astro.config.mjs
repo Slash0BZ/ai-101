@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import preact from '@astrojs/preact';
+import { sidebar, partStyles } from './src/course.mjs';
 
 export default defineConfig({
   site: 'https://slash0bz.github.io',
@@ -10,20 +11,10 @@ export default defineConfig({
     starlight({
       title: 'AI 101',
       description: 'How modern AI systems work, from a single token to agents, voice and robots.',
-      customCss: ['./src/styles/theme.css', './src/styles/figures.css', './src/styles/part1.css'],
+      customCss: ['./src/styles/theme.css', './src/styles/figures.css', ...partStyles],
       components: { PageTitle: './src/components/PageTitle.astro' },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Slash0BZ/ai-101' }],
-      sidebar: [
-        { label: 'Course map', link: '/' },
-        { label: 'Part 1: Meet the model', items: [
-          { label: '1. What an AI engineer does', slug: 'lessons/what-an-ai-engineer-does' },
-          { label: '2. One token at a time', slug: 'lessons/one-token-at-a-time' },
-          { label: '3. Tokens and the context window', slug: 'lessons/tokens-and-the-context-window' },
-          { label: '4. Choosing a model', slug: 'lessons/choosing-a-model' },
-          { label: '5. How models fail', slug: 'lessons/how-models-fail' },
-        ] },
-        { label: 'Part 6: Give it knowledge', items: [{ label: '23. RAG end to end', slug: 'lessons/rag-end-to-end' }] },
-      ],
+      sidebar,
     }),
   ],
 });
