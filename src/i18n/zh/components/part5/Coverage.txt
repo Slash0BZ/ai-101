@@ -1,0 +1,20 @@
+Set of questions
+问题集
+
+<strong>{good} of {set.questions.length}</strong> answers were good
+<strong>{set.questions.length} 个里有 {good} 个</strong>回答合格
+
+<strong>{filled} of {topics.length * kinds.length}</strong> boxes have a question
+<strong>{topics.length * kinds.length} 格里有 {filled} 格</strong>有问题
+
+Number of questions for each topic and kind
+每个主题、每种类型各有几个问题
+
+Tap a number to read the questions and the answers they got.
+点一个数字，看这些问题和它们得到的回答。
+
+Good answer
+合格
+
+Bad answer
+不合格

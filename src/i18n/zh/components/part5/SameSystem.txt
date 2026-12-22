@@ -1,0 +1,29 @@
+Right answers out of {tests}
+{tests} 道题里答对几道
+
+All ten runs shown
+十次都显示了
+
+Run the same tests again
+把同样的测试再跑一次
+
+Runs
+各次运行
+
+Run ${i + 1}: ${x.score} of ${tests}
+第 ${i + 1} 次：${tests} 道里对 ${x.score} 道
+
+Run {i + 1}
+第 {i + 1} 次
+
+One score. Run it again without changing anything.
+一个分数。什么都不改，再跑一次。
+
+Lowest ${Math.min(...shown.map((x) => x.score))}, highest ${Math.max(...shown.map((x) => x.score))}. Nothing was changed between runs.
+最低 ${Math.min(...shown.map((x) => x.score))}，最高 ${Math.max(...shown.map((x) => x.score))}。各次之间什么都没有改。
+
+Run ${pick + 1}: ${r.score} right, ${tests - r.score} wrong
+第 ${pick + 1} 次：对 ${r.score} 道，错 ${tests - r.score} 道
+
+Run {pick + 1}, question by question. {data.always} questions were right in all ten runs, {data.never} were wrong in all ten, and the other {data.mixed} changed from run to run.
+第 {pick + 1} 次运行，逐题显示。有 {data.always} 道题十次全对，{data.never} 道十次全错，另外 {data.mixed} 道每次不一定。

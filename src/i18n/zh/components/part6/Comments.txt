@@ -1,0 +1,17 @@
+How to answer
+怎么回答
+
+Search, send the top five
+搜索，发最好的五条
+
+Read all 40 in advance
+事先读完全部 40 条
+
+Forty student comments
+四十条学生留言
+
+ Sorted under {data.labels[hot]}.
+归在“{data.labels[hot]}”。
+
+The model’s answer
+模型的回答

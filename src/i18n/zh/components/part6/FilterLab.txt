@@ -1,0 +1,32 @@
+Only current pages
+只看现行页面
+
+Only pages this student may see
+只看这个学生能看的页面
+
+When to filter
+什么时候过滤
+
+Search, then filter
+先搜索，再过滤
+
+Filter, then search
+先过滤，再搜索
+
+staff only
+仅限员工
+
+A staff-only page reaches the model, and the model may repeat it to a student.
+一个仅限员工的页面到了模型手里，模型可能会把它说给学生听。
+
+Two refund policies reach the model, and they disagree.
+两份退费规定到了模型手里，而且互相矛盾。
+
+The search returned three passages and the filter removed ${WANT - sent.length}. Only ${sent.length} ${sent.length === 1 ? 'is' : 'are'} left.
+搜索返回了三个段落，过滤掉了 ${WANT - sent.length} 个，只剩 ${sent.length} 个。
+
+Three passages, all current and all allowed.
+三个段落，全都是现行的，全都允许看。
+
+ No filter is on.
+没有打开任何过滤。

@@ -1,0 +1,29 @@
+Still good
+仍然合格
+
+Fixed
+修好了
+
+Broken by the change
+被这次改动弄坏了
+
+Still bad
+仍然不合格
+
+The assistant gives {base} good answers out of 40. Change one thing and run all 40 again.
+助手的 40 个回答里有 {base} 个合格。改一样东西，把 40 个全部重跑一遍。
+
+Change
+改动
+
+<strong>{base} <span aria-label="to">&rarr;</span> {questions.filter((x) => x.runs[f].ok).length}</strong> {of('fixed')} fixed, {of('broke')} broken
+<strong>{base} <span aria-label="变为">&rarr;</span> {questions.filter((x) => x.runs[f].ok).length}</strong> 修好 {of('fixed')} 个，弄坏 {of('broke')} 个
+
+The 40 tests
+这 40 条测试
+
+Before:
+改之前：
+
+After:
+改之后：

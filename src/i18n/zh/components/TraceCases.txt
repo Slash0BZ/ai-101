@@ -1,0 +1,68 @@
+The pages
+页面
+
+Missing, wrong or out of date
+缺了、错了或者过期了
+
+Cutting and search
+切分和搜索
+
+The answer never reached the model
+答案没有送到模型手里
+
+The model
+模型
+
+It had the answer and missed it
+答案在它手里，它没看出来
+
+Nothing broke
+没有哪里断了
+
+This is the right behavior
+这就是正确的表现
+
+The library closes at 8 pm on Saturday.
+图书馆周六晚上 8 点关门。
+
+Neither passage says 8 pm. The sentence with the hours was cut in half, and its second half came third in the ranking. The model filled the gap with the reading room\u2019s time. Longer passages, or sending three, would fix it.
+两个段落都没有写 8 pm。讲开放时间的那句话被切成了两半，后半句在排名里排第三。模型用阅览室的时间填补了空白。段落切长一些，或者发三个，都能解决。
+
+The refund in week two is 60 percent.
+第二周退课，退 60%。
+
+Search and model both did their jobs. The passage really says 75 percent, but it comes from the archived 2024 policy, which was never removed. Fix the collection: delete old pages, or label them and filter by date.
+搜索和模型都尽了责。段落里确实写着 75%，但它来自已归档的 2024 年规定，一直没有删掉。要修的是文档库：删掉旧页面，或者做上标记，按日期过滤。
+
+The answer is right there in the third passage, and the model still said midnight. The hours are split across two passages, with other times in between. Whole sentences, fewer passages or a stronger model would all help.
+答案就在第三个段落里，模型还是说午夜。开放时间分散在两个段落里，中间又夹着别的时间。保持整句、少发几个段落，或者换更强的模型，都会有帮助。
+
+No page covers dogs in lectures.
+没有哪一页提到带狗上课。
+
+Search always returns something, even when nothing fits. The model noticed that the passages do not answer the question and said so. That is what you want. The next step is to ask whether a page on animals should exist.
+哪怕没有合适的，搜索也总会返回些什么。模型发现这些段落没有回答问题，并且说了出来。这正是你想要的。下一步该问的是，要不要写一页关于动物的规定。
+
+Case {n + 1} of {CASES.length}
+第 {n + 1} 个案例，共 {CASES.length} 个
+
+The facts:
+事实是：
+
+Read what the model was given. Where did it break?
+读一读给了模型什么。是哪里断了？
+
+Where it broke
+哪里断了
+
+Right.
+对。
+
+The answer is \u201c${STAGES.find((s) => s.id === c.kind).label}\u201d.
+答案是“${STAGES.find((s) => s.id === c.kind).label}”。
+
+Start again
+重新开始
+
+Next case
+下一个案例

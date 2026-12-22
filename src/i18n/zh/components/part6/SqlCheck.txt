@@ -1,0 +1,35 @@
+Query {n + 1} of {data.cases.length}
+第 {n + 1} 条查询，共 {data.cases.length} 条
+
+Result
+结果
+
+What the model knew about the tables
+关于这些表，模型知道什么
+
+Your decision
+你的决定
+
+Send this answer
+发出这个回答
+
+Stop, the query is wrong
+停，查询有错
+
+Right.
+对。
+
+This one was fine.
+这一条没问题。
+
+The true answer is ${c.gold}.
+正确答案是 ${c.gold}。
+
+The true answer is ${c.gold}. 
+正确答案是 ${c.gold}。
+
+Start again
+重新开始
+
+Next query
+下一条查询

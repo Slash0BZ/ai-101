@@ -1,0 +1,17 @@
+One table, one condition, and the column names say what they mean.
+一张表，一个条件，列名就说明了意思。
+
+Majors are stored as codes such as “CS”, so “Computer Science” matches nobody. The database did not complain. Zero was simply the count.
+专业存的是 “CS” 这样的代码，所以 “Computer Science” 一个都匹配不上。数据库没有报错，它数出来就是零。
+
+It looks complicated, but each part is needed. It turns letters into numbers and leaves out courses that are not finished.
+看起来复杂，但每个部分都有必要。它把字母换成数字，并排除了还没结束的课。
+
+The query looks at spring 2025. The current term is fall 2026, so last spring was 2026. Nothing in the result hints at the wrong year.
+这条查询看的是 2025 年春季。当前学期是 2026 年秋季，所以“去年春季”应该是 2026 年春季。结果里看不出年份错了。
+
+It picks the course, the current term and only enrolled students. Without the filter on status, students who withdrew would count too.
+它选对了课程、当前学期，并且只算在读的学生。少了 status 这个条件，退了课的学生也会算进去。
+
+It checks which students have a major other than math. The question was about courses they took.
+它查的是专业不是 math 的学生，而问题问的是他们选了什么课。

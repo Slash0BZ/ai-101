@@ -1,0 +1,23 @@
+Search the 60 passages by keyword
+用关键词搜索这 60 个段落
+
+Examples
+例子
+
+ignored, too common
+太常见，忽略
+
+in ${t.df} of 60, worth ${t.weight.toFixed(1)}
+60 个里有 ${t.df} 个包含，值 ${t.weight.toFixed(1)} 分
+
+in no passage
+没有段落包含
+
+type a word
+输入一个词
+
+Matched: {h.parts.map((p) => p.w).join(', ')}
+匹配到：{h.parts.map((p) => p.w).join(', ')}
+
+No passage shares a word with this.
+没有哪个段落和它有共同的词。

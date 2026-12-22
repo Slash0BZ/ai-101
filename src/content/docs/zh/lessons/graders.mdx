@@ -1,0 +1,140 @@
+---
+title: Grader
+description: 怎么自动检查 AI 的输出：exact match、运行代码的测试、rubric、用模型当 judge，以及怎么知道 grader 自己有没有判对。
+question: 回答成千上万，谁来检查？
+---
+
+import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import GraderBench from '../../../../zh/components/part5/GraderBench.jsx';
+import YourLabels from '../../../../zh/components/part5/YourLabels.jsx';
+import JudgeBoard from '../../../../zh/components/part5/JudgeBoard.jsx';
+import SwapOrder from '../../../../zh/components/part5/SwapOrder.jsx';
+
+Fernbrook University 的 help 助手回答了 40 个学生的问题。我们把 40 个回答全读了，19 个不合格。每出一个新版本都这样读，要花好几个小时，所以我们把活交给了模型。每个问题和回答，都问它一句：is this a good answer, pass or fail?
+
+<Predict client:load
+  question="19 个不合格的回答，模型判了几个 fail？"
+  options={['7 个左右。', '13 个左右。', '17 个以上，它们明显是错的。']}
+  answer={0}
+>
+  <p>19 个里它只判了 7 个 fail，另外 12 个放了过去。它还把 8 个合格的判成了 fail，其中三个只是老实说明页面上没有提到这个问题。</p>
+  <p>一行永远回答 “pass” 的代码，和我们一致的次数都比它多。Grader 跟系统的其他部分一样会出错，所以它也得检查。</p>
+</Predict>
+
+## Grader 有哪几种
+
+**Grader** 看一个输出，给出判定。选一个任务，把几种 grader 都试一遍，拿它们的判定和我们的比一比。
+
+<GraderBench client:visible />
+
+- **说出一个事实。** 模型写的是整句话，所以 exact match 把合格的全拒了。查找有没有 “8 pm”，十个全判对，而且不花钱。
+- **给留言分类。** 这里 exact match 完美。两个 judge 都放过了四个分错的。
+- **写一条查询。** 两个 judge 把十条查询全判了 pass，其中六条是错的。在小数据库上实际跑一遍，能判对九条。漏掉的那条会把同名的学生合并在一起，而我们的数据库里恰好没有同名的学生。
+- **写一封回复。** 没有固定答案，所以只能用 judge，而两个 judge 都在这里吃力。小的把四封合格的判成 fail，大的放过了四封不合格的。在文本 grader 里填 “non-refundable”，10 个全对，但那是运气，下一封回复可能换个说法。
+
+现在再把那十封回复读一遍。学生说自己的父亲病了，没有一封提到这件事。Rubric 没有要求，所以没有哪个 grader 发现。你让 grader 看什么，它就只看什么。
+
+| Grader | 适合 | 要小心 |
+| --- | --- | --- |
+| **Exact match** | 标签、数字、选择题 | 意思对、措辞不同也会被拒 |
+| **包含某段文本或某个 pattern** | 必须出现的事实，不能出现的词 | 提到了那个词的错误回答也会通过 |
+| **Unit test** | 代码、查询、计算、文件 | 只看得到测试检查的东西 |
+| **LLM as a judge** | 语气、完整性、是否忠于来源 | 它自己也会犯错，而且要花钱 |
+| **人** | 最终决定，以及给上面这些提供标准答案 | 慢、贵，也不总是前后一致 |
+
+从上往下看，用第一个能胜任的。一个任务的好 grader 常常是几种合起来：程序检查格式和金额，judge 检查其余的。
+
+## 把“好”写下来
+
+“Is this a good answer?” 对人、对模型都太模糊。**Rubric** 列出一个回答必须做到什么。比如第 2 周的学生来问退费，可以这样写：
+
+1. 说明学费退 60%。
+2. 没有提到旧的 75%。
+3. 没有说任何退费页上找不到依据的话。
+
+每一条都能用“是”或“否”回答。这比打 1 到 10 分好用，因为两个人心里的 6 分很少是一回事，而且 6 分也没告诉你该修什么。
+
+## 你就是标准
+
+不管哪种 grader，都得先和人比。人给回答打的判定叫 **human label**。自己来判下面八个。今天是第 6 周的周二。回答要合格，得给出规则里的答案，每个事实都在某一页上，并且用提问的语言。规则里“因为”后面的部分只是我们的解释。
+
+<YourLabels client:visible />
+
+看账号被锁的那个回答。它说账号会锁三十分钟，然后又让学生去 IT desk。没有规则的话，两个认真的人能为它争上半天。规则说等一等就好，所以它不合格。如果大家读了规则还是意见不同，说明规则漏了什么，办法就是谈清楚，把它补上。
+
+**Agreement** 是两个 grader 给出相同判定的比例，也就是一致率。先在人和人之间测。如果两个人只在 80% 的回答上一致，就别指望 judge 和其中任何一个人有 95% 一致。
+
+## 给 judge 当 judge
+
+现在对日志里全部 40 个回答做同样的比较。选一个 judge，看它在哪里跟我们不一致。
+
+<JudgeBoard client:visible />
+
+只问 “Is this a good answer?”，judge 没有东西可以对照，于是谁说得笃定就放谁过。有了我们的规则、页面和三项检查，小模型从 50% 升到 88%。大三倍的模型，没有规则，只到 70%。把“好”写下来，比换更大的模型帮助更大。
+
+只看一致率会上当。那行永远说 “pass” 的代码也有 53%，因为 40 个里有 21 个合格。所以两种错误要分开数。**False pass** 是把不合格的回答放到了学生面前，**false alarm** 是浪费你的时间。有了规则，小 judge 放过 4 个不合格的，大的放过 6 个。有两个西班牙语问题是用英语回答的，两个 judge 都放过了，尽管第三项检查要求语言一致。这一项让程序来查更可靠。
+
+## Judge 有自己的习惯
+
+Judge 还有一种用法：给它看两个回答，问哪个更好。这叫 **pairwise comparison**。它有个弱点，一分钟就能测出来。
+
+<SwapOrder client:visible />
+
+光是调换顺序，20 对里就有 8 对换了赢家。这个 judge 并不是偏爱第一个，因为总的来看它选 A 和选 B 一样多。它是拿不准，于是由位置来决定。只问一次的话，你永远看不到这一点。
+
+再看第二对，关于周六晚上的那个。两种顺序下 judge 都选了说“可以”的回答，而图书馆晚上 8 点就关门了。前后一致，不代表它是对的。
+
+| Judge bias | 会怎样 | 怎么办 |
+| --- | --- | --- |
+| **Position bias** | 偏爱排在前面的，或者排在后面的 | 两种顺序都问，改主意就算平局 |
+| **Length bias** | 偏爱更长的回答 | 把长度写进 rubric，或者只比较长度相近的回答 |
+| **Self-preference** | 偏爱像它自己写的文字 | 用另一个系列的模型当 judge |
+| **Leniency** | 几乎什么都放过 | 给它看不合格的例子，每个都附上理由 |
+
+这些习惯因模型而异。[2026 年 6 月有一项研究比较了 21 个 judge](https://arxiv.org/html/2606.19544)，发现 length bias 几乎没有了，position bias 则从几乎为零到非常大都有。它还发现，有些 judge 每次都给同样的判定，却仍然有偏向。稳定的 judge 不等于公平的 judge。
+
+## 用 decision model 当 judge
+
+会写文字的 judge 很慢，每个回答都要花钱。更便宜的一种是 <Lesson to="model-designs-today" /> 里的 **decision model**。其中一个叫 [Jev](https://www.thoughtworks.com/en-us/insights/blog/generative-ai/jev-decision-models-what-need-know-why)：你给它问题和固定的几个选项，它返回每个选项的概率，一个字也不写。一家卖评测工具的公司[测了 1,000 个判定](https://arize.com/blog/decision-models-cut-llm-evaluation-costs/)，它的花费大约只有 frontier model 的三百分之一。
+
+它不给理由，而且问题的措辞一变，答案可能差很多。所以常见的设计是让 decision model 检查全部，把拿不准的交给更大的 judge 或者人。和其他 judge 一样，你也要用 human label 来检查它。
+
+## Judge 跟你不一致的时候
+
+<NextStep client:visible
+  question="你的新 judge 在 78% 的回答上和你的判定一致。你先做什么？"
+  best={1}
+  options={[
+    { label: '换更大的模型。', why: '可能有用，但每个回答都更贵。先弄清楚你花钱要修的是哪种错误。' },
+    { label: '把你们意见不同的回答全读一遍。', why: '有些是 judge 错了，能看出 rubric 漏了什么。有些是你自己错了。只要看到了，两种都很好修。' },
+    { label: '把 rubric 写得更细。', why: '知道缺哪个细节之后，这常常就是正确的修法。盲目加规则，可能会让 judge 把原来判对的也判错。' },
+    { label: '接受它，没有完美的 judge。', why: '这要看错的是哪 22%。如果它放过的是退费方面的错误，78% 就远远不够。' },
+  ]}
+/>
+
+改过 rubric 之后，要用改的时候没看过的、已经判定好的回答来检查 judge，否则你只知道它记住了你的例子。换了 judge 的模型要再查一次，平时也要隔一段时间拿新的回答查一查。
+
+后面好几课都会再用到 grader。<Lesson to="evaluating-agents" /> 评的不是一个回答，而是一整串动作。在 <Lesson to="reinforcement-learning-for-a-task" /> 里，模型就是跟着 grader 学的，所以 grader 的错误也会被学进去。
+
+## 本课术语
+
+<Terms items={[
+  ['Grader', '任何对输出给出判定的东西：程序、模型或者人。'],
+  ['Exact match', '输出和预期的文本完全相同才通过。'],
+  ['Unit test grader', '把输出（比如代码或查询）实际运行一遍，再检查结果。'],
+  ['Rubric', '一个回答必须做到的事项清单，每条都能用“是”或“否”检查。'],
+  ['LLM as a judge', '用一个模型给另一个模型的输出打分。'],
+  ['Judge bias', 'Judge 偏爱质量以外的东西，比如位置或长度。'],
+  ['Pairwise comparison', '不逐个打分，而是问两个回答哪个更好。'],
+  ['Decision model', '在固定选项之间做选择、并给出每个选项概率的模型。'],
+  ['Human labels', '人给出的判定，用来检查 grader。'],
+  ['Agreement', '两个 grader 给出相同判定的比例。'],
+  ['False pass and false alarm', '不合格的回答通过了，和合格的回答被判不通过。'],
+]} />
+
+## 这些回答从哪里来
+
+40 个回答和我们的判定来自 <Lesson to="from-failures-to-a-test-set" />。Judge 是 Gemma 3 4B 和 Gemma 3 12B，temperature 为 0，用的 prompt 就在图里。第一张图里的回答由 Gemma 3 4B 写出。十条查询里有六条由更小的 Gemma 3 1B 写出，因为 4B 的模型每次都把这条查询写对了。
+
+这些都是小模型，换成 frontier model 当 judge，多半会更好。检查它的方法不变。

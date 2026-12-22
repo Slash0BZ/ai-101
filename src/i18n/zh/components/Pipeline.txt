@@ -1,0 +1,53 @@
+25 words
+25 个词
+
+60 words
+60 个词
+
+Whole page
+整页
+
+Student question
+学生的问题
+
+Passage length
+段落长度
+
+Passages sent to the model
+发给模型几个段落
+
+Cut the pages into passages
+把页面切成段落
+
+<i class="kept" /> sent to the model <i class="holds" /> holds the answer
+<i class="kept" /> 发给模型 <i class="holds" /> 含有答案
+
+Rank them by closeness in meaning
+按意思的接近程度排名
+
+holds the answer
+含有答案
+
+The answer made the cut.
+答案入选了。
+
+The passage with the answer is ranked ${rank}. The model will never see it.
+含有答案的段落排第 ${rank}。模型永远看不到它。
+
+No page answers this question. Search still returns its closest matches.
+没有哪一页回答这个问题，搜索照样返回最接近的结果。
+
+Hand the winners to the model
+把入选的交给模型
+
+Question
+问题
+
+The archived 2024 refund page is in here too, and nothing marks it as old.
+已归档的 2024 年退费页也在里面，而且没有任何标记说明它是旧的。
+
+The model answers from what it was given
+模型根据收到的内容回答
+
+Recording this answer.
+这个回答正在录制。

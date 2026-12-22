@@ -1,0 +1,8 @@
+Passages placed by meaning, with the question and its three closest passages
+段落按意思摆放，还有问题和最接近它的三个段落
+
+Your question
+你的问题
+
+<strong>{doc[c.d].title}</strong>, score {set.scores[qid][shown].toFixed(2)}<br />{c.t}
+<strong>{doc[c.d].title}</strong>，得分 {set.scores[qid][shown].toFixed(2)}<br />{c.t}

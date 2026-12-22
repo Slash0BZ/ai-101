@@ -1,0 +1,26 @@
+Puzzle
+题目
+
+Version
+版本
+
+The famous version
+著名的版本
+
+One thing changed
+改了一处
+
+Ten answers
+十个回答
+
+Answer ${j + 1}, ${x.ok ? 'right' : 'wrong'}
+回答 ${j + 1}，${x.ok ? '对' : '错'}
+
+{right(side)} of 10 right.
+10 个里对了 {right(side)} 个。
+
+ The famous version got ${right(other)}.
+著名的版本对了 ${right(other)} 个。
+
+Right answer:
+正确答案：

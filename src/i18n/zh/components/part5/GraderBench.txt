@@ -1,0 +1,44 @@
+Contains text
+包含某段文本
+
+Run it
+运行一遍
+
+Small model as judge
+小模型当 judge
+
+Larger model as judge
+大一些的模型当 judge
+
+Task
+任务
+
+Pass if the whole answer is exactly: <code>{task.exact}</code>
+整个回答恰好是下面这段才算 pass：<code>{task.exact}</code>
+
+Pass if the whole answer is exactly the name of the right group.
+整个回答恰好是正确类别的名字，才算 pass。
+
+Pass if the name of the right group appears anywhere in the answer.
+回答里任何位置出现正确类别的名字，就算 pass。
+
+Pass if the answer contains
+回答里包含这段文本就算 pass：
+
+Pass if the query, run on a small database, returns the right rows.
+在小数据库上运行这条查询，返回的行正确，就算 pass。
+
+There is nothing to run here. This grader needs code, a query or a calculation.
+这里没有东西可以运行。这种 grader 需要代码、查询或计算。
+
+<strong>{rows.length - miss - alarm} of {rows.length}</strong> verdicts match ours. It passed {miss} bad and failed {alarm} good.
+{rows.length} 个判定里有 <strong>{rows.length - miss - alarm} 个</strong>和我们一致。它放过了 {miss} 个不合格的，误判了 {alarm} 个合格的。
+
+Recorded answer
+记录的回答
+
+Ours
+我们
+
+We say {a.want}.
+我们认为是 {a.want}。

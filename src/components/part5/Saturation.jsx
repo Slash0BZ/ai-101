@@ -5,8 +5,7 @@ const W = 640, H = 300, L = 40, R = 14, T = 14, B = 30;
 const START = 2023.75, END = 2027;
 const x = (d) => { const [y, m] = d.split('-').map(Number); return L + ((y + (m - 0.5) / 12 - START) / (END - START)) * (W - L - R); };
 const y = (v) => T + (1 - v / 100) * (H - T - B);
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const when = (d) => { const [yr, m] = d.split('-').map(Number); return `${MONTHS[m - 1]} ${yr}`; };
+const when = (d) => new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** Best published scores on four benchmarks over time. */
 export default function Saturation() {

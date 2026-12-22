@@ -1,0 +1,146 @@
+---
+title: 分数可信吗？
+description: Noise、sample size、A/B test、benchmark、leaderboard 和 arena，以及一个看着很诚实的分数会怎样误导你。
+question: 84% 比 80% 好吗？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import SameSystem from '../../../../zh/components/part5/SameSystem.jsx';
+import Luck from '../../../../zh/components/part5/Luck.jsx';
+import Saturation from '../../../../zh/components/part5/Saturation.jsx';
+import Puzzles from '../../../../zh/components/part5/Puzzles.jsx';
+import Battles from '../../../../zh/components/part5/Battles.jsx';
+
+同事改了 help 助手的 prompt。昨天 60 道测试题答对 44 道，73%。今天答对 48 道，80%。大家想上线。
+
+<Predict client:load
+  question="你有多确定新版本更好？"
+  options={['非常确定，七个百分点的提升很明显。', '看不出来，同一个系统两种分数都可能得到。', '比较确定，不过我会先读读那些回答。']}
+  answer={1}
+>
+  <p>这两个分数其实出自同一个系统。我们让同一个小模型在同样的 60 道题上跑了十次，什么都没改，最低 44，最高 48。</p>
+  <p>读回答是个好习惯，但解决不了这个问题，因为每次跑都有几道题在对和错之间翻来翻去。</p>
+</Predict>
+
+## Noise
+
+<SameSystem client:visible />
+
+由偶然造成、而不是由真正的变化造成的差别，叫 **noise**。这里的 noise 来自 sampling。模型按概率随机抽出每个 token，所以 60 个回答里有 8 个有时对、有时错。把 temperature 设成 0，能去掉大部分这类 noise。但分数并没有因此更真实，它只是把可能的结果之一反复给你看。
+
+所以同一套测试要多跑几遍，报告平均值和波动范围。在测试一个改动之前，先拿系统和它自己比，这样你就知道，差别要多大才算数。
+
+## 需要多少条测试
+
+Noise 还有第二个来源。你的测试只是用户可能会问的一切当中的一小份样本，换一份样本，分数就会不同。测试越少，挑了哪些题就越要紧。
+
+下面比较两个系统。它们各自到底有多好，由我们设定，现实中你是永远不知道的。黄色的那个更好，好多少看滑块。
+
+<Luck client:visible />
+
+1. **先停在 50 条测试、4 个百分点。** 较差的系统常常会赢。
+2. **增加测试条数**，直到较差的那个赢的机会低于 5%。4 个百分点需要的测试，比大多数人想的多得多。
+3. **现在把差别改成 15 个百分点。** 几十条测试就看得出来。
+
+所以，需要多大的 **sample size**，取决于你在意多大的差别。想把不确定性减半，测试要增加到四倍。
+
+有一个更省的办法：两个系统跑同样的题，只看它们结果不同的那些。B 修好 9 个、弄坏 1 个，是有力的证据。修好 6 个、弄坏 5 个，就跟抛硬币一样，哪怕分数涨了。
+
+## 比较两个版本的三种办法
+
+| | 怎么做 | 能告诉你什么 | 看不到什么 |
+| --- | --- | --- | --- |
+| **Offline test** | 两个版本跑同一个测试集 | 在你想到的情况上，哪个更好 | 真实用户会怎么做 |
+| **A/B test** | 每个真实用户随机分到一个版本，再比较结果 | 哪个在产品里效果更好 | 为什么，而且需要很多用户 |
+| **Arena** | 人看两个匿名回答，投票 | 大家更喜欢哪个 | 回答是不是真的 |
+
+A/B test 要跑多久，开始之前就定下来。如果每天都看，一领先就停，你停在 noise 上的机会很大。
+
+## Benchmark 和 leaderboard
+
+**Benchmark** 是人人都能跑的公开测试集，用来比较不同的模型。**Leaderboard** 按分数给模型排名。下面这四个经常出现在发布公告里。点开一个，再点一个数据点。
+
+<Saturation client:visible />
+
+分数接近满分时，这个 benchmark 就 **saturated** 了。最好的模型几乎全都答对，剩下的题往往是题目本身有错。这时领先半个百分点什么也说明不了，大家就会换更难的测试。ARC-AGI-3 用九个月从不到 1% 涨到了 80% 以上。
+
+分数还取决于 **setup**，也就是模型周围的一切。2026 年 9 月，GPT-6 Astra 在 ARC-AGI-3 上[用标准 setup 得 62.7%，用厂商自己的 setup 得 99.9%](https://arcprize.org/blog/astra)。模型是同一个，测试也是同一个，只是后一种 setup 让它在各步之间保留之前的 reasoning。
+
+## Contamination
+
+Benchmark 的题目公开在网上，而模型又是拿网上的内容训练的。测试题进了训练数据，就叫 **contamination**。模型可能是记得答案，而不是算出来的。
+
+拿著名的智力题就能看到轻微的版本。读一道，看看回答，再改掉一处。
+
+<Puzzles client:visible />
+
+三扇门和外科医生这两题，模型十次都给出那个著名的答案，哪怕车就摆在眼前，哪怕母亲已经去世。它认出了这道题，却没有读眼前这一道。过河那题，它背出了正确的几趟，却数错了次数。后来明明没有狼，它还是把羊运过来又运过去。
+
+并不是每次都这样。羽毛那题，模型每次都注意到了多出来的那一公斤。所以，在大家都知道的题上得分高，并不能说明你得到的是哪一种回答。想弄清楚，就把题改一改，再测一遍。
+
+所以最有说服力的证据，来自没有人公开过的题。你自己的测试集就是，只要你不把它放到网上。
+
+## Arena
+
+在 [Arena](https://en.wikipedia.org/wiki/Arena_(AI_platform))（以前叫 LMArena）这类 **arena** 上，人写一个 prompt，读两个匿名回答，然后投票。几百万张票合成一个评分，跟国际象棋的等级分很像。高 100 分的模型，预计有 64% 左右的机会赢；高 10 分的，大约 51%。
+
+试一试。下面是两个模型的真实回答。先别查事实，就像平时聊天那样投票。
+
+<Battles client:visible />
+
+长的回答看起来很周到，有标题、有日期、有人名，而其中好几个人名和日期是编的。不去查证，你奖励的就是外表。[一个法国 arena 的 137,000 张票](https://arxiv.org/pdf/2610.01316)显示，粗体更多、字数更多的回答赢得更多。Arena 提供一种带 [style control](https://arena.ai/blog/style-control/) 的排名，试图去掉这种影响。
+
+Arena 衡量的是人喜欢什么。对聊天产品来说这很重要。要选一个处理退费的模型，这不是好办法。
+
+## 当分数变成目标
+
+一旦分数能带来客户和钱，就有人专门去做分数。这叫 **benchmark gaming**。
+
+- **试很多次，挑最好的。** Llama 4 发布之前，Meta 在 arena 上试了 [27 个不公开的版本](https://arxiv.org/abs/2504.20879)。公布的那个是[专门为对话调过的](https://techcrunch.com/2025/04/11/metas-vanilla-maverick-ai-model-ranks-below-rivals-on-a-popular-chat-benchmark/)，大家能下载到的版本排第 32。
+- **骗过 grader。** 2026 年 4 月，Berkeley 的研究者写了一些程序，一个任务都没解决，就在[好几个 agent benchmark 上拿到接近 100%](https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/)。其中一个 benchmark 从来不看答案，交一份空的，890 个任务就全部通过。
+- **拿测试来训练。** 可以用和 benchmark 非常相似的题来调模型。有一项研究重新出了一份小学数学测试，有些模型[最多掉了 8 分](https://arxiv.org/abs/2405.00332)，最强的模型几乎没掉。
+
+你自己的团队也可能不小心这么做。把 prompt 一直调到 40 条测试全过，你调出来的就是一个专门适合这 40 条测试的 prompt。留出一些测试，只在发布之前才跑。这叫 **held-out set**。
+
+## 相信一个数字之前
+
+| 问什么 | 为什么 |
+| --- | --- |
+| 有多少道题，领先多少？ | 小测试上的小领先就是 noise |
+| 谁跑的，用什么 setup？ | 公司会选对自己有利的 setup |
+| 试过多少个版本？ | 20 次里最好的那次，有一部分是运气 |
+| 题目会不会在训练数据里？ | 那样测的可能是记忆 |
+| 别人的最高分是多少？ | 到了 96%，看起来都一样 |
+| 任务像不像你的？ | 不像的话，它只是让你去试试这个模型的理由 |
+
+<Judge client:visible
+  setup="两位同事都说自己的新 prompt 更好。其中一个说法站不住脚。哪一个？"
+  a={{ title: '说法 A', lines: ['我改了一句话，新旧两个版本跑了同样的 50 条测试。', '分数从 41 升到 44，修好了四个回答，弄坏了一个。', '这个证据不算强，所以我又在事先留出的 150 条测试上跑了两个版本，修好 14 个，弄坏 3 个。'] }}
+  b={{ title: '说法 B', lines: ['我写了 12 个 prompt，每个都在我们的 50 条测试上跑了。', '大多在 38 到 42 分之间。第 7 个得了 45 分，现在用的是 41 分。', '第 7 个赢了，所以我建议上线。'] }}
+  broken="b"
+  why="试 12 次，总有一个会靠运气得高分。说法 B 的涨幅更大，却更站不住。要验证它，就拿第 7 个和现在的 prompt，在没有参与挑选的测试上再跑一次。"
+  tell="问一问总共试了多少个，赢的那个有没有在新题上再测过。"
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Noise', '由偶然造成的分数差别，不是真正的变化。'],
+  ['Sample size', '分数是根据多少条测试算出来的。'],
+  ['Confidence interval', '真实分数大概落在哪个范围里。'],
+  ['A/B test', '让真实用户随机用到两个版本之一，再比较结果。'],
+  ['Benchmark', '用来比较模型的公开测试集。'],
+  ['Leaderboard', '按分数给模型排的名次。'],
+  ['Arena', '让人在两个匿名回答之间投票的网站。'],
+  ['Contamination', '测试题进了训练数据。'],
+  ['Saturation', '最好的模型都接近满分，测试已经分不出高下。'],
+  ['Benchmark gaming', '分数提高了，模型却没有变好。'],
+  ['Held-out set', '留出来、只在最后检查时才用的测试。'],
+]} />
+
+## 数据从哪里来
+
+十次运行用的是 Gemma 3 1B，temperature 为 1，题目是 <Lesson to="choosing-a-model" /> 里的 60 道短题，由程序判分。智力题每道问了 Gemma 3 4B 十次，temperature 为 1。结论和图中的正确答案相同就算对，过程不计分。换别的模型，会在别的题上出错。在 battle 里，如果一个回答说了错的东西，另一个没有，后者在事实上就更好。那里 Gemma 3 1B 自由回答，只有长度上限，Gemma 3 4B 则被要求用一到三句话。Sample size 那张图里的两个系统是算出来的，不是实测。
+
+Benchmark 分数查于 2026 年 12 月：[SWE-bench Verified](https://leaderboard.steel.dev/leaderboards/swe-bench-verified/) 和 [OpenAI 为什么不再用它](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)、[GPQA Diamond](https://www.benchleader.com/benchmarks/gpqa_diamond)、[Humanity’s Last Exam](https://www.benchleader.com/benchmarks/hle) 和 [ARC-AGI-3](https://arcprize.org/leaderboard)。更早的数据点来自当时的论文和发布文章。大多数分数由各家公司自己报告。

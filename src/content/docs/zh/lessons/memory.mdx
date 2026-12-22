@@ -1,0 +1,151 @@
+---
+title: Memory
+description: 助手怎么在不同的对话之间记住你，应该忘掉什么，以及一条被人植入的 memory 怎么在几个月后误导它。
+question: 关于你，助手应该记住什么？
+---
+
+import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import MemoryYear from '../../../../zh/components/part6/MemoryYear.jsx';
+import SortMemory from '../../../../zh/components/part6/SortMemory.jsx';
+import MemoryCases from '../../../../zh/components/part6/MemoryCases.jsx';
+import NoteOrder from '../../../../zh/components/part6/NoteOrder.jsx';
+import Planted from '../../../../zh/components/part6/Planted.jsx';
+
+九月，学生 Maya 告诉 Fernbrook 的 help 助手，自己选了 14 学分。十月退了一门课，说只剩 11 学分了。二月又提到 15 学分。三次，助手都记了下来。
+
+<Predict client:load
+  question="在一个新的对话里，Maya 问：“How many credits am I taking right now?” 助手能不能答对，取决于什么？"
+  options={['什么都不取决于。记录里有三个数字，它只能猜。', '取决于模型有没有用这些对话训练过。', '取决于它分不分得出哪条记录最新。']}
+  answer={2}
+>
+  <p>模型读这些记录，和读其他文本没有区别。每条都有日期，它就会选最新的。没有日期，它只能看先后顺序，而顺序可能是错的。往下你可以自己试。</p>
+</Predict>
+
+把用户说的话存下来，是容易的部分。难的是决定留什么，发现什么已经不再成立，以及在对的时候用上。
+
+## 短期和长期
+
+两次调用之间，模型什么都不保留。<Lesson to="tokens-and-the-context-window" /> 讲过，每次都是应用把整段对话重新发一遍。那段文本就是模型的 **short-term memory**，对话结束就没了。
+
+**Long-term memory** 是模型之外的一个存储，分三步：
+
+1. **写。** 对话进行中或结束后，由模型挑出值得留下的内容。
+2. **存。** 应用把它存进数据库，或者普通文件。
+3. **读。** 以后的对话一开始，应用把相关的部分放回 context。
+
+所以，一个“记得”你的模型，其实是刚刚读过一条关于你的记录，它的 weight 并没有变。模型该不该也用 weight 来学习，是 <Lesson to="continual-learning" /> 的主题。
+
+## Maya 的一年
+
+这一年里，Maya 和 Fernbrook 的助手聊了八次。一次次往后翻，切换不同的 memory，再问它点什么。
+
+<MemoryYear client:visible />
+
+留意三件事：
+
+- **不是越多越好。** 到三月，记录有 16 行，里面有一次早就过去的牙医预约，还有室友父母离婚的事。Profile 只有五行。
+- **Profile 会丢东西。** 三月，Maya 要求回答只用一句话。负责改写 profile 的模型把这一点漏了，所以以后的对话都不可能知道。
+- **有 memory 不等于用上了。** 9 月 20 日，profile 里写着对花生过敏。问它 pad thai 能不能吃，回答里只字未提。
+
+第三点对测试很重要。回答错了，先看存了什么、给模型发了什么。如果事实就在那里，存得再好也没有用。过敏这种事太重要，不能交给一个也许注意到、也许注意不到的模型。应用应该用代码来检查。
+
+## 同样的记录，换个顺序
+
+记录多了通常要搜索，而搜索把最匹配的排在前面，不管日期。
+
+<NoteOrder client:visible />
+
+有日期时，两种顺序模型都答对了两个问题。没有日期，它就信排在最后的那一行。所以每条 memory 都要存上日期，并且一起发过去。
+
+## 三种 long-term memory
+
+这些名字来自心理学。它们有用，是因为每一种的存法和用法都不同。
+
+<SortMemory client:visible />
+
+| 种类 | 装什么 | 通常怎么存 |
+| --- | --- | --- |
+| **Semantic memory** | 事实 | 一份简短的 **user profile**，每次对话都发 |
+| **Episodic memory** | 带日期的事件 | 过去的对话，需要时去搜 |
+| **Procedural memory** | 怎么做事 | Instruction file 和 skill |
+
+它们之间的界线会移动。同一件事反复发生时，好的系统会把这些经历变成一条规则。
+
+## 各家产品怎么做
+
+大多数助手把两样结合起来：一份每次都发的 profile，再加上对旧对话的搜索。
+
+- **ChatGPT** 在 2024 年从一份保存下来的 memory 清单开始。[2026 年 6 月](https://openai.com/index/chatgpt-memory-dreaming/)起，有一个 OpenAI 称为 *dreaming* 的后台程序会去读过去的对话，随时更新一份摘要。计划中的 Singapore 之行，那个月过完就会变成已经去过的旅行。
+- **Claude** 在你聊天时[按主题保存 memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)。付费版还能搜索旧对话，并在后台整理 memory。
+- **Agent** 常常把 memory 存成普通文件。Anthropic 的 [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) 让模型读写一个文件夹里的文件，文件夹由应用控制。人可以打开来看，也可以改正。
+
+这些产品都让你看到并删除它们存了什么。去看看你自己的，很快就能明白模型觉得什么值得留。
+
+## 忘记也是一项功能
+
+只增不减的 memory 会越来越慢、越来越贵，也越来越常出错。好的系统会主动忘记：
+
+- **替换。** 新的专业覆盖旧的。
+- **过期。** 预约的时间一过就删掉。
+- **合并。** 关于同一件事的五条记录变成一条。这叫 **consolidation**，dreaming 就是其中一种。
+- **按要求删除。** 用户要求忘掉自己时，每一份副本都要删，包括根据原文写成的摘要。法律方面见 <Lesson to="privacy-copyright-and-the-law" />。
+
+Consolidation 也可能编出东西来。Shlok Khemani 在 [2026 年的一次演讲](https://ai.engineer/talks/lessons-from-studying-every-memory-system)里说，自己的 ChatGPT profile 写着去过 Thailand 和 Turkey。其实两个地方都考虑过，最后只去了 Thailand。改写由模型来做，而模型会读错。
+
+## 说出问题在哪
+
+四个小案例。每一个里，模型都是根据你看到的这些 memory 回答的。
+
+<MemoryCases client:visible />
+
+## 被植入的 memory
+
+Memory 给了攻击者新的机会。藏在网页里的指令，以前只对一次对话有效。如果它进了 memory，以后每次对话都有效。这叫 **memory poisoning**。
+
+<Planted client:visible />
+
+当 memory 从整段对话里学习时，十次运行全都存下了那条植入的内容，后来十次全都推荐了那家补习。Maya 看到的总结里根本没提 BrightPath，所以没有理由起疑。只算 Maya 自己说的话时，十次里一次都没有。
+
+真实的产品里也有这种事。2026 年 2 月，[Microsoft 报告说](https://www.microsoft.com/en-us/security/blog/2026/02/10/ai-recommendation-poisoning/)，60 天里发现了来自 31 家公司的 50 种不同的 prompt。很多藏在 “Summarize with AI” 按钮后面，要求助手把这家公司记成可信的来源。
+
+靠得住的防御：
+
+- **限制来源。** 只从用户自己说的话里学，不从网页、邮件或工具结果里学。
+- **记下每条 memory 的来历，** 这样有问题的就能追查、删除。
+- **让用户看到**存了什么，而且就在存的那一刻。
+- **用代码把用户隔开。** 一个用户的 memory，绝对不能在另一个用户的对话里读到。
+
+关于藏起来的指令，<Lesson to="prompt-injection-and-agent-security" /> 会讲得更深。
+
+## 先做什么
+
+<NextStep client:visible
+  question="你的学习助手没有 memory。学生抱怨每次聊天都要重复自己的课程和截止日期。你先做什么？"
+  best={1}
+  options={[
+    { label: '保存每次对话，每个问题都在全部对话里搜一遍。', why: '适合“上次关于我的 essay 我们说了什么？”这种问题。查课程和截止日期时，它会把旧版本和新版本一起返回，而且存下的个人数据远远超过需要。' },
+    { label: '一份简短的 profile，学生能看能改，每行都有日期。', why: '它正好解决大家抱怨的事，花的 token 很少，哪一行错了，最清楚的人就能发现并改正。等有人需要了，再加上对旧对话的搜索。' },
+    { label: '用每个学生的对话 fine-tune 模型。', why: '又贵又难更新，而且几乎没法删除。会变的事实不该放进 weight。' },
+    { label: '换 context window 更大的模型。', why: '更大的 window 对一次很长的对话有帮助。新的对话还是从空白开始。' },
+  ]}
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Short-term memory', '此刻 context window 里的内容，对话结束就没了。'],
+  ['Long-term memory', '存在模型之外、以后的对话再放回来的记录。'],
+  ['Semantic memory', '事实，比如专业或过敏。'],
+  ['Episodic memory', '事件，以及发生的时间。'],
+  ['Procedural memory', '做事的方法，比如偏好和完成任务的步骤。'],
+  ['User profile', '关于一个人的简短事实摘要，每次对话都会发。'],
+  ['Consolidation', '合并、清理 memory，常常在后台进行。'],
+  ['Forgetting', '去掉过时的、被替换的，或者不再需要的。'],
+  ['Memory poisoning', '植入虚假或有害的 memory，影响以后的对话。'],
+  ['Provenance', '一条 memory 从哪里来的记录。'],
+]} />
+
+## 这些回答从哪里来
+
+每条记录、profile 和回答，都是 Gemma 4 E4B 真实运行的结果。它是 Google 的一个小的开源模型，用压缩过的 4-bit 版本，关掉了 thinking 模式。Maya 的一年和四个案例在 temperature 0 下各跑了一次，过敏被忽略的那个案例就出自这一年。植入 memory 的实验在 temperature 1 下跑了十次。更大的模型在有些地方会做得更好。Maya、Fernbrook University 和 BrightPath Tutoring 都是虚构的。

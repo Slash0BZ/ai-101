@@ -1,0 +1,50 @@
+Search once
+搜一次
+
+One search with the question as typed, three passages.
+照原样把问题搜一次，取三个段落。
+
+Search in a loop
+循环搜索
+
+The model chooses each search, up to six.
+每次搜什么由模型决定，最多六次。
+
+Send everything
+全部发过去
+
+All ${data.open} passages a student may read, no search.
+学生可以看的 ${data.open} 个段落全发，不搜索。
+
+Ten questions, one square each
+十个问题，每个一个方块
+
+Right
+对
+
+Tokens read
+读了多少 token
+
+Not right
+不对
+
+Student question
+学生的问题
+
+ Yellow marks a passage the answer needs.
+黄色标出回答时需要的段落。
+
+Search {i + 1}
+第 {i + 1} 次搜索
+
+See the answer
+看回答
+
+Next step
+下一步
+
+A right answer:
+正确的回答：
+
+{run.note} It read {run.sent.toLocaleString('en-US')} tokens.
+{run.note} 它读了 {run.sent.toLocaleString('en-US')} 个 token。

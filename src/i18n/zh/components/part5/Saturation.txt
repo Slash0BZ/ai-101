@@ -1,0 +1,8 @@
+en-US
+zh-CN
+
+Scores over time
+分数随时间的变化
+
+Points on this line
+这条线上的数据点

@@ -1,0 +1,17 @@
+The search found four passages and stopped at CS 210 and MA 210. It never saw that those two have prerequisites of their own, CS 110 and MA 120, so the answer is incomplete.
+搜索找到四个段落，停在了 CS 210 和 MA 210。它没有看到这两门课自己也有先修课 CS 110 和 MA 120，所以回答不完整。
+
+Names all five: CS 340, CS 210, MA 210, CS 110 and MA 120.
+五门课全说出来：CS 340、CS 210、MA 210、CS 110 和 MA 120。
+
+The passage that links Ana Ruiz to the Rover Lab was not among the four, so the model could not connect the building to a course. It said so, which is better than guessing.
+把 Ana Ruiz 和 Rover Lab 连起来的段落不在这四个里，所以模型没法从楼连到课程。它如实说了，比瞎猜好。
+
+Names CS 340 and CS 480, both taught by Ana Ruiz, who leads the Rover Lab.
+说出 CS 340 和 CS 480，两门都由 Ana Ruiz 教，而 Rover Lab 归 Ana Ruiz 负责。
+
+One passage holds the whole answer, so a plain search is enough and the graph adds nothing.
+答案整个就在一个段落里，所以普通搜索就够了，用图没有额外的好处。
+
+Says Lena Fisk.
+说是 Lena Fisk。

@@ -1,0 +1,35 @@
+You and we
+你和我们
+
+You and the judge
+你和 judge
+
+We and the judge
+我们和 judge
+
+Answer {n + 1} of {cards.length}
+第 {n + 1} 个回答，共 {cards.length} 个
+
+{Object.keys(mine).length} graded
+已判 {Object.keys(mine).length} 个
+
+{v} of {cards.length}
+{cards.length} 个里 {v} 个
+
+{label} agree
+{label}一致
+
+Answer
+回答
+
+You
+你
+
+We
+我们
+
+It passes all three checks.
+三项检查全部通过。
+
+Grade them again
+重新判一遍

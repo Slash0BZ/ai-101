@@ -1,0 +1,26 @@
+With dates
+有日期
+
+Without dates
+没有日期
+
+Oldest first
+最旧的在前
+
+Newest first
+最新的在前
+
+Dates
+日期
+
+Order of the notes
+记录的顺序
+
+The same notes, after the chat on Feb 2
+同样的记录，2 月 2 日那次对话之后
+
+Both are current.
+两个都是现在的情况。
+
+Both answers are from September.
+两个回答都是九月的情况。

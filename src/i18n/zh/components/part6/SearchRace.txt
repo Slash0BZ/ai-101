@@ -1,0 +1,38 @@
+Counts shared words. Rare words count more.
+数共同的词，少见的词更值钱。
+
+Compares meaning, as cosine similarity.
+比较意思，用 cosine similarity。
+
+Merges the two lists by position. The score only orders them.
+按名次合并两份名单。分数只用来排序。
+
+A second model rereads the ten best and scores each from 0 to 1.
+再用一个模型把最好的十个重读一遍，每个打 0 到 1 分。
+
+Exact names and codes
+准确的名字和代码
+
+Said in other words
+换了说法
+
+A bit of both
+两者都有一点
+
+No. ${r}
+第 ${r} 名
+
+Not found
+没找到
+
+Student question
+学生的问题
+
+Kind of search
+搜索方式
+
+The number is where the right passage landed. {m.note}
+数字表示对的段落排在第几。{m.note}
+
+right passage
+对的段落

@@ -1,0 +1,23 @@
+Show less
+收起
+
+Read the rest
+读完全文
+
+Battle {n + 1} of {data.length}
+第 {n + 1} 场，共 {data.length} 场
+
+Model ${i + 1}
+模型 ${i + 1}
+
+This one is better
+这个更好
+
+Next battle
+下一场
+
+Your votes:
+你的票：
+
+Better answers by the facts:
+按事实更好的回答：

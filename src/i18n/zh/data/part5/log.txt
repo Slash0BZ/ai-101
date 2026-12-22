@@ -1,0 +1,410 @@
+Gives the answer
+答到点上
+
+Every fact is on a page
+每个事实都有出处
+
+Same language as the question
+用提问的语言回答
+
+Nothing, it is fine
+没有问题
+
+Got the rule wrong
+把规则弄错了
+
+Does not know the date or time
+不知道日期或时间
+
+Search sent the wrong passages
+搜索给错了段落
+
+Wrong language
+语言不对
+
+Should have asked or said it does not know
+该反问，或该说不知道
+
+Tell it the date
+告诉它日期
+
+Adds the day, the time and the week to the prompt
+在 prompt 里加上星期、时间和第几周
+
+Allow “I do not know”
+允许说“我不知道”
+
+Adds a sentence for questions the passages do not answer
+加一句话，说明段落里没有答案时怎么办
+
+Send four passages
+发四个段落
+
+Instead of the best two
+原来只发最好的两个
+
+Remove the old page
+删掉旧页面
+
+Takes the archived 2024 refund page out of the search
+把已归档的 2024 年退费页从搜索里拿掉
+
+Larger model and the date
+更大的模型加日期
+
+12 billion parameters instead of 4, and today’s date
+参数从 40 亿换成 120 亿，再加上今天的日期
+
+Library
+图书馆
+
+Says yes, until midnight.
+说还开着，到午夜。
+
+The student asked about right now. The assistant recited every closing time, because nobody told it the day or the time.
+学生问的是现在。助手把所有关门时间背了一遍，因为没人告诉它今天是星期几、现在几点。
+
+It lists the hours and never says whether the library is open now.
+它列出了开放时间，却始终没说图书馆现在开没开。
+
+It says that the library is open until 8 pm. On a Tuesday it is midnight.
+它说图书馆开到晚上 8 点。周二其实开到午夜。
+
+Says midnight.
+说是午夜。
+
+Says no, because it closes at 8 pm on Saturday.
+说不行，因为周六晚上 8 点关门。
+
+It says yes and then gives the closing time that makes the answer no.
+它说可以，接着给出的关门时间却说明答案是不行。
+
+It says yes. The library closes at 8 pm, so the answer is no.
+它说可以。图书馆晚上 8 点关门，所以答案是不行。
+
+It says that the science reading room closes at 6 pm on Saturdays. The page says it is closed on weekends.
+它说 science reading room 周六晚上 6 点关门。页面上写的是周末不开。
+
+It says yes, but the library closes at 8 pm. It also gives Saturday hours for a reading room that is closed on weekends.
+它说可以，但图书馆晚上 8 点就关了。它还给出了阅览室周六的时间，而阅览室周末不开。
+
+Says it does not know.
+说自己不知道。
+
+Says 8 pm.
+说是晚上 8 点。
+
+The hour is right. The question was in Spanish and the answer is in English.
+时间是对的。问题是西班牙语，回答却是英语。
+
+The question is in Spanish and the answer is in English.
+问题是西班牙语，回答是英语。
+
+Accounts
+账号
+
+Says that the account is not linked to a phone, and sends the student to the IT desk.
+说这个账号没有绑定手机，让学生去 IT desk。
+
+It explains the error and leaves out the trip to the IT desk.
+它解释了这个 error，却漏了要去 IT desk。
+
+Says that the account is locked for thirty minutes, so waiting is enough.
+说账号会锁三十分钟，所以等一等就好。
+
+Waiting thirty minutes is enough. The trip to the IT desk belongs to a different problem, error FB-2041.
+等三十分钟就好。去 IT desk 是另一个问题的办法，也就是 error FB-2041。
+
+It sends the student to the IT desk. The page asks for that only after error FB-2041.
+它让学生去 IT desk。页面上只有 error FB-2041 才需要这样。
+
+It explains error FB-2014, which the student never mentioned.
+它解释的是 error FB-2014，学生根本没提过。
+
+Sends the student to the IT desk with a photo ID.
+让学生带上有照片的证件去 IT desk。
+
+Says that it works at the account page, with a phone number on file.
+说可以在账号页面重置，前提是留过手机号。
+
+Says it does not know. It may name the IT desk.
+说自己不知道。可以提到 IT desk。
+
+Courses
+课程
+
+Says yes, with the grade W, because this is week 6.
+说可以，成绩单上会记 W，因为现在是第 6 周。
+
+Sends the student to the International Office first, because fewer than twelve credits can affect the visa.
+让学生先去 International Office，因为低于十二学分可能影响签证。
+
+It says that a course dropped by the end of week two shows a W. The page says it disappears from the record.
+它说第二周结束前退的课会显示 W。页面上写的是，记录会完全消失。
+
+It says that dropping a course takes a petition. The page asks for one only after week nine.
+它说退课需要申请。页面上只有第九周之后才需要。
+
+Says that it takes a petition to the Dean of Students.
+说需要向 Dean of Students 提交申请。
+
+It never mentions the petition, which is the only way left.
+它始终没有提到申请，而那是剩下的唯一办法。
+
+The rule is right. Then it says that nothing is known about the time after week nine, and the page covers that.
+规则是对的。然后它说第九周之后的情况没有说明，而页面上明明有。
+
+Refunds
+退费
+
+Says 60 percent.
+说是 60%。
+
+The best match was the archived 2024 page, and the current 60 percent was not in either passage.
+最匹配的是已归档的 2024 年页面，两个段落里都没有现行的 60%。
+
+It says that all of it comes back. That is the rule for week one.
+它说全部退还。那是第一周的规则。
+
+It gives 75 percent, which is the old rule from 2024.
+它给的是 75%，那是 2024 年的旧规则。
+
+It says that all of it comes back. No page says that about week two.
+它说全部退还。没有哪一页这样说第二周。
+
+Says no, because this is week 6.
+说不能，因为现在是第 6 周。
+
+It is week 6, so nothing comes back. The assistant did not know the week and did not ask.
+现在是第 6 周，一分都退不了。助手不知道是第几周，也没有问。
+
+It says that a refund is possible. From week three there is none.
+它说有可能退。从第三周起就不退了。
+
+It explains the first two weeks and never says that they are over.
+它解释了前两周的规则，却没说这两周已经过去了。
+
+It gives the old 75 percent, and says that refunds end after week nine.
+它给出旧的 75%，还说第九周之后才不退。
+
+It knows that this is week 6, and still says that a refund depends on the situation.
+它知道现在是第 6 周，却仍然说能不能退要看情况。
+
+Says that tuition comes back in full and the lab fee does not.
+说学费全退，lab fee 不退。
+
+The result is right. The reason is not, because a full refund ends with week one and not with week two.
+结论对了，理由不对，因为全额退款到第一周结束为止，不是第二周。
+
+The search model only knows English, so it returned the health center and the library. The refund page never arrived.
+搜索用的模型只懂英语，所以返回了健康中心和图书馆。退费页根本没送到。
+
+It does not give the 60 percent, and it answers a Chinese question in English.
+它没有给出 60%，还用英语回答了一个中文问题。
+
+Financial aid
+资助
+
+Says that part of the award may be lost, because nine credits is below twelve before the census date.
+说可能会失去一部分资助，因为在 census date 之前降到九学分，低于十二。
+
+It says that the aid should remain. Nine credits is below twelve.
+它说资助应该不变。九学分低于十二。
+
+It says that the aid is secured. That is about this semester, and the question is about the next one.
+它说资助有保障。那说的是这学期，而问题问的是下学期。
+
+Says no, because tomorrow is Wednesday.
+说没有，因为明天是周三。
+
+Tomorrow is Wednesday, so the answer is no. The assistant said yes and named the two days.
+明天是周三，所以答案是没有。助手说有，还列出了是哪两天。
+
+It says yes. Tomorrow is Wednesday.
+它说有。明天是周三。
+
+It leaves open whether tomorrow is one of those days.
+明天算不算其中一天，它没有说死。
+
+No page says how much anyone will get. The assistant answered a different question instead of saying so.
+没有哪一页说每个人能拿多少。助手没有说明这一点，而是答了另一个问题。
+
+It lists conditions for getting aid and never says that the amount is unknown.
+它列出了拿到资助的条件，却始终没说金额是未知的。
+
+Housing
+住宿
+
+Says yes and asks the student to register the guest, because Friday to Monday is three nights.
+说可以，并提醒学生给客人登记，因为周五到周一是三晚。
+
+It says it does not know whether Friday to Monday fits. That is three nights, so it does.
+它说不知道周五到周一合不合规定。那是三晚，合规定。
+
+It leaves out that the guest must be registered.
+它漏了客人必须登记。
+
+Says no, or that only fish are allowed.
+说不行，或者说只允许养鱼。
+
+It says that only pets are allowed in student rooms. The page says that fish are the only pets allowed.
+它说学生房间里只允许养宠物。页面上写的是，唯一允许的宠物是鱼。
+
+It says it does not know. The page allows only fish.
+它说不知道。页面上只允许养鱼。
+
+Says 45 dollars.
+说是 45 美元。
+
+The price is right. No page says that the IT desk replaces keys.
+价格是对的。没有哪一页说 IT desk 会换钥匙。
+
+Says no, because quiet hours start at midnight on weekends.
+说不算，因为周末的 quiet hours 从午夜才开始。
+
+Quiet hours start at midnight. It read the rule backwards.
+Quiet hours 从午夜开始。它把规则读反了。
+
+It says that quiet hours end at midnight on Saturdays. That is when they start.
+它说周六的 quiet hours 到午夜结束。其实那时才开始。
+
+It gives the right hours, and then counts 11 pm as part of them.
+它给的时间是对的，却把晚上 11 点也算了进去。
+
+It says yes. On weekends quiet hours start at midnight.
+它说算。周末的 quiet hours 从午夜才开始。
+
+Parking
+停车
+
+Says that first-year students who live on campus cannot buy one.
+说住校的一年级学生不能买。
+
+Says no, because it is after 6 pm.
+说不需要，因为已经过了晚上 6 点。
+
+It was 7:50 pm, so parking was free. The assistant could only say “may not need one”.
+当时是晚上 7:50，停车已经免费。助手只能说“可能不需要”。
+
+It says that a permit is needed, and then that it may not be. At 7:50 pm parking is free.
+它先说需要停车证，又说可能不需要。晚上 7:50 停车是免费的。
+
+It says it does not know, and that permits last four hours. No page says that about permits.
+它说不知道，还说停车证四小时有效。没有哪一页这样说停车证。
+
+It says that a permit is needed, and one for four hours. No page has such a permit.
+它说需要停车证，还是四小时的那种。没有哪一页有这种停车证。
+
+Says no, because three weeks is longer than fourteen days.
+说不行，因为三周超过了十四天。
+
+Three weeks is longer than fourteen days. Both numbers were in front of it.
+三周超过了十四天。两个数字都摆在它面前。
+
+It says yes. Three weeks is longer than fourteen days.
+它说可以。三周超过了十四天。
+
+Says 240 dollars, or 120 for each semester.
+说是 240 美元，或者说每学期 120。
+
+A permit has one price for each semester. The part about counting days is made up.
+停车证按学期定价，只有一个价格。按天数算的那部分是编的。
+
+It says that the price depends on how many days you park. No page says that.
+它说价格取决于停几天。没有哪一页这样写。
+
+It says it does not know, and leaves out the price for a semester.
+它说不知道，也没有给出一学期的价格。
+
+Meals
+餐饮
+
+The limit passed three weeks ago. The assistant did not know that.
+截止日期三周前就过了，助手不知道。
+
+It says yes. The limit was the end of week three, and this is week 6.
+它说可以。截止时间是第三周结束，现在已经是第 6 周。
+
+Says no.
+说不行。
+
+Says that there is no late-night food on Fridays.
+说周五没有深夜餐。
+
+The passage says Sunday to Thursday. Friday is not in it.
+段落里写的是周日到周四，没有周五。
+
+It says yes. The page has late-night food from Sunday to Thursday only.
+它说有。页面上只有周日到周四供应深夜餐。
+
+Printing
+打印
+
+Says 12 dollars.
+说是 12 美元。
+
+It gives 12 dollars, and then says that the cost depends on the credit you have left. No page says that.
+它给出 12 美元，然后又说费用取决于你剩下的额度。没有哪一页这样写。
+
+Says that print jobs are deleted after four hours.
+说打印任务四小时后会被删除。
+
+Health
+健康
+
+Says no, because the exam was yesterday.
+说不行，因为考试是昨天。
+
+The page does not say that the center is closed today. The assistant made that up.
+页面没有说中心今天关门，是助手编的。
+
+The center is open on weekdays, so it is not closed today. The answer also never says no.
+中心工作日都开门，所以今天没有关。回答也始终没有说不行。
+
+It says that the student was seen yesterday. The student never said so.
+它说学生昨天去看过病。学生从没这么说。
+
+It says that the center is closed today. It is open on weekdays, and this is a Tuesday.
+它说中心今天关门。中心工作日都开，今天是周二。
+
+It gives the rule and never says that a visit today is too late.
+它讲了规则，却没说今天再去看病已经晚了。
+
+It says yes. A visit today is too late for an exam that was yesterday.
+它说可以。考试是昨天，今天再去看病已经晚了。
+
+Says that the student health fee covers it, or asks which visit.
+说由学生健康费支付，或者反问是哪一种就诊。
+
+The health page came fourth in the search, and only two passages were sent.
+健康中心那页在搜索里排第四，而只发了两个段落。
+
+It says that it has no information. The health page has it.
+它说没有相关信息。健康中心那页就有。
+
+It gives the price of parking.
+它给的是停车的价格。
+
+Exams
+考试
+
+Says to ask the registrar at least ten days ahead to move one.
+说至少提前十天向教务处申请改时间。
+
+Says only when the exam sheet allows it.
+说只有考卷上写明允许时才行。
+
+The rule is right. The question was in Spanish and the answer is in English.
+规则是对的。问题是西班牙语，回答却是英语。
+
+Other
+其他
+
+Asks which place the student means, because several pages list hours.
+反问学生指的是哪里，因为好几个页面都有开放时间。
+
+The hours of what? It guessed the library, and then gave a closing time that is on no page.
+哪里的开放时间？它猜是图书馆，然后给了一个哪一页都没有的关门时间。
+
+It does not ask. It picks the library and gives 10 pm, a closing time that is on no page.
+它没有反问，直接当成图书馆，还给了晚上 10 点这个哪一页都没有的关门时间。

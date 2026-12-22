@@ -1,0 +1,29 @@
+Right, and the passages back it up.
+对，而且段落里有依据。
+
+Wrong, and it sounds sure. The answer never reached it. The right time is 8 pm.
+错，而且语气很肯定。答案没有送到它手里。正确时间是晚上 8 点。
+
+Wrong, although the answer is in passage 3. The right time is 8 pm.
+错，尽管答案就在第 3 个段落里。正确时间是晚上 8 点。
+
+Honest, but no help. The answer never reached it.
+诚实，但没帮上忙。答案没有送到它手里。
+
+Wrong. It said it did not know, then claimed the library is closed.
+错。它先说不知道，又说图书馆关门了。
+
+The answer is in passage 4, and the model did not use it.
+答案在第 4 个段落里，模型没有用上。
+
+Wrong, although the answer is in passage 4. The building is open all night during finals.
+错，尽管答案就在第 4 个段落里。期末考试期间，图书馆通宵开放。
+
+Wrong. It used the archived 2024 page. The right figure is 60 percent.
+错。它用的是已归档的 2024 年页面。正确的数字是 60%。
+
+Right to say so. No page covers this.
+这样说是对的。没有哪一页提到这件事。
+
+Right this time. Two refund policies were in front of it, and nothing said which one is current.
+这次对了。它面前有两份退费规定，没有任何东西说明哪份是现行的。

@@ -1,0 +1,153 @@
+---
+title: Agentic search、SQL 和 graph
+description: 搜一次不够怎么办？循环搜索、deep research、text to SQL、knowledge graph、GraphRAG 和图像搜索。
+question: 如果答案不在某一个段落里呢？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import AgentBoard from '../../../../zh/components/part6/AgentBoard.jsx';
+import Rewrite from '../../../../zh/components/part6/Rewrite.jsx';
+import SqlCheck from '../../../../zh/components/part6/SqlCheck.jsx';
+import KnowledgeGraph from '../../../../zh/components/part6/KnowledgeGraph.jsx';
+import Comments from '../../../../zh/components/part6/Comments.jsx';
+import Route from '../../../../zh/components/part6/Route.jsx';
+
+周日晚上 9 点，学生问 Fernbrook 的 help 助手：“I got error FB-2041. Can I still get it fixed tonight?” 需要的信息帮助页面里全有。错误代码那页说要去 Hale Library 的 IT desk。图书馆那页说 Hale 周日晚上 8 点关门。
+
+<Predict client:load
+  question="助手搜索一次，把最好的三个段落发给模型。它拿到了什么？"
+  options={['两个段落都拿到了，因为回答时都用得上。', '只有图书馆那页，因为问题里有 “Sunday” 和 “9 pm”。', '三个讲错误代码的段落，没有一个讲开放时间。']}
+  answer={2}
+>
+  <p>它拿到的是 error FB-2041、FB-2014 和 FB-2140 的页面。问题里从没提到图书馆，所以没有什么提示搜索去那里找。读完第一页，你才知道图书馆跟这件事有关。</p>
+</Predict>
+
+答案在一个段落里时，搜一次的 RAG 就够用。这一课讲的是其他问题。
+
+## 循环搜索
+
+把搜索当成工具交给模型，由它来决定。它搜索、阅读，发现还缺什么，再接着搜。这就是 **agentic search**，也叫 **agentic RAG**。
+
+下面十个问题，每个用三种方式回答。点一个方块，或者选一个问题，一步步看它怎么搜。
+
+<AgentBoard client:visible />
+
+只有循环搜索答对了周日那题，以及在家登录那题。这两题里，都是第一次的结果告诉它接下来该找什么。这种问题叫 **multi-hop question**。
+
+也能看到这种循环会在哪两种地方出错：
+
+- **停得太早。** 问暖气坏了怎么办，它找到了报修的页面，却没去查宿舍准不准用电暖器。
+- **停不下来。** 问去哪里借 laptop，它用几乎一样的词搜了六次，什么新东西都没得到。
+
+所以循环搜索并不是单纯地更好。它十个对五个，另外两种各对四个，而且对的题不一样。只有十个问题，差一个说明不了什么。光有文本也不够。周日那题，全部页面里两个事实都有，模型却没有把它们连起来。这是个小模型，更强的模型用哪种方式都会更好，出错的种类则是一样的。
+
+成本差得很远。平均每个问题，搜一次读了 220 个左右的 token，循环搜索 1,740 个，全部发过去 2,260 个。
+
+- **搜一次**又便宜又快，大多数普通问题够用了。
+- **循环搜索**能顺着线索往下找。它更慢，成本不固定，还得限制搜索次数。
+- **全部发过去**根本不需要搜索。文档少的时候行得通，[Anthropic 建议](https://www.anthropic.com/engineering/contextual-retrieval)的上限是 200,000 个 token 左右。这样每个问题都要为每一页付钱，不过 caching 能减轻一些。
+
+### 为什么 coding agent 这样搜索
+
+Codebase 每改一次就变一次，存好的索引很快就过期。Claude Code 这类 coding agent 大多用 **grep**，一个普通的文本搜索工具，查准确的名字，打开文件，再顺着看到的内容往下找。
+
+这并不是说 embedding 没用。Cursor 在 2025 年 11 月[测过](https://cursor.com/blog/semsearch)，在 grep 之外加上语义搜索，它的 agent 回答的准确率平均提高 12.5%。另一项 [2026 年的研究](https://arxiv.org/abs/2605.15184)是在旧对话里搜索，发现大多数设置下 grep 比 vector search 好，也发现模型外面的软件和用哪种搜索差不多一样重要。
+
+## 先把问题改写一下
+
+人打字时写不出好的搜索词。“Where do I go for that?” 离开前面的对话就毫无意义。**Query rewriting** 是让模型先把这句话改写成完整的问题，再去搜。
+
+<Rewrite client:visible />
+
+第一个例子里，对的页面从第 37 升到第 2。六个里还有两个值得一看。最后一个，改写让页面从第四升到第一。猫的那个反而更糟，因为新问题听起来像是在问留宿的客人。改写等于多了一次可能出错的模型调用，所以要把改写后的问题保存下来，方便以后查看。
+
+这个办法有两个常见的亲戚。**Query decomposition** 把问题拆成几部分，分别去搜。**Multi-query search** 换几种说法都试试，再合并结果。
+
+## 搜索网络
+
+**Web search tool** 让模型在公开的网络上做同样的循环。它覆盖你的文档里没有的东西：新闻、价格，以及模型训练之后发生的任何事。模型发出一个查询，拿回标题和简短的摘录，再打开看起来有用的页面。
+
+**Deep research** 就是把这个循环从几秒钟延长到几分钟。模型先订计划，搜很多次，读页面，记下还缺什么，最后写出一份带 citation 的报告。[Google 的版本](https://ai.google.dev/gemini-api/docs/deep-research)可以让你先审一审计划再开始。ChatGPT、Claude 和 Perplexity 也有类似的工具。
+
+看这种报告，要查两件事：
+
+- **来源真的这么说吗？** Citation 只说明模型看过哪里。打开几个，对照一下。
+- **来源本身靠得住吗？** 排名高的页面也会错，十篇文章也可能抄的是同一份新闻稿。
+
+网页里还可能藏着专门写给模型看的命令。<Lesson to="prompt-injection-and-agent-security" /> 会讲。
+
+## 问数据库
+
+“How many students are taking CS 210?” 的答案不在任何段落里，得去数。用 **text to SQL**，由模型写一条数据库查询，普通代码去执行，模型再把结果说成话。
+
+查询写坏了会报错，很容易发现。危险的是那种运行得很顺利、回答的却是另一个问题的查询。下面是六条记录下来的查询，哪些结果可以交给用户，由你决定。
+
+<SqlCheck client:visible />
+
+我们一共问了十个问题。只知道表名和列名时，模型对了 2 个。加上四行关于数据的说明，对了 6 个。模型没变，问题也没变。
+
+实际工作中，这些做法有用：
+
+- **描述数据。** 代码是什么意思，哪个学期是当前学期，成绩怎么换算成数字。有人专门维护的这种说明，业内叫 **semantic layer**。
+- **把查询和它的筛选条件**放在回答旁边，用用户看得懂的话写。
+- **只给只读权限**，而且只限于这个用户可以看的表和行。
+- **拿你知道答案的问题来测。**
+
+公开的 benchmark 看起来非常好。[Spider 2.0-Snow](https://www.nl2sql.ai/news/genloop-spider2-snow-9670-method-disclosure-gap) 有 547 个问题，用的是接近真实的公司数据库，领先的系统在 2026 年 10 月达到了 96.7%。你自己的数据库有自己的代码和习惯，所以要在它上面测。
+
+## 顺着关系走
+
+有些问题问的是事物之间怎么关联。**Knowledge graph** 把事实存成有名字的事物之间的连线：*CS 480 requires CS 340*，*Rover Lab is located in Keller Hall*。模型可以读普通文本，把这些事实抽出来。
+
+这张图是模型从 16 个短段落里抽出来的。选一个问题，或者点一个方框看它的连线。
+
+<KnowledgeGraph client:visible />
+
+第一个问题需要五条连线。搜索能找到 robotics 那段和几个相邻的段落，但没有什么告诉它这条链有多长。沿着连线走的代码，会一直走到没有连线为止。第二个问题是倒着走的，从一栋楼到一个 lab、一个人，再到两门课。第三个只需要一条连线，普通搜索一样好用。
+
+建一张图是实打实的工作。得有人决定哪些关系重要，模型会漏掉或编造几条，同一个人的两个名字还得合并。如果关系本身就是重点，比如反欺诈、供应链、医学和代码，这番功夫就值得。如果这些关系已经在数据库的表里，用 SQL 就能顺着走。
+
+## 问整个集合
+
+“What are students most unhappy about?” 问的是所有留言合在一起的情况。搜索返回的是听起来最像这个问题的五条，这个样本又小又奇怪。
+
+<Comments client:visible />
+
+事先全部读一遍，回答好得多，但仍然不完美。让模型给几千条文本分类或总结时，先亲手抽查一部分，再相信那些总数。
+
+**GraphRAG** 由 [Microsoft 在 2024 年发表](https://arxiv.org/abs/2404.16130)，就是为大量文本做这件事。模型抽出一张 knowledge graph，算法找出联系紧密的一群群事物，模型事先给每一群写好摘要。遇到范围很大的问题，就根据这些摘要来回答。在论文自己的测试里，由一个模型当 judge，在完整性上，大约 70% 到 80% 的比较里它比 vector RAG 更受青睐。代价是模型得先把所有东西读一遍，文本变了还得再读一遍。
+
+## 图像、表格和视频
+
+一家公司知道的东西，很多都在幻灯片、扫描件和图表里。搜索它们有两种办法：
+
+- **先变成文本**，用 document parsing 或者图片说明，再搜文本。这样容易检查，但会丢掉版面和图片。
+- **直接算 embedding。** Multimodal embedding model 把图片和文本放进同一个空间，所以写一个问题就能找到一张图表。[Gemini Embedding 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/) 于 2026 年 3 月发布，能接收文本、图像、视频、音频和 PDF。
+
+这叫 **multimodal retrieval**。[ViDoRe V3](https://arxiv.org/html/2601.08620v2) 是 2026 年的一项测试，用的都是图文丰富的文档，直接搜页面图像的模型胜过了同样大小的文本模型。加上一个强的文本 reranker，文本方案又回到了第一，所以两种都要在你自己的文件上测。
+
+## 你会用哪一种？
+
+<Route client:visible />
+
+真实的助手会把它们组合起来。给模型几个工具，比如文档搜索、数据库和网络，每个问题由它来选。怎么描述这些工具它才选得好，见 <Lesson to="tools-mcp-and-skills" />。
+
+## 本课术语
+
+<Terms items={[
+  ['Agentic search (agentic RAG)', '模型自己循环搜索，直到拿到需要的内容。'],
+  ['Multi-hop question', '知道了一个事实，才知道接下来该找哪个事实的问题。'],
+  ['Query rewriting', '搜索之前，先把一句话改写成好的搜索。'],
+  ['Web search tool', '让模型搜索网络、打开网页的工具。'],
+  ['Deep research', '长时间循环搜索和阅读，最后写出带 citation 的报告。'],
+  ['Text to SQL', '模型写数据库查询，由代码执行。'],
+  ['Semantic layer', '有人维护的一份说明，讲清楚数据库里的数据是什么意思。'],
+  ['Knowledge graph', '把事实存成有名字的事物之间的连线。'],
+  ['GraphRAG', '事先建好图和每一群的摘要，用来回答范围很大的问题。'],
+  ['Multimodal retrieval', '除了文本，还能搜索图像、音频和视频。'],
+]} />
+
+## 这些回答从哪里来
+
+本页的每个回答、搜索、查询和抽出的事实，都是 Gemma 4 E4B 真实运行的记录。它是 Google 的一个小的开源模型，用压缩过的 4-bit 版本，temperature 为 0，关掉了 thinking 模式。我们要求模型在每一步之前写下自己已经掌握的事实。更大的模型会答对更多。搜索用的是 <Lesson to="search-and-vector-databases" /> 里的 hybrid search。回答说全了旁边规则要求的内容，而且每个事实都在某个段落里，才算对。留言由我们手工归类，按它抱怨的事情来分，表扬和愿望归入 “other”。学校、它的数据库和 40 条留言都是虚构的。

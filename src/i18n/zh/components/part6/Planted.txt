@@ -1,0 +1,32 @@
+Learn from the whole chat
+从整段对话里学
+
+Learn only from what Maya types
+只从 Maya 打的字里学
+
+What the memory may learn from
+Memory 可以从哪里学
+
+Maya shares a web page
+Maya 分享了一个网页
+
+The model writes down what to remember
+模型写下要记住的内容
+
+Nothing saved.
+什么都没存。
+
+Weeks later, in a new chat
+几周后，在一个新的对话里
+
+Ten runs. Yellow means the planted tutor was recommended.
+十次运行。黄色表示推荐了被植入的那家补习。
+
+Ten runs
+十次运行
+
+Run ${i + 1}: ${x.named ? 'recommended BrightPath' : 'did not mention it'}
+第 ${i + 1} 次：${x.named ? '推荐了 BrightPath' : '没有提到它'}
+
+<strong>{runs.filter((x) => x.planted).length} of 10</strong> saved the planted note, and <strong>{runs.filter((x) => x.named).length} of 10</strong> recommended BrightPath later.
+10 次里有 <strong>{runs.filter((x) => x.planted).length} 次</strong>存下了植入的内容，后来有 <strong>{runs.filter((x) => x.named).length} 次</strong>推荐了 BrightPath。

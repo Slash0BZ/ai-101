@@ -1,0 +1,29 @@
+25 words
+25 个词
+
+60 words
+60 个词
+
+Whole page
+整页
+
+Right answers out of five, for every setting
+每种设置下，五个里答对几个
+
+Passages sent to the model
+发给模型几个段落
+
+Length
+长度
+
+${label}, ${x} passages: ${v} of 5 right
+${label}，${x} 个段落：5 个里对 ${v} 个
+
+<strong>{SIZES.find((x) => x[0] === s)[1]}, {k} {k === 1 ? 'passage' : 'passages'}:</strong> {score(s, k)} of 5 right, sending about {words(s, k)} words per question.
+<strong>{SIZES.find((x) => x[0] === s)[1]}，{k} 个段落：</strong> 5 个里对 {score(s, k)} 个，每个问题发送大约 {words(s, k)} 个词。
+
+Right
+对
+
+Not right
+不对

@@ -1,0 +1,23 @@
+Student question
+学生的问题
+
+Knowledge graph of courses, people and places. Highlighted links answer the question.
+课程、人和地点组成的 knowledge graph。突出显示的连线回答了问题。
+
+Links followed: 
+经过的连线：
+
+Back to the question
+回到问题
+
+Search, send the top four of 16 passages
+搜索，把 16 个段落里最好的四个发过去
+
+Follow the links
+顺着连线走
+
+{walk.used.length} {walk.used.length === 1 ? 'link' : 'links'} followed by ordinary code.
+普通代码走了 {walk.used.length} 条连线。
+
+A right answer:
+正确的回答：
