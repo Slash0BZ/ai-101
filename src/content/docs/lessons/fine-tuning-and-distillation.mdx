@@ -1,0 +1,126 @@
+---
+title: Fine-tuning and distillation
+description: How to change a model with examples, when that beats a better prompt or a search, and what the model can lose on the way.
+question: When should you change the model itself, and what do you risk when you do?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Approach from '../../../components/part8/Approach.jsx';
+import StudentCurve from '../../../components/part8/StudentCurve.jsx';
+import LoraSize from '../../../components/part8/LoraSize.jsx';
+import Forget from '../../../components/part8/Forget.jsx';
+import Merge from '../../../components/part8/Merge.jsx';
+
+A prompt tells a model what to do. **Fine-tuning** makes it practice. You show it examples of the job done well, and training nudges the model's weights until it answers like the examples. After that, it behaves differently even with a short prompt.
+
+Take the smallest model from <Lesson to="choosing-a-model" />, Gemma 3 with 270 million parameters. Its job is to sort student messages into six groups. Out of 60 messages it gets 9 right, because it says "Courses" to almost everything.
+
+<Predict client:load
+  question="We let this small model practice on 240 examples, which took about half a minute on a processor without a GPU. How many of the 60 did it get right afterwards?"
+  options={['About 15. It is far too small for this.', 'About 30.', '56.']}
+  answer={2}
+>
+  <p>It got 56 of 60, up from 9. The model already knew the words it needed. It had never been shown how to use them for this job.</p>
+</Predict>
+
+## First, do you need to?
+
+Three tools can fix a model that does the wrong thing, and they fix different problems. A prompt gives instructions. Retrieval gives facts. Fine-tuning gives habits: a format, a tone, a way of deciding.
+
+<Approach client:visible />
+
+| | Prompt | Retrieve | Fine-tune |
+| --- | --- | --- | --- |
+| Fixes | Unclear instructions | Missing or changing facts | Habits that a prompt cannot make reliable |
+| Time to try | Minutes | Days | Days to weeks, mostly spent on examples |
+| To change it later | Edit the text | Edit the documents | Train again |
+| Can show its source | No | Yes | No |
+
+The most common mistake is to fine-tune on company documents so that the model "knows" them. It picks up the style of the documents quickly and the facts unreliably, and it cannot tell you which it is giving you.
+
+## Let a large model teach a small one
+
+Where do the examples come from? You could write them by hand. We asked a larger model instead. Gemma 3 4B wrote student messages on 48 topics. Then, in a separate step, it sorted them without being told the topic. We kept the 276 messages where both steps agreed. Examples made by a model are called **synthetic data**.
+
+Training a small model on the output of a larger one is called **distillation**. The large one is the **teacher** and the small one is the **student**. Pick how many examples the student gets.
+
+<StudentCurve client:visible />
+
+Twelve examples take the student from 9 to 33. Sixty take it to 53, and after that each step brings less. That shape is typical, so start with a few dozen good examples and see how far they carry you before you collect thousands.
+
+The dropped messages are worth a look too. The teacher had written things like "this website is so confusing, what do i do?" for the topic of adding a class, and nobody could sort that without the topic. A quick check by a second step kept those out of the lessons.
+
+Distillation is everywhere. Many small, fast models from the large AI companies learned from a bigger sibling. It is also a point of conflict, because anyone can collect the answers of a model that is open to the public. In February 2026 Anthropic said that three companies had used [about 24,000 fake accounts and 16 million exchanges](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) with Claude to train their own models. Many providers forbid it in their terms, so read them before you use a hosted model as a teacher.
+
+## Train a small part, not everything
+
+Changing every weight of a large model takes a lot of memory and leaves you with a second full copy. Most people use **LoRA**, low-rank adaptation. The original weights stay frozen. Beside each large table of weights, training adds two thin strips of new values. Multiplied together, the strips make a small correction to the whole table.
+
+<LoraSize client:visible />
+
+The strips are called an **adapter**, and they are saved as a small file of their own. One copy of the model can serve many adapters, for example one for each customer, and removing an adapter gives you back the original model exactly. The strips above are drawn wider than they really are, or you could not see them.
+
+You will also meet **QLoRA**, which stores the frozen weights in 4 bits so that a larger model fits on one GPU.
+
+## What the model forgets
+
+Practice on one task can damage others. This is called **catastrophic forgetting**. We trained the same small model in three ways on the same 240 messages, and then asked it 30 simple questions that have nothing to do with sorting.
+
+<Forget client:visible />
+
+**The adapter learned the task and still did damage.** Right answers to simple questions fell from 22 to 12. Read a few, and you will see that most are a single word. One-word answers were all it ever practiced.
+
+**The careless version is ruined.** Every weight was free to move and training went on for twice as long. Ask it for the capital of France and it says "Accounts".
+
+**The last version has the fix.** We mixed in 30 ordinary questions, answered by the model itself before any training. It lost two points at sorting and none on the questions.
+
+So mix ordinary examples in with the special ones, stop as soon as the score stops rising, and test the things you did *not* train. That last test is the one people skip.
+
+## Add skills together
+
+If a second adapter teaches another skill, can one model have both? You can add the changes from two trainings together, which is called **model merging**. No new training is needed, only arithmetic on the weights. We trained a second adapter to write times in a calendar format, and then mixed the two.
+
+<Merge client:visible />
+
+At 40% calendar, the merged model writes all 40 calendar entries correctly and sorts 46 of 60 messages. That is less than either adapter manages at its own job, and more than either manages at both. Go to an even split and sorting drops to 32. Nothing tells you in advance where the good spot is, so people try many mixes and test each one, which is cheap because no training is involved.
+
+## Where to do it
+
+You rarely write the training code yourself. Services such as [Together, Fireworks and Tinker](https://agentpedia.codes/blog/best-fine-tuning-post-training-platforms-2026) tune open models for a price per token, and tools such as Unsloth and Axolotl do it on your own GPU.
+
+The hosted closed models are moving the other way. OpenAI [closed its self-serve fine-tuning service](https://developers.openai.com/api/docs/deprecations) on December 15, 2026. Better prompting and larger context windows now cover many jobs that needed tuning a few years ago. What remains is mostly small, open models that do one thing in very large numbers, and that is where fine-tuning is strongest.
+
+A tuned model also ties you down. When a better base model comes out, your examples and your test set move with you, but the training has to be done again. Keep both, because they are worth more than the weights.
+
+## Is it ready?
+
+Two coding agents each fine-tuned a small model to sort messages.
+
+<Judge client:visible
+  setup="Both report about the same score. One of the scores cannot be trusted. Which one?"
+  a={{ title: 'Report A', lines: ['I generated 2,000 messages with a large model and trained on 1,800 of them.', 'I tested on the other 200, and the model got 97% right.', 'It is ready to replace the large model.'] }}
+  b={{ title: 'Report B', lines: ['I trained on 1,800 generated messages and tested on 200 real ones that staff had sorted.', 'It got 94% right. The large model gets 96% on the same 200.', 'It also still answers 28 of our 30 general questions, the same as before training.'] }}
+  broken="a"
+  why="Report A tested on messages from the same generator that wrote the training set. The student has learned how that generator writes. Real students write differently, and any mistake the teacher makes is now counted as correct. Report B used real messages and real labels, and checked for damage."
+  tell="ask where the test set came from. If the same model wrote the lessons and the exam, the score says little about real use."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Fine-tuning', 'Training a finished model further on examples of your own task.'],
+  ['Distillation', 'Training a small model on the output of a larger one.'],
+  ['Teacher and student', 'The large model that makes the examples and the small one that learns from them.'],
+  ['Synthetic data', 'Training or test examples made by a model instead of people.'],
+  ['LoRA', 'Fine-tuning that freezes the model and trains two thin strips of values beside each layer.'],
+  ['Adapter', 'The small file that LoRA produces. It can be added, removed and swapped.'],
+  ['Catastrophic forgetting', 'Losing old abilities while learning a new one.'],
+  ['Model merging', 'Combining the weights of several trained versions into one model.'],
+]} />
+
+## Where these numbers come from
+
+Everything here was recorded with Gemma 3, an open model family from Google. The student has 270 million parameters and the teacher 4 billion. The adapters have rank 8 and were trained for 40 to 80 steps of 16 examples on four processor cores. The 60 test messages were written and labeled by hand, and the first 20 are the ones from “Choosing a model”. Asked to sort those 60 with a full description of each group, the teacher gets @@TEACH@@ right.
+
+With 60 messages, a difference of two or three may be chance. The figures for LoRA sizes assume a correction beside six weight tables in every layer, stored in 16 bits.

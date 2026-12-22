@@ -1,0 +1,126 @@
+---
+title: "Hosting: cloud, your own GPUs or the device"
+description: What hardware a model needs, how to tell whether it will fit, how fast it can go, and when to use an API, your own GPUs or the user's device.
+question: Where should your model run, and what decides it?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Fit from '../../../components/part8/Fit.jsx';
+import Split from '../../../components/part8/Split.jsx';
+import BreakEven from '../../../components/part8/BreakEven.jsx';
+import Placement from '../../../components/part8/Placement.jsx';
+
+A model is a file of numbers, and something has to multiply them. That can be a company's data center, a GPU that you rent by the hour, or the phone in someone's hand. The same model gives the same answers in all three places. Price, speed and privacy are what change.
+
+<Predict client:load
+  question="A model takes up 14 GB. It fits on a laptop with 64 GB of memory and on a gaming card with 32 GB. Which one writes faster?"
+  options={['The laptop. It has twice the memory.', 'The gaming card, by about six times.', 'About the same, since it is the same model.']}
+  answer={1}
+>
+  <p>The gaming card. To write one token, the chip has to read all 14 GB of weights from memory. This laptop reads 307 GB a second and the card reads 1,792 GB a second. That is the ceiling for both, however fast they calculate.</p>
+  <p>So check two numbers on any chip. The amount of memory decides whether the model fits. The speed of that memory, called <strong>memory bandwidth</strong>, decides how fast it can write.</p>
+</Predict>
+
+## The chips
+
+| Chip | What it is | Where you meet it |
+| --- | --- | --- |
+| **CPU** | The general processor in every computer. It can run small models, slowly. | Everywhere |
+| **GPU** | Thousands of small calculators working at once, next to very fast memory. | Data centers and gaming PCs |
+| **TPU** | Google's own chip, built only for AI. Amazon's Trainium and Microsoft's Maia are the same idea. | Rented in the cloud |
+| **NPU** | A small, low-power AI chip inside a phone or laptop. | In your pocket |
+
+A GPU's own memory is called **video memory**, or VRAM. For speed, the whole model should fit there. On many laptops and phones the processor and the GPU share one pool instead, which is called unified memory.
+
+## Will it fit?
+
+Two things fill the memory: the weights, and the **KV cache**, the working notes that the model keeps for every token in every open conversation. <Lesson to="inside-inference" /> explains the cache.
+
+The weights are easy to work out. Multiply the number of parameters by the bits for each one and divide by eight. A 31B model at 16 bits is 62 GB, and at 4 bits it is 15.5 GB.
+
+<Fit client:visible />
+
+Try these.
+
+1. **Start with the 31B model at 16-bit.** It needs a data center GPU. Switch to 4-bit and it fits on a gaming card.
+2. **Raise the number of users.** The weights are shared by everyone. The cache is not, and with long conversations it can outgrow the model.
+3. **Choose the sparse 117B model.** It is a **mixture of experts**, which reads only 5 billion of its 117 billion weights for each token. It needs the memory of a large model and runs at the speed of a small one.
+
+The speeds are ceilings: memory bandwidth divided by the weights read for each token. Real systems reach perhaps half to three quarters of that for one user. Serving several people at once raises the total far above it, because one pass over the weights then writes a token for each of them.
+
+## When one GPU is not enough
+
+The largest open models are far beyond one chip. [Kimi K3.1 Pro](https://www.morphllm.com/best-open-source-llm), released in November 2026, has 2.8 trillion parameters and needs about 1.56 TB, even compressed. The model has to be split over many GPUs, which is called **parallelism**. There are three basic ways.
+
+<Split client:visible />
+
+Large deployments combine them. A model may be cut into tensor slices across the 8 GPUs of one server, laid out as a pipeline across several servers, and then copied many times to handle the traffic.
+
+## Rent tokens or rent the machine?
+
+With a **hosted API** you pay for tokens. With your own GPU you pay for hours, busy or idle. The figure starts with a [published test](https://inferencebench.io/blog/gemma-4-31b-h100-complete-inference-benchmark/) of one H100 GPU serving Gemma 4 31B, which reached 1,260 tokens a second with many users at once.
+
+<BreakEven client:visible />
+
+Even when it never rests, that GPU costs more per token than companies charge for [the same model](https://openrouter.ai/google/gemma-4-31b-it). They run better-tuned systems, buy hardware in bulk and keep it full with other people's traffic. Drag "Share of the day it is busy" down to 10%, which is closer to a small product, and the gap grows tenfold.
+
+Your own GPUs start to pay off when several of these are true:
+
+- the traffic is large and steady, so that the hardware stays busy
+- a small open model does the job that you now pay a large hosted one to do
+- the data may not leave your network
+- you have tuned the model yourself, or need control over versions
+
+There is a middle way. With **serverless inference** you choose or upload a model, and a provider starts machines when requests arrive and bills only for use. The catch is the **cold start**. After a quiet spell, the first user waits while many gigabytes are loaded.
+
+Prices move, and not always down. [GPU rental became more expensive](https://www.thundercompute.com/blog/ai-gpu-rental-market-trends) in the second half of 2026 because memory chips were scarce. Check them again before you decide.
+
+## On the device
+
+Running a model on the user's own phone, laptop, car or camera is called **edge AI**, and a model that runs there is a **local model**. It works without a connection, answers without a round trip, keeps the data in place and costs you nothing per request. In return, you get a small model, a drained battery, and users whose devices differ.
+
+What fits on a phone keeps growing. An iPhone 18 Pro has 12 GB of memory, shared with everything else it does. In September 2026 a developer [ran a 27B model](https://wccftech.com/apple-a20-pro-demonstrated-run-27b-ai-model-double-speed-a19-pro/) on one, compressed to about one bit per weight. That is a demonstration rather than a product, but a few years ago it needed a server.
+
+Most products mix the two. In a **hybrid** design, a small local model handles the easy requests and passes the hard ones to the cloud. Apple's assistant is [built this way](https://andrew.ooo/answers/apple-foundation-models-vs-private-cloud-compute-explained-june-2026/): it tries a model on the phone first, then larger ones on Apple's own servers, which are designed so that Apple cannot read the request.
+
+## Where would you run it?
+
+<Placement client:visible />
+
+Answer these in order: Where is the data allowed to go? Does it have to work offline or instantly? Which is the smallest model that is good enough? How steady is the traffic? Price usually comes last, because the first two often leave one option.
+
+## Check the plan
+
+A team pays 9,000 dollars a month for a hosted model and asks two coding agents whether to run an open model on its own GPUs.
+
+<Judge client:visible
+  setup="One plan would lose money. Which one?"
+  a={{ title: 'Plan A', lines: ['On our 300 test questions, an open 27B model matched the hosted one.', 'Logs show that 80% of our traffic comes between 9 am and 5 pm. Two GPUs cover that peak and cost 4,900 dollars a month.', 'Add about 1,500 dollars of engineering time. We would save roughly 2,600 dollars a month.'] }}
+  b={{ title: 'Plan B', lines: ['An H100 can write 1,260 tokens a second, which is 3.3 billion tokens a month.', 'We use 400 million, so one GPU at 2,467 dollars a month covers us eight times over.', 'We would save more than 6,500 dollars a month and never have to think about capacity.'] }}
+  broken="b"
+  why="Plan B divides a monthly total by a best-case speed, as if requests arrived evenly day and night. At 2 pm there may be far more than one GPU can serve, and at 4 am there are none. It also never checked whether the open model is good enough, and one GPU leaves nothing running when it fails."
+  tell="check whether capacity was planned for the busiest hour or for the average. Then look for a quality test and for the cost of the people who keep it running."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['GPU', 'A chip with thousands of small calculators and very fast memory. The standard hardware for AI.'],
+  ['TPU', 'Google’s chip built only for AI. Other clouds have their own versions.'],
+  ['NPU', 'A small, low-power AI chip inside a phone or laptop.'],
+  ['Video memory (VRAM)', 'The fast memory on a GPU. The weights and the KV cache have to fit in it.'],
+  ['Memory bandwidth', 'How fast weights can be read. It limits how fast one answer can be written.'],
+  ['Parallelism', 'Spreading a model or its traffic over several chips: data, tensor or pipeline.'],
+  ['Serverless inference', 'A provider starts machines on demand and bills only for use.'],
+  ['Cold start', 'The wait while a model is loaded onto a machine that was not running it.'],
+  ['Edge AI', 'Running models on or near the user’s device rather than in a data center.'],
+  ['Local model', 'A model that runs on your own computer or phone.'],
+  ['Hybrid local and cloud', 'A small local model for easy requests, a large hosted one for the rest.'],
+]} />
+
+## Where these numbers come from
+
+Memory sizes and bandwidths are the makers' own figures, for the [iPhone 18 Pro](https://wccftech.com/apple-a20-pro-demonstrated-run-27b-ai-model-double-speed-a19-pro/), the [M5 Pro and RTX 5090](https://insiderllm.com/guides/apple-m5-pro-max-local-ai/) and the [data center chips](https://metaprompt.ai/posts/ai-accelerators-most-hbm). The figure keeps 8% of a GPU, a quarter of a laptop and half of a phone free for other work. The size of the KV cache is [worked out](https://sebastianraschka.com/llm-architecture-gallery/kv-cache-calculations/) from each model's published design, with 16-bit values.
+
+GPU prices are [one provider's rates](https://www.spheron.network/blog/gpu-price-index-december-2026-h100-h200-b200-and-b300-rates/) on December 22, 2026, and large clouds charge two to three times as much. Prices per million tokens assume two tokens read for every one written. The two plans in the last exercise are invented.

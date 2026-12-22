@@ -1,0 +1,482 @@
+[
+ {
+  "id": "Courses|adding or dropping a class",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about adding or dropping a class. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Courses|a class that is full",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a class that is full. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Courses|choosing a major or minor",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about choosing a major or minor. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Courses|clashing timetables",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about clashing timetables. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Courses|transfer credit",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about transfer credit. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Courses|graduation requirements",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about graduation requirements. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Courses|prerequisites",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about prerequisites. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Courses|pass/fail and transcripts",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about pass/fail and transcripts. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Money|a tuition bill",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a tuition bill. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Money|a scholarship that is late",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a scholarship that is late. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Money|a refund",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a refund. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Money|paying in parts",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about paying in parts. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Money|a charge they do not recognize",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a charge they do not recognize. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Money|student loans",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about student loans. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Money|a campus job's pay",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a campus job's pay. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Money|what a fee is for",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about what a fee is for. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Library|borrowing or renewing a book",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about borrowing or renewing a book. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Library|a late book",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a late book. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Library|opening hours of the library",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about opening hours of the library. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Library|booking a study room",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about booking a study room. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Library|finding an article",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about finding an article. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Library|a book someone else has",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a book someone else has. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Library|printing in the library",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about printing in the library. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Library|something lost in the library",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about something lost in the library. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Accounts|a forgotten password",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a forgotten password. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Accounts|being locked out of the student portal",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about being locked out of the student portal. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Accounts|a login code that never arrives",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a login code that never arrives. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Accounts|a hacked account",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a hacked account. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Accounts|changing a username or email address",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about changing a username or email address. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Accounts|being logged out again and again",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about being logged out again and again. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Accounts|a new phone and two-step sign in",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a new phone and two-step sign in. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Accounts|an account that is not active yet",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about an account that is not active yet. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Housing|a broken heater, light or sink",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a broken heater, light or sink. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Housing|a noisy roommate",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a noisy roommate. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Housing|changing rooms",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about changing rooms. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Housing|overnight guests",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about overnight guests. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Housing|move-in and move-out dates",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about move-in and move-out dates. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Housing|a lost room key",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a lost room key. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Housing|what is allowed in a dorm room",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about what is allowed in a dorm room. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Housing|laundry machines",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about laundry machines. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Health|feeling sick",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about feeling sick. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Health|an injury",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about an injury. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Health|seeing a counselor",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about seeing a counselor. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Health|vaccines",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about vaccines. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Health|a prescription",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about a prescription. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Health|an appointment with a doctor or nurse",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about an appointment with a doctor or nurse. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Health|allergies",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about allergies. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ },
+ {
+  "id": "Health|sleep and stress",
+  "t": 0.9,
+  "max": 330,
+  "turns": [
+   {
+    "u": "Write 12 different short messages that university students might send to a help desk about sleep and stress. Make them sound like real people: some are questions, some are complaints, some are casual with no capital letters. Each message has between 5 and 16 words. Do not use names. Write one message per line, with no numbers and nothing else."
+   }
+  ]
+ }
+]
