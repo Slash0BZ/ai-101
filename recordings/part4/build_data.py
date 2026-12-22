@@ -76,7 +76,7 @@ def wait():
     for n in sizes:
         new, read = d[f"{n}|new"], d[f"{n}|read"]
         assert new["cache_n"] < 20, f"{n}: the server had already read this text"
-        rows.append({"tokens": round(new["prompt_n"], -1), "fresh": round(new["prompt_ms"] / 1000, 1), "read": round(read["prompt_ms"] / 1000, 1)})
+        rows.append({"tokens": round(new["prompt_n"] + new["cache_n"], -1), "fresh": round(new["prompt_ms"] / 1000, 1), "read": round(read["prompt_ms"] / 1000, 1)})
     save("wait", rows)
 
 

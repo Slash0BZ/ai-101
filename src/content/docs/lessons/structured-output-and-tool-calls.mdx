@@ -36,7 +36,7 @@ Naming the keys helps, and a third of the answers still have the wrong shape. Wi
 
 Go back to “Just ask” and look at the same message. There the model wrote “Unknown”. A schema that demands a number takes this honest answer away. So a schema needs a way to say that something is missing, usually `null`. For this small model even that was not enough.
 
-JSON_LARGE
+With the same request and the same schema, a larger model of the same family gets all 18 right. The schema takes care of the shape, and the values depend on the model.
 
 ### How a schema is enforced
 
@@ -83,13 +83,13 @@ Three habits cover most of it:
 ## A wrong student number
 
 <NextStep client:visible
-  question="In the figure at the top, a message without a student number was saved under student 1. The schema already allows null. What do you change first?"
+  question="In the first figure, a message without a student number was saved under student 1. The schema already allows null. What do you change first?"
   best={1}
   options={[
     { label: 'Tell the model never to make up a number.', why: 'The request already said to use null when something is missing, and the model wrote 1 anyway. Stronger words may help a little, and you would still need a check.' },
     { label: 'Check in code that the number appears in the message. If it does not, ask the student.', why: 'One line of ordinary code, and it catches every invented number, from any model. It works because a real number has to be copied from the message.' },
     { label: 'Check that a student with this number exists.', why: 'Worth adding, but an invented number may well belong to a real student. Then the message ends up in a stranger’s file.' },
-    { label: 'Make the field a string instead of a whole number.', why: 'Now the model can write “unknown”, but also anything else. A looser schema makes less certain what your code will receive.' },
+    { label: 'Use the larger model.', why: 'It got this message right in all six runs. That is better odds, not a guarantee, and every message costs more. Add the check first, then measure whether you still need it.' },
   ]}
 />
 

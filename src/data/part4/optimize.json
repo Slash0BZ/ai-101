@@ -1,1 +1,44 @@
-[{"rules": "- rule 0", "seen": 7, "unseen": 6, "kept": true}, {"rules": "- rule 1", "seen": 8, "unseen": 7, "kept": false}, {"rules": "- rule 2", "seen": 9, "unseen": 8, "kept": true}, {"rules": "- rule 3", "seen": 10, "unseen": 9, "kept": false}, {"rules": "- rule 4", "seen": 11, "unseen": 6, "kept": true}, {"rules": "- rule 5", "seen": 12, "unseen": 7, "kept": false}, {"rules": "- rule 6", "seen": 12, "unseen": 8, "kept": true}, {"rules": "- rule 7", "seen": 12, "unseen": 9, "kept": false}]
+[
+ {
+  "rules": "",
+  "seen": 7,
+  "unseen": 9,
+  "kept": true
+ },
+ {
+  "rules": "- If the message mentions fees, refunds, or payments, send to Money.\n- If the message concerns parking, tickets, or campus security, send to Campus.\n- If the message asks about dining hall hours or food services, send to Campus.\n- If the message discusses charging stations or electric vehicles, send to Campus.\n- If the message involves room keys or housing-related fines, send to Money.\n- Otherwise, maintain the existing sorting.",
+  "seen": 11,
+  "unseen": 11,
+  "kept": true
+ },
+ {
+  "rules": "- If the message concerns academic scheduling, course registration, or grades, send to Registrar.\n- If the message mentions fees, refunds, or payments, send to Money.\n- If the message concerns parking, tickets, or campus security, send to Campus.\n- If the message asks about dining hall hours or food services, send to Campus.\n- If the message discusses charging stations or electric vehicles, send to Campus.\n- If the message involves room keys or housing-related fines, send to Money.",
+  "seen": 11,
+  "unseen": 12,
+  "kept": false
+ },
+ {
+  "rules": "- If the message concerns academic scheduling, course registration, or grades, send to Registrar.\n- If the message mentions fees, refunds, or payments, send to Money.\n- If the message concerns parking, tickets, or campus security, send to Campus.\n- If the message asks about dining hall hours or food services, send to Campus.\n- If the message involves room keys or housing-related fines, send to Money.\n- Otherwise, maintain the existing sorting.",
+  "seen": 11,
+  "unseen": 11,
+  "kept": false
+ },
+ {
+  "rules": "- If the message concerns academic scheduling, registration, or grades, send to Registrar.\n- If the message mentions fees, refunds, or payments, send to Money.\n- If the message concerns parking, tickets, or campus security, send to Campus.\n- If the message asks about dining hall hours or food services, send to Campus.\n- If the message discusses charging stations or electric vehicles, send to Campus.\n- If the message involves room keys or housing-related fines, send to Money.",
+  "seen": 11,
+  "unseen": 12,
+  "kept": false
+ },
+ {
+  "rules": "- If the message concerns academic scheduling, grades, or course registration, send to Registrar.\n- If the message mentions fees, refunds, or payments, send to Money.\n- If the message concerns parking, tickets, or campus security, send to Campus.\n- If the message asks about dining hall hours or food services, send to Campus.\n- If the message discusses charging stations or electric vehicles, send to Campus.\n- If the message involves room keys or housing-related fines, send to Money.",
+  "seen": 11,
+  "unseen": 11,
+  "kept": false
+ },
+ {
+  "rules": "- If the message relates to academic scheduling, registration, or grades, send to Registrar.\n- If the message mentions fees, refunds, or payments, send to Money.\n- If the message concerns parking, tickets, or campus security, send to Campus.\n- If the message asks about dining hall hours or food services, send to Campus.\n- If the message involves room keys or housing-related fines, send to Money.\n- Otherwise, maintain the existing sorting.",
+  "seen": 12,
+  "unseen": 11,
+  "kept": true
+ }
+]

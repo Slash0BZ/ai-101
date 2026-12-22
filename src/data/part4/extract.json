@@ -483,6 +483,122 @@
      "r": false
     }
    ]
+  },
+  "large": {
+   "swap": [
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    }
+   ],
+   "drop": [
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    }
+   ],
+   "noid": [
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    }
+   ]
   }
  }
 }

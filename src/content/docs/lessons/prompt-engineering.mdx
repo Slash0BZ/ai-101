@@ -80,7 +80,9 @@ A program can do this too. In **prompt optimization**, a second model reads the 
 
 <Optimize client:visible />
 
-OPT_AFTER
+One edit fixed four of the five mistakes, and it took five more to fix the last one. Read the rules of the last round. The last line, “maintain the existing sorting”, tells the small model nothing. Nobody asked for it, but the score went up, so it stayed. An optimizer only looks at the score.
+
+This is why the yellow line matters. The final prompt is perfect on the messages the editor was correcting, and on 12 others it does no better than after the first edit. The first number says how well the prompt fits your examples. Only the second says how it will do tomorrow.
 
 Tools such as [DSPy and GEPA](https://arxiv.org/abs/2507.19457) work this way, with many more attempts and a cleverer search. They need the same two things you do: test cases, and a way to score them.
 

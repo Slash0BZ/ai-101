@@ -79,7 +79,9 @@ Here is a cascade on the sorting job from <Lesson to="prompt-engineering" />, wi
 
 <Cascade client:visible />
 
-CASCADE_AFTER
+Passing on the 20 least sure messages lifts the score from 33 to 46, for 38% of what the large model costs. After that, each further right answer gets more expensive.
+
+Now look at the cut-off. At 20 messages it is already above 99.99%, and the small model is still wrong about 13 of the messages it keeps. It sends “When does the bookstore close on Friday?” to the wrong desk with full confidence. The number is not the chance of being right. Only the order is useful, because wrong answers are more common among the doubtful ones. So find the cut-off with messages whose answers you know, and do not pick 90% because it sounds safe.
 
 Be careful with a router you did not measure. In [a test of routers on 21 datasets](https://arxiv.org/html/2601.07206), the best cut the cost by up to 32% with no loss of quality, but many did no better than sending everything to the one best model. Switching models in the middle of a conversation also throws away the cache.
 
