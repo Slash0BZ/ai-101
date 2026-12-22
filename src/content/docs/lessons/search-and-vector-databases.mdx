@@ -1,0 +1,147 @@
+---
+title: Search and vector databases
+description: Keyword search, vector search and how to combine them, plus reranking, filters and the index that searches millions of passages in milliseconds.
+question: How does a system find the right passage among millions?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import KeywordLab from '../../../components/part6/KeywordLab.jsx';
+import SearchRace from '../../../components/part6/SearchRace.jsx';
+import SearchScore from '../../../components/part6/SearchScore.jsx';
+import FilterLab from '../../../components/part6/FilterLab.jsx';
+import GraphWalk from '../../../components/part6/GraphWalk.jsx';
+import AnnBoard from '../../../components/part6/AnnBoard.jsx';
+
+A model can only answer from your documents if something finds the right piece of them first. That something is search, and it decides more answers than the model does.
+
+Fernbrook University, which is invented, has 60 short help passages. One of them says that library databases open from home only through a VPN client called Burrow. A student types “Do I need Burrow?”
+
+<Predict client:load
+  question="We searched by meaning, with a small embedding model. What came first?"
+  options={['The passage about Burrow, because the name is in it.', 'A passage about food allergies.', 'Nothing. The model has never heard of Burrow.']}
+  answer={1}
+>
+  <p>Food allergies came first, pets in student rooms second, and the right passage fifth. The embedding model has no idea that Burrow is software, so it was guessing. Vector search always returns its closest matches, however bad they are.</p>
+  <p>Plain keyword search, a method from the 1990s, gets this one right at once.</p>
+</Predict>
+
+## Keyword search
+
+**Keyword search** finds passages that share words with the question. The standard formula is called **BM25**, and it follows three rules:
+
+- A rare word counts more than a common one.
+- A word that appears several times counts a little more each time.
+- A match in a short passage counts more than the same match in a long one.
+
+This one runs in your browser. Type anything.
+
+<KeywordLab client:visible />
+
+Try “CS210” and then “CS 210”. One space decides whether the course is found. Then try the hamster. The rules about pets never use that word, and the only match is a visa rule that happens to contain “keep”.
+
+## Vector search
+
+**Vector search** compares meaning instead. An embedding model turns every passage into a list of numbers, turns the question into another, and returns the passages whose numbers are closest. <Lesson to="embeddings" /> explains where those numbers come from.
+
+It finds the pet rule for the hamster, because the two are about the same thing. It is weak where keyword search is strong: names, codes, part numbers and anything else whose spelling matters more than its meaning. To an embedding model, FB-103 and FB-2140 look much alike.
+
+## Put them side by side
+
+Pick a question and look at where each method places the right passage.
+
+<SearchRace client:visible />
+
+**Hybrid search** runs both and merges the two lists. The scores cannot be added, because they are on different scales. The usual fix is **reciprocal rank fusion**: a passage earns points for being near the top of either list, whatever its score.
+
+**Reranking** adds a second look. Vector search embeds each passage in advance, before it knows the question. A **reranker** reads the question and one passage together and scores how well they fit. That is far more accurate and far slower, so it only reads the best 10 to 100 that the first search found.
+
+Merging can also hurt. Choose the question about ChatGPT and an essay. Vector search has the right passage first. Hybrid drops it to number 10, because keyword search found nothing useful and still got a vote. The reranker puts it back.
+
+## Score it on more than one question
+
+Here are all 24 questions. Each square is one question, and white means found. Tap a square to see what happened.
+
+<SearchScore client:visible />
+
+No method wins everywhere. Keyword search gets all the codes and one of the reworded questions in first place. Vector search is almost the mirror image. Together with the reranker they get 22 of 24.
+
+The switch at the top matters as well. If you send three passages to the model instead of one, plain hybrid search is nearly as good as the reranked version. Reranking pays off most when only a few passages fit or when the collection is large.
+
+Bigger tests point the same way. In [Anthropic's measurements from 2024](https://www.anthropic.com/engineering/contextual-retrieval), search missed the needed passage 5.7% of the time with embeddings alone and 1.9% with keyword search and reranking added. That setup also put a short note in front of each passage to say which document it came from.
+
+## Filters
+
+Some questions about a passage have nothing to do with meaning. Is it current? May this user see it? Is it in the right language? That information is stored beside the passage as **metadata**, and a **metadata filter** checks it with ordinary code.
+
+<FilterLab client:visible />
+
+Turn on both filters. If the system searches first, it finds three passages and then throws two away. If it filters first, it searches only what is allowed and returns three good ones.
+
+Permissions always belong in the filter. A sentence in the prompt such as “do not show staff pages to students” is a request, and a model can be talked out of it. A passage that was never retrieved cannot leak.
+
+## Millions of passages
+
+Comparing the question with every vector works for 60 passages, and even for tens of thousands. For many millions it becomes too slow. A vector index therefore looks at a small part of the collection and accepts that it will sometimes miss a match. This is called **approximate nearest neighbor** search, or ANN.
+
+The most common kind is a graph called **HNSW**. Every passage is linked to a few similar ones, and some have links that reach far across. The search starts at one point and keeps moving to whichever neighbor is closest to the question.
+
+<GraphWalk client:visible />
+
+Press “Another question”. The second walk stops in the wrong group of points and finds none of the five closest. Move the slider to 6 and it finds all of them. The fourth question needs 16. Keeping more candidates makes the walk explore further before it gives up. That one number trades speed against recall, the share of the true matches that is found.
+
+The same thing happens on real data. These are the one-line descriptions of about 67,000 Ubuntu software packages, searched on one processor core.
+
+<AnnBoard client:visible />
+
+With 40 candidates the index compares about 1% of the descriptions and still finds 97% of the right ones. A missed passage raises no error, so an engineer should know this setting and measure it.
+
+## Which database?
+
+A **vector database** stores vectors, text and metadata, and runs searches like these. The choice depends mostly on what you already run.
+
+| Situation | Common choice |
+| --- | --- |
+| A few hundred pages | No database. A file in memory is enough, or [send all of it to the model](https://www.anthropic.com/engineering/contextual-retrieval) |
+| The app already uses Postgres | [pgvector](https://github.com/pgvector/pgvector), an extension that adds vectors next to your other tables |
+| Search is already in Elasticsearch or OpenSearch | Its built-in vector fields, with keyword search alongside |
+| A large collection with heavy traffic | A dedicated one, such as Pinecone, Qdrant, Weaviate or Milvus |
+| Very many vectors that are rarely searched | Storage-based ones, such as turbopuffer or Amazon S3 Vectors, which are cheaper and slower to wake up |
+
+Products change quickly. [This comparison](https://bigdataboutique.com/blog/vector-database-comparison-2026) was updated in November 2026, by a company that also sells one of the options.
+
+Changing the embedding model is more work than changing the database. Vectors from two models cannot be compared, so every passage has to be embedded again.
+
+## Improve a search
+
+<NextStep client:visible
+  question="Your hybrid search puts the right passage in the top 20 for 95% of test questions, but in the top 3 for only 70%. The model gets three passages. What do you try first?"
+  best={2}
+  options={[
+    { label: 'Switch to a larger embedding model.', why: 'It may help, but every passage must be embedded again, and the search already finds the right ones. The trouble is their order.' },
+    { label: 'Send 20 passages to the model.', why: 'Quick to try and worth measuring. Each question then costs several times as much, and extra text can distract the model.' },
+    { label: 'Add a reranker over the top 20.', why: 'The right passage is already there and only sits too low. Reordering a short list is exactly what a reranker does, and nothing has to be indexed again.' },
+    { label: 'Raise the number of candidates in the index.', why: 'That helps when the index misses passages. Here the first search finds them 95% of the time.' },
+  ]}
+/>
+
+Splitting the numbers this way, found at all and then found near the top, tells you which half to fix. <Lesson to="rag-end-to-end" /> follows a passage the rest of the way, into the model's answer.
+
+## Words to know
+
+<Terms items={[
+  ['Keyword search (BM25)', 'Finds passages that share words with the question. Rare words count more.'],
+  ['Vector search', 'Finds passages with a similar meaning, by comparing embeddings.'],
+  ['Hybrid search', 'Keyword and vector search together, merged into one list.'],
+  ['Reciprocal rank fusion', 'Merging lists by position instead of by score.'],
+  ['Reranker', 'A model that reads the question with each passage and reorders the best ones.'],
+  ['Metadata filter', 'A rule on stored facts, such as date or permission, that limits what is searched.'],
+  ['Vector database', 'A database that stores embeddings and finds the closest ones fast.'],
+  ['Approximate nearest neighbor (ANN)', 'Finding almost all of the closest vectors without checking every one.'],
+  ['HNSW', 'The most common ANN index, a graph that the search walks through.'],
+  ['Recall', 'The share of the right passages that the search found.'],
+]} />
+
+## Where these numbers come from
+
+The rankings are recorded runs over 60 invented passages and 24 questions. The questions were written before the first run and none was changed afterwards. Embeddings are from all-MiniLM-L6-v2 and reranking is by Qwen3-Reranker 0.6B, both small open models. A larger embedding model would do better on some of the codes. The package search used the same embeddings with an HNSW index from the FAISS library, tested with 500 descriptions that were held out. The map with 400 points is a drawing in two dimensions, but the walk on it is a real one, computed in your browser.

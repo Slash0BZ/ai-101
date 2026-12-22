@@ -1,0 +1,2768 @@
+{
+ "passages": [
+  {
+   "id": "drop",
+   "title": "Dropping a course",
+   "year": 2026,
+   "who": "all",
+   "t": "Students can change their schedule until the end of the second week. A course dropped in this period disappears from the student record."
+  },
+  {
+   "id": "withdraw",
+   "title": "Withdrawing from a course",
+   "year": 2026,
+   "who": "all",
+   "t": "From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average."
+  },
+  {
+   "id": "latewithdraw",
+   "title": "Withdrawing after week nine",
+   "year": 2026,
+   "who": "all",
+   "t": "After week nine, a withdrawal needs a petition to the Dean of Students on form FB-310 and proof of serious illness or emergency."
+  },
+  {
+   "id": "refund26",
+   "title": "Tuition refunds",
+   "year": 2026,
+   "who": "all",
+   "t": "In week one of a course the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method."
+  },
+  {
+   "id": "refund24",
+   "title": "Tuition refunds",
+   "year": 2024,
+   "who": "all",
+   "t": "In week one of a course the refund is 100 percent. In week two it is 75 percent. In weeks three and four it is 25 percent. Refunds are paid by check."
+  },
+  {
+   "id": "refundstaff",
+   "title": "Refund exceptions",
+   "year": 2026,
+   "who": "staff",
+   "t": "Staff may approve a full tuition refund through week six when a course was canceled or a family member has died. Record the reason and do not offer this to students directly."
+  },
+  {
+   "id": "payplan",
+   "title": "Paying in installments",
+   "year": 2026,
+   "who": "all",
+   "t": "Tuition can be split into four monthly payments for a fee of 35 dollars. Sign up in the student portal before the first day of class."
+  },
+  {
+   "id": "late-fee",
+   "title": "Late payment",
+   "year": 2026,
+   "who": "all",
+   "t": "A bill that is unpaid after thirty days adds a charge of 50 dollars and blocks registration for the next semester."
+  },
+  {
+   "id": "lib-hours",
+   "title": "Hale Library hours",
+   "year": 2026,
+   "who": "all",
+   "t": "Hale Library opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday."
+  },
+  {
+   "id": "lib-finals",
+   "title": "Hale Library during finals",
+   "year": 2026,
+   "who": "all",
+   "t": "During the two weeks of final exams the building stays open all night. After 10 pm the only entrance is on Mill Street, and a student card is needed."
+  },
+  {
+   "id": "lib-rooms",
+   "title": "Booking a group room",
+   "year": 2026,
+   "who": "all",
+   "t": "Rooms for two to eight people can be booked online up to a week ahead, for at most three hours a day. A booking is canceled if nobody arrives within fifteen minutes."
+  },
+  {
+   "id": "lib-loan",
+   "title": "Borrowing books",
+   "year": 2026,
+   "who": "all",
+   "t": "Undergraduates may borrow 30 items for four weeks and renew each one twice. An item that is not returned after sixty days is billed at the price of a new copy."
+  },
+  {
+   "id": "lib-inter",
+   "title": "Books from other libraries",
+   "year": 2026,
+   "who": "all",
+   "t": "If Hale Library does not own a title, request it through FernLoan. It usually arrives within six working days and is free for students."
+  },
+  {
+   "id": "pw",
+   "title": "Forgotten password",
+   "year": 2026,
+   "who": "all",
+   "t": "Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters."
+  },
+  {
+   "id": "lock",
+   "title": "Locked account",
+   "year": 2026,
+   "who": "all",
+   "t": "After five failed attempts to sign in, the account locks for thirty minutes and then opens again by itself."
+  },
+  {
+   "id": "fb2041",
+   "title": "Error FB-2041",
+   "year": 2026,
+   "who": "all",
+   "t": "Error FB-2041 means that the account is not linked to a phone, so a reset message cannot be sent. Visit the IT desk in Hale Library with a photo ID."
+  },
+  {
+   "id": "fb2014",
+   "title": "Error FB-2014",
+   "year": 2026,
+   "who": "all",
+   "t": "Error FB-2014 means that the session timed out. Signing in again fixes it."
+  },
+  {
+   "id": "fb2140",
+   "title": "Error FB-2140",
+   "year": 2026,
+   "who": "all",
+   "t": "Error FB-2140 means that the course is full. Join the waiting list from the same page and watch for an email."
+  },
+  {
+   "id": "wifi",
+   "title": "Connecting to the wireless network",
+   "year": 2026,
+   "who": "all",
+   "t": "Choose the network fern-secure and sign in with your student account. Guests use fern-guest, which allows 24 hours at a time."
+  },
+  {
+   "id": "vpn",
+   "title": "Working from off campus",
+   "year": 2026,
+   "who": "all",
+   "t": "Library databases and lab servers open only from the campus network. Install the VPN client called Burrow to reach them from home."
+  },
+  {
+   "id": "twofa",
+   "title": "Two-step sign-in",
+   "year": 2026,
+   "who": "all",
+   "t": "Every account needs a second step when signing in, either the FernKey app or a hardware token. Tokens cost 15 dollars at the IT desk."
+  },
+  {
+   "id": "print",
+   "title": "Printing credit",
+   "year": 2026,
+   "who": "all",
+   "t": "Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents."
+  },
+  {
+   "id": "laptop",
+   "title": "Borrowing a laptop",
+   "year": 2026,
+   "who": "all",
+   "t": "The IT desk lends laptops for up to seven days. A machine that comes back broken is repaired at the cost of the borrower."
+  },
+  {
+   "id": "aid-load",
+   "title": "Financial aid and course load",
+   "year": 2026,
+   "who": "all",
+   "t": "Most aid packages require at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award."
+  },
+  {
+   "id": "aid-renew",
+   "title": "Keeping financial aid",
+   "year": 2026,
+   "who": "all",
+   "t": "Students must complete two thirds of attempted credits each year and hold a grade point average of 2.0 to stay eligible for aid."
+  },
+  {
+   "id": "emergency",
+   "title": "Emergency grants",
+   "year": 2026,
+   "who": "all",
+   "t": "Students who face a sudden cost, such as a medical bill or a broken car, can ask for up to 800 dollars that does not have to be paid back. Decisions take three days."
+  },
+  {
+   "id": "workstudy",
+   "title": "Campus jobs",
+   "year": 2026,
+   "who": "all",
+   "t": "Students may work on campus for up to twenty hours a week during the semester. Open positions are listed on FernWorks every Monday."
+  },
+  {
+   "id": "visa",
+   "title": "Visa and credits",
+   "year": 2026,
+   "who": "all",
+   "t": "International students must keep twelve credits each semester. Speak with the International Office before leaving any course, because it can affect a visa."
+  },
+  {
+   "id": "cpt",
+   "title": "Internships for international students",
+   "year": 2026,
+   "who": "all",
+   "t": "An internship off campus needs approval on form FB-130 before the first day of work. Allow ten working days."
+  },
+  {
+   "id": "quiet",
+   "title": "Quiet hours",
+   "year": 2026,
+   "who": "all",
+   "t": "Quiet hours in residence halls run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends."
+  },
+  {
+   "id": "guests",
+   "title": "Overnight guests",
+   "year": 2026,
+   "who": "all",
+   "t": "Residents may host an overnight guest for up to three nights in a month and must register the guest with the front desk."
+  },
+  {
+   "id": "pets",
+   "title": "Animals in residence halls",
+   "year": 2026,
+   "who": "all",
+   "t": "Fish in a tank of up to ten gallons are the only pets allowed in student rooms. Trained service animals are welcome everywhere on campus."
+  },
+  {
+   "id": "banned",
+   "title": "Items not allowed in rooms",
+   "year": 2026,
+   "who": "all",
+   "t": "Candles, hot plates and space heaters are not allowed in residence halls. Staff remove them during inspections."
+  },
+  {
+   "id": "key",
+   "title": "Lost room key",
+   "year": 2026,
+   "who": "all",
+   "t": "A lost key costs 45 dollars to replace. The front desk lends a spare for one night."
+  },
+  {
+   "id": "roomswap",
+   "title": "Changing rooms",
+   "year": 2026,
+   "who": "all",
+   "t": "Residents who cannot get along with a roommate may ask for a move after the third week. The hall director meets both people first."
+  },
+  {
+   "id": "repair",
+   "title": "Repairs in residence halls",
+   "year": 2026,
+   "who": "all",
+   "t": "Report a leak, a broken heater or a dead light on the maintenance page. Urgent problems are handled the same day at extension 4400."
+  },
+  {
+   "id": "permit",
+   "title": "Parking permits",
+   "year": 2026,
+   "who": "all",
+   "t": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit."
+  },
+  {
+   "id": "freepark",
+   "title": "Free parking",
+   "year": 2026,
+   "who": "all",
+   "t": "Parking in every lot is free after 6 pm and on weekends. Electric vehicles may use the chargers in lot D for up to four hours."
+  },
+  {
+   "id": "ticket",
+   "title": "Parking tickets",
+   "year": 2026,
+   "who": "all",
+   "t": "A parking ticket can be appealed online within fourteen days. After that the full amount is added to the student bill."
+  },
+  {
+   "id": "shuttle",
+   "title": "Night shuttle",
+   "year": 2026,
+   "who": "all",
+   "t": "A free shuttle runs between Hale Library, the residence halls and lot F every twenty minutes from 9 pm to 2 am."
+  },
+  {
+   "id": "mealchange",
+   "title": "Changing a meal plan",
+   "year": 2026,
+   "who": "all",
+   "t": "Every meal plan can be changed once, until the end of the third week of the semester."
+  },
+  {
+   "id": "mealroll",
+   "title": "Unused meals",
+   "year": 2026,
+   "who": "all",
+   "t": "Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May."
+  },
+  {
+   "id": "latefood",
+   "title": "Food at night",
+   "year": 2026,
+   "who": "all",
+   "t": "The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday."
+  },
+  {
+   "id": "allergy",
+   "title": "Food allergies",
+   "year": 2026,
+   "who": "all",
+   "t": "Students who cannot eat certain foods can meet the campus dietitian before choosing a plan. The Commons has a kitchen without nuts or gluten."
+  },
+  {
+   "id": "doctor",
+   "title": "Seeing a doctor",
+   "year": 2026,
+   "who": "all",
+   "t": "The health center sees students by appointment on weekdays from 9 am to 5 pm. Visits are covered by the student health fee."
+  },
+  {
+   "id": "nurse",
+   "title": "Urgent care at night",
+   "year": 2026,
+   "who": "all",
+   "t": "When the health center is closed, call the nurse line at extension 4911. For an emergency, call 911."
+  },
+  {
+   "id": "counsel",
+   "title": "Counseling",
+   "year": 2026,
+   "who": "all",
+   "t": "Students who feel overwhelmed, anxious or low can talk to a counselor free of charge. The first visit is offered within two days."
+  },
+  {
+   "id": "sicknote",
+   "title": "Notes for a missed exam",
+   "year": 2026,
+   "who": "all",
+   "t": "The health center can write a note for a missed exam only if the student was seen on the day of the exam."
+  },
+  {
+   "id": "threeexams",
+   "title": "Three exams on one day",
+   "year": 2026,
+   "who": "all",
+   "t": "A student with three exams on one day may move one of them by asking the registrar at least ten days ahead."
+  },
+  {
+   "id": "missedfinal",
+   "title": "Missing a final",
+   "year": 2026,
+   "who": "all",
+   "t": "A missed final is graded as zero unless the instructor approves a makeup within two days."
+  },
+  {
+   "id": "extratime",
+   "title": "Extra time on exams",
+   "year": 2026,
+   "who": "all",
+   "t": "Extra time for students with a disability is arranged through the Access Office, which needs four weeks of notice."
+  },
+  {
+   "id": "appeal",
+   "title": "Appealing a grade",
+   "year": 2026,
+   "who": "all",
+   "t": "A student who believes a grade is wrong should first write to the instructor. After that, form FB-103 goes to the department within thirty days."
+  },
+  {
+   "id": "incomplete",
+   "title": "Incomplete grades",
+   "year": 2026,
+   "who": "all",
+   "t": "An instructor may give the grade I when illness stops a student from finishing. The work is due within six weeks, or the grade becomes F."
+  },
+  {
+   "id": "honesty",
+   "title": "Academic honesty",
+   "year": 2026,
+   "who": "all",
+   "t": "Handing in work written by someone else, or by a chatbot without permission, is reported to the Honor Board."
+  },
+  {
+   "id": "major",
+   "title": "Declaring a major",
+   "year": 2026,
+   "who": "all",
+   "t": "Choose a major by the end of the fourth semester on form FB-301. It can be changed later with the approval of the new department."
+  },
+  {
+   "id": "cs210",
+   "title": "CS 210 Data Structures",
+   "year": 2026,
+   "who": "all",
+   "t": "Lists, trees, hashing and graphs. Requires CS 110 with a grade of C or better. Offered every semester, 4 credits."
+  },
+  {
+   "id": "cs201",
+   "title": "CS 201 Computer Organization",
+   "year": 2026,
+   "who": "all",
+   "t": "How processors, memory and machine code work. Requires CS 110. Offered in the fall, 4 credits."
+  },
+  {
+   "id": "ds210",
+   "title": "DS 210 Statistics for Data Science",
+   "year": 2026,
+   "who": "all",
+   "t": "Probability, estimation and testing with real data. Requires MA 120. Offered in the spring, 3 credits."
+  },
+  {
+   "id": "transcript",
+   "title": "Ordering a transcript",
+   "year": 2026,
+   "who": "all",
+   "t": "An official transcript costs 10 dollars and is sent as a signed PDF within one working day. A copy without the seal is free in the portal."
+  },
+  {
+   "id": "graduate",
+   "title": "Applying to graduate",
+   "year": 2026,
+   "who": "all",
+   "t": "Apply for graduation in the portal by the end of week five of the final semester. A late request moves the ceremony to the next term."
+  }
+ ],
+ "questions": [
+  {
+   "id": "fb2041",
+   "kind": "exact",
+   "q": "What does error FB-2041 mean?",
+   "gold": 15,
+   "rank": {
+    "keyword": 1,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      15,
+      8.7981
+     ],
+     [
+      16,
+      4.7474
+     ],
+     [
+      17,
+      4.2672
+     ]
+    ],
+    "vector": [
+     [
+      15,
+      0.707
+     ],
+     [
+      16,
+      0.6086
+     ],
+     [
+      17,
+      0.5631
+     ],
+     [
+      51,
+      0.3341
+     ],
+     [
+      28,
+      0.2862
+     ]
+    ],
+    "hybrid": [
+     [
+      15,
+      0.0328
+     ],
+     [
+      16,
+      0.0323
+     ],
+     [
+      17,
+      0.0317
+     ],
+     [
+      51,
+      0.0156
+     ],
+     [
+      28,
+      0.0154
+     ]
+    ],
+    "rerank": [
+     [
+      15,
+      1.0
+     ],
+     [
+      16,
+      0.9998
+     ],
+     [
+      17,
+      0.9982
+     ],
+     [
+      51,
+      0.0038
+     ],
+     [
+      2,
+      0.0005
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fb2140",
+   "kind": "exact",
+   "q": "I got FB-2140 when I tried to register",
+   "gold": 17,
+   "rank": {
+    "keyword": 1,
+    "vector": 2,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      17,
+      5.5322
+     ],
+     [
+      30,
+      3.8064
+     ],
+     [
+      45,
+      2.8253
+     ],
+     [
+      52,
+      2.545
+     ],
+     [
+      20,
+      2.5036
+     ]
+    ],
+    "vector": [
+     [
+      15,
+      0.5801
+     ],
+     [
+      17,
+      0.5733
+     ],
+     [
+      16,
+      0.529
+     ],
+     [
+      2,
+      0.3884
+     ],
+     [
+      28,
+      0.3839
+     ]
+    ],
+    "hybrid": [
+     [
+      17,
+      0.0325
+     ],
+     [
+      20,
+      0.0303
+     ],
+     [
+      45,
+      0.0287
+     ],
+     [
+      52,
+      0.0281
+     ],
+     [
+      30,
+      0.027
+     ]
+    ],
+    "rerank": [
+     [
+      17,
+      0.9997
+     ],
+     [
+      16,
+      0.7894
+     ],
+     [
+      15,
+      0.1406
+     ],
+     [
+      2,
+      0.001
+     ],
+     [
+      28,
+      0.0009
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fb103",
+   "kind": "exact",
+   "q": "Where do I send form FB-103?",
+   "gold": 51,
+   "rank": {
+    "keyword": 1,
+    "vector": 4,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      51,
+      6.1626
+     ],
+     [
+      28,
+      2.7744
+     ],
+     [
+      2,
+      2.5878
+     ],
+     [
+      54,
+      2.545
+     ]
+    ],
+    "vector": [
+     [
+      17,
+      0.4962
+     ],
+     [
+      15,
+      0.4758
+     ],
+     [
+      28,
+      0.4467
+     ],
+     [
+      51,
+      0.4201
+     ],
+     [
+      2,
+      0.4052
+     ]
+    ],
+    "hybrid": [
+     [
+      51,
+      0.032
+     ],
+     [
+      28,
+      0.032
+     ],
+     [
+      2,
+      0.0313
+     ],
+     [
+      54,
+      0.0306
+     ],
+     [
+      17,
+      0.0164
+     ]
+    ],
+    "rerank": [
+     [
+      51,
+      0.9978
+     ],
+     [
+      28,
+      0.5736
+     ],
+     [
+      54,
+      0.5664
+     ],
+     [
+      2,
+      0.1633
+     ],
+     [
+      15,
+      0.0303
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fb130",
+   "kind": "exact",
+   "q": "What is FB-130 for?",
+   "gold": 28,
+   "rank": {
+    "keyword": 1,
+    "vector": 2,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      28,
+      3.9437
+     ]
+    ],
+    "vector": [
+     [
+      16,
+      0.4631
+     ],
+     [
+      28,
+      0.4511
+     ],
+     [
+      2,
+      0.4144
+     ],
+     [
+      17,
+      0.4053
+     ],
+     [
+      15,
+      0.3962
+     ]
+    ],
+    "hybrid": [
+     [
+      28,
+      0.0325
+     ],
+     [
+      16,
+      0.0164
+     ],
+     [
+      2,
+      0.0159
+     ],
+     [
+      17,
+      0.0156
+     ],
+     [
+      15,
+      0.0154
+     ]
+    ],
+    "rerank": [
+     [
+      28,
+      0.9362
+     ],
+     [
+      17,
+      0.009
+     ],
+     [
+      15,
+      0.0087
+     ],
+     [
+      54,
+      0.0075
+     ],
+     [
+      2,
+      0.005
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cs210",
+   "kind": "exact",
+   "q": "Is CS 210 offered in the spring?",
+   "gold": 55,
+   "rank": {
+    "keyword": 1,
+    "vector": 3,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      55,
+      10.775
+     ],
+     [
+      57,
+      9.7502
+     ],
+     [
+      56,
+      7.8906
+     ],
+     [
+      41,
+      3.3398
+     ],
+     [
+      46,
+      2.7253
+     ]
+    ],
+    "vector": [
+     [
+      56,
+      0.4701
+     ],
+     [
+      57,
+      0.4337
+     ],
+     [
+      55,
+      0.4223
+     ],
+     [
+      41,
+      0.2139
+     ],
+     [
+      11,
+      0.2016
+     ]
+    ],
+    "hybrid": [
+     [
+      55,
+      0.0323
+     ],
+     [
+      56,
+      0.0323
+     ],
+     [
+      57,
+      0.0323
+     ],
+     [
+      41,
+      0.0312
+     ],
+     [
+      46,
+      0.0266
+     ]
+    ],
+    "rerank": [
+     [
+      55,
+      0.9952
+     ],
+     [
+      57,
+      0.9903
+     ],
+     [
+      56,
+      0.0157
+     ],
+     [
+      46,
+      0.0002
+     ],
+     [
+      59,
+      0.0001
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fernloan",
+   "kind": "exact",
+   "q": "How long does FernLoan take?",
+   "gold": 12,
+   "rank": {
+    "keyword": 1,
+    "vector": 5,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      12,
+      3.6176
+     ],
+     [
+      25,
+      3.1949
+     ]
+    ],
+    "vector": [
+     [
+      18,
+      0.3895
+     ],
+     [
+      26,
+      0.368
+     ],
+     [
+      46,
+      0.2498
+     ],
+     [
+      48,
+      0.2473
+     ],
+     [
+      12,
+      0.2304
+     ]
+    ],
+    "hybrid": [
+     [
+      12,
+      0.0318
+     ],
+     [
+      25,
+      0.0267
+     ],
+     [
+      18,
+      0.0164
+     ],
+     [
+      26,
+      0.0161
+     ],
+     [
+      46,
+      0.0159
+     ]
+    ],
+    "rerank": [
+     [
+      12,
+      0.9964
+     ],
+     [
+      18,
+      0.007
+     ],
+     [
+      25,
+      0.0062
+     ],
+     [
+      26,
+      0.0007
+     ],
+     [
+      59,
+      0.0004
+     ]
+    ]
+   }
+  },
+  {
+   "id": "burrow",
+   "kind": "exact",
+   "q": "Do I need Burrow?",
+   "gold": 19,
+   "rank": {
+    "keyword": 1,
+    "vector": 5,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      19,
+      3.7413
+     ]
+    ],
+    "vector": [
+     [
+      43,
+      0.1636
+     ],
+     [
+      31,
+      0.1562
+     ],
+     [
+      42,
+      0.1457
+     ],
+     [
+      18,
+      0.1235
+     ],
+     [
+      19,
+      0.1153
+     ]
+    ],
+    "hybrid": [
+     [
+      19,
+      0.0318
+     ],
+     [
+      43,
+      0.0164
+     ],
+     [
+      31,
+      0.0161
+     ],
+     [
+      42,
+      0.0159
+     ],
+     [
+      18,
+      0.0156
+     ]
+    ],
+    "rerank": [
+     [
+      19,
+      0.9896
+     ],
+     [
+      55,
+      0.0021
+     ],
+     [
+      20,
+      0.0016
+     ],
+     [
+      31,
+      0.0011
+     ],
+     [
+      18,
+      0.0009
+     ]
+    ]
+   }
+  },
+  {
+   "id": "x4400",
+   "kind": "exact",
+   "q": "Who answers at extension 4400?",
+   "gold": 35,
+   "rank": {
+    "keyword": 1,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      35,
+      6.7364
+     ],
+     [
+      45,
+      3.4624
+     ],
+     [
+      46,
+      2.1912
+     ],
+     [
+      34,
+      2.1163
+     ],
+     [
+      43,
+      2.1163
+     ]
+    ],
+    "vector": [
+     [
+      35,
+      0.3444
+     ],
+     [
+      57,
+      0.3342
+     ],
+     [
+      45,
+      0.3025
+     ],
+     [
+      53,
+      0.2707
+     ],
+     [
+      56,
+      0.2524
+     ]
+    ],
+    "hybrid": [
+     [
+      35,
+      0.0328
+     ],
+     [
+      45,
+      0.032
+     ],
+     [
+      51,
+      0.0287
+     ],
+     [
+      34,
+      0.0281
+     ],
+     [
+      23,
+      0.0275
+     ]
+    ],
+    "rerank": [
+     [
+      35,
+      0.9828
+     ],
+     [
+      45,
+      0.1631
+     ],
+     [
+      46,
+      0.0005
+     ],
+     [
+      51,
+      0.0001
+     ],
+     [
+      25,
+      0.0001
+     ]
+    ]
+   }
+  },
+  {
+   "id": "out",
+   "kind": "meaning",
+   "q": "I want out of a class in week 6. Will people see it?",
+   "gold": 1,
+   "rank": {
+    "keyword": 8,
+    "vector": 2,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      34,
+      4.7483
+     ],
+     [
+      10,
+      4.0549
+     ],
+     [
+      37,
+      3.6176
+     ],
+     [
+      6,
+      3.5587
+     ],
+     [
+      3,
+      2.3288
+     ]
+    ],
+    "vector": [
+     [
+      0,
+      0.3996
+     ],
+     [
+      1,
+      0.3892
+     ],
+     [
+      44,
+      0.3768
+     ],
+     [
+      49,
+      0.3287
+     ],
+     [
+      9,
+      0.3168
+     ]
+    ],
+    "hybrid": [
+     [
+      1,
+      0.0308
+     ],
+     [
+      10,
+      0.0306
+     ],
+     [
+      0,
+      0.0303
+     ],
+     [
+      2,
+      0.0299
+     ],
+     [
+      40,
+      0.0296
+     ]
+    ],
+    "rerank": [
+     [
+      1,
+      0.5288
+     ],
+     [
+      5,
+      0.0678
+     ],
+     [
+      0,
+      0.0296
+     ],
+     [
+      2,
+      0.0202
+     ],
+     [
+      4,
+      0.0021
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hamster",
+   "kind": "meaning",
+   "q": "Can I keep a hamster in my dorm?",
+   "gold": 31,
+   "rank": {
+    "keyword": null,
+    "vector": 1,
+    "hybrid": 2,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      27,
+      3.7413
+     ]
+    ],
+    "vector": [
+     [
+      31,
+      0.5345
+     ],
+     [
+      32,
+      0.3161
+     ],
+     [
+      34,
+      0.3103
+     ],
+     [
+      36,
+      0.2929
+     ],
+     [
+      30,
+      0.2606
+     ]
+    ],
+    "hybrid": [
+     [
+      27,
+      0.0294
+     ],
+     [
+      31,
+      0.0164
+     ],
+     [
+      32,
+      0.0161
+     ],
+     [
+      34,
+      0.0159
+     ],
+     [
+      36,
+      0.0156
+     ]
+    ],
+    "rerank": [
+     [
+      31,
+      0.9549
+     ],
+     [
+      32,
+      0.005
+     ],
+     [
+      43,
+      0.0001
+     ],
+     [
+      34,
+      0.0001
+     ],
+     [
+      36,
+      0.0001
+     ]
+    ]
+   }
+  },
+  {
+   "id": "broke",
+   "kind": "meaning",
+   "q": "My car died and I can't afford to fix it",
+   "gold": 25,
+   "rank": {
+    "keyword": 2,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      5,
+      3.291
+     ],
+     [
+      25,
+      3.1949
+     ]
+    ],
+    "vector": [
+     [
+      25,
+      0.3347
+     ],
+     [
+      35,
+      0.2762
+     ],
+     [
+      22,
+      0.2414
+     ],
+     [
+      33,
+      0.2344
+     ],
+     [
+      45,
+      0.2223
+     ]
+    ],
+    "hybrid": [
+     [
+      25,
+      0.0325
+     ],
+     [
+      5,
+      0.0313
+     ],
+     [
+      35,
+      0.0161
+     ],
+     [
+      22,
+      0.0159
+     ],
+     [
+      33,
+      0.0156
+     ]
+    ],
+    "rerank": [
+     [
+      25,
+      0.0129
+     ],
+     [
+      35,
+      0.0013
+     ],
+     [
+      33,
+      0.0001
+     ],
+     [
+      45,
+      0.0001
+     ],
+     [
+      37,
+      0.0001
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sad",
+   "kind": "meaning",
+   "q": "I'm so stressed I can't sleep, who can I talk to?",
+   "gold": 46,
+   "rank": {
+    "keyword": 1,
+    "vector": 2,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      46,
+      6.0651
+     ],
+     [
+      15,
+      3.3931
+     ],
+     [
+      34,
+      2.1163
+     ],
+     [
+      43,
+      2.1163
+     ],
+     [
+      51,
+      2.0463
+     ]
+    ],
+    "vector": [
+     [
+      45,
+      0.3517
+     ],
+     [
+      46,
+      0.332
+     ],
+     [
+      35,
+      0.1972
+     ],
+     [
+      29,
+      0.1873
+     ],
+     [
+      34,
+      0.1519
+     ]
+    ],
+    "hybrid": [
+     [
+      46,
+      0.0325
+     ],
+     [
+      34,
+      0.0313
+     ],
+     [
+      15,
+      0.0293
+     ],
+     [
+      43,
+      0.0291
+     ],
+     [
+      51,
+      0.0259
+     ]
+    ],
+    "rerank": [
+     [
+      46,
+      0.9223
+     ],
+     [
+      45,
+      0.0003
+     ],
+     [
+      34,
+      0.0
+     ],
+     [
+      25,
+      0.0
+     ],
+     [
+      23,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cheat",
+   "kind": "meaning",
+   "q": "Am I allowed to let ChatGPT write my essay?",
+   "gold": 53,
+   "rank": {
+    "keyword": null,
+    "vector": 1,
+    "hybrid": 10,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      32,
+      4.8306
+     ],
+     [
+      29,
+      3.5475
+     ],
+     [
+      47,
+      3.1189
+     ],
+     [
+      51,
+      3.1189
+     ],
+     [
+      31,
+      3.0681
+     ]
+    ],
+    "vector": [
+     [
+      53,
+      0.5197
+     ],
+     [
+      47,
+      0.1922
+     ],
+     [
+      1,
+      0.1837
+     ],
+     [
+      27,
+      0.1789
+     ],
+     [
+      28,
+      0.1739
+     ]
+    ],
+    "hybrid": [
+     [
+      47,
+      0.032
+     ],
+     [
+      32,
+      0.0301
+     ],
+     [
+      31,
+      0.0301
+     ],
+     [
+      51,
+      0.0299
+     ],
+     [
+      29,
+      0.0276
+     ]
+    ],
+    "rerank": [
+     [
+      53,
+      0.7561
+     ],
+     [
+      51,
+      0.0002
+     ],
+     [
+      47,
+      0.0001
+     ],
+     [
+      44,
+      0.0001
+     ],
+     [
+      32,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "roomie",
+   "kind": "meaning",
+   "q": "My roommate and I keep fighting",
+   "gold": 34,
+   "rank": {
+    "keyword": 2,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      27,
+      3.7413
+     ],
+     [
+      34,
+      3.7413
+     ]
+    ],
+    "vector": [
+     [
+      34,
+      0.392
+     ],
+     [
+      31,
+      0.2607
+     ],
+     [
+      29,
+      0.2251
+     ],
+     [
+      35,
+      0.1741
+     ],
+     [
+      46,
+      0.1536
+     ]
+    ],
+    "hybrid": [
+     [
+      34,
+      0.0325
+     ],
+     [
+      27,
+      0.0278
+     ],
+     [
+      31,
+      0.0161
+     ],
+     [
+      29,
+      0.0159
+     ],
+     [
+      35,
+      0.0156
+     ]
+    ],
+    "rerank": [
+     [
+      34,
+      0.148
+     ],
+     [
+      46,
+      0.0013
+     ],
+     [
+      35,
+      0.0001
+     ],
+     [
+      10,
+      0.0001
+     ],
+     [
+      32,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "walk",
+   "kind": "meaning",
+   "q": "I don't want to walk back alone late at night",
+   "gold": 39,
+   "rank": {
+    "keyword": 7,
+    "vector": 1,
+    "hybrid": 2,
+    "rerank": 2
+   },
+   "top": {
+    "keyword": [
+     [
+      42,
+      6.6342
+     ],
+     [
+      7,
+      3.0419
+     ],
+     [
+      22,
+      2.8373
+     ],
+     [
+      59,
+      2.745
+     ],
+     [
+      33,
+      2.7073
+     ]
+    ],
+    "vector": [
+     [
+      39,
+      0.3041
+     ],
+     [
+      45,
+      0.2921
+     ],
+     [
+      42,
+      0.2906
+     ],
+     [
+      29,
+      0.2895
+     ],
+     [
+      10,
+      0.2562
+     ]
+    ],
+    "hybrid": [
+     [
+      42,
+      0.0323
+     ],
+     [
+      39,
+      0.0313
+     ],
+     [
+      45,
+      0.0313
+     ],
+     [
+      9,
+      0.0288
+     ],
+     [
+      33,
+      0.0285
+     ]
+    ],
+    "rerank": [
+     [
+      42,
+      0.0056
+     ],
+     [
+      39,
+      0.0025
+     ],
+     [
+      45,
+      0.0013
+     ],
+     [
+      7,
+      0.0006
+     ],
+     [
+      9,
+      0.0005
+     ]
+    ]
+   }
+  },
+  {
+   "id": "peanut",
+   "kind": "meaning",
+   "q": "I get sick from peanuts. Is there anything I can eat?",
+   "gold": 43,
+   "rank": {
+    "keyword": 2,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      3,
+      4.5619
+     ],
+     [
+      43,
+      3.7413
+     ],
+     [
+      19,
+      2.5271
+     ],
+     [
+      42,
+      2.2517
+     ],
+     [
+      29,
+      2.2236
+     ]
+    ],
+    "vector": [
+     [
+      43,
+      0.389
+     ],
+     [
+      42,
+      0.224
+     ],
+     [
+      41,
+      0.1556
+     ],
+     [
+      32,
+      0.0982
+     ],
+     [
+      44,
+      0.0829
+     ]
+    ],
+    "hybrid": [
+     [
+      43,
+      0.0325
+     ],
+     [
+      42,
+      0.0318
+     ],
+     [
+      41,
+      0.0302
+     ],
+     [
+      44,
+      0.0293
+     ],
+     [
+      39,
+      0.0288
+     ]
+    ],
+    "rerank": [
+     [
+      43,
+      0.0509
+     ],
+     [
+      44,
+      0.0001
+     ],
+     [
+      42,
+      0.0001
+     ],
+     [
+      41,
+      0.0
+     ],
+     [
+      29,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sat",
+   "kind": "mixed",
+   "q": "What time does the library close on Saturday?",
+   "gold": 8,
+   "rank": {
+    "keyword": 2,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      50,
+      4.7695
+     ],
+     [
+      8,
+      3.182
+     ],
+     [
+      18,
+      3.1189
+     ],
+     [
+      39,
+      2.3408
+     ],
+     [
+      19,
+      2.2608
+     ]
+    ],
+    "vector": [
+     [
+      8,
+      0.662
+     ],
+     [
+      9,
+      0.5869
+     ],
+     [
+      39,
+      0.4889
+     ],
+     [
+      42,
+      0.4118
+     ],
+     [
+      12,
+      0.4107
+     ]
+    ],
+    "hybrid": [
+     [
+      8,
+      0.0325
+     ],
+     [
+      39,
+      0.0315
+     ],
+     [
+      9,
+      0.0308
+     ],
+     [
+      50,
+      0.0307
+     ],
+     [
+      12,
+      0.0305
+     ]
+    ],
+    "rerank": [
+     [
+      8,
+      0.9964
+     ],
+     [
+      29,
+      0.1775
+     ],
+     [
+      9,
+      0.0724
+     ],
+     [
+      42,
+      0.0028
+     ],
+     [
+      39,
+      0.0021
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wk2",
+   "kind": "mixed",
+   "q": "How much tuition do I get back if I leave in week 2?",
+   "gold": 3,
+   "rank": {
+    "keyword": 1,
+    "vector": 2,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      3,
+      7.1107
+     ],
+     [
+      4,
+      4.292
+     ],
+     [
+      5,
+      3.6548
+     ],
+     [
+      39,
+      3.3398
+     ],
+     [
+      24,
+      3.1713
+     ]
+    ],
+    "vector": [
+     [
+      4,
+      0.647
+     ],
+     [
+      3,
+      0.6456
+     ],
+     [
+      6,
+      0.6045
+     ],
+     [
+      1,
+      0.5383
+     ],
+     [
+      5,
+      0.4997
+     ]
+    ],
+    "hybrid": [
+     [
+      3,
+      0.0325
+     ],
+     [
+      4,
+      0.0325
+     ],
+     [
+      5,
+      0.0313
+     ],
+     [
+      6,
+      0.0308
+     ],
+     [
+      24,
+      0.0303
+     ]
+    ],
+    "rerank": [
+     [
+      3,
+      0.9994
+     ],
+     [
+      4,
+      0.9993
+     ],
+     [
+      5,
+      0.9911
+     ],
+     [
+      1,
+      0.948
+     ],
+     [
+      2,
+      0.6661
+     ]
+    ]
+   },
+   "deep": [
+    3,
+    4,
+    5,
+    6,
+    24,
+    1,
+    25,
+    0
+   ]
+  },
+  {
+   "id": "finals2am",
+   "kind": "mixed",
+   "q": "Is Hale open at 2 am during finals?",
+   "gold": 9,
+   "rank": {
+    "keyword": 1,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      9,
+      11.8764
+     ],
+     [
+      39,
+      8.3708
+     ],
+     [
+      26,
+      5.872
+     ],
+     [
+      8,
+      5.808
+     ],
+     [
+      29,
+      3.5475
+     ]
+    ],
+    "vector": [
+     [
+      9,
+      0.7028
+     ],
+     [
+      8,
+      0.6472
+     ],
+     [
+      39,
+      0.441
+     ],
+     [
+      12,
+      0.3176
+     ],
+     [
+      10,
+      0.2676
+     ]
+    ],
+    "hybrid": [
+     [
+      9,
+      0.0328
+     ],
+     [
+      39,
+      0.032
+     ],
+     [
+      8,
+      0.0318
+     ],
+     [
+      29,
+      0.0303
+     ],
+     [
+      12,
+      0.0297
+     ]
+    ],
+    "rerank": [
+     [
+      9,
+      0.9998
+     ],
+     [
+      8,
+      0.999
+     ],
+     [
+      39,
+      0.9905
+     ],
+     [
+      29,
+      0.0076
+     ],
+     [
+      42,
+      0.0055
+     ]
+    ]
+   }
+  },
+  {
+   "id": "phone",
+   "kind": "mixed",
+   "q": "I changed phones and can't reset my password",
+   "gold": 15,
+   "rank": {
+    "keyword": 4,
+    "vector": 2,
+    "hybrid": 2,
+    "rerank": 2
+   },
+   "top": {
+    "keyword": [
+     [
+      13,
+      9.6683
+     ],
+     [
+      40,
+      3.5272
+     ],
+     [
+      54,
+      3.1189
+     ],
+     [
+      15,
+      2.9254
+     ]
+    ],
+    "vector": [
+     [
+      13,
+      0.648
+     ],
+     [
+      15,
+      0.4291
+     ],
+     [
+      14,
+      0.351
+     ],
+     [
+      33,
+      0.2997
+     ],
+     [
+      20,
+      0.1656
+     ]
+    ],
+    "hybrid": [
+     [
+      13,
+      0.0328
+     ],
+     [
+      15,
+      0.0318
+     ],
+     [
+      40,
+      0.0308
+     ],
+     [
+      54,
+      0.0256
+     ],
+     [
+      14,
+      0.0159
+     ]
+    ],
+    "rerank": [
+     [
+      13,
+      0.9909
+     ],
+     [
+      15,
+      0.3436
+     ],
+     [
+      14,
+      0.0226
+     ],
+     [
+      16,
+      0.0005
+     ],
+     [
+      20,
+      0.0003
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bill",
+   "kind": "mixed",
+   "q": "What happens if I pay my tuition bill late?",
+   "gold": 7,
+   "rank": {
+    "keyword": 1,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      7,
+      6.0838
+     ],
+     [
+      38,
+      3.0419
+     ],
+     [
+      42,
+      3.0419
+     ],
+     [
+      59,
+      2.745
+     ],
+     [
+      6,
+      2.5036
+     ]
+    ],
+    "vector": [
+     [
+      7,
+      0.6593
+     ],
+     [
+      5,
+      0.5151
+     ],
+     [
+      3,
+      0.4882
+     ],
+     [
+      4,
+      0.4839
+     ],
+     [
+      6,
+      0.4249
+     ]
+    ],
+    "hybrid": [
+     [
+      7,
+      0.0328
+     ],
+     [
+      38,
+      0.0311
+     ],
+     [
+      5,
+      0.0308
+     ],
+     [
+      6,
+      0.0308
+     ],
+     [
+      4,
+      0.0306
+     ]
+    ],
+    "rerank": [
+     [
+      7,
+      0.9937
+     ],
+     [
+      6,
+      0.1702
+     ],
+     [
+      5,
+      0.0292
+     ],
+     [
+      3,
+      0.0184
+     ],
+     [
+      59,
+      0.0123
+     ]
+    ]
+   }
+  },
+  {
+   "id": "printcost",
+   "kind": "mixed",
+   "q": "How much is it to print in color?",
+   "gold": 21,
+   "rank": {
+    "keyword": 1,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      21,
+      3.6784
+     ]
+    ],
+    "vector": [
+     [
+      21,
+      0.6233
+     ],
+     [
+      58,
+      0.315
+     ],
+     [
+      6,
+      0.1964
+     ],
+     [
+      7,
+      0.1927
+     ],
+     [
+      55,
+      0.1906
+     ]
+    ],
+    "hybrid": [
+     [
+      21,
+      0.0328
+     ],
+     [
+      58,
+      0.0161
+     ],
+     [
+      6,
+      0.0159
+     ],
+     [
+      7,
+      0.0156
+     ],
+     [
+      55,
+      0.0154
+     ]
+    ],
+    "rerank": [
+     [
+      21,
+      0.9972
+     ],
+     [
+      58,
+      0.0007
+     ],
+     [
+      7,
+      0.0001
+     ],
+     [
+      36,
+      0.0001
+     ],
+     [
+      6,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "home",
+   "kind": "mixed",
+   "q": "I can't open library databases at home",
+   "gold": 19,
+   "rank": {
+    "keyword": 1,
+    "vector": 1,
+    "hybrid": 1,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      19,
+      12.6292
+     ],
+     [
+      9,
+      4.5963
+     ],
+     [
+      8,
+      3.182
+     ],
+     [
+      26,
+      2.936
+     ],
+     [
+      39,
+      2.3408
+     ]
+    ],
+    "vector": [
+     [
+      19,
+      0.4948
+     ],
+     [
+      8,
+      0.3186
+     ],
+     [
+      12,
+      0.2992
+     ],
+     [
+      9,
+      0.2789
+     ],
+     [
+      15,
+      0.185
+     ]
+    ],
+    "hybrid": [
+     [
+      19,
+      0.0328
+     ],
+     [
+      8,
+      0.032
+     ],
+     [
+      9,
+      0.0318
+     ],
+     [
+      12,
+      0.031
+     ],
+     [
+      15,
+      0.0303
+     ]
+    ],
+    "rerank": [
+     [
+      19,
+      0.9989
+     ],
+     [
+      12,
+      0.0283
+     ],
+     [
+      15,
+      0.0076
+     ],
+     [
+      39,
+      0.0006
+     ],
+     [
+      8,
+      0.0006
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sickexam",
+   "kind": "mixed",
+   "q": "I was sick on the day of my final. What now?",
+   "gold": 49,
+   "rank": {
+    "keyword": 2,
+    "vector": 2,
+    "hybrid": 2,
+    "rerank": 1
+   },
+   "top": {
+    "keyword": [
+     [
+      47,
+      5.043
+     ],
+     [
+      49,
+      4.4945
+     ],
+     [
+      5,
+      2.8373
+     ],
+     [
+      48,
+      2.8008
+     ],
+     [
+      59,
+      2.745
+     ]
+    ],
+    "vector": [
+     [
+      52,
+      0.3852
+     ],
+     [
+      49,
+      0.3681
+     ],
+     [
+      47,
+      0.269
+     ],
+     [
+      45,
+      0.2645
+     ],
+     [
+      5,
+      0.251
+     ]
+    ],
+    "hybrid": [
+     [
+      47,
+      0.0323
+     ],
+     [
+      49,
+      0.0323
+     ],
+     [
+      5,
+      0.0313
+     ],
+     [
+      9,
+      0.0299
+     ],
+     [
+      35,
+      0.029
+     ]
+    ],
+    "rerank": [
+     [
+      49,
+      0.5729
+     ],
+     [
+      9,
+      0.0372
+     ],
+     [
+      59,
+      0.0211
+     ],
+     [
+      47,
+      0.0062
+     ],
+     [
+      5,
+      0.003
+     ]
+    ]
+   }
+  }
+ ]
+}
