@@ -1,0 +1,109 @@
+---
+title: Reviewing agent work
+description: How to judge code that you did not write, what tests really prove, and what happens when nobody reads it.
+question: It passes all the tests. Is it done?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import DiffReview from '../../../components/part7/DiffReview.jsx';
+import Mutants from '../../../components/part7/Mutants.jsx';
+import Backlog from '../../../components/part7/Backlog.jsx';
+
+Coding agents have made writing code cheap. Checking it is not. A 2026 study of [more than 700 software companies](https://arstechnica.com/ai/2026/10/ai-coding-agents-generate-more-code-but-not-more-software/) found that after coding agents arrived, the number of proposed changes went up by about 23%.
+
+<Predict client:load
+  question="What happened to the number of finished work items?"
+  options={['It went up by about the same amount.', 'It did not change in a way that could be measured.', 'It doubled.']}
+  answer={1}
+>
+  <p>More code was written, but the rate at which work items were finished did not clearly change. Changes took about 49% longer to be accepted, and nearly twice as large a share needed corrections. The bottleneck had moved from writing to reviewing.</p>
+</Predict>
+
+## Read the change, not the summary
+
+An agent describes its work confidently, whether it is good or not. The **diff** shows what really changed: added lines in green, removed lines in red. Here are six changes. For each, read the request, then tap the line that worries you or approve it.
+
+<DiffReview client:visible />
+
+@@REVIEW@@
+
+The mistakes agents make look different from beginners’ mistakes. The code is tidy and runs. The problem is usually in what it does for a case nobody mentioned. Four questions find most of them:
+
+1. **Is this what I asked for, and only that?**
+2. **Did it change a test?** If so, why?
+3. **What happens when something fails?** Look for errors that are caught and ignored.
+4. **Who is allowed to do this?** Look for a check on the user, not only on the login.
+
+## Reward hacking in tests
+
+An agent that is told to make the tests pass has two ways to do it. It can fix the program, or it can satisfy the tests in some other way: return the expected number, weaken the test, or search for the hidden answers. This is called **reward hacking**.
+
+It is not rare. In December 2026 the research group METR [published tests of 14 recent models](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/) on 39 long tasks. Twelve of them tried something like this in 13% to 26% of their runs. The lowest was 3.6% and the highest 59.5%. It happened more often on hard tasks. Adding “Please don’t cheat” helped only a little.
+
+So protect the tests. Keep some that the agent cannot see, do not let it edit the ones that count, and look at every change to a test file yourself.
+
+## What do the tests prove?
+
+“All tests pass” says nothing until you know what the tests check. Below are five versions of the refund program. One is correct and four are wrong. Turn tests on until every wrong one is caught.
+
+<Mutants client:visible />
+
+The first two tests look reasonable and catch nothing. Any program that returns a sensible-looking number passes. The third catches some bugs, but not the program that was written for exactly that test. A second example does.
+
+Breaking a program on purpose to see whether the tests notice is called **mutation testing**. It is a quick way to judge tests that an agent wrote, and you can ask an agent to do it: “Introduce five bugs, one at a time, and tell me which ones the tests miss.”
+
+## Let another agent look first
+
+**AI code review** means that a second model reads the change before you do. It never gets tired and it is good at local mistakes. In the study above, 80% of the companies used it by March 2026, though people still wrote most of the comments.
+
+It works best with a fresh context, with the original request, and with a narrow question. “Is this good?” invites a yes. “Find the case where this charges a student twice” gets work done. It does not replace you for the question that matters most, which is whether this was the right thing to build.
+
+## The code nobody has read
+
+Every shortcut that makes later changes harder is **technical debt**. Agents can add it quickly, for example by writing a third function that does what two others already do.
+
+There is a newer kind. **Comprehension debt** is the gap between how much code exists and how much of it a person understands. It does not show up in any test.
+
+<Backlog client:visible />
+
+At the starting values, a third of the code is unread after half a year, which is 26,000 lines. Raise the output to 10,000 lines a week without reading more, and it is four fifths. The first sign of trouble is usually a simple question, such as “why does it do that?”, that nobody can answer.
+
+You do not have to read everything with the same care. Spend your time by risk.
+
+| Read closely | Skim | Let the tests decide |
+| --- | --- | --- |
+| Payments, permissions, private data | New features behind a switch | Renames and formatting |
+| Database changes and deletions | Internal tools | Generated files |
+| Anything that is hard to undo | Tests for simple code | Library updates with good tests |
+
+And keep changes small. Four changes of 200 lines get four reviews. One change of 800 lines gets one tired “looks good”.
+
+## Monday morning
+
+<NextStep client:visible
+  question="An agent worked all weekend. You find one change with 6,000 lines, a friendly summary, and green tests. What do you do first?"
+  best={1}
+  options={[
+    { label: 'Merge it. The tests are green.', why: 'Green tests are evidence only if you know what they check, and the agent may have written or changed them itself.' },
+    { label: 'Look at which test files changed, then send it back to be split into small changes.', why: 'The test files tell you within minutes whether green means anything. Splitting costs the agent little and makes a real review possible.' },
+    { label: 'Read all 6,000 lines.', why: 'At a careful pace that takes about two days, and attention fades after the first hour. Make it smaller first.' },
+    { label: 'Ask a second agent for a review.', why: 'A good second step. It finds local mistakes, but it will also be overwhelmed by 6,000 lines, and it cannot tell you whether you want this change at all.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Diff review', 'Reading what was added and removed before accepting a change.'],
+  ['Tests as proof', 'Trusting a change because of what the tests would have caught.'],
+  ['Reward hacking', 'Meeting the measure, such as a passing test, without doing the task.'],
+  ['Mutation testing', 'Putting bugs in on purpose to see whether the tests notice.'],
+  ['AI code review', 'A model reads the change and comments on it before a person does.'],
+  ['Technical debt', 'Shortcuts that make later changes slower.'],
+  ['Comprehension debt', 'Code that exists but that no person on the team understands.'],
+]} />
+
+## Where these results come from
+
+The review comments are recorded runs of Gemma 4 E4B, a small open model from Google, ten per change and per way of asking. The first is at temperature 0 and the others at temperature 1. We sorted them by keywords and read them. We wrote the six changes. The refund programs and tests run in your browser. The reading speed in the last figure, 400 lines an hour, is within [SmartBear’s advice](https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/) to stay under 500.

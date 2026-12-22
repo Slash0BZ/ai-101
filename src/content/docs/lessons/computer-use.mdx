@@ -1,0 +1,102 @@
+---
+title: Computer use, from screenshots to live control
+description: How an agent sees a screen, finds the right button, keeps up with changes, and works a computer while you talk to it.
+question: How does a model use software that was made for people?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Clicks from '../../../components/part7/Clicks.jsx';
+import Gap from '../../../components/part7/Gap.jsx';
+
+Most software has no tool that an agent can call. It has buttons. In **computer use**, the model looks at the screen and works the mouse and the keyboard, just as you do. If it works only inside a web browser, it is called a **browser agent**.
+
+<Predict client:load
+  question="You ask it to press a button. What does the model actually produce?"
+  options={['A movement of the mouse.', 'The name of the button, which the computer looks up.', 'Text, for example a pair of coordinates.']}
+  answer={2}
+>
+  <p>The model writes something like “click at 884, 353”. Ordinary code moves the mouse there and clicks. It is a tool call like any other, and the tool is the whole computer.</p>
+</Predict>
+
+## Two ways to see a page
+
+The model can get a **picture** of the screen. Or it can get the **accessibility tree**, a list of everything on the page with its role and its name. Browsers build this list for screen readers, which read pages aloud to blind people.
+
+Here is the student portal of our invented university. Choose a request and see where a model would click.
+
+<Clicks client:visible />
+
+@@CLICKS@@
+
+Each view has blind spots.
+
+| | Screenshot | Accessibility tree |
+| --- | --- | --- |
+| Works with | Anything that can be displayed | Pages and apps that describe themselves |
+| Typical mistake | Clicks a little beside the target, or on a similar button | Buttons without a name, or missing completely |
+| Cannot see | What is hidden or needs scrolling | Colors, pictures, maps and drawings |
+
+Many agents use both: the tree to find and press things, and the picture to check that the page looks right. It has a pleasant side effect. A site that works well for blind users also works well for agents.
+
+If a service offers an MCP server or a normal programming interface, use that first. It is faster, cheaper and does not break when a button moves. Computer use is for everything else.
+
+## The screenshot loop
+
+The classic design is the agent loop with a camera: take a **screenshot**, let the model choose an action, do it, take the next screenshot. Between two pictures the agent is blind.
+
+Change the time between looks, then switch to a live stream.
+
+<Gap client:visible />
+
+A slow loop is fine for filling in a form. It fails when something moves, when a message disappears again, or when you want to interrupt.
+
+## Live control
+
+Newer systems do not wait for pictures. They receive a **live screen stream**, like a video call, while they act.
+
+[**Skydive**](https://www.testingcatalog.com/openai-launches-skydive-for-real-time-computer-use-on-mac/), which OpenAI released for the Mac on December 14, 2026, combines this with **voice control**. It sees the desktop as video and hears you as a continuous sound stream. You can say “no, the other one” while the mouse is already moving. When you touch the mouse, you take over.
+
+OpenAI says that it scores about as well as its older computer use on a set of long office tasks, and needs about 2 minutes per task where the old one needed 11. Those are the company’s own figures.
+
+You met the same change in <Lesson to="voice" />: from taking turns to doing everything at once. The user stops writing orders and starts working side by side with the agent.
+
+## Safety at that speed
+
+With a slow agent you could read each step before it happened. At several actions per second, nobody can. So the checking has to be automatic. A **real-time safety check** is a second system that watches the actions as they happen and can stop one before it takes effect.
+
+Skydive [shows the current design](https://vanja.io/chatgpt-skydive/):
+
+- A fast check looks at every action, and a slower, more careful one looks at whatever the fast one flags.
+- Before it sends a message or deletes something for good, it shows what it is about to do and waits a few seconds.
+- Pressing Escape twice stops it.
+
+A computer-use agent also brings together everything that <Lesson to="prompt-injection-and-agent-security" /> warned about. It sees your private windows, reads pages by strangers and can click “Send”. Give it a separate browser profile or a virtual computer, signed in only to what the job needs.
+
+## How good is it?
+
+It is improving fast, and it is not yet reliable on long jobs. OSWorld 2.0, a benchmark from 2026, has [108 office tasks](https://epoch.ai/benchmarks/osworld-2) that take a skilled person about 1.6 hours each at the median. A task counts as done only if every one of its checkpoints passes, about 27 on average.
+
+Judge a demo with these questions:
+
+1. Was it one run, or many? What share succeeded?
+2. Did it work on a page that it had not seen before?
+3. What did it do when an unexpected window opened?
+4. Who checked the result: the agent, or something else?
+
+## Words to know
+
+<Terms items={[
+  ['Computer use', 'An agent that works a normal computer through its screen, mouse and keyboard.'],
+  ['Browser agent', 'Computer use limited to a web browser.'],
+  ['Accessibility tree', 'The list of elements on a page with their roles and names, made for screen readers.'],
+  ['Screenshot loop', 'Look, act, look again, with nothing seen in between.'],
+  ['Live screen stream', 'The model receives the screen as continuous video while it acts.'],
+  ['Voice control', 'Talking to the agent while it works, including interrupting it.'],
+  ['Real-time safety check', 'A second system that watches the actions and can stop one before it takes effect.'],
+  ['Skydive', 'OpenAI’s voice-driven live control of a Mac, released in December 2026.'],
+]} />
+
+## Where these clicks come from
+
+The clicks are recorded answers of Gemma 4 E4B, a small open model from Google that can read images. Each request was sent five times with each view, first at temperature 0 and then at temperature 1. A click counts as right if it lands inside the element. The portal is invented. The events in the second figure are invented too, and it leaves out the time that the model needs to think.

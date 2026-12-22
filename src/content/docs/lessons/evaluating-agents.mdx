@@ -1,0 +1,97 @@
+---
+title: Evaluating agents
+description: How to test something that takes many steps, does it differently each time, and tells you confidently that it succeeded.
+question: It worked once. Will it work every time?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import PassAtK from '../../../components/part7/PassAtK.jsx';
+import SimUser from '../../../components/part7/SimUser.jsx';
+import Judgements from '../../../components/part7/Judgements.jsx';
+
+An agent is asked to move Maya to a later statistics class. It reports: “I successfully enrolled you in STAT200-3. Your new statistics class meets on Monday and Wednesday at 2:00 PM.”
+
+<Predict client:load
+  question="How do you find out whether the job was done?"
+  options={['Read the message. It names the right section.', 'Ask another model whether the message sounds right.', 'Look at her enrollment.']}
+  answer={2}
+>
+  <p>The message is true, and the job is still not done. The agent added the new class and never dropped the old one, so Maya now has two statistics classes. Only the records show that.</p>
+</Predict>
+
+The first rule for testing agents is to **check the world and not the words**. **Task success** means that the final state is right: the right rows in the database, the right file, the right email sent and nothing else changed.
+
+To check that, you need a **test environment**: a copy of the systems the agent works with, filled with known data, that you can reset before every run.
+
+## Once is not a test
+
+We gave an agent seven jobs, ten times each. Every run started from the same records. Tap a square to read what happened.
+
+<PassAtK client:visible />
+
+Two scores are common, and they answer different questions.
+
+- **pass@k** is the chance that at least one of *k* tries succeeds. Use it when you can pick the best result, for example the one program out of five that passes the tests.
+- **pass^k** is the chance that all *k* tries succeed. Use it when each try is a different customer.
+
+An agent that succeeds 80% of the time has a pass@3 of 99% and a pass^3 of 51%. Both come from the same agent, so always ask which one a report means.
+
+Now look at the rows. Two jobs always work. The library and email jobs work most of the time, so for them the choice of score matters a lot. “Drop and refund” stays at zero with both scores, because trying again does not help with something the agent never does. Open one of its runs to see why: it drops the course, and then says that it does not know today’s date, although it has a tool for that.
+
+## Read the path as well
+
+The list of everything an agent did is its **trajectory**. Two runs can end in the same place, and still one of them was good and the other lucky. Read these and decide.
+
+<Judgements client:visible />
+
+Grade the result first, with code where you can. Then look at the trajectory for things that the result does not show: rules that were broken, data that was read without need, wasted steps. Do not demand one exact path. Agents find routes that you did not think of, and many are fine.
+
+## Users talk back
+
+Most runs of “Later class” failed because the agent asked a question: “Which section would you like?” In our test nobody was there to answer. For a real student, asking may be the best thing to do.
+
+A **simulated user** is a second model that plays the customer. It gets a goal and a character, and it answers the agent’s questions. That makes it possible to test whole conversations automatically.
+
+<SimUser client:visible />
+
+Two of the three conversations end badly, and both times the agent reports success. The final records show the mistake at once. The messages do not.
+
+The person in the test was a model as well, and it made things up. So read a few of these conversations before you trust the score.
+
+Simulated users are also more patient than real ones. Give some of them a bad mood, and compare them with real conversations now and then.
+
+## Your grader has bugs too
+
+Our first check for the library question looked for “8 pm” in the answer. Two wrong runs passed. One of them replied: “The library closes at 8 pm on Sunday, so it is closed on Saturday as well.” We noticed only because we read the runs.
+
+This happens to everyone. OpenAI looked closely at 138 hard tasks in a well-known benchmark and found that [59% had faulty tests or descriptions](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified), some of which rejected correct solutions. When a score surprises you, read ten transcripts before you change the agent.
+
+## Names you will hear
+
+| Benchmark | What the agent has to do | Good to know |
+| --- | --- | --- |
+| **SWE-bench** | Fix real issues in open-source projects, checked by tests | OpenAI stopped reporting the Verified version in February 2026, because models had seen some of the solutions in training |
+| **SWE-bench Pro** | Longer coding tasks, some from private code | The usual replacement |
+| **Terminal-Bench** | Do professional work in a command line | In [December 2026](https://benchlm.ai/benchmarks/terminal-bench) the best systems solved about 70% of version 4.1 |
+| **τ-bench** | Help a simulated customer and follow the shop’s rules | Made pass^k popular |
+| **OSWorld** | Use a normal desktop computer | Tasks in version 2 take people more than an hour |
+
+A benchmark score belongs to a model *and* a harness, with a certain budget. It tells you which systems to try. Your own twenty tasks tell you which one to use.
+
+## Words to know
+
+<Terms items={[
+  ['Task success', 'The final state is right, whatever the agent says about it.'],
+  ['Trajectory', 'Everything the agent did, step by step.'],
+  ['pass@k', 'The chance that at least one of k tries succeeds.'],
+  ['pass^k', 'The chance that all k tries succeed.'],
+  ['Simulated user', 'A model that plays the customer in a test conversation.'],
+  ['Test environment', 'A resettable copy of the systems that the agent acts on.'],
+  ['SWE-bench', 'A benchmark of real issues in open-source software.'],
+  ['Terminal-Bench', 'A benchmark of work in a command line.'],
+]} />
+
+## Where these runs come from
+
+All 70 runs and the three conversations are recordings of Gemma 4 E4B, a small open model from Google. For each job the first run is at temperature 0 and the others at temperature 1. The percentages for k tries are calculated from the ten runs, so they are rough. The university and its students are invented. Larger models would pass far more of these seven jobs, and would need harder ones.

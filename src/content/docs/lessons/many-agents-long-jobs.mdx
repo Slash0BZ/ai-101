@@ -1,0 +1,106 @@
+---
+title: Many agents, long jobs
+description: Why long jobs fail, when splitting work between agents helps, and how a job survives a crash.
+question: If one agent is good, are a hundred better?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Chain from '../../../components/part7/Chain.jsx';
+import Workers from '../../../components/part7/Workers.jsx';
+import Crash from '../../../components/part7/Crash.jsx';
+import { Cases } from '../../../components/part7/parts.jsx';
+
+In 2026 the makers of Bun, a widely used JavaScript runtime, moved it from one programming language to another with coding agents. Parallel agents did most of the port in 11 days and added more than a million lines. It cost [about 165,000 dollars at list prices](https://simonwillison.net/2026/Jul/8/rewriting-bun-in-rust/).
+
+<Predict client:load
+  question="What made it possible to trust a million new lines?"
+  options={['The agents were good enough to make almost no mistakes.', 'A large test suite already described how the program must behave.', 'People read every line before it was merged.']}
+  answer={1}
+>
+  <p>Bun had a huge set of tests that did not depend on the language it was written in. Any agent could find out by itself whether its piece worked. Agents also reviewed each other, and a person watched the process and corrected it.</p>
+  <p>Most long jobs have no such suite. That is usually the first thing to build.</p>
+</Predict>
+
+## Small mistakes add up
+
+A task that takes an agent hours or days is called a **long-horizon task**. The difficulty is arithmetic. Suppose each step goes right 95 times out of 100, which sounds good.
+
+<Chain client:visible />
+
+At 20 steps, almost two thirds of the jobs contain a mistake. A better model moves the curve up a little. Checking each step moves it a lot, because a mistake that is caught and redone no longer spoils the steps after it.
+
+This is why long-running agents are built around checks: a test, a type checker, a comparison with the source, or a second agent that looks for errors.
+
+## Splitting the work
+
+An agent can hand part of its job to another one, called a **subagent**. The subagent gets a fresh context, does its piece and returns a short result. In the **orchestrator and workers** pattern, one agent plans, gives out the pieces and puts the results together.
+
+The job here is to find the most important deadline on each of Fernbrook’s twelve help pages. We ran it three ways.
+
+<Workers client:visible />
+
+@@WORKERS@@
+
+Splitting works when the pieces do not depend on each other. Reading, searching and checking split well. Anthropic reported in 2025 that a lead agent with subagents beat a single agent by 90% on its own research test, and that such systems use [about 15 times as many tokens as a chat](https://www.anthropic.com/engineering/multi-agent-research-system). It works badly when every piece needs to know what the others decided. Two agents that each design half of an interface will design two interfaces.
+
+## Four ways to arrange agents
+
+| Arrangement | Good for | Watch out for |
+| --- | --- | --- |
+| **Subagent.** One agent sends out a side task and gets back a summary. | Reading a lot to learn a little | The summary leaves out what you needed |
+| **Orchestrator and workers.** One agent plans, many work side by side, one merges. | Many similar, separate pieces | Workers that make different choices |
+| **Handoff.** One agent passes the whole conversation to another. | Moving a customer from sales to support | Details lost at the border |
+| **Agent swarm.** Dozens or hundreds of agents share a list of tasks. | Huge jobs with automatic tests | Cost, and mistakes that spread |
+
+Swarms are no longer exotic. Since May 2026 Claude Code can write its own script that starts [tens to hundreds of subagents](https://claude.com/changelog/claude-code-dynamic-workflows) for one job.
+
+<Cases client:visible ask="How would you run it?" label="Arrangement" noun="Job"
+  kinds={[
+    { id: 'one', label: 'One agent', hint: 'One context, start to finish' },
+    { id: 'workers', label: 'Orchestrator and workers', hint: 'Many pieces side by side' },
+    { id: 'handoff', label: 'Handoff', hint: 'Pass the conversation on' },
+    { id: 'code', label: 'No agent', hint: 'Ordinary code will do' },
+  ]}
+  cases={[
+    { text: 'Translate 300 help pages. Each page stands alone, and there is one shared word list.', kind: 'workers', why: 'The pieces are separate and similar. The shared word list settles in advance the choices that workers would otherwise make differently.' },
+    { text: 'Find out why students are sometimes charged twice.', kind: 'one', why: 'Each clue changes what to look at next. One agent that remembers all the clues does better than five that each saw one. It can still send out a subagent to search a long log.' },
+    { text: 'A student asks about dining hours, then says that they have been locked out and someone is using their account.', kind: 'handoff', why: 'The second part needs other tools and other permissions. Pass the whole conversation to the security agent, or to a person, so that the student does not have to start over.' },
+    { text: 'Every night, copy the new grades from one database to another.', kind: 'code', why: 'The steps never change and nothing needs judgment. A short script is cheaper, faster and right every time.' },
+  ]}
+/>
+
+## Starting fresh on purpose
+
+A long conversation fills up with old attempts, and the agent gets worse. You can summarize it, which is called compaction, or start again with a clean context.
+
+The simplest version is the **Ralph loop**, named after a character in *The Simpsons*. A script starts an agent, gives it a written plan, and lets it finish one item. Then it throws the conversation away and starts a new agent with the same plan. The progress lives in files, not in the model’s memory. The idea [became popular at the end of 2025](https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering), and in 2026 Claude Code and Codex added goal commands that keep an agent going until a condition is met.
+
+It needs two things: a plan that a newcomer could follow, and a test that says when an item is done. Without the test it will run all night and mark everything as finished.
+
+## When the machine stops
+
+A job that runs for a day will be interrupted by a restart, a network failure or an update. Move the crash and see what happens afterward.
+
+<Crash client:visible />
+
+Saving each finished step so that the job can continue where it stopped is called **durable execution**. Tools such as Temporal and frameworks such as LangGraph provide it.
+
+Saving is not enough for a crash that happens during a step. The email may have gone out just before the server stopped, and nobody wrote it down. So give each action a unique number, and let the receiving system ignore a number that it has already seen. Engineers call such an action **idempotent**: doing it twice has the same effect as doing it once.
+
+## Words to know
+
+<Terms items={[
+  ['Subagent', 'An agent that another agent starts for part of a job, with its own context.'],
+  ['Orchestrator and workers', 'One agent plans and merges, and others do the pieces.'],
+  ['Handoff', 'Passing a conversation, with its history, to another agent or a person.'],
+  ['Agent swarm', 'Many agents working on one goal at the same time.'],
+  ['Long-horizon task', 'A task with so many steps that it takes hours or days.'],
+  ['Ralph loop', 'Restarting an agent with a clean context and the same written plan until the plan is done.'],
+  ['Durable execution', 'Saving each finished step outside the agent, so that a job survives a crash.'],
+  ['Idempotent', 'Safe to repeat, because the second time changes nothing.'],
+]} />
+
+## Where these numbers come from
+
+The three ways of reading twelve pages are recorded runs of Gemma 4 E4B, a small open model from Google, on a laptop-sized computer. We ran the twelve workers one after another and drew them side by side, so the time shown for them assumes a machine that can run twelve at once. A deadline counted as right if it was a real limit from that page. The step calculator and the crash are arithmetic, not recordings.

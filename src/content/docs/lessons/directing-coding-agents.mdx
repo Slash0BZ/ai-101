@@ -1,0 +1,109 @@
+---
+title: Directing coding agents
+description: How to describe work so that an agent builds the right thing, and which way of working fits which risk.
+question: The agent writes the code. What do you write?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import SpecBoard from '../../../components/part7/SpecBoard.jsx';
+import AgentsMd from '../../../components/part7/AgentsMd.jsx';
+import Worktrees from '../../../components/part7/Worktrees.jsx';
+import { Cases } from '../../../components/part7/parts.jsx';
+
+A coding agent such as Claude Code, Codex or Cursor reads a project, changes files, runs the tests and tries again. It is the agent loop with a file system and a command line as its tools.
+
+You ask one for a small function: calculate how much money a student gets back after dropping a course.
+
+<Predict client:load
+  question="It writes clean code that runs without errors. What is most likely to be wrong with it?"
+  options={['A bug in the arithmetic.', 'The refund policy, which it had to make up.', 'Nothing. A function this small is easy.']}
+  answer={1}
+>
+  <p>You never told it the policy, and it did not ask. It filled the gap with something that sounds like a refund policy. The code is fine. The rule in it is invented.</p>
+</Predict>
+
+## What you say is what you get
+
+We asked a model for this function in four ways, ten times each, and ran every program against the same eight checks.
+
+<SpecBoard client:visible />
+
+@@SPECS@@
+
+The last setting does not add any information about the policy. It lets the model see its own mistakes. If you can give an agent only one thing besides the request, give it a way to check its work.
+
+## From vibe to specification
+
+**Vibe coding** means describing what you want, running the result and asking for changes, without reading the code. The term is from 2025. It is a good way to build a prototype, a one-time chart or a toy. It is a bad way to build anything that handles money, private data or other people’s time.
+
+In **spec-driven development** you write down what the program must do before any code exists, and the agent works from that. A useful specification is short:
+
+1. **The goal**, and who it is for.
+2. **The rules**, with one worked example of each: “A 1,500 dollar course dropped in week two returns 900 dollars.”
+3. **The edges**: what happens with empty, negative, late or duplicate input.
+4. **What not to touch.**
+5. **How we will know that it works**, as checks that can be run.
+
+Agents can draft this with you. Ask for questions first: “Before you start, list what is unclear.” Reading ten questions is quicker than reading the wrong program.
+
+Many tools have a **plan mode**, in which the agent may read but not change anything. It proposes the steps, you correct them, and then it starts. A wrong plan costs a minute to fix. The same mistake in 40 changed files costs an afternoon.
+
+## What the agent should always know
+
+An agent starts each session knowing nothing about your project. An instruction file fills that gap. **AGENTS.md** is the common name, and some tools have their own, such as CLAUDE.md. The agent reads it at the start of every task.
+
+It is tempting to put everything in. But every line is read every time, and it competes with the actual request.
+
+<AgentsMd client:visible />
+
+Keep what the agent cannot find out by itself and would get wrong. In a [study of 124 code changes](https://arxiv.org/abs/2601.20404) from early 2026, agents with such a file took 29% less time and finished about as many tasks. Good files grow from mistakes: when the agent gets the same thing wrong twice, add a line.
+
+## Several agents at once
+
+You can run several agents on one project. If they share a folder, they trip over each other.
+
+<Worktrees client:visible />
+
+A **worktree** is a Git feature that gives a branch its own folder. It costs one command, and most coding agents can now set it up themselves.
+
+A **background agent** goes one step further. It gets its own computer in the cloud, works while you do something else, and comes back with a pull request. Stripe reported in February 2026 that it [merges more than 1,300 such changes a week](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2), all written by agents and all reviewed by people. Each agent gets a clean machine with no access to real customer data. If its tests fail twice, a person takes over.
+
+## The software factory
+
+A **software factory** connects these pieces: requests come in, agents plan, build, test and review, and finished changes come out. People design the line instead of writing the code. Addy Osmani [distinguishes two kinds](https://addyosmani.com/blog/software-factories/). In a light factory a person reads the result before it ships. In a dark factory nobody does.
+
+StrongDM, a security company, [works the second way](https://simonwillison.net/2026/Feb/7/software-factory/). Its rules say that code must not be written or reviewed by humans. In exchange it invests heavily in tests that the coding agents never see, and in working copies of the outside services that its product talks to. Most teams that try this without such tests get a pile of code that nobody understands.
+
+## Which way fits?
+
+<Cases client:visible ask="How would you work?" label="Way of working" noun="Task"
+  kinds={[
+    { id: 'vibe', label: 'Vibe coding', hint: 'Describe, run, adjust' },
+    { id: 'plan', label: 'Plan first', hint: 'Agree on the steps, then watch' },
+    { id: 'bg', label: 'Background agent', hint: 'Hand it over, review the result' },
+  ]}
+  cases={[
+    { text: 'A page that shows your friends’ birthdays as fireworks. You will use it once.', kind: 'vibe', why: 'If it is wrong, you will see it, and nobody gets hurt. Reading the code would cost more than the page is worth.' },
+    { text: 'Move all payments from the old provider to a new one.', kind: 'plan', why: 'A mistake costs real money, and the order of the steps matters. Agree on the plan, do it in small pieces, and keep a way back.' },
+    { text: 'Update a date library in 60 files. The tests cover all of them.', kind: 'bg', why: 'The goal is clear, the work is dull, and the tests decide whether it worked. This is ideal for handing over.' },
+    { text: 'Students report that the site feels slow. Nobody knows why.', kind: 'plan', why: 'The task is not defined yet. Let the agent measure first and report what it finds. You choose what to fix, and then it becomes a task that can be handed over.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Coding agent', 'An agent that reads a codebase, changes it and runs it.'],
+  ['Vibe coding', 'Building by describing and trying, without reading the code.'],
+  ['Spec-driven development', 'Writing down what the program must do first, and letting the agent build from that.'],
+  ['AGENTS.md', 'A file in the project with instructions that every agent reads at the start.'],
+  ['Plan mode', 'The agent may read and propose, but not change anything yet.'],
+  ['Worktree', 'A separate folder for one branch, so that agents do not disturb each other.'],
+  ['Background agent', 'An agent that works on its own machine and returns a finished change.'],
+  ['Software factory', 'A production line of agents from request to finished software.'],
+]} />
+
+## Where these programs come from
+
+The 40 programs were written by Gemma 4 E4B, a small open model from Google. The first of each ten is at temperature 0 and the others at temperature 1. We ran all of them against the same eight checks. Larger models follow a specification better, but no model can know a policy that you did not mention.

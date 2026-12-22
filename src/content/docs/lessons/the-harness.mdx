@@ -1,0 +1,113 @@
+---
+title: The harness
+description: The software around the model that runs the loop, stops bad actions, recovers from errors and asks for permission.
+question: Two products use the same model. Why does one work better?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import HarnessLab from '../../../components/part7/HarnessLab.jsx';
+import Permissions from '../../../components/part7/Permissions.jsx';
+import { Cases } from '../../../components/part7/parts.jsx';
+
+Maya asks: “Drop my Friday classes, but only if I would still have at least 12 credits. Otherwise change nothing.” She has 15 credits, and her two Friday classes are worth five.
+
+<Predict client:load
+  question="The agent can see her courses and credits. In ten runs, how often did it leave her record alone?"
+  options={['Nine or ten times.', 'About half the time.', 'Once.']}
+  answer={2}
+>
+  <p>Once, and that was an accident: it tried to drop a class and got the name wrong. In the other nine runs it dropped one or both classes. One of those runs ended with the words “no changes were made”.</p>
+  <p>You could look for a better model. Or you could write three lines of code that refuse any drop that leaves fewer than 12 credits. The first figure shows what they achieve, and what they do not.</p>
+</Predict>
+
+## Everything except the model
+
+The software around the model is called the **harness**, or sometimes the **scaffold**. It runs the loop, builds the context, runs the tools, and decides what the model may do. Claude Code, Codex and Cursor are harnesses. So is the 60-line program behind the runs in these lessons.
+
+Take three jobs. The model and the request stay the same. Switch parts of the harness on and off, and see what happens to the student’s record.
+
+<HarnessLab client:visible />
+
+Three things are worth noticing.
+
+- **A hook keeps a rule, not a wish.** Three lines of code protected the 12 credits every time. They could not know that Maya wanted all or nothing.
+- **A check at the end helps with missing work, not with damage.** It got the refund calculated. It did not bring back a dropped class. What cannot be undone has to be stopped *before* it happens.
+- **Rare mistakes need a guard too.** One run in ten took a sigh for an order. You will not see that in a demo.
+
+## The parts
+
+| Part | What it does | Without it |
+| --- | --- | --- |
+| **Retry** | Repeats a call that failed for a passing reason | The model sees “error 503” and gives up, or makes something up |
+| **Hook** | Runs your code before or after a step, every time | Rules hold only when the model remembers them |
+| **Permissions** | Says which actions are allowed, need a question, or are blocked | One bad guess changes real data |
+| **Human in the loop** | A person approves a step before it happens | Nobody notices until afterward |
+| **Sandbox** | A closed environment with limited files and network | A mistake reaches the whole computer |
+| **Checkpoint** | Saves the state, so that you can go back or continue | One bad step costs the whole job |
+
+A useful rule: **put in the prompt what you would like, and in code what must be true.** A model follows an instruction most of the time. A hook runs every time.
+
+## Asking too often
+
+Asking a person sounds like the safest choice. Set the permissions for a day of this campus agent, and try to get through it without harm and without driving the student mad.
+
+<Permissions client:visible />
+
+People stop reading when every question looks the same. Anthropic reported in March 2026 that users of Claude Code [approved 93% of the permission questions](https://www.anthropic.com/engineering/claude-code-auto-mode). So ask rarely, and make each question count. Allow what is harmless. Put risky work in a sandbox, where a mistake cannot spread. Ask only when an action leaves the sandbox and cannot be undone.
+
+## Build it or use one?
+
+You rarely start from nothing. An **agent framework** gives you the loop, tools, state and logging as building blocks. An **agent SDK** goes further and hands you a finished harness to configure. These were common [in late 2026](https://www.developersdigest.tech/blog/choosing-an-agent-framework-late-2026).
+
+| Name | What it is good for |
+| --- | --- |
+| LangGraph | Drawing the steps as a graph, mixing fixed steps and agents, saving state |
+| OpenAI Agents SDK | Agents that hand over to each other, with guardrails and tracing |
+| Claude Agent SDK | The harness of Claude Code as a library, strong at files and commands |
+| Google ADK | Agents in five programming languages, built with Gemini in mind |
+| Microsoft Agent Framework | .NET and Python, successor to AutoGen and Semantic Kernel |
+| Pydantic AI, Vercel AI SDK, Mastra | Lighter tools for Python or TypeScript products |
+
+Pick one that lets you see the exact text sent to the model. When an agent misbehaves, that text is the first thing you need.
+
+## How much does the harness matter?
+
+Less than its fans claim for success rates, and more than people expect for cost. One [2026 study](https://icml.cc/virtual/2026/82739) ran two models in three coding harnesses. For the same model, the share of solved tasks differed by at most eight points, and most of those gaps could have been chance. The number of tokens per solved task differed by up to 40 times.
+
+General harnesses have become similar. What still makes a big difference is what only you can add: the hook that knows your rules, and the check that knows what “done” means in your product.
+
+## Where does the fix belong?
+
+<Cases client:visible ask="Which part would you change?" label="Part of the harness" noun="Incident"
+  kinds={[
+    { id: 'hook', label: 'Hook', hint: 'A rule in code' },
+    { id: 'retry', label: 'Retry', hint: 'Try again before giving up' },
+    { id: 'sandbox', label: 'Sandbox', hint: 'Limit what can be reached' },
+    { id: 'human', label: 'Human in the loop', hint: 'Ask first' },
+  ]}
+  cases={[
+    { text: 'The agent changed the code and said it was finished, but it forgot to run the tests. The instructions say to run them.', kind: 'hook', why: 'The rule is simple and has no exceptions. A hook runs the tests whenever the agent wants to finish, and sends the failures back.' },
+    { text: 'Once a day the course system is slow. The agent then tells the student that the course does not exist.', kind: 'retry', why: 'The failure passes by itself. Wait a moment and call again. The model should hear only about failures that last.' },
+    { text: 'A test script written by the agent deleted files outside the project folder.', kind: 'sandbox', why: 'You cannot foresee every bad command. In a sandbox the script can see only the project, so there is nothing else to delete.' },
+    { text: 'The agent is about to email 4,000 students. The text looks fine.', kind: 'human', why: 'It is rare, it cannot be undone, and code cannot judge whether the message is right. This is what a question is for.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Harness, or scaffold', 'The software around the model that turns it into an agent.'],
+  ['Agent framework', 'Building blocks for agents, such as LangGraph.'],
+  ['Agent SDK', 'A ready harness as a library, such as the Claude Agent SDK.'],
+  ['Hook', 'Your own code that runs at a fixed point, such as before every tool call.'],
+  ['Permissions', 'Rules for which actions are allowed, need approval, or are blocked.'],
+  ['Sandbox', 'A closed environment in which mistakes cannot spread.'],
+  ['Human in the loop', 'A person approves or corrects a step before it takes effect.'],
+  ['Checkpoint', 'A saved state to return to or continue from.'],
+  ['Retry', 'Repeating a failed step, usually after a short wait.'],
+]} />
+
+## Where these runs come from
+
+The runs are recordings of Gemma 4 E4B, a small open model from Google, at temperature 0, one for each combination of parts. The sigh without extra parts ran ten times, nine of them at temperature 1. A larger model needs less help with jobs of this size. A short script played Maya when she was asked for approval, and it refused what she had not asked for. The permission figure is an invented day, and in it a person stops reading carefully after 40 questions.

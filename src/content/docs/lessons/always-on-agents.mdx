@@ -1,0 +1,104 @@
+---
+title: Always-on agents
+description: Agents that start work by themselves, how they notice things, when they should interrupt you, and how they act and pay in your name.
+question: What changes when nobody types the prompt?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Wakes from '../../../components/part7/Wakes.jsx';
+import Interrupt from '../../../components/part7/Interrupt.jsx';
+import Mandate from '../../../components/part7/Mandate.jsx';
+
+You ask a chat assistant a question and it answers. An **always-on agent** works the other way around. It runs on a server day and night, notices that your lecture was cancelled, and tells you before you leave the house.
+
+A **personal agent** of this kind knows your calendar, your mail and your habits. OpenClaw, an open-source project, made the idea popular in early 2026. OpenAI followed in September with [dots](https://thenextweb.com/news/openai-dots-always-on-ai-agents-cloud-computers-devday), agents that each have their own computer in the cloud. Meta, xAI and others [have their own](https://pinggy.io/blog/proactive_ai_agents_compared/).
+
+<Predict client:load
+  question="A language model does nothing until it receives text. So how can an agent start by itself?"
+  options={['It keeps thinking in the background between messages.', 'Ordinary code wakes it up and sends it a prompt.', 'It is trained to watch your accounts.']}
+  answer={1}
+>
+  <p>The model is as passive as ever. A small program sends it a message such as “It is 8:30. Here is what changed. Is there anything to do?” The agent answers, and stops again.</p>
+  <p>So being always on is a question of what wakes it, how often, and what it may do then.</p>
+</Predict>
+
+## What wakes it up
+
+A **trigger** starts the agent. There are three common ones.
+
+- **Schedule.** Every weekday at 7:00, prepare a summary.
+- **Heartbeat.** Every so often, look around and decide whether anything needs doing. In OpenClaw, [such a check](https://docs.openclaw.ai/gateway/heartbeat) runs every 30 minutes once you switch it on.
+- **Event.** Another system sends a signal: a new email, a failed test, a payment.
+
+Set the heartbeat for this day. Four things happen, and each one is useful only for a while.
+
+<Wakes client:visible />
+
+A heartbeat costs the same whether or not anything happened, and most of the time nothing did. Events are faster and cheaper, but someone has to connect each source, and they only cover what you thought of in advance. Many agents use events for the known cases and a slow heartbeat for the rest. A cheap trick helps too: let ordinary code check whether anything changed, and call the model only if it did.
+
+## Should it interrupt you?
+
+An agent that acts before you ask is called **proactive**. The hard part is choosing between three things: do it, tell you, or stay quiet. Decide for each event, then see what a real model chose.
+
+<Interrupt client:visible />
+
+The model agreed with us in 82 of 100 tries. The other 18 show what goes wrong. It stayed quiet in five of ten tries about the login. One of its reasons was that it was “too early to disturb her”. It wanted to set a reminder for a shoe sale. And read its reasons where it chose well: to reserve a book it wants to put it on her desk, and to repeat a print job it wants to refill the paper. An agent has to know which actions it really has.
+
+Two questions settle most cases. **Can it be undone?** If so, the agent can act and mention it later. **Does waiting cost anything?** If not, it can wait for the evening summary. An agent that reports everything gets muted, and then it cannot warn you either.
+
+## Acting in your name
+
+If you give the agent your password, every system sees *you*. Nobody can tell your actions from the agent’s, limit the agent, or switch it off without locking you out.
+
+The better way has two parts. The agent gets its own **agent identity**, an account or key of its own. You then give that identity **delegated access**: permission for certain actions, for a certain time, that you can take back. You have used the same idea when an app asked to see your calendar and you clicked “Allow”. The log can then say “the agent of Maya, allowed by Maya, moved this meeting”.
+
+Standards for this are being written now. The internet standards body IETF has [a draft on agent identity](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims) from September 2026. Until it settles, a separate account with few rights is a good start.
+
+## Letting it pay
+
+In **agentic commerce**, agents search, compare and buy. A shop then has two questions: is this agent real, and did its owner agree to this purchase?
+
+**Agent payments** answer the second with a signed permission that says what may be bought, where, for how much and until when. This one starts wide open. Tighten it until only the right purchase goes through.
+
+<Mandate client:visible />
+
+The limits are enforced by the payment system, not by the model. That matters because the model can be fooled, as <Lesson to="prompt-injection-and-agent-security" /> shows.
+
+Several standards compete. This was the state [in autumn 2026](https://reap.global/blog/agentic-commerce-protocols).
+
+| Name | Started by | What it is for |
+| --- | --- | --- |
+| Agentic Commerce Protocol (ACP) | OpenAI and Stripe | Product lists and checkout, with a payment token for one purchase |
+| Universal Commerce Protocol (UCP) | Google, with large retailers | The whole path from search to returns |
+| Agent Payments Protocol (AP2) | Google, now at the FIDO Alliance | Signed proof of what the user allowed |
+| x402 | Coinbase, now at the Linux Foundation | Agents paying websites small amounts per request |
+
+Do not learn the names by heart, because some will disappear. The question behind them stays: who allowed this, and can they prove it?
+
+## Before you leave it running
+
+An agent that nobody watches needs more limits than one you sit next to.
+
+1. **A budget.** Stop after a number of steps, tokens or dollars per day.
+2. **A log you can read.** What woke it, what it did and why.
+3. **A stop switch** that works even when the agent does not cooperate.
+4. **A short list of actions** that always wait for you, such as payments, deletions and messages to new people.
+
+## Words to know
+
+<Terms items={[
+  ['Always-on agent', 'An agent that runs without a person starting each task.'],
+  ['Trigger', 'What starts the agent: a schedule, a heartbeat or an event.'],
+  ['Heartbeat', 'A regular wake-up to check whether anything needs doing.'],
+  ['Proactive agent', 'An agent that acts or speaks up before it is asked.'],
+  ['Personal agent', 'An always-on agent that knows one person’s accounts and habits.'],
+  ['Agent identity', 'The agent’s own account, so that its actions can be told apart from yours.'],
+  ['Delegated access', 'Permission to act for you, limited in scope and time, that you can take back.'],
+  ['Agent payments', 'Ways for an agent to pay with proof of what its owner allowed.'],
+  ['Agentic commerce', 'Shopping in which agents search, compare and buy.'],
+]} />
+
+## Where these answers come from
+
+The ten choices per event are recorded runs of Gemma 4 E4B, a small open model from Google. The first is at temperature 0 and the others at temperature 1. The recommended choices are our opinion. The day, the events and the purchases are invented.

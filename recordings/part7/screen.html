@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Fernbrook student portal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 Arial,sans-serif;color:#222;background:#f3f4f6;width:1024px;height:700px}
+header{background:#234d3c;color:#fff;display:flex;align-items:center;gap:26px;padding:0 24px;height:56px}header b{font-size:19px;margin-right:12px}header a{color:#dbe9e2}header input{margin-left:auto;width:210px;height:32px;border:0;border-radius:4px;padding:0 10px}
+main{padding:22px 24px}h1{font-size:23px;margin:0 0 14px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d5d8dd}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #e3e5e9}th{font-size:13px;color:#555}
+button{font:inherit;padding:5px 14px;border:1px solid #9aa1ab;background:#fff;border-radius:4px}.row{display:flex;gap:18px;margin-top:20px}.card{background:#fff;border:1px solid #d5d8dd;padding:14px 16px;flex:1}.card h2{font-size:16px;margin:0 0 8px}.go{background:#234d3c;color:#fff;border-color:#234d3c}label{display:block;margin:6px 0}.icon{width:32px;height:32px;padding:4px}
+</style>
+<header><b>Fernbrook</b><a href="#">Courses</a><a href="#">Grades</a><a href="#">Payments</a><input placeholder="Search courses"><button class="icon" aria-label="Notifications"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#222" d="M12 2a6 6 0 0 0-6 6v5l-2 3v1h16v-1l-2-3V8a6 6 0 0 0-6-6zm-2 17a2 2 0 0 0 4 0z"/></svg></button></header>
+<main><h1>My courses, fall 2026</h1>
+<table><tr><th>Course</th><th>Name</th><th>Time</th><th>Credits</th><th></th></tr>
+<tr><td>BIO110</td><td>Cell Biology</td><td>Mon Wed 11:00</td><td>4</td><td><button>Drop</button></td></tr>
+<tr><td>CHEM101</td><td>General Chemistry</td><td>Tue Thu 9:00</td><td>3</td><td><button>Drop</button></td></tr>
+<tr><td>STAT200-1</td><td>Statistics</td><td>Tue Thu 8:00</td><td>3</td><td><button>Drop</button></td></tr>
+<tr><td>HIST130</td><td>World History</td><td>Fri 10:00</td><td>3</td><td><button>Drop</button></td></tr>
+<tr><td>ART105</td><td>Drawing</td><td>Fri 14:00</td><td>2</td><td><button>Drop</button></td></tr></table>
+<div class="row"><div class="card"><h2>Add a course</h2><input placeholder="Section number" style="height:32px;padding:0 10px;width:180px"> <button class="go">Add</button></div>
+<div class="card"><h2>Reminders</h2><label><input type="checkbox" checked> Deadlines by email</label><label><input type="checkbox"> Seat alerts by text</label></div></div></main>

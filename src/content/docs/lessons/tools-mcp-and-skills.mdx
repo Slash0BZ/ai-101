@@ -1,0 +1,134 @@
+---
+title: Tools, MCP and skills
+description: How to design tools that a model uses correctly, how MCP connects them, and how agents cope with hundreds of tools.
+question: How does an agent learn what it can do?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import ToolPick from '../../../components/part7/ToolPick.jsx';
+import McpMap from '../../../components/part7/McpMap.jsx';
+import ToolBudget from '../../../components/part7/ToolBudget.jsx';
+import { Cases } from '../../../components/part7/parts.jsx';
+
+A new colleague can look around, ask questions and learn where things are. An agent gets a list of tools, each with a name, a description and its inputs. That text is everything it knows about them.
+
+While preparing this part of the course, we gave a small model a search tool and a tool that opens a page by its id. The search returned lines like this one:
+
+```
+it: Accounts and passwords
+```
+
+<Predict client:load
+  question="In this line, the id is “it”. What did the model do next?"
+  options={['It opened the page with the id “it”.', 'It asked for the page “it: Accounts and passwords”, got an error, and tried the same thing again.', 'It answered from the title alone.']}
+  answer={1}
+>
+  <p>It copied the whole line, got “no page with that id”, searched again and made the same mistake. Then it told the student to call the IT desk.</p>
+  <p>We changed the line to <code>page_id=it title=Accounts and passwords</code>. The same request then worked in all ten test runs. The model was the same. The tool was better.</p>
+</Predict>
+
+## Designing a tool
+
+Here are eight requests and three sets of tools that do the same things. Only the names, the descriptions and the size of the crowd differ. Tap a request to see what the model saw and what it picked.
+
+<ToolPick client:visible />
+
+@@TOOLS@@
+
+Good **tool design** follows from one question: could a new employee use this tool correctly with nothing but its description?
+
+- **Say what it does and when to use it.** “Search the campus help pages. Returns ids, not the text.”
+- **Name inputs so that they cannot be misread.** `student_email` is better than `user`.
+- **Return what the next step needs**, and not much more. A thousand rows fill the context.
+- **Write errors that help.** “No page with this id. Use search_pages to find ids” gives the model a way forward. “Error 404” does not.
+- **Offer whole tasks.** One tool called `reschedule_meeting` beats three that must be called in the right order.
+
+## One plug for everything: MCP
+
+Every AI app needs connections to the same services: calendars, files, databases. If each app builds its own, the work multiplies.
+
+<McpMap client:visible />
+
+The **Model Context Protocol**, or MCP, is a shared standard for this connection. Anthropic published it in 2024. It now belongs to a [foundation backed by most large AI companies](https://axios.com/2026/08/17/a2a-agentic-ai-foundation-open-ai-standards).
+
+An **MCP server** sits in front of a service and says what it offers. An **MCP client**, inside the app, connects to it and passes the offer on to the model. A server can offer three kinds of things:
+
+| | What it is | Who usually decides to use it |
+| --- | --- | --- |
+| **Tools** | Actions, such as “create an event” | The model |
+| **Resources** | Data to read, such as a file or a table | The app |
+| **Prompts** | Ready-made instructions, such as “summarize this ticket” | The user |
+
+The protocol grew up in 2026. The [version of July 28](https://blog.modelcontextprotocol.io/posts/2026-07-28/) made it stateless: every request carries all the information it needs, so any copy of a server can answer it. That makes servers easier to run for many users.
+
+MCP does not make a tool good, and it does not make a server trustworthy. Connecting one is like installing software.
+
+## Too many tools
+
+With a few servers connected, an agent can have hundreds of tools. Each definition is text, and it is sent with every call.
+
+<ToolBudget client:visible />
+
+There are three common answers.
+
+**Tool search.** The agent starts with one tool that finds other tools. Definitions are loaded only when they are needed.
+
+**Code execution.** The model writes a short program that calls the tools, instead of asking for each call separately. Suppose it must add up the hours in 200 calendar events. With normal calls, all 200 events pass through the context. With code, the program reads them and only the total comes back. In an [example from Anthropic](https://www.anthropic.com/engineering/code-execution-with-mcp), this cut one job from about 150,000 tokens to 2,000.
+
+**Skills.** Often the agent does not lack a tool. It lacks know-how.
+
+## Skills
+
+A **skill** is a folder with instructions for one kind of task, plus scripts and files if they help. It started in Claude and is now an [open standard](https://www.thoughtworks.com/radar/techniques/agent-skills) that many agents read.
+
+```
+---
+name: refund-letter
+description: Explain a refund in a letter. Use for written refund requests.
+---
+1. Look up the week of the semester and the refund policy.
+2. State the amount in the first sentence.
+3. Name the policy and the date.
+4. For students with financial aid, add aid-note.md.
+```
+
+The agent always sees the first four lines. It opens the rest only when a request matches. So you can install a hundred skills and pay for a hundred short descriptions.
+
+## Agents that talk to agents
+
+Sometimes the other side is not a tool but another company’s agent. A travel agent asks an airline’s agent to rebook a flight, and that takes a conversation. The **agent-to-agent protocol**, or A2A, covers this case. Each agent publishes a card that says what it can do and how to reach it, and tasks can run for a long time. Google started it in 2025, and in August 2026 it moved to the same foundation as MCP.
+
+As a rule of thumb, MCP connects an agent to things that do what they are told. A2A connects it to someone who decides for themselves.
+
+<Cases client:visible ask="What do you add?" label="Way to extend an agent" noun="Need"
+  kinds={[
+    { id: 'tool', label: 'A tool or MCP server', hint: 'It must reach a system' },
+    { id: 'skill', label: 'A skill', hint: 'It must know how to do something' },
+    { id: 'code', label: 'Code execution', hint: 'It must handle a lot of data' },
+    { id: 'a2a', label: 'A2A', hint: 'It must deal with another agent' },
+  ]}
+  cases={[
+    { text: 'The agent can open spreadsheets, but its monthly report never follows your layout.', kind: 'skill', why: 'It has the access and lacks the recipe. Write down the steps and include a good example.' },
+    { text: 'The agent should see which rooms are free in the building system.', kind: 'tool', why: 'No instruction can give it live data. It needs a connection.' },
+    { text: 'It must find the three slowest pages in a log with 400,000 lines.', kind: 'code', why: 'The log does not fit in the context. A few lines of code read it all and return three rows.' },
+    { text: 'Your purchasing agent should negotiate a delivery date with a supplier’s agent.', kind: 'a2a', why: 'The other side has its own goals and may answer tomorrow. That is a conversation between two agents, not a function call.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Tool design', 'Choosing names, descriptions, inputs, results and errors that a model can use correctly.'],
+  ['MCP', 'Model Context Protocol, the common standard for connecting AI apps to tools and data.'],
+  ['MCP server and client', 'The server offers a service, and the client inside the app uses it.'],
+  ['Resource', 'Data that an MCP server lets an app read.'],
+  ['Skill', 'A folder of instructions that the agent opens when a task matches.'],
+  ['Tool search', 'Finding and loading tool definitions only when they are needed.'],
+  ['Code execution', 'The model writes a program that calls tools and handles the data.'],
+  ['Agent-to-agent protocol (A2A)', 'A standard for agents of different owners to work together.'],
+]} />
+
+## Where these numbers come from
+
+The picks are recorded runs of Gemma 4 E4B, a small open model from Google. Each request was sent ten times to each set of tools, first at temperature 0 and then nine times at temperature 1. We counted only the first tool it chose. The token counts are measured with the same model’s tokenizer. The figure on many tools multiplies the average size of our 68 definitions. Real definitions are often longer.

@@ -1,0 +1,107 @@
+---
+title: The agent loop
+description: What an agent is, how it chooses one step after another, when a fixed workflow is better, and when it should stop.
+question: What turns a model that writes text into one that gets things done?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import LoopStepper from '../../../components/part7/LoopStepper.jsx';
+import FlowVsAgent from '../../../components/part7/FlowVsAgent.jsx';
+import StepLimit from '../../../components/part7/StepLimit.jsx';
+import { Cases } from '../../../components/part7/parts.jsx';
+
+Maya, a student at Fernbrook, writes: “Email the instructor of my most expensive course and say that I will miss class on Monday because I am ill.”
+
+A model cannot do this in one go. It does not know her courses, their prices or the instructor’s address. It has to find them, and it only knows what to look for next after seeing the last result.
+
+<Predict client:load
+  question="Which part of the system actually sends the email?"
+  options={['The model. It is connected to the mail server.', 'Ordinary code, after the model asks for it.', 'Maya, after the model writes a draft.']}
+  answer={1}
+>
+  <p>The model only writes text. One kind of text it can write is a request such as “call send_email with this address”. Ordinary code reads the request, runs it and adds the result to the conversation. Then the model is called again.</p>
+  <p>That circle is all there is to an agent: a model, some tools and a loop.</p>
+</Predict>
+
+## Watch it work
+
+An **agent** is a model that works in a loop. It chooses an action, sees the result, and chooses the next one, until it decides that it is finished. These are recorded runs on a small invented campus with eight tools. Click through them.
+
+<LoopStepper client:load />
+
+Notice three things.
+
+- **The model starts from zero each time.** It gets the whole conversation again on every call, including all earlier results. That is why the token count climbs so quickly.
+- **It writes a reason before it acts.** Mixing reasoning and actions like this is called **ReAct**, short for “reason and act”. The reason steers the next action, and it lets you see where a run went wrong. Newer models often do this in a hidden thinking step.
+- **Nobody wrote down the steps.** The order came from the model. That is what makes agents flexible, and also what makes them unpredictable.
+
+The third run is the one to remember. No step failed and no error appeared. The model counted correctly at the end, reported 10 credits, and did not notice that this was exactly what Maya had ruled out.
+
+## Workflow or agent?
+
+If you already know the steps, you can write them in code and call a model only where one is needed. That is a **workflow**. The simplest one for a help desk is: turn the question into a search, read the best pages, answer.
+
+Here are seven requests, sent to that workflow and to the agent. Tap a row to compare.
+
+<FlowVsAgent client:visible />
+
+Each got four of seven right, but not in the same way. The workflow can only read and answer, so it could not send the email. For the same reason it could not drop the wrong classes. It counts as right on the Friday request because it changed nothing and gave correct advice.
+
+The agent did what no fixed search could do, and also caused the only real damage. It needed 24 model calls, and the workflow needed 14.
+
+How much an agent may decide by itself is called its **autonomy**, and you can choose how much to give. Between a fixed script and a free agent there are several common patterns.
+
+| Pattern | What happens | Example |
+| --- | --- | --- |
+| Prompt chaining | The output of one call is the input of the next | Outline, then draft, then translation |
+| **Routing** | A first call sorts the request and picks the path | Refund questions go to one prompt, password problems to another |
+| Parallel calls | Several calls run at once and code combines them | Three reviewers, each with a different question |
+| **Reflection** | One call produces, another criticizes, and the first improves | Write code, review it, fix it |
+| **Planning** | The model writes a list of steps first and then follows it | A migration with ten stages |
+| Agent | The model picks each step after seeing the last result | Finding the cause of a bug |
+
+Use the simplest one that does the job. Every decision that you leave to the model is one more that can go wrong, and one more that you have to test.
+
+<Cases client:visible ask="What would you build?" label="Kind of system" noun="Request"
+  kinds={[
+    { id: 'code', label: 'Plain code', hint: 'No model needed' },
+    { id: 'flow', label: 'A workflow', hint: 'Known steps, with model calls inside' },
+    { id: 'agent', label: 'An agent', hint: 'The next step depends on the last result' },
+  ]}
+  cases={[
+    { text: 'Sort 5,000 student emails a day into eight folders.', kind: 'flow', why: 'One call per email is enough. This is routing. The steps never change, so a loop would only add cost.' },
+    { text: 'Find out why the nightly grade export has been failing since Tuesday.', kind: 'agent', why: 'The log decides where to look next, and nobody can write those steps down in advance.' },
+    { text: 'Remind every student with an unpaid fee three days before the deadline.', kind: 'code', why: 'It is a date comparison and a fixed text. A model adds cost and a new way to be wrong.' },
+    { text: 'Turn a professor’s lecture recording into notes, then a quiz, then a Spanish version.', kind: 'flow', why: 'Three known steps in a fixed order. This is prompt chaining, and you can check the result after each step.' },
+  ]}
+/>
+
+## Knowing when to stop
+
+The loop ends when the model answers without asking for a tool. Nothing guarantees that it ever will. It may try the same failing call again and again. So every agent needs a **stopping condition** outside the model: a limit on steps, time or money.
+
+We ran the seven requests ten times each. Move the limit and see what a stricter one would have done to these 70 runs.
+
+<StepLimit client:visible />
+
+With a limit of three calls, 31 runs end well. Raising it to eight brings 6 more good results and 12 more bad ones, and costs a quarter more tokens. A run that has been going for a long time is often a run that is lost.
+
+Look at the yellow squares as well. Those runs ended by themselves, with a confident final message, and the job was not done. A step limit protects you from endless loops. It does not protect you from wrong answers. <Lesson to="evaluating-agents" /> comes back to these runs.
+
+## Words to know
+
+<Terms items={[
+  ['Agent', 'A model that works in a loop: act, look at the result, choose the next action.'],
+  ['Workflow', 'Fixed steps written in code, with model calls at some of them.'],
+  ['ReAct', 'Writing a short reason before each action, and reading the result after it.'],
+  ['Planning', 'Writing the steps down before starting.'],
+  ['Reflection', 'Criticizing a result and improving it.'],
+  ['Routing', 'Sorting a request first, to send it down the right path.'],
+  ['Autonomy', 'How much the model decides without a person or fixed code.'],
+  ['Stopping condition', 'The rule that ends the loop, such as an answer, a step limit or a budget.'],
+]} />
+
+## Where these runs come from
+
+Every run is a recording of Gemma 4 E4B, a small open model from Google, without its hidden thinking step. For each request the first run is at temperature 0 and the other nine at temperature 1. We checked the result against the campus records and not against what the agent said. The university is invented. Larger models solve requests of this size far more reliably, and fail in similar ways on longer ones.
