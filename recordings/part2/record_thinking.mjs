@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { getLlama, LlamaCompletion } from 'node-llama-cpp';
 
 const [, , modelPath, mode, outPath] = process.argv;
-const BUDGETS = [0, 100, 300, 800, 2000];
+const BUDGETS = [0, 100, 300, 600, 1200];
 const PARALLEL = 4;
 const llama = await getLlama({ gpu: false });
 const model = await llama.loadModel({ modelPath, vocabOnly: mode === 'split' });
@@ -19,22 +19,23 @@ async function work(todo, job) {
   await Promise.all([...Array(PARALLEL)].map(async () => {
     const sequence = context.getSequence();
     const writer = new LlamaCompletion({ contextSequence: sequence });
-    const write = async (text, options) => { await sequence.clearHistory(); return writer.generateCompletion(model.tokenize(text, true), options); };
+    const write = (text, options) => writer.generateCompletion(model.tokenize(text, true), options);
     while (todo.length) await job(todo.shift(), write);
   }));
 }
 
 if (mode === 'budget') {
   await work(puzzles.filter((p) => !out[p.id]), async (p, write) => {
-    const text = await write(ask(p.q, ''), { temperature: 0, maxTokens: 2000 });
+    const text = await write(ask(p.q, ''), { temperature: 0, maxTokens: 1200 });
     const end = text.indexOf('</think>');
     const thought = end < 0 ? text : text.slice(0, end);
     const tokens = model.tokenize(thought);
     const runs = [];
-    for (const b of BUDGETS) {
+    // Longest first, so that the text the model has already read is reused.
+    for (const b of BUDGETS.toReversed()) {
       const kept = model.detokenize(tokens.slice(0, b));
       const said = await write(`${ask(p.q, kept)}\n</think>\n\nThe answer is **`, { temperature: 0, maxTokens: 10 });
-      runs.push({ budget: b, used: Math.min(b, tokens.length), said: said.split('\n')[0], answer: number(said) });
+      runs.unshift({ budget: b, used: Math.min(b, tokens.length), said: said.split('\n')[0], answer: number(said) });
     }
     out[p.id] = { finished: end >= 0, tokens: tokens.length, thought, runs };
     save();

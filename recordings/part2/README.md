@@ -1,6 +1,6 @@
 # Recordings for Part 2, How models are built
 
-The site only reads the saved files in `src/data/part2/`. You need this folder only to change or check a recording. The full set takes about two hours on four CPU cores, most of it for lesson 10.
+The site only reads the saved files in `src/data/part2/`. You need this folder only to change or check a recording. The full set takes about an hour and a half on four CPU cores, most of it for lesson 10.
 
 ## Models
 

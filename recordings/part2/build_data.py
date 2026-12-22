@@ -96,7 +96,7 @@ ending = lambda t: t if t[-1] in ".!?)" else t + " \u2026"
 save("base.json", [{"id": k, "short": s, "q": ask[k], "pt": [clean(t) + " \u2026" for t in pt[k]], "it": [ending(tidy(t)) for t in it[k]], "note": dict(zip(("pt", "it"), NOTES[k]))} for k, s in [("france", "A fact"), ("egg", "A how-to"), ("email", "An email"), ("laptop", "A problem"), ("translate", "A translation")]])
 
 # Lesson 10: one thought per puzzle, cut at five budgets, and 25 attempts at four of the puzzles.
-BUDGETS = [0, 100, 300, 800, 2000]
+BUDGETS = [0, 100, 300, 600, 1200]
 puzzles = json.load(open("jobs/puzzles.json"))
 think = load("budget.json")
 rows = []

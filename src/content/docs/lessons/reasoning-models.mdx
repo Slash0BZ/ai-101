@@ -1,0 +1,109 @@
+---
+title: Reasoning models
+description: Why models that think before they answer do better on hard problems, how they are trained, and when the extra time and money pay off.
+question: Why does a model get better when it is given time to think, and what does that cost?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Budget from '../../../components/part2/Budget.jsx';
+import Votes from '../../../components/part2/Votes.jsx';
+import Checks from '../../../components/part2/Checks.jsx';
+
+A model writes one token after another and cannot take any of them back. If the first token of its answer has to be the result, there is no room to work anything out. A **reasoning model** writes its working first, often thousands of tokens of it, and the answer afterwards.
+
+PREDICT
+
+## Thinking is writing
+
+Working a problem out in writing is called a **chain of thought**. For the model, the text so far is its scratch paper: whatever it has written down, it can use for the next token. Early models did this only when they were asked to “think step by step”. Reasoning models do it by themselves, usually in a separate block before the answer. Many products hide this block or show a summary.
+
+We let a small reasoning model think about each puzzle and saved everything it wrote. Then we cut its thinking short at different lengths and asked for the answer. Tap a puzzle to read along.
+
+<Budget client:visible />
+
+AFTERBUDGET
+
+Spending more computing while a model answers, instead of while it is trained, is called **test-time compute**. It gives you a second way to a better answer: you can buy a larger model, or let the one you have think longer.
+
+## Setting the effort
+
+The limit on thinking is called the **thinking budget**. Current models let you set it, often as an effort level. In [a comparison from October 2026](https://slash-digital.io/en/insights/reasoning-effort/), GPT, Claude and Gemini all offered levels such as low, medium and high, and some models could no longer be used without any thinking. Many also decide by themselves how long to think, which is called **adaptive thinking**.
+
+Thinking tokens are billed like any other output, even when you never see them. More is not always better either. The same comparison lists Claude Opus 5.5 on a set of visual puzzles:
+
+| Effort | Solved | Cost per puzzle |
+| --- | --- | --- |
+| Low | 70.1% | $0.24 |
+| High | 93.3% | $0.41 |
+| Maximum | 91.7% | $1.85 |
+
+The highest setting cost more than four times as much as “high” and solved slightly fewer.
+
+| Think longer for | Do not bother for |
+| --- | --- |
+| Math, logic and planning | Looking up a fact in a given text |
+| Finding a bug that spans several files | Sorting messages into groups |
+| Checking a document against many rules | Rewriting or translating a paragraph |
+| Decisions that are expensive to get wrong | Replies that must come at once |
+
+Thinking also cannot supply a fact that the model never learned.
+
+## How a model learns to think
+
+People do not write most of these long thoughts. The model finds them through **reinforcement learning**. It tries a problem many times, a program checks each answer, and the attempts that ended right are made more likely. A score that a program can compute reliably is called a **verifiable reward**.
+
+DeepSeek showed in January 2025 how far this goes. Its model [R1-Zero](https://arxiv.org/abs/2501.12948) got rewards only for correct answers and for keeping to a format. On a competition math test it rose from 15.6% to 71.0%. Along the way its thoughts grew longer by themselves, and it began to stop, doubt and start over. Nobody had shown it how.
+
+This works only where answers can be checked. Which of these tasks qualify?
+
+<Checks client:visible />
+
+This explains a pattern you will notice. Models improve fastest in math and code, where checking is cheap, and more slowly in writing and judgment. For tasks without a clean check, companies use a list of criteria and let another model grade each point. <Lesson to="reinforcement-learning-for-a-task" /> shows how to set up such training yourself.
+
+## Many attempts at once
+
+A model can also use extra computing side by side. Ask the same question several times, let it work each one out, and take the most common answer. This is **self-consistency**. It helps because there are many ways to go wrong and usually only one way to be right, so wrong answers scatter.
+
+<Votes client:visible />
+
+AFTERVOTES
+
+Voting needs answers that can be compared, such as a number. In **parallel thinking**, several lines of thought run at the same time, and the system then compares them, picks one or combines them. Google’s [Deep Think](https://techcrunch.com/2025/08/01/google-rolls-out-gemini-deep-think-ai-a-reasoning-model-that-tests-multiple-ideas-in-parallel/) has worked this way since 2025, and in October 2026 OpenAI let [GPT-6 Pro](https://www.buildmvpfast.com/blog/gpt-6-pro-parallel-agents-chatgpt-2026) split a request across several agents. You wait about as long as for one line of thought and pay for all of them, so these modes are mostly found in the most expensive plans.
+
+## Can you believe the thoughts?
+
+It is tempting to read the thinking as an explanation. Be careful. [Anthropic tested this in 2025](https://www.anthropic.com/research/reasoning-models-dont-say-think) by slipping hints into questions. Models used the hints and usually did not mention them: Claude 3.7 Sonnet admitted it 25% of the time and DeepSeek R1 39%.
+
+The thoughts are still useful. They show where a calculation went wrong, and they can reveal a plan that nobody wanted. But a convincing chain of thought is no proof. Check the answer itself. <Lesson to="alignment-and-interpretability" /> looks at what happens when companies rely on reading them.
+
+## The assistant is slow and expensive
+
+<NextStep client:visible
+  question="A support assistant uses a reasoning model at high effort for everything. Customers wait 20 seconds, and the bill has tripled. What do you do first?"
+  best={1}
+  options={[
+    { label: 'Switch to a model without reasoning.', why: 'This fixes speed and cost, and may break the difficult questions that led you to choose reasoning.' },
+    { label: 'Run your test questions at every effort level and compare.', why: 'It takes an hour and shows which kinds of questions gain from thinking at all. Most support questions probably do not.' },
+    { label: 'Send easy questions to a low setting and hard ones to a high one.', why: 'This is probably where you end up. You need the comparison first, to know which questions are which.' },
+    { label: 'Show the customers a “thinking” animation.', why: 'It makes the wait feel shorter, and the bill stays the same.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Reasoning model', 'A model trained to work through a problem in writing before it answers.'],
+  ['Chain of thought', 'The written steps between question and answer.'],
+  ['Test-time compute', 'Computing spent while answering, not while training.'],
+  ['Thinking budget', 'The limit on how much a model may think. Often set as an effort level.'],
+  ['Adaptive thinking', 'The model decides for itself how long to think.'],
+  ['Verifiable reward', 'A training score that a program can compute, such as whether the tests pass.'],
+  ['Self-consistency', 'Asking several times and taking the most common answer.'],
+  ['Parallel thinking', 'Several lines of thought at once, which are then compared or combined.'],
+  ['Faithfulness', 'Whether the written thoughts show what really led to the answer.'],
+]} />
+
+## Where these numbers come from
+
+The puzzles were solved by Qwen3 1.7B, a small open reasoning model from 2025, at temperature 0. We wrote the 16 puzzles and checked the answers with code. When the thinking was cut off, we closed the block and asked for the answer in the same words each time. The votes come from the same model at temperature 0.8 with separate thinking switched off, so that it only shows short working. Sixteen puzzles are enough to see the effect, and too few to compare models.
