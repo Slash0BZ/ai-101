@@ -15,13 +15,13 @@
   {
    "id": "live",
    "name": "About me, or about right now",
-   "right": 2,
+   "right": 1,
    "of": 10
   },
   {
    "id": "none",
    "name": "Not on any page",
-   "right": 7,
+   "right": 6,
    "of": 10
   }
  ],

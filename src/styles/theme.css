@@ -1,37 +1,53 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 @import '@fontsource-variable/atkinson-hyperlegible-mono';
 
-/* Colour carries one meaning each: blue is where you experiment, yellow is where you decide. */
+/* Every figure has the color of its part, and yellow is where you decide. --hue is the only color a part sets. The rest is mixed from it. */
+:root, [data-part] {
+  --lab: color-mix(in srgb, var(--hue) 74%, #0b0d12);
+  --lab-raise: color-mix(in srgb, var(--lab) 93%, #fff);
+  --lab-line: color-mix(in srgb, var(--lab) 62%, #fff);
+  --lab-soft: color-mix(in srgb, var(--lab) 20%, #fff);
+  --lab-dark: color-mix(in srgb, var(--hue) 76%, #000);
+}
+:root[data-theme='light'], [data-theme='light'] [data-part] {
+  --lab: var(--hue);
+  --lab-line: color-mix(in srgb, var(--lab) 52%, #fff);
+  --lab-soft: color-mix(in srgb, var(--lab) 9%, #fff);
+}
+:root { --hue: #1f4bd1; }
+[data-part='1'], :root:has(.lesson-head[data-part='1']) { --hue: #0a5a9f; }
+[data-part='2'], :root:has(.lesson-head[data-part='2']) { --hue: #5b34c4; }
+[data-part='3'], :root:has(.lesson-head[data-part='3']) { --hue: #a12a63; }
+[data-part='4'], :root:has(.lesson-head[data-part='4']) { --hue: #9a3f19; }
+[data-part='5'], :root:has(.lesson-head[data-part='5']) { --hue: #0c5c67; }
+[data-part='6'], :root:has(.lesson-head[data-part='6']) { --hue: #70307a; }
+[data-part='7'], :root:has(.lesson-head[data-part='7']) { --hue: #1f4bd1; }
+[data-part='8'], :root:has(.lesson-head[data-part='8']) { --hue: #1c6a41; }
+[data-part='9'], :root:has(.lesson-head[data-part='9']) { --hue: #435064; }
+[data-part='10'], :root:has(.lesson-head[data-part='10']) { --hue: #23316e; }
+
 :root {
   --sl-font: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next';
   --sl-font-mono: 'Atkinson Hyperlegible Mono Variable', 'Atkinson Hyperlegible Mono';
   --sl-content-width: 48rem;
   --sl-text-body: 1.0625rem;
   --sl-line-height: 1.65;
-  --lab: #1a3a94;
-  --lab-raise: #25489f;
-  --lab-line: #5f7cc4;
   --lab-ink: #fff;
-  --lab-soft: #cfdaf7;
   --mark: #ffd84a;
   --mark-ink: #16181d;
   --good: #53c556;
   --bad: #ff9c8f;
-  --sl-color-accent-low: #14265e;
-  --sl-color-accent: #6f95ff;
-  --sl-color-accent-high: #c9d7ff;
+  --sl-color-accent-low: color-mix(in srgb, var(--hue) 45%, #0b0d12);
+  --sl-color-accent: color-mix(in srgb, var(--hue) 52%, #fff);
+  --sl-color-accent-high: color-mix(in srgb, var(--hue) 28%, #fff);
   --sl-color-bg: #14161b;
   --sl-color-bg-nav: #14161b;
   --sl-color-bg-sidebar: #14161b;
 }
 :root[data-theme='light'] {
-  --lab: #1f4bd1;
-  --lab-raise: #3059d8;
-  --lab-line: #86a0ec;
-  --lab-soft: #dfe7ff;
-  --sl-color-accent-low: #dfe7ff;
-  --sl-color-accent: #1f4bd1;
-  --sl-color-accent-high: #14328f;
+  --sl-color-accent-low: color-mix(in srgb, var(--hue) 14%, #fff);
+  --sl-color-accent: var(--hue);
+  --sl-color-accent-high: var(--lab-dark);
   --sl-color-bg: #fff;
   --sl-color-bg-nav: #fff;
   --sl-color-bg-sidebar: #fff;

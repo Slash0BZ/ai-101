@@ -32,9 +32,11 @@ The course prepares these students to become great AI engineers. Coding agents w
 | The first lessons put a working language model in front of the reader. How models are built comes in Part 2. | Theory is easier to follow once the reader has seen what it explains (requirement 1). |
 | A lesson opens with a question to answer before reading on. | Readers have to think, not only watch. |
 | When a figure shows a model's output, it was recorded from a real model, never invented. | Without labs, this is how readers get to judge real AI behavior, mistakes included (requirement 3). It also keeps the pages static, with no accounts or API keys. |
+| Every verdict on a model's answer follows a written rule, shown next to it. | The owner asked for objective grading. A reader can check the verdict instead of agreeing with it. |
 | Readers may see short traces, queries or configurations, but never write code. | These are things an engineer is asked to judge (requirement 2). |
 | Each lesson gives the standard term first, then plain words, and ends with "Words to know". | Readers can follow the field's own vocabulary (requirements 5 and 7). |
 | Quizzes appear only where they teach something the figures do not. | Fixed quizzes made the first lessons feel templated (requirement 7). |
+| Each part has its own figure color, and yellow always means that the reader decides. | Fifty lessons in one color get monotonous, and the color shows where you are (requirement 8). |
 | "Know whether it works" comes before retrieval and agents. | Readers can tell better from worse before they meet larger systems. |
 | Agent security comes right after "The harness". | Readers know the risks before they meet computer use and agents that run on their own. |
 | Agent frameworks are explained by what they do, without tutorials. | Readers learn the names and the role, not one library's code (requirements 2 and 5). |

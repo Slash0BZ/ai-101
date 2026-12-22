@@ -15,7 +15,7 @@ export default function Compact() {
       <div class="p4-two">
         <div class="context p4-tall">{v.text ? <p class="p4-pre">{v.text}</p> : data.chat.slice(v.from ?? 0).map((m, i) => <p key={i}><b>{m.role === 'user' ? 'Maya' : 'Assistant'}</b> {m.content}</p>)}</div>
         <div class="five">{data.questions.map((q, i) => { const a = v.answers[i]; return (
-          <div key={q.id}><span class={a.ok ? 'ok' : ''} role="img" aria-label={a.ok ? 'Right' : 'Wrong'}>{a.ok ? '\u2713' : '\u2715'}</span><p>{q.q}<br /><strong>{a.text}</strong></p></div>); })}</div>
+          <div key={q.id}><span class={a.ok ? 'ok' : ''} role="img" aria-label={a.ok ? 'Right' : 'Wrong'}>{a.ok ? '\u2713' : '\u2715'}</span><p>{q.q}<br /><strong>{a.text}</strong>{!a.ok && <><br />Right answer: {q.want}</>}</p></div>); })}</div>
       </div>
     </figure>
   );

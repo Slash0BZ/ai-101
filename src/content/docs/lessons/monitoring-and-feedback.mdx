@@ -50,7 +50,7 @@ The model is the same, the prompt is the same and the pages are the same. Move t
 
 <Drift client:visible />
 
-This is **drift**: the world moves away from what you tested. The four success rates come from recorded runs. The mix of questions per week is our example. Your test set cannot see this, because it still asks the questions of week 1.
+This is **drift**: the world moves away from what you tested. The four success rates come from recorded runs, the same 40 answers as in <Lesson to="interfaces-for-ai" />, graded with the same three checks. The mix of questions per week is our example. Your test set cannot see this, because it still asks the questions of week 1.
 
 Drift has other causes too. A rule changes and the page does not. A provider updates a model behind the same name. News breaks that the model has never heard of. The defense is the same each time: compare what people ask now with what you tested, and add the new questions.
 
@@ -123,4 +123,4 @@ Ask for the rollback first. A model, a prompt and an index belong together, so g
 
 ## Where these runs come from
 
-The traces are recorded requests to Gemma 3 4B on four processor cores without a graphics card, so the times are much longer than a hosted model needs. The proportions between the steps are the point. The search is a plain keyword search over the 12 pages of Fernbrook University, which is invented. The 40 questions behind the drift figure went to the same model, and we judged the answers ourselves. The upgrade compares Gemma 3 4B from 2025 with Gemma 4 E4B from 2026, both at temperature 0. The new model can think before it answers, and we left that off.
+The traces are recorded requests to Gemma 3 4B on four processor cores without a graphics card, so the times are much longer than a hosted model needs. The proportions between the steps are the point. The search is a plain keyword search over the 12 pages of Fernbrook University, which is invented. The 40 questions behind the drift figure went to the same model. The upgrade compares Gemma 3 4B from 2025 with Gemma 4 E4B from 2026, both at temperature 0. The new model can think before it answers, and we left that off.

@@ -24,6 +24,7 @@ export default function MemoryYear() {
       </div>
       <div class="p6-try" role="group" aria-label="Ask in a new chat">{data.probes.map(([id, q]) => <button type="button" key={id} aria-pressed={id === pid} onClick={() => setPid(id)}>{q}</button>)}</div>
       <div class="p6-end" aria-live="polite"><p class="sub">Asked in a new chat, right after this one</p><p class="tape small">{a.text}</p>
+        <p class="sub"><strong>A right answer:</strong> {data.rules[pid]}</p>
         <p class={`check ${a.ok ? 'yes' : 'no'}`}><span aria-hidden="true">{a.ok ? '✓' : '✕'}</span><span class="grow">{a.note}</span></p></div>
     </figure>
   );

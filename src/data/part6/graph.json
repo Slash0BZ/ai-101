@@ -181,7 +181,8 @@
    ],
    "text": "You must finish CS 340 before taking CS 480 Robotics. CS 340 requires CS 210 and MA 210.",
    "ok": false,
-   "note": "The search found four passages and stopped at CS 210 and MA 210. It never saw that those two have prerequisites of their own, CS 110 and MA 120, so the answer is incomplete."
+   "note": "The search found four passages and stopped at CS 210 and MA 210. It never saw that those two have prerequisites of their own, CS 110 and MA 120, so the answer is incomplete.",
+   "rule": "Names all five: CS 340, CS 210, MA 210, CS 110 and MA 120."
   },
   {
    "id": "keller",
@@ -194,7 +195,8 @@
    ],
    "text": "The provided passages do not state which courses are taught by someone whose lab is in Keller Hall. The Rover Lab is in Keller Hall.",
    "ok": false,
-   "note": "The passage that links Ana Ruiz to the Rover Lab was not among the four, so the model could not connect the building to a course. It said so, which is better than guessing."
+   "note": "The passage that links Ana Ruiz to the Rover Lab was not among the four, so the model could not connect the building to a course. It said so, which is better than guessing.",
+   "rule": "Names CS 340 and CS 480, both taught by Ana Ruiz, who leads the Rover Lab."
   },
   {
    "id": "teacher",
@@ -207,7 +209,8 @@
    ],
    "text": "Lena Fisk teaches CS 210 Data Structures.",
    "ok": true,
-   "note": "One passage holds the whole answer, so a plain search is enough and the graph adds nothing."
+   "note": "One passage holds the whole answer, so a plain search is enough and the graph adds nothing.",
+   "rule": "Says Lena Fisk."
   }
  ]
 }

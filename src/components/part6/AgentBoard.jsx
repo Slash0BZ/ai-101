@@ -48,6 +48,7 @@ export default function AgentBoard() {
       ))}
       {way === 'loop' && at <= steps.length && <button type="button" class="go p6-next" onClick={() => setAt(at + 1)}>{at === steps.length ? 'See the answer' : 'Next step'}</button>}
       {over && <div class="p6-end" aria-live="polite"><p class="tape small">{run.text}</p>
+        <p class="sub"><strong>A right answer:</strong> {r.rule}</p>
         <p class={`check ${run.ok ? 'yes' : 'no'}`}><span aria-hidden="true">{run.ok ? '✓' : '✕'}</span><span class="grow">{run.note} It read {run.sent.toLocaleString('en-US')} tokens.</span></p></div>}
     </figure>
   );

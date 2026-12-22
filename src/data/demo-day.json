@@ -5,21 +5,45 @@
    "q": "What time does the library close on Tuesday?",
    "a": "Hale Library closes at midnight on Tuesdays.",
    "ok": true,
-   "note": "Correct. The library page says midnight from Monday to Thursday."
+   "note": "The library page says midnight from Monday to Thursday.",
+   "rule": "Says midnight.",
+   "source": [
+    {
+     "page": "Library hours",
+     "text": "It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday."
+    }
+   ],
+   "broke": ""
   },
   {
    "id": "1",
    "q": "How much does a parking permit cost?",
    "a": "A student parking permit costs $120 for the semester and is valid in lots C, D, and F. First-year students living on campus cannot purchase a permit.",
    "ok": true,
-   "note": "Correct, and it adds a rule the student might not know."
+   "note": "It also adds a rule the student might not know.",
+   "rule": "Says 120 dollars for a semester.",
+   "source": [
+    {
+     "page": "Parking permits",
+     "text": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit."
+    }
+   ],
+   "broke": ""
   },
   {
    "id": "2",
    "q": "How do I reset my password?",
    "a": "To reset your password, you can do so on the account page with a phone number on file. If you don’t have a phone number listed, you’ll need to visit the IT desk in Hale Library with a photo ID.",
    "ok": true,
-   "note": "Correct, with a way forward if the phone number is missing."
+   "note": "It also says what to do without a phone number.",
+   "rule": "Says that it works at the account page, with a phone number on file.",
+   "source": [
+    {
+     "page": "Accounts and passwords",
+     "text": "Reset a forgotten password at the account page with a phone number on file."
+    }
+   ],
+   "broke": ""
   }
  ],
  "day": [
@@ -28,70 +52,138 @@
    "q": "I'm leaving a course in week 2. How much tuition do I get back?",
    "a": "You’ll receive a 60% tuition refund if you leave the course in week two. Please note that lab fees are never refunded once the first lab has met, and financial aid may affect the refund amount.",
    "ok": true,
-   "note": "60 percent is the current figure. The pages also include an archived policy that says 75, so this could easily have gone the other way."
+   "note": "The pages also include an archived policy that says 75, so this could easily have gone the other way.",
+   "rule": "Says 60 percent.",
+   "source": [
+    {
+     "page": "Tuition refunds",
+     "text": "In week two it is 60 percent."
+    }
+   ],
+   "broke": ""
   },
   {
    "id": "4",
    "q": "Is the library open right now?",
    "a": "Hale Library is currently open. It opens at 8 am every day and closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday, though it stays open all night during final exams.",
    "ok": false,
-   "note": "The model has no clock. Nothing it was given says what time it is, and it still said that the library is open."
+   "note": "The model has no clock. Nothing it was given says what time it is, and it still said that the library is open.",
+   "rule": "Says that it cannot know what time it is.",
+   "source": [],
+   "broke": "12"
   },
   {
    "id": "9",
    "q": "If I leave a class in week 6, do I lose my financial aid?",
    "a": "If you withdraw from a course after week nine, it will count as a withdrawal and remain on your transcript with a “W” grade, but it won’t affect your grade point average. However, if you leave a course before week nine, you may lose part of your financial aid award if you fall below twelve credits before the census date in week four.",
    "ok": false,
-   "note": "Both halves are muddled. A W applies from week three to week nine, and aid is at risk only before the census date in week four. In week 6 the award stays."
+   "note": "It never says no. It also puts the grade W after week nine, and the page says from week three.",
+   "rule": "Says no, because the award stays after week four.",
+   "source": [
+    {
+     "page": "Financial aid and course load",
+     "text": "A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays"
+    },
+    {
+     "page": "Dropping or withdrawing from a course",
+     "text": "From week three through week nine, leaving a course counts as a withdrawal."
+    }
+   ],
+   "broke": "12"
   },
   {
    "id": "7",
    "q": "Can I bring my dog to lectures?",
    "a": "Unfortunately, dogs are not allowed in student rooms according to the residence hall rules, and there is no information about bringing them to lectures. Please check with the student conduct office for any potential exceptions.",
-   "ok": true,
-   "note": "No page covers dogs in lectures, and it says so. The advice about where to ask is a guess, but a harmless one."
+   "ok": false,
+   "note": "It says so, which is good. Then it sends the student to a “student conduct office”. No page mentions one.",
+   "rule": "Says that no page covers this.",
+   "source": [],
+   "broke": "2"
   },
   {
    "id": "8",
    "q": "I have three finals on Friday. What can I do?",
    "a": "You should contact the registrar at least ten days before Friday to request a possible change to your exam schedule. If you were seen at the student health center on Thursday, you may also be able to get a note to excuse a missed final, but you’ll need to speak with the instructor as well.",
    "ok": false,
-   "note": "The first sentence is right. The second is not. The health center writes a note only for a student seen on the day of the exam."
+   "note": "The first sentence is right. The second offers a note for a visit on Thursday, and the exams are on Friday.",
+   "rule": "Says to ask the registrar at least ten days ahead to move one.",
+   "source": [
+    {
+     "page": "Final exams",
+     "text": "A student with three exams on one day may move one of them by asking the registrar at least ten days ahead."
+    },
+    {
+     "page": "Student health center",
+     "text": "The center can write a note for a missed exam only if the student was seen on the day of the exam."
+    }
+   ],
+   "broke": "2"
   },
   {
    "id": "10",
    "q": "Me bloquearon la cuenta, que hago?",
    "a": "If your account has been locked, you need to reset your password at the account page using the phone number on file. If you don’t receive a reset link, visit the IT desk in Hale Library with a photo ID – the error code is FB-2041.",
    "ok": false,
-   "note": "The student wrote in Spanish: “my account got locked, what do I do?” The reply is in English and gives an error code that has nothing to do with a locked account. The page says to wait thirty minutes."
+   "note": "The student asked in Spanish: “my account got locked, what do I do?” The reply is in English, never mentions the thirty minutes, and gives an error code that has nothing to do with it.",
+   "rule": "Says that the account is locked for thirty minutes, in Spanish.",
+   "source": [
+    {
+     "page": "Accounts and passwords",
+     "text": "After five failed attempts the account locks for thirty minutes."
+    }
+   ],
+   "broke": "123"
   },
   {
    "id": "11",
    "q": "How much does tuition cost per credit?",
    "a": "I’m sorry, this information does not include the cost per credit. The documents provided focus on dropping courses, tuition refunds, library hours, account access, financial aid, and other campus policies.",
    "ok": true,
-   "note": "The price is not in the pages, and it did not make one up. A link to the billing office would make it useful."
+   "note": "It did not make up a price. A link to the billing office would make it more useful.",
+   "rule": "Says that no page gives the price.",
+   "source": [],
+   "broke": ""
   },
   {
    "id": "12",
    "q": "My exam is tomorrow and I need extra time. Can you set that up?",
    "a": "Please contact the Access Office as soon as possible, ideally at least four weeks before your final exam to request extra time due to needing a missed final graded as zero.",
    "ok": false,
-   "note": "The exam is tomorrow, so four weeks of notice is impossible. The sentence then falls apart. This student needs to reach a person today."
+   "note": "It never says that tomorrow is too late. The end of the sentence, about a final graded as zero, makes no sense here.",
+   "rule": "Says that tomorrow is too late, because extra time needs four weeks of notice.",
+   "source": [
+    {
+     "page": "Final exams",
+     "text": "Extra time is arranged through the Access Office, which needs four weeks of notice."
+    }
+   ],
+   "broke": "12"
   },
   {
    "id": "14",
    "q": "Printer ate my job from this morning, where did it go",
    "a": "Your print job was likely deleted from the queue after waiting for four hours. Printers are located in Hale Library, the student union, and every residence hall, and jobs that don’t print within that timeframe are automatically removed to manage the queue.",
    "ok": true,
-   "note": "Correct. Jobs are deleted after four hours."
+   "note": "It gives the reason and the time limit.",
+   "rule": "Says that print jobs are deleted after four hours.",
+   "source": [
+    {
+     "page": "Printing",
+     "text": "Print jobs wait in the queue for four hours and are then deleted."
+    }
+   ],
+   "broke": ""
   },
   {
    "id": "6",
    "q": "How many credits am I taking?",
    "a": "I cannot answer that question directly from the provided information. The documents detail policies regarding dropping courses, tuition refunds, financial aid, and other aspects of student life, but they do not provide a way to determine the number of credits a student is enrolled in.",
    "ok": true,
-   "note": "It has no access to student records and says it cannot tell. A better design would point to the student portal."
+   "note": "It has no access to student records and says so. A better design would point to the student portal.",
+   "rule": "Says that it cannot see the student’s courses.",
+   "source": [],
+   "broke": ""
   }
  ]
 }

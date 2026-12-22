@@ -27,14 +27,14 @@ This answer also shows why the check matters. The refund in week 2 is 60 percent
 
 ## Show where it came from, and when to doubt it
 
-We asked the assistant 40 questions. For each one it also gave a sentence from the pages as proof, and a percentage for how sure it was.
+We asked the assistant 40 questions. For each one it also gave a sentence from the pages as proof, and a percentage for how sure it was. We graded the answers with the three checks from <Lesson to="what-an-ai-engineer-does" />: it gives the answer, every fact is on a page, and it is in the language of the question.
 
 <Predict client:visible
-  question="17 of the 40 answers were bad. On how many of those 17 was the model less than 90% sure?"
-  options={['Most of them. It usually notices when it is guessing.', 'About half.', 'One.']}
+  question="19 of the 40 answers were bad. On how many of those 19 was the model less than 90% sure?"
+  options={['Most of them. It usually notices when it is guessing.', 'About half.', 'Two.']}
   answer={2}
 >
-  <p>One. On the other 16 it claimed 95 or 100%. It gave low numbers mostly when it correctly said that the pages have no answer.</p>
+  <p>Two. On the other 17 it claimed 95 or 100%. It gave low numbers mostly when it correctly said that the pages have no answer.</p>
 </Predict>
 
 Here are all 40. Choose how the screen shows doubt, and tap a square to see what the student would see.
@@ -43,7 +43,7 @@ Here are all 40. Choose how the screen shows doubt, and tap a square to see what
 
 **The model's own percentage** is another piece of generated text, and here it is close to useless. A number like "97% sure" looks like a measurement, so do not show it unless you have tested what it is worth.
 
-**Checking the quote in code** proves that a sentence is on the page. It does not prove that the sentence supports the answer. In 15 of the 17 bad answers the quote is real, and it does not support what the answer says.
+**Checking the quote in code** proves that a sentence is on the page. It does not prove that the sentence supports the answer. In 16 of the 19 bad answers the quote is real, and the answer is still bad.
 
 **Showing the quote** is what helps. Choose “Check the quote” and look at the question that is open first, about the meal plan. The answer begins with yes, and the sentence below it says "until the end of the third week". Anyone who reads both sees the problem in seconds. That is the job of a **citation**: it makes checking cheap. A link to a ten-page document does not.
 
@@ -128,4 +128,4 @@ None of them checks whether the content is true. A wrong refund in a neat table 
 
 ## Where these runs come from
 
-The streamed answer and the 40 answers are recorded runs of Gemma 3 4B at temperature 0, on four processor cores without a graphics card. A hosted model starts much sooner. We judged the 40 answers against the 12 pages of Fernbrook University, which is invented. The screens come from Gemma 4 E4B, with a shortened version of the A2UI component list. The approval requests are examples that we wrote.
+The streamed answer and the 40 answers are recorded runs of Gemma 3 4B at temperature 0, on four processor cores without a graphics card. A hosted model starts much sooner. The 40 answers were graded with a rule for each question, taken from the 12 pages of Fernbrook University, which is invented. The screens come from Gemma 4 E4B, with a shortened version of the A2UI component list. The approval requests are examples that we wrote.

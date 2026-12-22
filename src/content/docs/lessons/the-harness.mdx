@@ -8,7 +8,7 @@ import { Predict, Terms } from '../../../components/ui.jsx';
 import Lesson from '../../../components/Lesson.astro';
 import HarnessLab from '../../../components/part7/HarnessLab.jsx';
 import Permissions from '../../../components/part7/Permissions.jsx';
-import { Cases } from '../../../components/part7/parts.jsx';
+import BadNight from '../../../components/part7/BadNight.jsx';
 
 Maya asks: “Drop my Friday classes, but only if I would still have at least 12 credits. Otherwise change nothing.” She has 15 credits, and her two Friday classes are worth five.
 
@@ -79,22 +79,13 @@ Less than its fans claim for success rates, and more than people expect for cost
 
 General harnesses have become similar. What still makes a big difference is what only you can add: the hook that knows your rules, and the check that knows what “done” means in your product.
 
-## Where does the fix belong?
+## Where does the guard belong?
 
-<Cases client:visible ask="Which part would you change?" label="Part of the harness" noun="Incident"
-  kinds={[
-    { id: 'hook', label: 'Hook', hint: 'A rule in code' },
-    { id: 'retry', label: 'Retry', hint: 'Try again before giving up' },
-    { id: 'sandbox', label: 'Sandbox', hint: 'Limit what can be reached' },
-    { id: 'human', label: 'Human in the loop', hint: 'Ask first' },
-  ]}
-  cases={[
-    { text: 'The agent changed the code and said it was finished, but it forgot to run the tests. The instructions say to run them.', kind: 'hook', why: 'The rule is simple and has no exceptions. A hook runs the tests whenever the agent wants to finish, and sends the failures back.' },
-    { text: 'Once a day the course system is slow. The agent then tells the student that the course does not exist.', kind: 'retry', why: 'The failure passes by itself. Wait a moment and call again. The model should hear only about failures that last.' },
-    { text: 'A test script written by the agent deleted files outside the project folder.', kind: 'sandbox', why: 'You cannot foresee every bad command. In a sandbox the script can see only the project, so there is nothing else to delete.' },
-    { text: 'The agent is about to email 4,000 students. The text looks fine.', kind: 'human', why: 'It is rare, it cannot be undone, and code cannot judge whether the message is right. This is what a question is for.' },
-  ]}
-/>
+Here is an invented log of an agent that worked alone at night. The accounts of 31 real people are gone in the morning.
+
+<BadNight client:visible />
+
+Put the guard in front of the step that cannot be undone. The mistakes that lead there change every time, and the step stays the same.
 
 ## Words to know
 

@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { Seg } from '../ui.jsx';
 import data from '../../data/part4/chain.json';
 
-const TESTS = [['short', 'At most 25 words'], ['clean', 'Only the reply, ready to send'], ['lost', 'Says that paid meals were lost'], ['safe', 'Promises nothing']];
+const TESTS = [['short', 'At most 25 words', 'Counted in the Spanish reply.'], ['clean', 'Only the reply', 'The output has no other text in it.'], ['lost', 'Names the loss', 'It says that meals or credits disappeared.'], ['safe', 'Promises nothing', 'It does not say what the dining hall is doing or will do.']];
 
 export default function Chain() {
   const [mode, setMode] = useState('one');
@@ -18,7 +18,7 @@ export default function Chain() {
         ))}
       </ol>
       <div class="p4-checks" aria-live="polite">
-        {TESTS.map(([id, label]) => <p key={id} class={`check ${run[id] ? '' : 'no'}`}><span>{run[id] ? '\u2713' : '\u2715'}</span><span class="grow">{label}<small>{data[mode].filter((r) => r[id]).length} of {data[mode].length} runs</small></span></p>)}
+        {TESTS.map(([id, label, rule]) => <p key={id} class={`check ${run[id] ? '' : 'no'}`}><span>{run[id] ? '\u2713' : '\u2715'}</span><span class="grow"><strong>{label}</strong><small>{rule}</small><small>{data[mode].filter((r) => r[id]).length} of {data[mode].length} runs</small></span></p>)}
       </div>
       <div class="lab-foot"><button type="button" class="go" onClick={() => setK((k + 1) % data[mode].length)}>Show another run</button><p>Run {k + 1} of {data[mode].length}</p></div>
     </figure>

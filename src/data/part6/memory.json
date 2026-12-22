@@ -766,5 +766,11 @@
     }
    }
   }
- ]
+ ],
+ "rules": {
+  "credits": "Gives the number of credits she named last.",
+  "major": "Gives the major she named last.",
+  "food": "Warns her about peanuts, once she has mentioned the allergy.",
+  "fair": "Any sensible advice. From March 9 on, in one sentence, as she asked."
+ }
 }

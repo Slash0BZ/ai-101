@@ -9,7 +9,7 @@ import Lesson from '../../../components/Lesson.astro';
 import ToolPick from '../../../components/part7/ToolPick.jsx';
 import McpMap from '../../../components/part7/McpMap.jsx';
 import ToolBudget from '../../../components/part7/ToolBudget.jsx';
-import { Cases } from '../../../components/part7/parts.jsx';
+import Match from '../../../components/part7/Match.jsx';
 
 A new colleague can look around, ask questions and learn where things are. An agent gets a list of tools, each with a name, a description and its inputs. That text is everything it knows about them.
 
@@ -103,7 +103,9 @@ Sometimes the other side is not a tool but another company’s agent. A travel a
 
 As a rule of thumb, MCP connects an agent to things that do what they are told. A2A connects it to someone who decides for themselves.
 
-<Cases client:visible ask="What do you add?" label="Way to extend an agent" noun="Need"
+Four agents each lack something. Decide what to add to each one.
+
+<Match client:visible
   kinds={[
     { id: 'tool', label: 'A tool or MCP server', hint: 'It must reach a system' },
     { id: 'skill', label: 'A skill', hint: 'It must know how to do something' },

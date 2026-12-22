@@ -84,7 +84,9 @@ def wait():
 def chain():
     from lesson15_chain import COMMENTS, GOAL, STEPS
     d = load("chain")
-    # By hand: does the reply mention that paid meals were lost? Every reply promises to look into it.
+    # The two tests that a program cannot decide:
+    # lost: the reply names the loss, so it says that meals or credits disappeared. Only the third long prompt does.
+    # safe: the reply says nothing about what the dining hall is doing or will do. Every reply says that it looks into it.
     lost = {"one": {2}, "chain": set()}
 
     def tests(mode, i, reply):
@@ -196,7 +198,7 @@ def compact():
     chat = [{**m, "content": clean(m["content"])} for m in d["chat"]]
     save("compact", {
         "chat": chat,
-        "questions": [{"id": i, "q": q} for i, q, _ in QUESTIONS],
+        "questions": [{"id": i, "q": q, "want": want} for i, q, want in QUESTIONS],
         "versions": [{"id": v, "label": label, "tokens": d[f"tokens|{v}"], "note": note, **extra,
                       "answers": [{"text": d[f"{v}|{i}"].replace("**", ""), "ok": i in right} for i, _, _ in QUESTIONS]}
                      for v, label, note, right, extra in COMPACT(d)],

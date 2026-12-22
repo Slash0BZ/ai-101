@@ -40,7 +40,7 @@ It also shows the two ways such loops go wrong:
 - **It stops too early.** Asked about the broken heater, it finds the repair page and never checks whether space heaters are allowed.
 - **It does not stop.** Asked where to borrow a laptop, it runs six searches in nearly the same words and learns nothing new.
 
-So the loop does not win overall. One search and the loop each get five of ten right, on different questions, and sending everything gets four. Having the text is not enough either. For the Sunday question, the full collection contained both facts and the model did not connect them. This is a small model, and stronger ones handle all three ways better. The kinds of failure stay the same.
+So the loop is not simply better. It gets five of ten right, and the other two ways get four each, on different questions. One question more or less means nothing with only ten. Having the text is not enough either. For the Sunday question, the full collection contained both facts and the model did not connect them. This is a small model, and stronger ones handle all three ways better. The kinds of failure stay the same.
 
 The costs differ a lot. On average, one search read about 220 tokens per question, the loop 1,740 and the full collection 2,260.
 
@@ -150,4 +150,4 @@ Real assistants combine these. The model is given several tools, such as documen
 
 ## Where these answers come from
 
-Every answer, search, query and extracted fact on this page is a recorded run of Gemma 4 E4B, a small open model from Google, in a compressed 4-bit version at temperature 0, with its thinking mode switched off. The model was asked to write down the facts it had before each step. A larger model would get more of these right. The searches are the hybrid search from <Lesson to="search-and-vector-databases" />. We judged the answers by hand. The university, its database and the 40 comments are invented.
+Every answer, search, query and extracted fact on this page is a recorded run of Gemma 4 E4B, a small open model from Google, in a compressed 4-bit version at temperature 0, with its thinking mode switched off. The model was asked to write down the facts it had before each step. A larger model would get more of these right. The searches are the hybrid search from <Lesson to="search-and-vector-databases" />. An answer is right when it says everything in the rule shown with it, and every fact in it is in a passage. By hand, each comment went to the thing it complains about, and praise and wishes went to “other”. The university, its database and the 40 comments are invented.

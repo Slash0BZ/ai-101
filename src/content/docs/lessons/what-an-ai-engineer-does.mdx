@@ -19,12 +19,18 @@ You try three questions. All three answers are correct.
   options={['Nine or ten. It just got three out of three.', 'About five.', 'None. A demo never survives real users.']}
   answer={1}
 >
-  <p>Five of the ten recorded answers were good enough to send. Nothing crashed, and every reply was fluent and polite. You only find the bad ones by reading them.</p>
+  <p>Four of the ten recorded answers were good enough to send. Nothing crashed, and every reply was fluent and polite. You only find the bad ones by reading them.</p>
 </Predict>
 
 ## From demo to first day
 
-Look at the demo first. Then open the assistant to students and judge each reply yourself.
+To judge the replies fairly, decide first what counts as good. Each question here has a rule, taken from the help pages. A reply is good when it passes three checks:
+
+1. **It gives the answer** that the rule asks for.
+2. **Every fact in it is on a page**, or follows from one.
+3. **It is in the language of the question.**
+
+Look at the demo first. Then open the assistant to students and check each reply yourself.
 
 <DemoDay client:load />
 
@@ -92,4 +98,4 @@ Before launch, you ask two coding agents to prove that the assistant works. Each
 
 ## Where these answers come from
 
-The replies are recorded runs of Gemma 3 4B, a small open model from Google, at temperature 0. It received 12 help pages and one question at a time. The verdicts are ours, checked against those pages. Fernbrook University is invented. A larger model makes fewer of these mistakes. <Lesson to="choosing-a-model" /> shows how many fewer.
+The replies are recorded runs of Gemma 3 4B, a small open model from Google, at temperature 0. It received 12 help pages and one question at a time. The verdicts follow the three checks and the rule shown with each question. Fernbrook University is invented. A larger model makes fewer of these mistakes. <Lesson to="choosing-a-model" /> shows how many fewer.

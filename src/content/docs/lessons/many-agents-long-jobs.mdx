@@ -4,12 +4,11 @@ description: Why long jobs fail, when splitting work between agents helps, and h
 question: If one agent is good, are a hundred better?
 ---
 
-import { Predict, Terms } from '../../../components/ui.jsx';
+import { Judge, Predict, Terms } from '../../../components/ui.jsx';
 import Lesson from '../../../components/Lesson.astro';
 import Chain from '../../../components/part7/Chain.jsx';
 import Workers from '../../../components/part7/Workers.jsx';
 import Crash from '../../../components/part7/Crash.jsx';
-import { Cases } from '../../../components/part7/parts.jsx';
 
 In 2026 the makers of Bun, a widely used JavaScript runtime, moved it from one programming language to another with coding agents. Parallel agents did most of the port in 11 days and added more than a million lines. It cost [about 165,000 dollars at list prices](https://simonwillison.net/2026/Jul/8/rewriting-bun-in-rust/).
 
@@ -57,19 +56,15 @@ Splitting works when the pieces do not depend on each other. Reading, searching 
 
 Swarms are no longer exotic. Since May 2026 Claude Code can write its own script that starts [tens to hundreds of subagents](https://claude.com/changelog/claude-code-dynamic-workflows) for one job.
 
-<Cases client:visible ask="How would you run it?" label="Arrangement" noun="Job"
-  kinds={[
-    { id: 'one', label: 'One agent', hint: 'One context, start to finish' },
-    { id: 'workers', label: 'Orchestrator and workers', hint: 'Many pieces side by side' },
-    { id: 'handoff', label: 'Handoff', hint: 'Pass the conversation on' },
-    { id: 'code', label: 'No agent', hint: 'Ordinary code will do' },
-  ]}
-  cases={[
-    { text: 'Translate 300 help pages. Each page stands alone, and there is one shared word list.', kind: 'workers', why: 'The pieces are separate and similar. The shared word list settles in advance the choices that workers would otherwise make differently.' },
-    { text: 'Find out why students are sometimes charged twice.', kind: 'one', why: 'Each clue changes what to look at next. One agent that remembers all the clues does better than five that each saw one. It can still send out a subagent to search a long log.' },
-    { text: 'A student asks about dining hours, then says that they have been locked out and someone is using their account.', kind: 'handoff', why: 'The second part needs other tools and other permissions. Pass the whole conversation to the security agent, or to a person, so that the student does not have to start over.' },
-    { text: 'Every night, copy the new grades from one database to another.', kind: 'code', why: 'The steps never change and nothing needs judgment. A short script is cheaper, faster and right every time.' },
-  ]}
+Many jobs need none of this. Finding out why students are charged twice is work for one agent, because each clue changes where to look next. Copying the new grades to another database every night needs no agent at all.
+
+<Judge client:visible
+  setup="Fernbrook wants its 300 help pages in Spanish by Monday. Two agents each wrote a plan. One of the plans will cause trouble."
+  a={{ title: 'Plan A', lines: ['Ten workers start right away, with 30 pages each.', 'Each worker translates terms such as “withdrawal” and “credit” as it sees fit.', 'At the end one agent joins the files and reports how many pages are done: 300 of 300.'] }}
+  b={{ title: 'Plan B', lines: ['One agent reads 20 pages and writes a list of terms with their translations.', 'Ten workers translate 30 pages each, with that list.', 'Code compares every number and date with the original. A person reads two pages from each worker.'] }}
+  broken="a"
+  why="The pages do not depend on each other, but the words do. Ten workers will find several words for “withdrawal”, and a student who searches for one of them misses the pages that use another. Nothing in plan A would notice, because it counts pages and does not read them."
+  tell="what the workers have to agree on, and whether anything checks that they did."
 />
 
 ## Starting fresh on purpose

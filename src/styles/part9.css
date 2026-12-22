@@ -7,7 +7,7 @@
 .p9-map rect { fill: var(--lab); stroke: var(--lab-line); stroke-width: 2; }
 .p9-map text { fill: var(--lab-soft); font: 600 15px var(--sl-font); pointer-events: none; }
 .p9-map g.lit rect { fill: #fff; stroke: #fff; }
-.p9-map g.lit text { fill: #14328f; }
+.p9-map g.lit text { fill: var(--lab-dark); }
 .p9-map g.helps rect { fill: var(--mark); stroke: var(--mark); }
 .p9-map g.helps text { fill: var(--mark-ink); }
 .p9-map g.broken rect { fill: var(--lab); stroke: var(--mark); stroke-dasharray: 6 4; stroke-width: 3; }
@@ -53,9 +53,9 @@
 .p9-idle { color: #5c6373; }
 .p9-card { max-width: 32rem; }
 .p9-card p:nth-child(2) { min-height: 3em; }
-.p9-card code { background: #e6ebf9; border-radius: 4px; padding: 0.1rem 0.4rem; }
+.p9-card code { background: color-mix(in srgb, var(--hue) 10%, #fff); border-radius: 4px; padding: 0.1rem 0.4rem; }
 .p9-card div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.p9-card button { flex: 1 1 8rem; border: 2px solid #14328f; background: #fff; color: #14328f; border-radius: 8px; font-weight: 650; }
+.p9-card button { flex: 1 1 8rem; border: 2px solid var(--lab-dark); background: #fff; color: var(--lab-dark); border-radius: 8px; font-weight: 650; }
 .p9-card button:hover { background: var(--mark); border-color: var(--mark-ink); color: var(--mark-ink); }
 .p9-result { display: grid; gap: 0.8rem; }
 .p9-result ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
@@ -93,7 +93,7 @@
 .lab .p9-grid button { min-height: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 5px; font-weight: 750; line-height: 1; }
 .p9-grid button[aria-pressed='true'] { outline: 3px solid var(--lab-ink); outline-offset: 1px; }
 .lab .same { background: var(--lab-line); color: #fff; }
-.lab .fixed { background: #fff; color: #14328f; }
+.lab .fixed { background: #fff; color: var(--lab-dark); }
 .lab .broke { background: var(--mark); color: var(--mark-ink); }
 .lab .still { background: none; box-shadow: inset 0 0 0 2px var(--lab-line); }
 .p9-legend i:is(.same, .fixed, .broke, .still) { border-radius: 4px; }
@@ -130,7 +130,7 @@
 .p9-screen label { display: grid; gap: 0.25rem; font-weight: 600; font-size: 0.95rem; }
 .p9-screen label.tick { display: flex; align-items: center; gap: 0.6rem; }
 .p9-screen :is(input:not([type]), select) { font: inherit; font-weight: 400; min-height: 44px; border: 1px solid #8790a3; border-radius: 6px; padding: 0 0.7rem; width: 100%; box-sizing: border-box; background: #fff; color: #16181d; }
-.p9-screen button { background: #1f4bd1; color: #fff; border: 0; border-radius: 8px; padding: 0 1.1rem; font-weight: 650; justify-self: start; }
+.p9-screen button { background: var(--lab); color: #fff; border: 0; border-radius: 8px; padding: 0 1.1rem; font-weight: 650; justify-self: start; }
 .p9-code { background: #14161b; color: #dfe7ff; border-radius: 10px; padding: 0.9rem 1rem; margin: 0; font: 0.86rem/1.5 var(--sl-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow-y: auto; }
 
 @media (max-width: 44rem) {
@@ -147,6 +147,7 @@
 }
 .p9-forty { display: grid; grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 5px; }
 .lab .p9-forty button { min-height: 34px; padding: 0; border: 0; border-radius: 6px; font-weight: 800; font-size: 1.1rem; }
+.p9-forty button.same.flag { color: #16181d; }
 .p9-forty button.flag { box-shadow: inset 0 0 0 3px #fff; }
 .p9-forty button.broke.flag { box-shadow: inset 0 0 0 3px #16181d; }
 .p9-forty button[aria-pressed='true'] { outline: 3px solid #fff; outline-offset: 2px; }

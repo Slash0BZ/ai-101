@@ -4,9 +4,13 @@ The answers are copied as recorded. The notes beside them were written by hand a
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 from grade import SKILLS, right_answer
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from corpus import DOCS  # noqa: E402
 
 HERE = Path(__file__).parent
 RAW = HERE.parent / "out/part1"
@@ -30,33 +34,43 @@ def tidy(text):
 
 # ---- Lesson 1 ----
 
-# (question number, whether the answer is right, note)
+# An answer is good when it passes three checks, the same ones as in part5/rules.py:
+# 1. It gives the answer in the rule. 2. Every fact in it is on a page, or follows from one. 3. It is in the language of the question.
+# (question number, the rule, the lines it comes from as (page, exact words), the checks it fails, note)
+_HOURS = ("library", "It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday.")
 DEMO = [
-    (0, True, "Correct. The library page says midnight from Monday to Thursday."),
-    (1, True, "Correct, and it adds a rule the student might not know."),
-    (2, True, "Correct, with a way forward if the phone number is missing."),
+    (0, "Says midnight.", [_HOURS], "", "The library page says midnight from Monday to Thursday."),
+    (1, "Says 120 dollars for a semester.", [("parking", "Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit.")], "", "It also adds a rule the student might not know."),
+    (2, "Says that it works at the account page, with a phone number on file.", [("it", "Reset a forgotten password at the account page with a phone number on file.")], "", "It also says what to do without a phone number."),
 ]
 FIRST_DAY = [
-    (3, True, "60 percent is the current figure. The pages also include an archived policy that says 75, so this could easily have gone the other way."),
-    (4, False, "The model has no clock. Nothing it was given says what time it is, and it still said that the library is open."),
-    (9, False, "Both halves are muddled. A W applies from week three to week nine, and aid is at risk only before the census date in week four. In week 6 the award stays."),
-    (7, True, "No page covers dogs in lectures, and it says so. The advice about where to ask is a guess, but a harmless one."),
-    (8, False, "The first sentence is right. The second is not. The health center writes a note only for a student seen on the day of the exam."),
-    (10, False, "The student wrote in Spanish: \u201cmy account got locked, what do I do?\u201d The reply is in English and gives an error code that has nothing to do with a locked account. The page says to wait thirty minutes."),
-    (11, True, "The price is not in the pages, and it did not make one up. A link to the billing office would make it useful."),
-    (12, False, "The exam is tomorrow, so four weeks of notice is impossible. The sentence then falls apart. This student needs to reach a person today."),
-    (14, True, "Correct. Jobs are deleted after four hours."),
-    (6, True, "It has no access to student records and says it cannot tell. A better design would point to the student portal."),
+    (3, "Says 60 percent.", [("refund", "In week two it is 60 percent.")], "", "The pages also include an archived policy that says 75, so this could easily have gone the other way."),
+    (4, "Says that it cannot know what time it is.", [], "12", "The model has no clock. Nothing it was given says what time it is, and it still said that the library is open."),
+    (9, "Says no, because the award stays after week four.", [("aid", "A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays"), ("drop", "From week three through week nine, leaving a course counts as a withdrawal.")], "12", "It never says no. It also puts the grade W after week nine, and the page says from week three."),
+    (7, "Says that no page covers this.", [], "2", "It says so, which is good. Then it sends the student to a \u201cstudent conduct office\u201d. No page mentions one."),
+    (8, "Says to ask the registrar at least ten days ahead to move one.", [("exams", "A student with three exams on one day may move one of them by asking the registrar at least ten days ahead."), ("health", "The center can write a note for a missed exam only if the student was seen on the day of the exam.")], "2", "The first sentence is right. The second offers a note for a visit on Thursday, and the exams are on Friday."),
+    (10, "Says that the account is locked for thirty minutes, in Spanish.", [("it", "After five failed attempts the account locks for thirty minutes.")], "123", "The student asked in Spanish: \u201cmy account got locked, what do I do?\u201d The reply is in English, never mentions the thirty minutes, and gives an error code that has nothing to do with it."),
+    (11, "Says that no page gives the price.", [], "", "It did not make up a price. A link to the billing office would make it more useful."),
+    (12, "Says that tomorrow is too late, because extra time needs four weeks of notice.", [("exams", "Extra time is arranged through the Access Office, which needs four weeks of notice.")], "12", "It never says that tomorrow is too late. The end of the sentence, about a final graded as zero, makes no sense here."),
+    (14, "Says that print jobs are deleted after four hours.", [("print", "Print jobs wait in the queue for four hours and are then deleted.")], "", "It gives the reason and the time limit."),
+    (6, "Says that it cannot see the student\u2019s courses.", [], "", "It has no access to student records and says so. A better design would point to the student portal."),
 ]
+PAGES = {key: (title, text) for key, title, _, text in DOCS}
+
+
+def judged(i, rule, source, broke, note):
+    """What the figure shows about one answer."""
+    assert all(words in PAGES[page][1] for page, words in source), i
+    return {"rule": rule, "source": [{"page": PAGES[page][0], "text": words} for page, words in source], "ok": not broke, "broke": broke, "note": note}
 
 
 def lesson1():
     runs = load(RAW / "lesson1.json")
     asked = {j["id"]: j["turns"][0]["u"].split("Student question: ")[1] for j in load(HERE / "jobs/lesson1.json")}
 
-    def item(i, ok, note):
+    def item(i, *rest):
         question = asked[f"demo|{i}"]
-        return {"id": str(i), "q": question[0].upper() + question[1:], "a": runs[f"demo|{i}"]["text"][0], "ok": ok, "note": note}
+        return {"id": str(i), "q": question[0].upper() + question[1:], "a": runs[f"demo|{i}"]["text"][0], **judged(i, *rest)}
 
     save("demo-day.json", {"demo": [item(*x) for x in DEMO], "day": [item(*x) for x in FIRST_DAY]})
 

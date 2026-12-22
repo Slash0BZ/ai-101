@@ -43,7 +43,7 @@
 .p8-rules { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .p8-rules button { background: none; border: 2px solid var(--lab-line); color: #fff; border-radius: 8px; padding: 0 0.9rem; }
 .p8-rules button:hover { border-color: #fff; }
-.p8-rules button[aria-pressed='true'] { background: #fff; color: #14328f; border-color: #fff; font-weight: 650; }
+.p8-rules button[aria-pressed='true'] { background: #fff; color: var(--lab-dark); border-color: #fff; font-weight: 650; }
 .p8-rules button[aria-pressed='true']::before { content: '\2713\00a0'; }
 .p8-rolls { display: grid; gap: 4px; }
 .p8-rolls > div { display: grid; grid-template-columns: minmax(0, 1fr) 9.2rem; gap: 1rem; align-items: center; background: var(--lab-raise); border-radius: 8px; padding: 0.5rem 0.9rem; border-left: 5px solid var(--lab-line); }
@@ -69,7 +69,7 @@
 .p8-gantt { display: grid; gap: 5px; }
 .p8-gantt > div { position: relative; height: 38px; }
 .p8-gantt > div::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--end); border-radius: 5px; background: repeating-linear-gradient(135deg, var(--lab-raise) 0 6px, transparent 6px 12px); box-shadow: inset 0 0 0 1px var(--lab-line); }
-.p8-gantt span { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; background: #fff; color: #14328f; font-weight: 650; border-radius: 5px; font-size: 0.95rem; }
+.p8-gantt span { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; background: #fff; color: var(--lab-dark); font-weight: 650; border-radius: 5px; font-size: 0.95rem; }
 .p8-cols { display: flex; gap: 0.6rem; align-items: flex-end; }
 .lab .p8-cols button { flex: 1; background: none; border: 0; color: var(--lab-soft); display: grid; justify-items: center; gap: 0.25rem; padding: 0.4rem 0; border-radius: 8px; min-width: 0; }
 .lab .p8-cols button:hover, .lab .p8-cols [aria-pressed='true'] { background: var(--lab-raise); color: #fff; }
@@ -85,7 +85,7 @@
 .p8-spec { font-family: var(--sl-font-mono); font-size: 0.95rem; line-height: 2; background: var(--lab-raise); border-radius: 10px; padding: 0.8rem 1rem; }
 .p8-spec span { margin-right: 7px; }
 .p8-spec i, .p8-spec b, .p8-spec s { font-style: normal; font-weight: 500; padding: 0.12rem 0.24rem; border-radius: 4px; margin-right: 1px; overflow-wrap: anywhere; box-decoration-break: clone; }
-.p8-spec i { background: #fff; color: #14328f; }
+.p8-spec i { background: #fff; color: var(--lab-dark); }
 .p8-spec b { background: var(--mark); color: var(--mark-ink); }
 .p8-spec s { box-shadow: inset 0 0 0 1.5px var(--lab-soft); color: var(--lab-soft); }
 .legend .p8-miss { background: none; box-shadow: inset 0 0 0 1.5px var(--lab-soft); }

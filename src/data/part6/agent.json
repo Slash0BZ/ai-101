@@ -104,7 +104,8 @@
     ],
     "ok": false,
     "note": "Both facts were in the text. The model did not connect the IT desk with the library's opening hours."
-   }
+   },
+   "rule": "Says no, because the IT desk is in Hale Library, which closes at 8 pm on Sunday."
   },
   {
    "id": "visa",
@@ -209,7 +210,8 @@
     ],
     "ok": false,
     "note": "The needed facts were all there. It never worked out that 14 minus 4 is below 12."
-   }
+   },
+   "rule": "Says no, because 14 minus 4 is 10, and the visa needs twelve."
   },
   {
    "id": "laptop",
@@ -359,7 +361,8 @@
     ],
     "ok": false,
     "note": "The building is named on the page about error FB-2041. The model overlooked it."
-   }
+   },
+   "rule": "Says Hale Library, where the IT desk is."
   },
   {
    "id": "token",
@@ -465,7 +468,8 @@
     ],
     "ok": false,
     "note": "The three facts are on three different pages, and the model did not put them together."
-   }
+   },
+   "rule": "Says no, because the IT desk is in Hale Library, which closes at 8 pm on Friday."
   },
   {
    "id": "color",
@@ -569,7 +573,8 @@
     ],
     "ok": true,
     "note": "Right, but it read every page for one number."
-   }
+   },
+   "rule": "Says 40 cents."
   },
   {
    "id": "shuttle",
@@ -719,7 +724,8 @@
     ],
     "ok": true,
     "note": "Both facts were there and it used them."
-   }
+   },
+   "rule": "Says the entrance on Mill Street, and that a shuttle runs every twenty minutes."
   },
   {
    "id": "vpn",
@@ -833,7 +839,8 @@
     ],
     "ok": false,
     "note": "It left out the second step of signing in, although the page was there."
-   }
+   },
+   "rule": "Says to install Burrow, and to have a second step ready: the FernKey app or a hardware token."
   },
   {
    "id": "dropds",
@@ -938,7 +945,8 @@
     ],
     "ok": false,
     "note": "Both numbers were in the text. The model did not add them."
-   }
+   },
+   "rule": "Says 7 credits."
   },
   {
    "id": "heater",
@@ -1043,7 +1051,8 @@
     ],
     "ok": true,
     "note": "Both rules were there and it used them."
-   }
+   },
+   "rule": "Says that space heaters are not allowed, and where to report the broken heater."
   },
   {
    "id": "dog",
@@ -1058,8 +1067,8 @@
      36,
      46
     ],
-    "ok": true,
-    "note": "No page covers dogs in lectures, and it stays close to what the pages do say."
+    "ok": false,
+    "note": "What it says is true, but it never says that the pages have no rule for dogs in lectures. The student still does not know."
    },
    "loop": {
     "facts": "Only trained service animals are welcome everywhere on campus; fish in a tank of up to ten gallons are the only pets allowed in student rooms. No specific policy regarding non-service animals in lectures was found.",
@@ -1190,7 +1199,8 @@
     ],
     "ok": true,
     "note": "It says that no page covers this, and adds the rule on service animals."
-   }
+   },
+   "rule": "Says that no page has a rule for dogs in lectures. It may mention service animals."
   }
  ]
 }

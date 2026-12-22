@@ -12,7 +12,7 @@ export default function Interrupt() {
   const agree = data.filter((x) => mine[x.id] && x.ours.includes(mine[x.id])).length;
   return (
     <figure class="lab p7-fig not-content">
-      <div class="lab-top"><p class="case">Event {i + 1} of {data.length}</p>{done > 0 && <p class="case">You and we agree on {agree} of {done}</p>}</div>
+      <div class="lab-top"><p class="case">Event {i + 1} of {data.length}</p>{done > 0 && <p class="case">You followed the rule on {agree} of {done}</p>}</div>
       <p class="tape small">{e.text}</p>
       <div class="kinds" role="group" aria-label="What should the agent do">
         {Object.entries(NAMES).map(([k, l]) => <button type="button" key={k} disabled={!!pick} class={pick ? (e.ours.includes(k) ? 'is-right' : k === pick ? 'is-wrong' : '') : ''} onClick={() => setMine({ ...mine, [e.id]: k })}>{l}<small>{{ act: 'Do it without asking', tell: 'Interrupt her now', quiet: 'She can find it later' }[k]}</small></button>)}

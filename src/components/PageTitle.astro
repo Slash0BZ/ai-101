@@ -6,7 +6,7 @@ const d = entry.data as any;
 const lesson = lessonBySlug[entry.id.replace(/^lessons\//, '')];
 ---
 {lesson ? (
-  <div class="lesson-head">
+  <div class="lesson-head" data-part={lesson.part}>
     <div class="lesson-where"><PartIcon part={lesson.part} /><p>Part {lesson.part}, {parts[lesson.part - 1].name}<br />Lesson {lesson.number}</p></div>
     <h1 id="_top">{d.title}</h1>
     <p class="lesson-q">{d.question}</p>

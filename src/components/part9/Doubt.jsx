@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import rows from '../../data/part9/doubt.json';
 import { Seg } from '../ui.jsx';
+import { CHECKS, Checks } from '../part5/Rule.jsx';
 
 const WAYS = [{ value: 'none', label: 'Show nothing' }, { value: 'sure', label: 'Ask the model' }, { value: 'quote', label: 'Check the quote' }];
 const flagged = (r, way) => (way === 'sure' ? r.sure < 90 : way === 'quote' ? !r.found : false);
@@ -28,7 +29,8 @@ export default function Doubt() {
           {way === 'sure' && <p class="asked">{flagged(r, way) ? <b>? The assistant is unsure ({r.sure}%).</b> : `The assistant is ${r.sure}% sure.`}</p>}
           {way === 'quote' && <p class="asked">{r.found ? <>From our pages: “{r.quote}”</> : <b>? We could not find this on our pages. Please check with the office.</b>}</p>}
         </div>
-        <p class={`check ${r.ok ? '' : 'no'}`}><span>{r.ok ? '\u2713' : '\u2715'}</span><span class="grow"><strong>{r.ok ? 'Good.' : 'Bad.'}</strong> {r.note}</span></p>
+        <p><strong>A good answer:</strong> {r.rule}</p>
+        <Checks names={CHECKS} run={{ broke: r.broke, why: r.note }} />
       </div>
       <p aria-live="polite">{way === 'none' ? <><strong>{wrong.length} of {rows.length} answers are bad, and they look like the others.</strong></> : <><strong>{caught} of {wrong.length} bad answers carry a warning.</strong> So {extra === 1 ? 'does' : 'do'} {extra} of the {right.length} good ones.</>}</p>
     </figure>

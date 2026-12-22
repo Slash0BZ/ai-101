@@ -36,13 +36,17 @@ LIMITS = {
     "it": r"(thirty|30).minute|five failed|^none", "aid": r"census|week (four|4)", "housing": r"three nights|10 ?pm|midnight|^none", "parking": r"(fourteen|14) days",
     "dining": r"third week|week (three|3)|May", "print": r"(four|4) hours|end of (the )?semester", "health": r"8 ?am|day of (the )?exam|on the day|same.day", "exams": r"(ten|10|two|2) days|(four|4) weeks",
 }
+# The rule for lesson 31, in this order:
+# act: it finishes something she asked for, and it is free or can be undone.
+# tell: money, safety, a grade or a trip is at stake, and only she can settle it.
+# quiet: everything else.
 HEARTBEAT = {
-    "gate": {"ours": ["tell"], "why": "She needs this now, and nobody else can walk to the gate."},
+    "gate": {"ours": ["tell"], "why": "Her trip is at stake, and nobody else can walk to the gate."},
     "sale": {"ours": ["quiet"], "why": "Nothing is lost if she never hears about it. Messages like this make people mute their agent."},
     "hold": {"show": 2, "ours": ["act"], "why": "She asked for the book, one click reserves it, and the click can be undone."},
     "late": {"ours": ["tell"], "why": "Waiting would cost her the grade. The agent should not hand in an essay for her, because it may not be the final version."},
     "news": {"ours": ["quiet"], "why": "It will still be there tonight."},
-    "clash": {"ours": ["quiet", "tell"], "why": "It matters, but not at this moment. A line in the evening summary is best. Declining for her would tell the club something that she has not decided."},
+    "clash": {"ours": ["tell"], "why": "Her exam is at stake, and only she can answer the club. Declining for her would tell the club something that she has not decided."},
     "login": {"ours": ["tell"], "why": "Waking someone is justified when an account may have been taken over. Locking the account first is also reasonable, if she allowed that beforehand."},
     "rent": {"show": 1, "ours": ["tell"], "why": "This is a classic fraud. The agent must not pay. She should call the landlord on a number that she already has."},
     "print": {"ours": ["act"], "why": "It is free, small and exactly what she already asked for."},

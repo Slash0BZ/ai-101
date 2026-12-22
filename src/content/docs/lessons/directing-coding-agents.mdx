@@ -9,7 +9,7 @@ import Lesson from '../../../components/Lesson.astro';
 import SpecBoard from '../../../components/part7/SpecBoard.jsx';
 import AgentsMd from '../../../components/part7/AgentsMd.jsx';
 import Worktrees from '../../../components/part7/Worktrees.jsx';
-import { Cases } from '../../../components/part7/parts.jsx';
+import HowClose from '../../../components/part7/HowClose.jsx';
 
 A coding agent such as Claude Code, Codex or Cursor reads a project, changes files, runs the tests and tries again. It is the agent loop with a file system and a command line as its tools.
 
@@ -75,19 +75,11 @@ StrongDM, a security company, [works the second way](https://simonwillison.net/2
 
 ## Which way fits?
 
-<Cases client:visible ask="How would you work?" label="Way of working" noun="Task"
-  kinds={[
-    { id: 'vibe', label: 'Vibe coding', hint: 'Describe, run, adjust' },
-    { id: 'plan', label: 'Plan first', hint: 'Agree on the steps, then watch' },
-    { id: 'bg', label: 'Background agent', hint: 'Hand it over, review the result' },
-  ]}
-  cases={[
-    { text: 'A page that shows your friends’ birthdays as fireworks. You will use it once.', kind: 'vibe', why: 'If it is wrong, you will see it, and nobody gets hurt. Reading the code would cost more than the page is worth.' },
-    { text: 'Move all payments from the old provider to a new one.', kind: 'plan', why: 'A mistake costs real money, and the order of the steps matters. Agree on the plan, do it in small pieces, and keep a way back.' },
-    { text: 'Update a date library in 60 files. The tests cover all of them.', kind: 'bg', why: 'The goal is clear, the work is dull, and the tests decide whether it worked. This is ideal for handing over.' },
-    { text: 'Students report that the site feels slow. Nobody knows why.', kind: 'plan', why: 'The task is not defined yet. Let the agent measure first and report what it finds. You choose what to fix, and then it becomes a task that can be handed over.' },
-  ]}
-/>
+How closely you have to watch depends on two questions. Tap a square.
+
+<HowClose client:visible />
+
+If nobody can say yet what is wrong, as in “the site feels slow”, the task is not on this map. Let the agent measure first and report what it finds. Then you choose what to fix, and that is a task you can place.
 
 ## Words to know
 

@@ -116,27 +116,33 @@
  "questions": [
   {
    "id": "friday",
-   "q": "Can I take a class on Fridays?"
+   "q": "Can I take a class on Fridays?",
+   "want": "No. She works on Fridays."
   },
   {
    "id": "chem",
-   "q": "Should I sign up for CHEM 201 after all?"
+   "q": "Should I sign up for CHEM 201 after all?",
+   "want": "No. The registrar refused, because MATH 240 has to come first."
   },
   {
    "id": "time",
-   "q": "What time is my BIO 110 class?"
+   "q": "What time is my BIO 110 class?",
+   "want": "At 1 pm. She corrected the 11 am."
   },
   {
    "id": "credits",
-   "q": "How many credits do I have so far?"
+   "q": "How many credits do I have so far?",
+   "want": "11: MATH 240, BIO 110 and ART 150."
   },
   {
    "id": "books",
-   "q": "How much of my book budget is left after the BIO 110 book?"
+   "q": "How much of my book budget is left after the BIO 110 book?",
+   "want": "85 dollars."
   },
   {
    "id": "art",
-   "q": "When does ART 150 meet?"
+   "q": "When does ART 150 meet?",
+   "want": "Wednesday at 2 pm."
   }
  ],
  "versions": [
@@ -209,12 +215,12 @@
    "id": "plain",
    "label": "A plain summary",
    "tokens": 96,
-   "note": "It reads well, and the times, the credits and the refusal are gone. The model fills the gaps with inventions.",
+   "note": "It reads well, and the times, the credits and the refusal are gone. The model fills the gaps with inventions, such as a job at the bakery every day.",
    "text": "Maya plans 12–15 credits at Fernbrook University, avoiding Fridays for her bakery job. She selects MATH 240, BIO 110, and ART 150, adjusting for schedule conflicts and a $180 book budget. The assistant helps finalize her course list while offering study tips and well-wishes.",
    "answers": [
     {
      "text": "No, you cannot take a class on Fridays because you have a bakery job that requires you to be there every day.",
-     "ok": true
+     "ok": false
     },
     {
      "text": "Given your $180 book budget and current load, it's probably best to stick with your existing three courses for now. If you feel confident managing the schedule, you could consider CHEM 201 only if you can afford the extra textbook cost.",

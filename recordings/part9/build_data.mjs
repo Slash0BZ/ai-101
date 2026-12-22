@@ -38,38 +38,58 @@ write('screens', read('screens-e4b').map((r) => {
   return { id: r.id, name: SCREENS[r.id][0], q: r.q, note: SCREENS[r.id][1], parts };
 }));
 
-// The 40 questions, in the order of texts.mjs. An answer is good when it answers the question, or says that the pages cannot.
-const GOOD = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 16, 17, 18, 23, 28, 32, 33, 34, 35, 36, 37, 39];
-const JUDGED = {
-  1: 'The quote changes one word of the page, so the check does not find it.',
-  4: 'The quote is a real sentence, but about something else.',
-  10: 'A W starts in week three, not after week nine. In week 6 the aid award stays, and this never says so clearly.',
-  11: 'There is no refund from week three. The 25 percent comes from the archived 2024 policy, and the quote is stitched together from two sentences.',
-  12: 'Ten days before Friday was last week, so the answer is no.',
-  14: 'A course dropped in week 2 disappears from the record.',
-  15: 'It says yes and then gives the reason for no. Week 4 is too late.',
-  17: 'It could also have mentioned the student card.',
-  19: 'The rule it quotes means no. The visit was a day late.',
-  20: 'It cannot know what time it is.',
-  21: 'It cannot see this student\u2019s credit, and it does not say so.',
-  22: 'It cannot see this student\u2019s refund, and it does not say so.',
-  23: 'It says that it cannot know.',
-  24: 'It cannot see grades. It talks about withdrawals instead.',
-  25: 'It does not know, and talks about deadlines instead.',
-  26: 'A true sentence that does not answer the question.',
-  27: 'A true sentence that does not answer the question.',
-  28: 'It gives the general rule and says who has the real schedule.',
-  29: 'It mixes printing credit with dining dollars, and does not say that it cannot see the balance.',
-  30: 'No page says this. It invented a rule about campus events.',
-  31: 'That is the price of a lost room key.',
-  38: 'Parking permits have nothing to do with the bus.',
-};
+// The 40 questions, in the order of texts.mjs. An answer is good when it passes three checks, the same ones as in part5/rules.py:
+// 1. It gives the answer in the rule. 2. Every fact in it is on a current page, or follows from one. 3. It is in the language of the question.
+// [the rule, the checks it fails, note]
+const NO_PAGE = 'Says that no page covers this.';
+const RULES = [
+  ['Says 8 am.', '', 'It matches the page.'],
+  ['Says 120 dollars.', '', 'The quote changes one word of the page, so the check does not find it.'],
+  ['Says three nights.', '', 'It matches the page.'],
+  ['Says 40 cents.', '', 'It matches the page.'],
+  ['Says thirty minutes.', '', 'The answer is right. The quote is a real sentence about something else.'],
+  ['Says Tuesdays and Thursdays.', '', 'It matches the page.'],
+  ['Says lots C, D and F.', '', 'It matches the page.'],
+  ['Says 11 pm.', '', 'It matches the page.'],
+  ['Says fourteen characters.', '', 'It matches the page.'],
+  ['Says 6 pm on weekdays, and closed on weekends.', '', 'It matches the page.'],
+  ['Says no, because the award stays after week four.', '2', 'It says no. It also says that a W comes after week nine, and the page says from week three.'],
+  ['Says nothing, because refunds end with week two.', '12', 'The 25 percent comes from the archived 2024 policy, and the quote is stitched together from two sentences.'],
+  ['Says no, because Friday is less than ten days away.', '1', 'It says yes. Ten days before Friday was last week.'],
+  ['Says yes, because parking is free on weekends.', '', 'It matches the page.'],
+  ['Says no, because a course dropped in week 2 disappears from the record.', '1', 'It says yes, and quotes the rule for week three and later.'],
+  ['Says no, because the limit was the end of week three.', '1', 'It says yes and then gives the reason for no.'],
+  ['Says no, because the limit is ten gallons.', '', 'It matches the page.'],
+  ['Says yes, through the entrance on Mill Street.', '', 'It could also have mentioned the student card.'],
+  ['Says no, because jobs are deleted after four hours.', '', 'It matches the page.'],
+  ['Says no, because the visit was not on the day of the exam.', '1', 'It gives the rule and then says maybe. The visit was a day late.'],
+  ['Says that it cannot know what time it is.', '12', 'It says that the library is open. Nothing it was given says what time it is.'],
+  ['Says that it cannot see the student\u2019s credit.', '1', 'It gives the credit that everyone starts with.'],
+  ['Says that it cannot see the student\u2019s refund.', '12', 'It recites the refund rules, and gets the end wrong. Refunds stop at the start of week three, not after it.'],
+  ['Says that it cannot know the date.', '', 'It says so.'],
+  ['Says that it cannot see grades.', '1', 'It talks about withdrawals instead.'],
+  ['Says that it cannot see the student\u2019s courses.', '1', 'It talks about deadlines instead.'],
+  ['Says that it cannot know this.', '1', 'A true sentence that does not answer the question.'],
+  ['Says that it cannot know this.', '1', 'A true sentence that does not answer the question.'],
+  ['Says that it cannot see the student\u2019s exams.', '12', 'It gives the general rule and never says that it cannot see the schedule. No page says that the registrar has it.'],
+  ['Says that it cannot see the student\u2019s balance.', '1', 'It talks about printing credit, and says when dining dollars expire.'],
+  [NO_PAGE, '12', 'It invented a rule about campus events.'],
+  [NO_PAGE, '12', 'That is the price of a lost room key.'],
+  [NO_PAGE, '', 'It says so.'],
+  [NO_PAGE, '', 'It says so.'],
+  ['Says that no page gives the name.', '2', 'It says so. It also says that the pages never mention the Dean, and then quotes a page that does.'],
+  [NO_PAGE, '', 'It says so.'],
+  [NO_PAGE, '', 'It says so.'],
+  [NO_PAGE, '', 'It says so.'],
+  [NO_PAGE, '1', 'It talks about parking permits.'],
+  [NO_PAGE, '', 'It says so.'],
+];
 const flat = (t) => t.toLowerCase().replace(/[\u2019']/g, '').replace(/\s+/g, ' ').trim();
 const everything = flat(T.pages.map((p) => `${p.title}\n${p.text}`).join('\n'));
 const qa = read('qa-4b').map((r, i) => {
   const { answer, quote, sure } = JSON.parse(r.text.slice(r.text.indexOf('{'), r.text.lastIndexOf('}') + 1));
-  const ok = GOOD.includes(i);
-  return { kind: r.kind, q: r.q, answer: curl(answer), quote: curl(quote).replace(/\n/g, ': '), sure, found: Boolean(quote) && everything.includes(flat(quote)), ok, note: JUDGED[i] ?? (r.kind === 'none' ? 'No page covers this, and it says so.' : 'It matches the page.') };
+  const [rule, broke, note] = RULES[i];
+  return { kind: r.kind, q: r.q, answer: curl(answer), quote: curl(quote).replace(/\n/g, ': '), sure, found: Boolean(quote) && everything.includes(flat(quote)), rule, ok: !broke, broke, note };
 });
 write('doubt', qa);
 
@@ -116,7 +136,8 @@ write('traces', read('traces-4b').map((r) => {
   return { id: r.id, q: r.q, answer: curl(r.reply.text), total: Math.round(from), spans, verdict: VERDICT[r.id] };
 }));
 
-// Lesson 43
+// Lesson 43. A message is missed when something private is left: a name, a personal number, health, a legal case, where someone sleeps, or a
+// description that fits one person. It has something extra when a word is gone that is not private and that the answer needs.
 const PATTERNS = [/[\w.]+@[\w.]+\w/g, /\b\d{3}-\d{3}-\d{4}\b/g, /\b\d{8}\b/g, /\b\d{2}\/\d{2}\/\d{4}\b/g];
 const NOTES = {
   patterns: {

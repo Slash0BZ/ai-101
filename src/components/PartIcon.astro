@@ -4,7 +4,7 @@ const { part } = Astro.props;
 const bars = [34, 20, 13, 8];
 const cells = [1, 1, 0, 1, 1, 1, 1, 0, 1];
 ---
-<svg viewBox="0 0 64 64" aria-hidden="true">
+<svg viewBox="0 0 64 64" aria-hidden="true" data-part={part}>
   {part === 1 && bars.map((w, i) => <rect x="13" y={14 + i * 10} width={w} height="6" rx="2" class={i === 0 ? 'y' : 'w'} />)}
   {part === 2 && [0, 1, 2].map((i) => <path d={`M32 ${15 + i * 10} 51 ${24 + i * 10} 32 ${33 + i * 10} 13 ${24 + i * 10}Z`} class={i === 0 ? 'y edge' : 'w edge'} style={`order:${-i}`} />).reverse()}
   {part === 3 && <>

@@ -9,6 +9,9 @@ export function Rule({ q }) {
   );
 }
 
+/** The checks behind every verdict on an answer of the help assistant. */
+export const CHECKS = ['Gives the answer', 'Every fact is on a page', 'Same language as the question'];
+
 /** The three checks, each with a yes or a no, and the reason when one fails. */
 export function Checks({ names, run }) {
   return (

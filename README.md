@@ -30,7 +30,11 @@ npm run dev
 
 ## How a lesson is built
 
-A lesson opens with a question to answer before reading on, explains the topic around one or more interactive figures, and ends with "Words to know", the standard terms in plain words. Blue panels are for experimenting. Yellow panels ask the reader to commit to an answer.
+A lesson opens with a question to answer before reading on, explains the topic around one or more interactive figures, and ends with "Words to know", the standard terms in plain words. Colored panels are for experimenting, and each part has its own color: set `--hue` for the part in `src/styles/theme.css`, and use `--lab`, `--lab-raise`, `--lab-line`, `--lab-soft` and `--lab-dark` in styles, never a fixed blue. Yellow panels ask the reader to commit to an answer.
+
+Every verdict on a model's answer needs a written rule that two people would apply the same way. Show the rule next to the verdict, and keep it in the recording script. For the help assistant, use the three checks in `recordings/part5/rules.py`.
+
+Vary the exercise at the end of a lesson. Do not use the same kind of quiz in neighboring lessons.
 
 - Use the standard term first, then explain it.
 - Add a quiz (`Judge` or `NextStep`) only when it teaches something the figures do not. Vary which answer is right.

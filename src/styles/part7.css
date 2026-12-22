@@ -28,25 +28,25 @@
 .p7-table > :first-child { border-top: 0; }
 .p7-table > * > :nth-child(n + 2) { justify-self: center; }
 .p7-table button:hover { background: var(--lab-raise); }
-.p7-table button[aria-pressed='true'] { background: #fff; color: #14328f; border-radius: 8px; border-color: transparent; font-weight: 600; }
+.p7-table button[aria-pressed='true'] { background: #fff; color: var(--lab-dark); border-radius: 8px; border-color: transparent; font-weight: 600; }
 .p7-table .head, .p7-table .foot { color: var(--lab-soft); font-size: 0.95rem; }
 .p7-table .foot b { color: #fff; }
 .p7-table.dots > * { grid-template-columns: minmax(0, 1fr) auto; }
 .p7-table.dots > * > :nth-child(2) { justify-self: end; }
-.p7-table button[aria-pressed='true'] .p7-dots i { border-color: #14328f; }
-.p7-table button[aria-pressed='true'] .p7-dots i.on { background: #14328f; }
+.p7-table button[aria-pressed='true'] .p7-dots i { border-color: var(--lab-dark); }
+.p7-table button[aria-pressed='true'] .p7-dots i.on { background: var(--lab-dark); }
 .p7-mark { width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--mark); color: var(--mark-ink); }
-.p7-mark.ok { background: #fff; color: #14328f; box-shadow: 0 0 0 1.5px #14328f; }
+.p7-mark.ok { background: #fff; color: var(--lab-dark); box-shadow: 0 0 0 1.5px var(--lab-dark); }
 .p7-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 1.6rem; }
 .p7-two > div { display: grid; gap: 0.5rem; align-content: start; min-width: 0; line-height: 1.5; }
 .lab .p7-code, .lab .p7-tree { margin: 0; background: #fff; color: #16181d; border: 0; border-radius: 10px; padding: 0.8rem 1rem; font: 0.88rem/1.5 var(--sl-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow-y: auto; }
 .lab .p7-tree { max-height: none; padding: 0.7rem; }
 .p7-tree div { padding: 0 0.4rem; border-radius: 4px; border: 2px solid transparent; }
-.p7-tree .goal { border-color: #1f4bd1; }
+.p7-tree .goal { border-color: var(--lab); }
 .p7-tree .hit { background: var(--mark); }
 .p7-tally { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
 .p7-tally li { margin: 0; display: flex; justify-content: space-between; gap: 0.8rem; background: var(--lab-raise); border-radius: 7px; padding: 0.35rem 0.75rem; }
-.p7-tally li.ok { background: #fff; color: #14328f; }
+.p7-tally li.ok { background: #fff; color: var(--lab-dark); }
 .p7-tally code { overflow-wrap: anywhere; }
 
 /* Numbers */
@@ -102,7 +102,7 @@
 .p7-map rect { fill: var(--lab-raise); stroke: var(--lab-line); stroke-width: 1.5; }
 .p7-map .svc rect { fill: #fff; stroke: #fff; }
 .p7-map text { fill: #fff; font: 600 15px var(--sl-font); }
-.p7-map .svc text { fill: #14328f; }
+.p7-map .svc text { fill: var(--lab-dark); }
 .p7-map .hub rect { fill: var(--mark); stroke: none; }
 .p7-map .hub text { fill: var(--mark-ink); font-size: 18px; font-weight: 750; }
 .p7-bars { display: grid; gap: 0.9rem; }
@@ -150,7 +150,7 @@
 
 .p7-crash { display: grid; gap: 1rem; }
 .p7-crash ol { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
-.p7-crash li { margin: 0; padding: 0.4rem 0.3rem; border-radius: 6px; font-size: 0.84rem; line-height: 1.2; text-align: center; min-height: 3.2rem; display: grid; place-items: center; overflow-wrap: anywhere; background: #fff; color: #14328f; }
+.p7-crash li { margin: 0; padding: 0.4rem 0.3rem; border-radius: 6px; font-size: 0.84rem; line-height: 1.2; text-align: center; min-height: 3.2rem; display: grid; place-items: center; overflow-wrap: anywhere; background: #fff; color: var(--lab-dark); }
 .p7-crash .lost { background: none; color: var(--lab-soft); box-shadow: inset 0 0 0 1.5px var(--lab-line); }
 .p7-crash .kept { background: var(--lab-raise); color: var(--lab-soft); }
 .p7-crash .redo { background: var(--lab-soft); }
@@ -158,7 +158,7 @@
 
 .p7-shot { position: relative; line-height: 0; border-radius: 8px; overflow: hidden; background: #fff; }
 .p7-shot img { width: 100%; height: auto; display: block; margin: 0; }
-.p7-shot .goal { position: absolute; border: 3px solid #1f4bd1; border-radius: 6px; margin: -4px; padding: 4px; box-sizing: content-box; }
+.p7-shot .goal { position: absolute; border: 3px solid var(--lab); border-radius: 6px; margin: -4px; padding: 4px; box-sizing: content-box; }
 .p7-shot i { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--mark); border: 2px solid #16181d; box-sizing: border-box; }
 .p7-watch { position: relative; display: grid; gap: 7px; padding-block: 0.3rem; }
 .p7-watch .eyes, .p7-watch .ev { position: relative; height: 18px; }
@@ -179,7 +179,7 @@
 .p7-grid .name { line-height: 1.25; }
 .p7-grid > div > div { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
 .p7-grid button { min-height: 34px; padding: 0; border: 2px solid transparent; border-radius: 6px; background: var(--mark); color: var(--mark-ink); font-weight: 700; }
-.p7-grid button.ok { background: #fff; color: #14328f; }
+.p7-grid button.ok { background: #fff; color: var(--lab-dark); }
 .p7-grid button[aria-pressed='true'] { outline: 3px solid #fff; outline-offset: 2px; }
 .p7-grid output { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
 
@@ -187,7 +187,7 @@
 .p7-spec .new { background: #fff3c0; border-radius: 6px; padding: 0.4rem 0.6rem; margin-inline: -0.6rem; }
 .p7-slots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
 .p7-slots button { border: 2px solid var(--lab-line); background: none; color: #fff; border-radius: 8px; padding: 0; }
-.p7-slots .ok { background: #fff; color: #14328f; font-weight: 700; }
+.p7-slots .ok { background: #fff; color: var(--lab-dark); font-weight: 700; }
 .p7-slots [aria-pressed='true'] { outline: 3px solid var(--mark); outline-offset: 1px; }
 .p7-work { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid #fff; border-radius: 12px; }
 .p7-work > div { padding: 1rem; min-height: 6rem; }
@@ -198,12 +198,12 @@
 .p7-diff { background: #fff; color: #16181d; border-radius: 10px; overflow: hidden; display: grid; }
 .p7-diff > p { padding: 0.5rem 1rem; font: 600 0.9rem var(--sl-font-mono); border-bottom: 1px solid #d5d9e2; }
 .lab .p7-diff button { border: 0; border-left: 5px solid transparent; background: none; color: inherit; text-align: left; padding: 0.15rem 0.8rem; min-height: 34px; }
-.p7-diff button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #1f4bd1; }
+.p7-diff button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--lab); }
 .lab .p7-diff code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.9rem; }
 .lab .p7-diff .add { background: #e2f5e4; }
 .lab .p7-diff .del { background: #fde7e4; }
 .lab .p7-diff .bad { background: var(--mark); border-left-color: #16181d; }
-.lab .p7-diff .mine { box-shadow: inset 0 0 0 2px #1f4bd1; }
+.lab .p7-diff .mine { box-shadow: inset 0 0 0 2px var(--lab); }
 
 @media (max-width: 34rem) {
   .p7-trace li { grid-template-columns: minmax(0, 1fr); }
@@ -230,3 +230,56 @@
 .legend .p7-look { width: 4px; height: 16px; background: var(--mark); }
 .legend .p7-look.all { width: 22px; height: 10px; }
 .legend .p7-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--mark); }
+
+/* Needs that are matched all at once */
+.p7-kinds { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.6rem 1.2rem; }
+.p7-kinds div { border-top: 2px solid var(--lab-line); padding-top: 0.4rem; line-height: 1.35; }
+.p7-kinds dt { font-weight: 650; }
+.p7-kinds dd { margin: 0; color: var(--lab-soft); font-size: 0.95rem; }
+.p7-match { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.p7-match li { margin: 0; display: grid; gap: 0.6rem; background: var(--lab-raise); border-radius: 10px; padding: 0.8rem 1rem; line-height: 1.45; }
+.p7-match .seg { background: var(--lab); }
+
+/* A log with lines to tap */
+.p7-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.p7-log li { margin: 0; }
+.p7-log button { width: 100%; display: grid; grid-template-columns: 2.6rem 4rem minmax(0, 1fr); gap: 0.7rem; align-items: baseline; text-align: left; line-height: 1.4; padding: 0.6rem 0.9rem; border: 2px solid transparent; border-radius: 8px; background: var(--lab-raise); color: #fff; }
+.p7-log button:hover { border-color: var(--lab-soft); }
+.p7-log button[aria-pressed='true'] { border-color: #fff; }
+.p7-log button.best { background: var(--mark); border-color: var(--mark); color: var(--mark-ink); }
+.p7-log time { font-variant-numeric: tabular-nums; }
+.p7-log span { overflow-wrap: anywhere; }
+.p7-why { line-height: 1.5; min-height: 6em; display: grid; gap: 0.4rem; align-content: start; }
+p.p7-why { display: block; }
+
+/* Two questions, four ways of working */
+.p7-close { display: grid; grid-template-columns: 9.5rem 2.6rem repeat(2, minmax(0, 1fr)); gap: 6px; align-items: center; line-height: 1.3; }
+.p7-close .top { grid-area: 1 / 3 / 2 / 5; text-align: center; font-weight: 650; }
+.p7-close .side { grid-area: 3 / 1 / 5 / 2; font-weight: 650; }
+.p7-close b { font-weight: 500; color: var(--lab-soft); }
+.p7-close b.c0 { grid-area: 2 / 3; text-align: center; }
+.p7-close b.c1 { grid-area: 2 / 4; text-align: center; }
+.p7-close b.r0 { grid-area: 3 / 2; }
+.p7-close b.r1 { grid-area: 4 / 2; }
+.p7-close button { min-height: 6.2rem; padding: 0.8rem; border: 2px solid var(--lab-line); border-radius: 10px; background: var(--lab-raise); color: #fff; font-weight: 650; font-size: 1.08rem; line-height: 1.25; }
+.p7-close button.c0.r0 { grid-area: 3 / 3; }
+.p7-close button.c1.r0 { grid-area: 3 / 4; }
+.p7-close button.c0.r1 { grid-area: 4 / 3; }
+.p7-close button.c1.r1 { grid-area: 4 / 4; }
+.p7-close button:hover { border-color: #fff; }
+.p7-close button[aria-pressed='true'] { background: #fff; border-color: #fff; color: var(--lab-dark); }
+@media (max-width: 34rem) {
+  .p7-log button { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .p7-log span { grid-column: 1 / -1; }
+  .p7-close { grid-template-columns: 2rem repeat(2, minmax(0, 1fr)); }
+  .p7-close .top { grid-area: 1 / 1 / 2 / 4; }
+  .p7-close b.c0 { grid-area: 2 / 2; }
+  .p7-close b.c1 { grid-area: 2 / 3; }
+  .p7-close .side { grid-area: 3 / 1 / 4 / 4; text-align: center; margin-top: 0.4rem; }
+  .p7-close b.r0 { grid-area: 4 / 1; }
+  .p7-close b.r1 { grid-area: 5 / 1; }
+  .p7-close button.c0.r0 { grid-area: 4 / 2; }
+  .p7-close button.c1.r0 { grid-area: 4 / 3; }
+  .p7-close button.c0.r1 { grid-area: 5 / 2; }
+  .p7-close button.c1.r1 { grid-area: 5 / 3; }
+}

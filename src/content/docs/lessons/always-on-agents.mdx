@@ -39,13 +39,19 @@ A heartbeat costs the same whether or not anything happened, and most of the tim
 
 ## Should it interrupt you?
 
-An agent that acts before you ask is called **proactive**. The hard part is choosing between three things: do it, tell you, or stay quiet. Decide for each event, then see what a real model chose.
+An agent that acts before you ask is called **proactive**. The hard part is choosing between three things: do it, tell you, or stay quiet. So write down a rule. Here is one for Maya’s agent:
+
+1. **Act** when it finishes something she asked for, and it is free or can be undone.
+2. **Tell her now** when money, safety, a grade or a trip is at stake, and only she can settle it.
+3. **Stay quiet** about everything else. She can read it in the evening summary.
+
+Apply the rule to each event, then see what a real model chose without it.
 
 <Interrupt client:visible />
 
-The model agreed with us in 82 of 100 tries. The other 18 show what goes wrong. It stayed quiet in five of ten tries about the login. One of its reasons was that it was “too early to disturb her”. It wanted to set a reminder for a shoe sale. And read its reasons where it chose well: to reserve a book it wants to put it on her desk, and to repeat a print job it wants to refill the paper. An agent has to know which actions it really has.
+The model did what the rule says in 82 of 100 tries. The other 18 show what goes wrong. It stayed quiet in five of ten tries about the login. One of its reasons was that it was “too early to disturb her”. It wanted to set a reminder for a shoe sale. And read its reasons where it chose well: to reserve a book it wants to put it on her desk, and to repeat a print job it wants to refill the paper. An agent has to know which actions it really has.
 
-Two questions settle most cases. **Can it be undone?** If so, the agent can act and mention it later. **Does waiting cost anything?** If not, it can wait for the evening summary. An agent that reports everything gets muted, and then it cannot warn you either.
+Your own rule may draw the lines elsewhere. Two questions help you write it: can the action be undone, and does waiting cost anything? An agent that reports everything gets muted, and then it cannot warn you either.
 
 ## Acting in your name
 

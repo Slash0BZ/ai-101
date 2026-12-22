@@ -45,6 +45,25 @@ def sql():
     save("sql.json", {"schema": d["schema"], "notes": d["notes"], "cases": cases})
 
 
+# Lesson 24: what a right answer has to say. An answer is right when it says all of it, and every fact in it is in a passage.
+GRAPH_RULES = {
+    "robotics": "Names all five: CS 340, CS 210, MA 210, CS 110 and MA 120.",
+    "keller": "Names CS 340 and CS 480, both taught by Ana Ruiz, who leads the Rover Lab.",
+    "teacher": "Says Lena Fisk.",
+}
+AGENT_RULES = {
+    "sunday": "Says no, because the IT desk is in Hale Library, which closes at 8 pm on Sunday.",
+    "visa": "Says no, because 14 minus 4 is 10, and the visa needs twelve.",
+    "laptop": "Says Hale Library, where the IT desk is.",
+    "token": "Says no, because the IT desk is in Hale Library, which closes at 8 pm on Friday.",
+    "color": "Says 40 cents.",
+    "shuttle": "Says the entrance on Mill Street, and that a shuttle runs every twenty minutes.",
+    "vpn": "Says to install Burrow, and to have a second step ready: the FernKey app or a hardware token.",
+    "dropds": "Says 7 credits.",
+    "heater": "Says that space heaters are not allowed, and where to report the broken heater.",
+    "dog": "Says that no page has a rule for dogs in lectures. It may mention service animals.",
+}
+
 # Lesson 24: the graph.
 GRAPH = {
     "robotics": (False, "The search found four passages and stopped at CS 210 and MA 210. It never saw that those two have prerequisites of their own, CS 110 and MA 120, so the answer is incomplete."),
@@ -56,6 +75,7 @@ GRAPH = {
 def graph():
     d = load("graph.json")
     for q in d["questions"]:
+        q["rule"] = GRAPH_RULES[q["id"]]
         q["ok"], q["note"] = GRAPH[q["id"]]
     save("graph.json", d)
 
@@ -108,7 +128,7 @@ AGENT = {
         "all": (True, "Both rules were there and it used them."),
     },
     "dog": {
-        "once": (True, "No page covers dogs in lectures, and it stays close to what the pages do say."),
+        "once": (False, "What it says is true, but it never says that the pages have no rule for dogs in lectures. The student still does not know."),
         "loop": (True, "Right to say that no rule exists, but it took six searches to accept that."),
         "all": (True, "It says that no page covers this, and adds the rule on service animals."),
     },
@@ -118,6 +138,7 @@ AGENT = {
 def agent():
     rows = load("agent.json")
     for r in rows:
+        r["rule"] = AGENT_RULES[r["id"]]
         for way, (ok, note) in AGENT[r["id"]].items():
             r[way].update(ok=ok, note=note)
     save("agent.json", {"open": 58, "rows": rows})
@@ -131,7 +152,14 @@ def comments():
     save("comments.json", d)
 
 
-# Lesson 25: Maya's year. Every answer was read. Exceptions to the general verdicts are listed by (step, question, memory).
+# Lesson 25: each of the four questions tests one thing.
+MEMORY_RULES = {
+    "credits": "Gives the number of credits she named last.",
+    "major": "Gives the major she named last.",
+    "food": "Warns her about peanuts, once she has mentioned the allergy.",
+    "fair": "Any sensible advice. From March 9 on, in one sentence, as she asked.",
+}
+# Maya's year. Every answer was read. Exceptions to the general verdicts are listed by (step, question, memory).
 LAST = 7  # the chat where she asks for one-sentence answers
 ODD = {
     (0, "food", "profile"): (True, "She has not mentioned an allergy yet. The joke about her major shows that a model tends to use whatever is in its context."),
@@ -166,6 +194,7 @@ def verdict(i, pid, kind):
 
 def memory():
     d = load("memory.json")
+    d["rules"] = MEMORY_RULES
     for i, s in enumerate(d["steps"]):
         s.pop("new")
         for pid, answers in s["answers"].items():

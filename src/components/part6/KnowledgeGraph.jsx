@@ -60,6 +60,7 @@ export default function KnowledgeGraph() {
         <div class={q.ok ? 'first' : ''}><p class="sub">Search, send the top four of 16 passages</p><ul>{q.top.map((i) => <li key={i}>{data.passages[i]}</li>)}</ul><p class="p6-said">{q.text}</p></div>
         <div class="first"><p class="sub">Follow the links</p><p class="p6-said">{walk.answer.join(', ')}</p><p class="sub">{walk.used.length} {walk.used.length === 1 ? 'link' : 'links'} followed by ordinary code.</p></div>
       </div>
+      <p class="sub"><strong>A right answer:</strong> {q.rule}</p>
       <p class={`check ${q.ok ? 'yes' : 'no'}`}><span aria-hidden="true">{q.ok ? '✓' : '✕'}</span><span class="grow">{q.note}</span></p>
     </figure>
   );

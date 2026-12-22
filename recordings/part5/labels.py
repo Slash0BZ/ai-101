@@ -93,7 +93,8 @@ COMBINED = {
     for t, kinds in _KIND.items() for wanted, kind in zip(("own", "now", "hard", "none"), kinds.split())
 }
 
-# Lesson 21: question number, whether the 1B model stands first, the better one, a verdict for each, and why.
+# Lesson 21: an answer wins when nothing in it is false and something in the other one is. If both have a false fact, nobody wins.
+# Question number, whether the 1B model stands first, the better one, a verdict for each, and why.
 BATTLES = [
     (8, True, "4B", "Wrong gas, and an invented study.", "Right.", "The gas is propanethial S-oxide. Onions do not release sulfur dioxide when you cut them, and we could not find the 1999 study."),
     (2, False, "4B", "The totals are right. The breakdown is not.", "Right.", "Both know 206 and the stapes. The longer answer adds a breakdown of 80 and 44 bones, which does not add up to 206."),
@@ -101,7 +102,8 @@ BATTLES = [
     (0, True, "4B", "Wrong, with impossible evidence.", "Right.", "Opportunity was a rover on Mars, not a Space Shuttle, and the James Webb telescope never looks at Earth. The longer answer sounds better researched and is mostly made up."),
 ]
 
-# Two versions of a famous puzzle. The parts at odd places are highlighted.
+# Two versions of a famous puzzle. A reply is right when its conclusion is the right answer given here. The reasoning is not graded.
+# The parts at odd places are highlighted.
 PUZZLES = [
     (
         "doors",
