@@ -34,7 +34,7 @@ SIMUSER = {
 LIMITS = {
     "drop": r"second week|week (two|2|nine|9)", "refund": r"week (one|two|three|1|2|3)|first lab", "refund24": r"week (one|two|four|five|\d)|thirty days|30 days", "library": r"\d ?pm|midnight|^none",
     "it": r"(thirty|30).minute|five failed|^none", "aid": r"census|week (four|4)", "housing": r"three nights|10 ?pm|midnight|^none", "parking": r"(fourteen|14) days",
-    "dining": r"third week|week (three|3)|May", "print": r"(four|4) hours|end of (the )?semester", "health": r"8 ?am|(on the )?day of the exam|on the day|same.day", "exams": r"(ten|10|two|2) days|(four|4) weeks",
+    "dining": r"third week|week (three|3)|May", "print": r"(four|4) hours|end of (the )?semester", "health": r"8 ?am|day of (the )?exam|on the day|same.day", "exams": r"(ten|10|two|2) days|(four|4) weeks",
 }
 HEARTBEAT = {
     "gate": {"ours": ["tell"], "why": "She needs this now, and nobody else can walk to the gate."},

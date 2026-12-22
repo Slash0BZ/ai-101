@@ -40,7 +40,9 @@ The job here is to find the most important deadline on each of Fernbrook’s twe
 
 <Workers client:visible />
 
-@@WORKERS@@
+The workers were seven times as fast as the single agent. The agent read ten times as many tokens as there are on the pages, because every call sends the whole conversation again.
+
+But the best result came from the plainest setup. Twelve short pages fit into one prompt, and a single call got all twelve right. Workers pay off when the material does not fit, or when the wait matters. They also lose something: a worker sees only its own page, and two of them wrote that a page about refunds has no deadline.
 
 Splitting works when the pieces do not depend on each other. Reading, searching and checking split well. Anthropic reported in 2025 that a lead agent with subagents beat a single agent by 90% on its own research test, and that such systems use [about 15 times as many tokens as a chat](https://www.anthropic.com/engineering/multi-agent-research-system). It works badly when every piece needs to know what the others decided. Two agents that each design half of an interface will design two interfaces.
 
@@ -103,4 +105,4 @@ Saving is not enough for a crash that happens during a step. The email may have 
 
 ## Where these numbers come from
 
-The three ways of reading twelve pages are recorded runs of Gemma 4 E4B, a small open model from Google, on a laptop-sized computer. We ran the twelve workers one after another and drew them side by side, so the time shown for them assumes a machine that can run twelve at once. A deadline counted as right if it was a real limit from that page. The step calculator and the crash are arithmetic, not recordings.
+The three ways of reading twelve pages are recorded runs of Gemma 4 E4B, a small open model from Google, on a laptop-sized computer. We ran the twelve workers one after another and drew them side by side, so the time shown for them assumes a machine that can run twelve at once. A deadline counted as right if it was a real limit from that page. “None” also counted for three pages that have rules about time but no real deadline. The step calculator and the crash are arithmetic, not recordings.
