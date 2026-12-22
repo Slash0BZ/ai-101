@@ -6,7 +6,7 @@ The first three sections are requirements from the course owner, [Slash0BZ](http
 
 ## Who it is for
 
-Computer science undergraduates who can program to some extent and have no background in AI or language models.
+Computer science undergraduates who can program to some extent and have no background in AI or language models. They study on their own, not in a taught class.
 
 ## What it is for
 
@@ -23,6 +23,7 @@ The course prepares these students to become great AI engineers. Coding agents w
 7. **Avoid anything over-engineered or that feels AI-written.** This applies to the lesson plan and to the lessons. Use the field's standard terms, and do not push every lesson through the same template.
 8. **Make it look good and make it interactive.** Layouts and visualizations are there to build intuition and understanding.
 9. **Publish it as static pages** from this repository. Each part goes live when it is ready.
+10. **Favor no single AI provider.** Take examples from several.
 
 ## How the lessons meet these requirements
 
@@ -40,13 +41,6 @@ The course prepares these students to become great AI engineers. Coding agents w
 | Products and frontier models are examples, with a date and a source. | The lesson still holds when the product changes. |
 
 The 50 lessons, in order, are in [`src/course.mjs`](src/course.mjs).
-
-## Assumptions
-
-The owner has not decided these. The course is currently built as if:
-
-- readers study on their own, not in a taught class
-- no single AI provider is favored, and examples come from several
 
 ## Check a lesson against this
 
