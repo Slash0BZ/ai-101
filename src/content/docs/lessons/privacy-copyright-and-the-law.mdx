@@ -1,0 +1,147 @@
+---
+title: Privacy, copyright and the law
+description: Where personal data ends up in an AI product, what the courts say about training and copyright, what licenses and the EU AI Act ask of you, and who is responsible.
+question: What are you allowed to put in, and what do you answer for when it comes out?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Copies from '../../../components/part9/Copies.jsx';
+import Redact from '../../../components/part9/Redact.jsx';
+import Recite from '../../../components/part9/Recite.jsx';
+import RiskSort from '../../../components/part9/RiskSort.jsx';
+
+In 2022 Jake Moffatt asked Air Canada's chatbot about fares for a family funeral. The bot said that a discount could be claimed after the flight. The airline's own policy page said the opposite, and the airline refused to pay.
+
+<Predict client:load
+  question="Air Canada argued that the chatbot was responsible for its own words. What did the tribunal decide?"
+  options={['The customer should have checked the policy page.', 'The airline has to pay. It is responsible for everything on its website.', 'The company that made the chatbot has to pay.']}
+  answer={1}
+>
+  <p>The tribunal in British Columbia [ordered the airline to pay](https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/) in February 2024. It made no difference whether the wrong words came from a page or from a chatbot.</p>
+</Predict>
+
+That is **accountability**: a model cannot be responsible, so a person or a company is. This lesson covers the rules that you will meet most often. It is an overview from December 2026, not legal advice. For a real product, ask a lawyer early.
+
+## Personal data
+
+**Personal data** is anything that relates to a person who can be identified. A name counts, and so does "the only student in the chemistry program who uses a wheelchair". Health, religion and similar details get extra protection under Europe's privacy law, the GDPR.
+
+People tell assistants a lot. Follow one message through the product, then switch on the three rules below it.
+
+<Copies client:visible />
+
+This is a typical product, drawn as an example. Your own list will differ, so make one before launch. How long each copy is kept is called **data retention**.
+
+The model provider is on the list too. OpenAI keeps API requests [for up to 30 days](https://developers.openai.com/api/docs/guides/your-data) to look for abuse, and does not train on them unless you agree. Some customers can get **zero data retention**. For its strongest models, Anthropic has [required 30 days](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models) since June 2026, with some exceptions. Terms differ between models of the same company, so read them for the model you use.
+
+Three habits prevent most trouble:
+
+- **Collect less.** Data you never stored cannot leak and never has to be deleted.
+- **Decide a deletion date** for every copy, including logs.
+- **Ask before you reuse.** A message written to get help was not written to train a model.
+
+## Taking the personal data out
+
+You want to keep hard questions for your test set, without the people in them. This is called **redaction**. Here are two ways to do it, on the same 12 messages.
+
+<Redact client:visible />
+
+Patterns find anything with a fixed shape. That also makes them black out a ticket number that looks like a student number. The model understands names and illnesses, but it missed the card digits and the asylum case. Real tools combine both, and people still read a sample.
+
+Notice the wheelchair message. The model blacked out one word, and the sentence still points to a single person.
+
+## Copyright
+
+Models learn from text and images that other people made. Whether that is allowed is being decided in court right now, and the answer depends on the country.
+
+First, why it matters at all. Does a model store its training text?
+
+<Recite client:visible />
+
+A model does not keep a copy of most texts. It does learn passages by heart when they appear in the training data many times. This is called **memorization**.
+
+| Question | Where it stands in December 2026 |
+| --- | --- |
+| May you train on copyrighted work in the US? | Open. In 2025 one judge called training on lawfully bought books fair use. In September 2026 an appeals court [ruled against Ross](https://advertisinglaw.foxrothschild.com/2026/12/rehearing-denied-the-third-circuits-landmark-ai-fair-use-ruling-in-thomson-reuters-v-ross-stands-is-the-supreme-court-next/), which had trained a competing legal search tool on Westlaw texts. The court limited that ruling to AI that does not generate text. |
+| May you train on pirated copies? | Expensive. Anthropic settled over downloaded books [for 1.5 billion dollars](https://thenextweb.com/news/anthropic-1-5-billion-copyright-settlement-approved), approved in July 2026. |
+| What if the model repeats protected text? | A court in Munich [ruled in 2025](https://www.nortonrosefulbright.com/en/knowledge/publications/656613b2/germany-delivers-landmark-copyright-ruling-against-openai-what-it-means-for-ai-and-ip) that song lyrics stored in OpenAI's models, and repeated by ChatGPT, infringe copyright. The ruling could still be appealed. |
+| Who owns what a model makes? | In the US, a work needs a human author. The Supreme Court [declined to change that](https://www.morganlewis.com/pubs/2026/03/us-supreme-court-declines-to-consider-whether-ai-alone-can-create-copyrighted-works) in March 2026. How much human work is enough is decided case by case. |
+
+For your own product, this comes down to a few questions. Do you have the right to use the documents you index? Can you say where your training data came from? Do you check whether outputs copy long passages?
+
+## Licenses and the supply chain
+
+Downloading a model is like installing a package: it comes with terms, and you have to trust where it came from. The terms are the **model license**.
+
+| License | What it lets you do | Example |
+| --- | --- | --- |
+| Apache 2.0 or MIT | Use, change and sell. Keep the notice. | [Gemma 4](https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html) |
+| A company's own license | Commercial use with conditions | [Llama 4](https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE): show "Built with Llama", and ask Meta first if you have over 700 million monthly users |
+| Non-commercial | Research and private projects only | Many research models |
+
+Check the version you use. Gemma 3, which made the figures in this course, came with Google's own terms, and Gemma 4 switched to Apache 2.0.
+
+Everything your product is built from is its **supply chain**: models, datasets, packages, tools and hosted services. Each one is a way in. In March 2026 attackers published two poisoned versions of [LiteLLM](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm), a popular model gateway. They were online for about three hours and stole keys and passwords from the machines that installed them.
+
+Coding agents add a new version of the problem. They sometimes import a package that does not exist, and attackers register the invented name. This is called [slopsquatting](https://www.techtarget.com/it-strategy/feature/Slopsquatting-explained-When-AI-code-turns-malicious). Fix the exact versions you install, look up every new dependency, and keep a list of what is inside your product.
+
+## Where did this picture come from?
+
+**Provenance** is a record of where content came from and how it was changed. Two methods are common, and [OpenAI now uses both](https://openai.com/index/advancing-content-provenance) for its images.
+
+- **Content Credentials**, from a standard called C2PA, attach a signed note to the file. A screenshot loses it.
+- **A watermark**, such as Google's SynthID, hides a signal in the pixels or the sound. It survives more changes, but not all of them.
+
+Both can show that something was made with AI. Neither can show that something was not. A missing mark tells you nothing.
+
+## The EU AI Act
+
+The European Union's AI law applies to products used in the EU, wherever the company is based. It looks at the use and not at the model. Where would you put these?
+
+<RiskSort client:visible />
+
+The dates moved in 2026. The [transparency duties](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force) apply since 2 August 2026, and older systems that generate content had until 2 December to add machine-readable marks. The duties for uses on the [high-risk list](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3) were [postponed to 2 December 2027](https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/). Companies that make general-purpose models have duties of their own.
+
+The United States has no single AI law. [States make their own](https://crimsonumbrella.com/insights/state-ai-laws-in-2027). From January 2027 Colorado, for example, asks companies to tell people when AI materially influences an important decision about them, and to offer a human review.
+
+## Bias
+
+Most of these laws worry about the same thing: a system that treats some people worse than others. **Bias** means that errors or decisions fall unevenly on a group. Models learn it from their training text.
+
+In [a 2024 study](https://www.washington.edu/news/2024-10-31/ai-bias-resume-screening-race-gender), three language models compared real resumes in which only the name had been swapped. They preferred names associated with white people 85% of the time, and names associated with Black people 9% of the time.
+
+You can run the same kind of test. Change only the name, the gender or the language in your test cases, and see whether the result changes. Leaving the name out is not enough, because a school or an address can give the same hint.
+
+## A useful idea with a catch
+
+<NextStep client:visible
+  question="A colleague wants to fine-tune a model on last year's 40,000 student conversations, so that it sounds more like your help desk. What do you do first?"
+  best={1}
+  options={[
+    { label: 'Remove the names and start training.', why: 'You saw what redaction misses. What stays in the training data can be memorized, and one message cannot be deleted from a trained model.' },
+    { label: 'Ask what the students were told about how their messages are used.', why: 'If nobody told them about training, the answer may be no, however clean the data is. This takes an afternoon to find out. Finding out after training means starting again.' },
+    { label: 'Try it with instructions and a few written examples instead.', why: 'This is probably the better plan, and for a tone of voice it is often enough. It also needs no student data at all. Suggest it as soon as you have the answer to the first question.' },
+    { label: 'Pick a provider with zero data retention.', why: 'Good for daily use, and it does not help here. Training is a new use of the data, whoever stores it.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Personal data', 'Anything that relates to a person who can be identified, even without a name.'],
+  ['Data retention', 'How long each copy of the data is kept. Zero data retention means the provider keeps nothing.'],
+  ['Redaction', 'Removing personal data from a text.'],
+  ['Memorization', 'When a model has learned a passage by heart and can repeat it.'],
+  ['Fair use', 'A US rule that allows some uses of protected work without permission.'],
+  ['Model license', 'The terms for using, changing and selling something built on a model.'],
+  ['Supply chain', 'All the models, data, packages and services that your product depends on.'],
+  ['Provenance', 'A record of where content came from and how it was changed.'],
+  ['EU AI Act', 'The European law that sets duties for AI systems by how risky their use is.'],
+  ['Bias', 'Errors or decisions that fall unevenly on a group of people.'],
+  ['Accountability', 'A person or company answers for what the system does.'],
+]} />
+
+## Where these runs come from
+
+The redaction and the continued texts are recorded runs of Gemma 3 4B at temperature 0. The marks for right and wrong are ours. The messages are invented, and so is Fernbrook University. The days in the first figure are an example of a typical product. Attacks on AI systems are the subject of <Lesson to="prompt-injection-and-agent-security" />.

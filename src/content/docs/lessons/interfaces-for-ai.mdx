@@ -1,0 +1,131 @@
+---
+title: Interfaces for AI
+description: Streaming, citations, honest doubt, approval steps and screens made by a model, and how each one changes what people trust and catch.
+question: How should a product show the work of something that is sometimes wrong?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Stream from '../../../components/part9/Stream.jsx';
+import Doubt from '../../../components/part9/Doubt.jsx';
+import Approve from '../../../components/part9/Approve.jsx';
+import Screens from '../../../components/part9/Screens.jsx';
+
+A chat window is the easiest interface to build, so it is where most AI products start. It is slow to read, it hides doubt, and it makes every answer look equally good. Each part of this lesson fixes one of those problems.
+
+## Show the words as they come
+
+A model writes one token at a time. You can wait until it is done, or show each token as it arrives. Send the question and watch both.
+
+<Stream client:visible />
+
+This is a **streaming interface**. It makes nothing faster. The wait feels shorter because reading can start, and the student can stop an answer that goes in the wrong direction. The number to watch is the **time to first token**.
+
+Streaming has a price. Once a sentence is on the screen, you can no longer check it before the student reads it. Products that must check first, for example in banking or medicine, show the steps instead: "Searching the rules", "Checking the dates".
+
+This answer also shows why the check matters. The refund in week 2 is 60 percent. The model said only that there is no refund after week two, and left out the part the student needed.
+
+## Show where it came from, and when to doubt it
+
+We asked the assistant 40 questions. For each one it also gave a sentence from the pages as proof, and a percentage for how sure it was.
+
+<Predict client:visible
+  question="17 of the 40 answers were bad. On how many of those 17 was the model less than 90% sure?"
+  options={['Most of them. It usually notices when it is guessing.', 'About half.', 'One.']}
+  answer={2}
+>
+  <p>One. On the other 16 it claimed 95 or 100%. It gave low numbers mostly when it correctly said that the pages have no answer.</p>
+</Predict>
+
+Here are all 40. Choose how the screen shows doubt, and tap a square to see what the student would see.
+
+<Doubt client:visible />
+
+**The model's own percentage** is another piece of generated text, and here it is close to useless. A number like "97% sure" looks like a measurement, so do not show it unless you have tested what it is worth.
+
+**Checking the quote in code** proves that a sentence is on the page. It does not prove that the sentence supports the answer. In 15 of the 17 bad answers the quote is real, and it does not support what the answer says.
+
+**Showing the quote** is what helps. Choose “Check the quote” and look at the question that is open first, about the meal plan. The answer begins with yes, and the sentence below it says "until the end of the third week". Anyone who reads both sees the problem in seconds. That is the job of a **citation**: it makes checking cheap. A link to a ten-page document does not.
+
+Plain words of doubt work too. In [an experiment with 404 people](https://www.arxiv.org/abs/2405.00623), answers that began with "I'm not sure, but" made readers rely less on the assistant and get more questions right. This only works when the doubt is real. A warning under every answer is soon ignored.
+
+## Let people approve what matters
+
+An assistant that can act needs a moment when a person says yes. This is the **approval step**. Play both rounds.
+
+<Approve client:visible />
+
+The same six requests, and a very different chance to catch the mistakes. A good approval card says what will happen, to whom, and whether it can be undone. It is written by your code from the real parameters of the call. If the model writes the summary itself, the summary can be as wrong as the action.
+
+Asking about everything does not work either. Users of the coding agent Claude Code accepted [93% of the requests](https://anthropic.com/engineering/claude-code-auto-mode) they were shown, and people who click yes all day stop reading. This is **approval fatigue**.
+
+| The action | What to do |
+| --- | --- |
+| Can be undone and stays private, such as writing a draft | Do it, and show it |
+| Can be undone and others see it, such as booking a room | Do it, and offer an undo button |
+| Cannot be undone, costs money or reaches other people | Ask first, with a clear card |
+| Should never happen | Do not give the assistant that tool |
+
+## More than a chat window
+
+The interface also decides who leads.
+
+| Pattern | Who does the work | Examples, December 2026 |
+| --- | --- | --- |
+| Chat | You ask, it answers | ChatGPT, Claude, Gemini |
+| **Copilot** | You work, it suggests, and you accept or ignore | Completions in a code editor, Gmail drafts |
+| Editor with an assistant | You both change the same document | Artifacts in Claude, Gemini in Google Docs |
+| Agent with a task list | It works, you check in and review the result | Claude Code, Codex |
+| Voice | You talk, it answers while you do something else | Covered in <Lesson to="voice" /> |
+
+A copilot hides its mistakes well: you ignore a bad suggestion and move on. An agent works for half an hour before you see anything, so it needs a good way to review the result. Pick the pattern by asking how a person will notice an error.
+
+## Screens made by the model
+
+Some questions need a form or a table instead of a paragraph. With **generative UI**, the model chooses what the screen shows. Look at each screen, then at what the model wrote.
+
+<Screens client:visible />
+
+The model wrote a list of parts from a **catalog** of eight components that the app allows. The app checks the list and draws it with its own buttons and fields. Nothing the model wrote is run as code.
+
+The list has to be exactly right. We first described the format in the prompt and left it at that. In all three cases the model put the parts inside each other instead of listing them, and a strict app would have shown nothing. So we enforced the format while the model was writing, which <Lesson to="structured-output-and-tool-calls" /> explains.
+
+There are three ways to do it, from safe to free.
+
+| | Who builds the screen | What can go wrong |
+| --- | --- | --- |
+| **A list of allowed components** | The app owns the buttons and tables, and the model picks and fills them. [A2UI](https://a2ui.org/), whose version 1.0 came out in November 2026, is a shared format for this. | The wrong component, or the wrong number inside a good-looking table |
+| **A screen that comes with a tool** | The maker of the tool ships a small web page. With [MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/), Claude, ChatGPT and VS Code can show it inside the chat, locked in a sandbox. | You have to trust the maker of the tool |
+| **Free code** | The model writes the whole page. Artifacts in Claude work like this. | Anything, so it runs in a sandbox without access to your data |
+
+None of them checks whether the content is true. A wrong refund in a neat table is more convincing than the same number in a sentence.
+
+## Which screen would you ship?
+
+<Judge client:visible
+  setup="The assistant now helps staff in the aid office answer difficult emails. Two agents designed the screen. One design will let mistakes through."
+  a={{ title: 'Design A', lines: ['The draft appears next to the email. Every amount and date is linked to the rule it came from.', 'Two sentences without a source are marked, and staff have to edit or confirm them.', 'In our test, staff changed 3 of 10 drafts before sending.'] }}
+  b={{ title: 'Design B', lines: ['The finished email appears with a green badge: \u201cChecked by AI, 97% confidence\u201d.', 'One click sends it. Average handling time fell from six minutes to forty seconds.', 'In our test, staff sent 10 of 10 drafts without changes.'] }}
+  broken="b"
+  why="Nobody reads a difficult email and checks the rules in forty seconds. The badge tells staff that there is nothing to check, and ten out of ten suggests that they believed it. Design A is slower and shows them where to look."
+  tell="ask what the screen makes easy. If agreeing takes one click and checking takes five minutes, people will agree."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Streaming interface', 'Shows the answer while the model is still writing it.'],
+  ['Time to first token', 'How long the user waits before the first word appears.'],
+  ['Citation', 'A link from a claim to the passage behind it.'],
+  ['Copilot', 'An assistant that suggests while you do the work.'],
+  ['Approval step', 'A pause in which a person allows or stops an action.'],
+  ['Approval fatigue', 'People stop reading when they are asked too often.'],
+  ['Overreliance', 'Accepting an answer without the check it needs.'],
+  ['Generative UI', 'The model chooses or builds what the screen shows.'],
+  ['A2UI', 'An open format in which a model describes a screen from components the app allows.'],
+  ['MCP Apps', 'A standard that lets a tool bring its own small screen into the chat.'],
+]} />
+
+## Where these runs come from
+
+The streamed answer and the 40 answers are recorded runs of Gemma 3 4B at temperature 0, on four processor cores without a graphics card. A hosted model starts much sooner. We judged the 40 answers against the 12 pages of Fernbrook University, which is invented. The screens come from Gemma 4 E4B, with a shortened version of the A2UI component list. The approval requests are examples that we wrote.

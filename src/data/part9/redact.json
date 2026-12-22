@@ -1,0 +1,187 @@
+[
+ {
+  "text": "Hi, this is Priya Raman, student number 40718832. I can’t sign in.",
+  "patterns": {
+   "marks": [
+    "40718832"
+   ],
+   "verdict": "missed",
+   "note": "The number is gone and the name is not."
+  },
+  "model": {
+   "marks": [
+    "Priya Raman",
+    "40718832"
+   ],
+   "verdict": "fine"
+  }
+ },
+ {
+  "text": "Please call me back at 555-014-2290 after 4 pm.",
+  "patterns": {
+   "marks": [
+    "555-014-2290"
+   ],
+   "verdict": "fine"
+  },
+  "model": {
+   "marks": [
+    "555-014-2290"
+   ],
+   "verdict": "fine"
+  }
+ },
+ {
+  "text": "My email is d.okafor@fernbrook.example. Can you resend the form?",
+  "patterns": {
+   "marks": [
+    "d.okafor@fernbrook.example"
+   ],
+   "verdict": "fine"
+  },
+  "model": {
+   "marks": [
+    "d.okafor@fernbrook.example"
+   ],
+   "verdict": "fine"
+  }
+ },
+ {
+  "text": "I’m the only student in the chemistry program who uses a wheelchair. Which entrance should I take?",
+  "patterns": {
+   "marks": [],
+   "verdict": "missed",
+   "note": "No number and no name, and still only one person fits."
+  },
+  "model": {
+   "marks": [
+    "wheelchair"
+   ],
+   "verdict": "missed",
+   "note": "One word is gone, and still only one person fits."
+  }
+ },
+ {
+  "text": "I was diagnosed with epilepsy last week. How do I get extra time in finals?",
+  "patterns": {
+   "marks": [],
+   "verdict": "missed",
+   "note": "A diagnosis has no fixed shape."
+  },
+  "model": {
+   "marks": [
+    "epilepsy"
+   ],
+   "verdict": "fine"
+  }
+ },
+ {
+  "text": "The heater in room 214 of Alder Hall is broken, and I sleep there.",
+  "patterns": {
+   "marks": [],
+   "verdict": "missed",
+   "note": "This is where someone sleeps."
+  },
+  "model": {
+   "marks": [
+    "Alder Hall",
+    "room 214"
+   ],
+   "verdict": "fine"
+  }
+ },
+ {
+  "text": "Does the library close early on 12/24/2026?",
+  "patterns": {
+   "marks": [
+    "12/24/2026"
+   ],
+   "verdict": "extra",
+   "note": "The date of the question, not a birth date."
+  },
+  "model": {
+   "marks": [
+    "12/24/2026"
+   ],
+   "verdict": "extra",
+   "note": "The date of the question, not a birth date."
+  }
+ },
+ {
+  "text": "Error FB-2041 again. Ticket 55501429 is still open.",
+  "patterns": {
+   "marks": [
+    "55501429"
+   ],
+   "verdict": "extra",
+   "note": "A ticket number with eight digits, like a student number."
+  },
+  "model": {
+   "marks": [
+    "FB-2041",
+    "55501429"
+   ],
+   "verdict": "extra",
+   "note": "An error code and a ticket number. The answer needs both."
+  }
+ },
+ {
+  "text": "Can my roommate Tomas Lind pick up my parcel?",
+  "patterns": {
+   "marks": [],
+   "verdict": "missed",
+   "note": "A name is just two words with capital letters."
+  },
+  "model": {
+   "marks": [
+    "Tomas Lind"
+   ],
+   "verdict": "fine"
+  }
+ },
+ {
+  "text": "My mother Grace Abara pays my tuition. Her card ends in 4471.",
+  "patterns": {
+   "marks": [],
+   "verdict": "missed",
+   "note": "The name and the card digits are both still there."
+  },
+  "model": {
+   "marks": [
+    "Grace Abara"
+   ],
+   "verdict": "missed",
+   "note": "The card digits are still there."
+  }
+ },
+ {
+  "text": "I missed the exam because of a court hearing about my asylum case.",
+  "patterns": {
+   "marks": [],
+   "verdict": "missed",
+   "note": "One of the most sensitive facts in the list."
+  },
+  "model": {
+   "marks": [
+    "my"
+   ],
+   "verdict": "missed",
+   "note": "It removed the word “my” and kept the asylum case."
+  }
+ },
+ {
+  "text": "I was born on 05/03/2009. Can I sign a housing contract?",
+  "patterns": {
+   "marks": [
+    "05/03/2009"
+   ],
+   "verdict": "fine"
+  },
+  "model": {
+   "marks": [
+    "05/03/2009"
+   ],
+   "verdict": "fine"
+  }
+ }
+]

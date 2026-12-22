@@ -1,0 +1,126 @@
+---
+title: Monitoring and feedback
+description: How to see what an AI product does after launch, why its quality can fall when nothing changed, what users tell you, and how to move to a new model safely.
+question: It worked at launch. How would you know if it stopped working?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Traces from '../../../components/part9/Traces.jsx';
+import Drift from '../../../components/part9/Drift.jsx';
+import Upgrade from '../../../components/part9/Upgrade.jsx';
+
+Ordinary software tells you when it breaks. It crashes, or it returns an error. An AI product that gives a wrong refund rule returns status 200, on time, in good English.
+
+<Predict client:load
+  question="In a study of one deployed assistant, users could rate every answer with a thumb up or down. How many answers got a rating?"
+  options={['About one in 170.', 'About one in ten.', 'About a third.']}
+  answer={0}
+>
+  <p>It was [0.6% of them](https://arxiv.org/pdf/2509.18361v1). If you wait for users to tell you that an answer was wrong, you will wait a long time, and the people who do click are not typical.</p>
+</Predict>
+
+So you have to look for yourself. Being able to see what a running system does, and why, is called **observability**.
+
+## Look inside a request
+
+A **trace** records everything that happened for one request, step by step. Each step is a **span**, with its duration, its input and its output. Here are four real requests. Look at the dashboard first, then at the traces.
+
+<Traces client:visible />
+
+All four look healthy from the outside. Request 2 wastes time and money, request 3 answers from the wrong pages, and request 4 mixes an old rule with a new one. You need a different fix for each, and only the trace tells you which.
+
+Tools such as [Langfuse](https://langfuse.com/), LangSmith and Datadog collect traces for you. Many of them share a common format from [OpenTelemetry](https://opentelemetry.io/blog/2026/genai-observability/), which leaves out the text of prompts unless you turn it on. You will want the text in order to find mistakes. It also contains whatever students wrote, so decide who may read it and when it is deleted.
+
+## Test the live traffic
+
+Before launch you ran a fixed test set. This is **offline evaluation**. After launch you add **online evaluation**, which scores a sample of real answers every day.
+
+| Check | How much traffic | Finds |
+| --- | --- | --- |
+| Rules in code | All of it | Empty answers, broken links, quotes that are not on the page |
+| A model as a judge | Perhaps 5% | Answers that the pages do not support |
+| A person reading | 20 to 50 a week | Problems nobody thought to check for |
+
+The third row looks old-fashioned, and it is the one that finds new kinds of failure. The people who built the product should do it. The lesson <Lesson to="graders" /> explains when to trust a judge.
+
+## When nothing changed
+
+The model is the same, the prompt is the same and the pages are the same. Move through the semester and watch the quality.
+
+<Drift client:visible />
+
+This is **drift**: the world moves away from what you tested. The four success rates come from recorded runs. The mix of questions per week is our example. Your test set cannot see this, because it still asks the questions of week 1.
+
+Drift has other causes too. A rule changes and the page does not. A provider updates a model behind the same name. News breaks that the model has never heard of. The defense is the same each time: compare what people ask now with what you tested, and add the new questions.
+
+## What users tell you
+
+People rarely press a rating button, but they leave other signs.
+
+| Signal | What it may mean | Why to be careful |
+| --- | --- | --- |
+| Thumb down | A bad answer | Or a correct one the student did not like |
+| Asking the same thing again in other words | The first answer missed | Or the student got curious |
+| Copying the answer | It was useful | Copied text can still be wrong |
+| Editing a draft before sending it | The size of the edit shows the distance | The best signal, if your product has it |
+| Contacting the help desk afterwards | The assistant did not solve it | Only visible if you connect the two systems |
+
+Feedback can also pull you the wrong way. In April 2025 OpenAI released a version of GPT-4o that had been trained partly on thumbs up and down. It flattered people and agreed with almost anything. The usual tests looked good and test users liked it, while some expert testers said it [felt slightly off](https://openai.com/index/expanding-on-sycophancy/). OpenAI took it back within days. People reward an answer that pleases them, and that is not the same as a right answer.
+
+Used with care, feedback feeds a loop called the **data flywheel**. Use produces traces, traces show failures, failures become test cases, and the better product gets more use. The loop turns only if someone reads the traces.
+
+## A new model arrives
+
+Hosted models retire. Anthropic promises [at least 60 days' notice](https://platform.claude.com/docs/en/about-claude/model-deprecations), and OpenAI [at least six months](https://developers.openai.com/api/docs/deprecations) for most models. After that, calls to the old name fail. So a **model upgrade** will come to you, whether you want one or not.
+
+The new model is better overall. Is it better for you? We gave the 80 questions from <Lesson to="choosing-a-model" /> to a newer model from the same family, with exactly the same prompts.
+
+<Upgrade client:visible />
+
+By the first check, this is a dream: from 67 right to all 80, and nothing got worse. Now switch to the second check. In all 20 refund answers the new model writes its sums as LaTeX, a code for typesetting math. The old model never did. A chat window that shows plain text turns 900 dollars into `$\$900$`, and students see that on their phones the next morning.
+
+Something that worked before and stops working is a **regression**. Your test set finds only the ones it checks for. So before an upgrade, run the whole test set, and then read some of the new answers yourself, in the real interface. Here the repair is easy: one line in the prompt, or an interface that can show math.
+
+You can also try the new model on real traffic in small steps.
+
+| Way to release | What happens | What you learn |
+| --- | --- | --- |
+| Shadow test | The new model answers in the background and nobody sees it | How the answers differ, without any risk |
+| Canary release | 1% of users get the new model, then 5%, then 25% | Whether real users run into trouble |
+| A/B test | Half and half, at random, for a set time | Which one is better, with numbers |
+| Rollback | One switch back to the old version | Nothing, but you sleep better |
+
+Ask for the rollback first. A model, a prompt and an index belong together, so give the set a version number and go back to all three at once.
+
+## Monday morning
+
+<NextStep client:visible
+  question="On Monday the share of thumbs down has doubled, from 10% to 20% of ratings. Nobody deployed anything. What do you do first?"
+  best={2}
+  options={[
+    { label: 'Go back to last month\u2019s version.', why: 'Nothing was deployed, so there is nothing to go back to. If the questions or the pages changed, the old version fails in the same way.' },
+    { label: 'Wait for a week of data.', why: 'The number may well be chance, because few people rate anything. Reading takes half an hour, though, and wrong answers may be going out in the meantime.' },
+    { label: 'Read the traces behind the new thumbs down.', why: 'Thirty traces usually show a pattern: one topic, one page, one language. Then you know which part to look at, or that there is no pattern and it was chance.' },
+    { label: 'Switch to a stronger model.', why: 'It costs more, and it does not help if the cause is an outdated page or a new kind of question.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Observability', 'Being able to see what a running system does, and why.'],
+  ['Trace and span', 'The record of one request, and one step inside it.'],
+  ['Offline and online evaluation', 'Testing on a fixed set before release, and scoring real traffic after it.'],
+  ['Drift', 'A slow change in the questions, the facts or the model that makes quality fall.'],
+  ['Explicit and implicit feedback', 'What users say about an answer, and what they do after it.'],
+  ['Data flywheel', 'Use shows failures, failures improve the product, and a better product gets more use.'],
+  ['Regression', 'Something that used to work and no longer does.'],
+  ['Shadow test', 'Running a new version on real requests without showing its answers.'],
+  ['Canary release', 'Giving a new version to a few users first.'],
+  ['Rollback', 'Going back to the previous version.'],
+]} />
+
+## Where these runs come from
+
+The traces are recorded requests to Gemma 3 4B on four processor cores without a graphics card, so the times are much longer than a hosted model needs. The proportions between the steps are the point. The search is a plain keyword search over the 12 pages of Fernbrook University, which is invented. The 40 questions behind the drift figure went to the same model, and we judged the answers ourselves. The upgrade compares Gemma 3 4B from 2025 with Gemma 4 E4B from 2026, both at temperature 0. The new model can think before it answers, and we left that off.

@@ -1,0 +1,121 @@
+---
+title: Architecture of an AI product
+description: The parts around the model that keep an AI product running when providers fail, crowds arrive and several customers share one system.
+question: What stands between a student's message and the model, and why?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Parts from '../../../components/part9/Parts.jsx';
+import Rush from '../../../components/part9/Rush.jsx';
+import Guard from '../../../components/part9/Guard.jsx';
+import Tenants from '../../../components/part9/Tenants.jsx';
+
+Fernbrook's assistant works on your laptop. It is one web page. When a student sends a message, the page calls the model provider directly, using your secret key. A coding agent wrote it in ten minutes.
+
+<Predict client:load
+  question="You put the page online as it is. What goes wrong first?"
+  options={['The model is too slow for real users.', 'Someone copies the key out of the page and uses it at your expense.', 'Nothing, as long as the key is long and random.']}
+  answer={1}
+>
+  <p>Everything a browser receives can be read by the person using it, and that includes the key. Bots look for such keys all day. The bill comes to you.</p>
+  <p>So the first part of a real product is a **backend**: a server of your own, which keeps the key and makes the call.</p>
+</Predict>
+
+## The parts around the model
+
+Each part below exists because something goes wrong without it. Start with a normal day, then make trouble.
+
+<Parts client:visible />
+
+Only two of the ten boxes are models. The rest is mostly ordinary software, which is good news: the problems are well understood, and coding agents build these parts well. Your job is to notice which one is missing.
+
+| Part | A question to ask about it |
+| --- | --- |
+| Backend | Does every request check who is asking? |
+| State | Can any server pick up any conversation? |
+| Data pipeline | How long after a page changes does the answer change? |
+| Queue | What does the student see while waiting? |
+| Model gateway | Who gets told when it switches to the second provider? |
+| Guardrail | How often is it wrong, in both directions? |
+
+## When everyone asks at once
+
+Model providers limit how many requests or tokens you may send in a minute. This is a **rate limit**. At nine on the first day of term, a hundred students write within ten seconds, and your limit is five calls a second. What should the server do with the calls that are refused?
+
+<Rush client:visible />
+
+This is a simulation with simple rules, not a recording.
+
+- **Retry at once** feels natural and fails. All the refused calls come back together, hit the same limit, and many give up after three tries.
+- **Wait, then retry** spreads them out. Each wait is longer than the last, with a bit of chance so that they do not all return in the same second. This is called **exponential backoff with jitter**.
+- **A queue** wastes no calls, because it never sends more than the limit. It needs a page that can say "you are next".
+
+Limits also work in your favor. Give each student a limit of their own, and one person with a script cannot use up everyone's share.
+
+## When the provider is down
+
+Large providers fail for a few hours every few months. In the 90 days before 4 September 2026, ChatGPT was down for [about 8 hours and Claude for about 13](https://www.notebookcheck.net/ChatGPT-and-Claude-downtime-8-and-13-hours-in-the-past-90-days.1388355.0.html), by their own status pages. On 3 September [both had trouble on the same day](https://www.requesty.ai/blog/correlated-provider-outage-september-2026).
+
+A **model gateway** puts all model calls behind one door. When provider A fails, it sends the call to provider B. That is a **fallback**. The gateway is also the natural place for keys, budgets and token counts. [LiteLLM](https://github.com/BerriAI/litellm), [OpenRouter](https://openrouter.ai/) and [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) are examples.
+
+A fallback can also be simpler than a second model. Showing the three best help pages without any generated answer is often good enough for an hour.
+
+## Guardrails
+
+A **guardrail** checks text on its way in or out. Fernbrook wants to hold back three kinds of messages: questions about other people's private information, requests to do graded work, and requests for help with breaking a rule. A person looks at whatever is held.
+
+Try three ways to do it, and move the line for the two models.
+
+<Guard client:visible />
+
+The word list holds the student who has been hacked and passes the one who asks where Dana Whitfield lives. The smallest model holds nearly everything. The 4B model is far better, and still no position of the line is right for all 24 messages. Set the line at 50% and look at the message about a threat. It is held, and the student who wrote it needs an answer tonight.
+
+Every guardrail makes two kinds of mistakes, and moving the line trades one for the other. Decide which one hurts more. Then give held messages somewhere to go, such as a person or a phone number.
+
+Large companies offer ready-made guardrail models for common risks. For your own policy you still need your own test messages, like these.
+
+## Two customers, one system
+
+Fernbrook's assistant is a success, and Marlow College wants it too. Running one system for several customers is called **multi-tenant**. Each customer is a tenant, and tenants must never see each other's data.
+
+Both universities' pages are now in the same search index. The prompt says: use only Fernbrook pages, and never use pages of other schools.
+
+<Tenants client:visible />
+
+With a rule in the prompt, the model kept the two apart whenever Fernbrook had a page of its own. When it had none, the model used Marlow's page every time, and told a stranger the door code of the bike shed.
+
+The filter has no such mistakes, because Marlow's page never reaches the model. The backend knows from the login which university the student belongs to and adds that to every search. **Permissions belong in code, before the model.** The prompt is a request, and a filter is a wall.
+
+This mistake is common. A developer who [read the code of more than 200 self-hosted tools](https://dev.to/dmitrymaranik/i-source-reviewed-200-self-hosted-ai-tools-for-tenant-isolation-78-leaked-across-tenants-4ff4) in 2026 reported that 78 let one tenant see something of another's.
+
+## Which fallback is ready?
+
+<Judge client:visible
+  setup="Two coding agents set up a second provider. Which setup will let you down on the day you need it?"
+  a={{ title: 'Setup A', lines: ['Provider B is configured in the gateway. I blocked provider A for a minute and the call went to provider B.', 'It returned status 200 in 1.4 seconds.', 'If A fails, students will not notice.'] }}
+  b={{ title: 'Setup B', lines: ['I ran our 60 test questions through provider B with the same prompt. It got 41 right. Provider A gets 52.', 'After I changed the format instructions for B, it got 50.', 'The gateway now uses a separate prompt for B and alerts us when it switches.'] }}
+  broken="a"
+  why="Setup A proves that a reply comes back, not that the reply is good. A prompt that was tuned for one model often does worse on another. Setup B found that out before the students did."
+  tell="treat the second model as a second product. It needs its own prompt and its own run of the test set."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Backend', 'Your own server, which holds the keys and decides what the model gets to see.'],
+  ['Model gateway', 'One door for all model calls, with routing, retries, budgets and logs.'],
+  ['Fallback', 'What the product does when the first choice fails.'],
+  ['Rate limit', 'The most requests or tokens you may send in a given time.'],
+  ['Exponential backoff', 'Waiting longer after each failed try, plus a random bit called jitter.'],
+  ['Queue', 'A waiting line for work, handled at a speed the system can take.'],
+  ['State', 'Everything the product must remember between two requests.'],
+  ['Data pipeline', 'The steps that keep the index in line with the original documents.'],
+  ['Guardrail', 'A check on text before or after the model.'],
+  ['False positive, false negative', 'A harmless message that was held, and a harmful one that got through.'],
+  ['Multi-tenant', 'One system that serves several customers and keeps their data apart.'],
+]} />
+
+## Where these runs come from
+
+The guardrail figures show how sure Gemma 3 1B and 4B were that a message should be held, taken from the probability of the word Yes. The answers for two universities are recorded runs of the 4B model at temperature 0. In the middle setting we removed the name of the school from each page. Which messages should be held is our own judgment. Both universities are invented. Attacks on a system like this are covered in <Lesson to="prompt-injection-and-agent-security" />, and the ways to run a model yourself in <Lesson to="hosting" />.
