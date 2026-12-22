@@ -1,0 +1,12 @@
+---
+const { entry } = Astro.locals.starlightRoute;
+const d = entry.data as any;
+---
+{d.lesson ? (
+  <div class="lesson-head">
+    <p class="lesson-where">{d.part}, lesson {d.lesson}</p>
+    <h1 id="_top">{d.title}</h1>
+    <p class="lesson-q">{d.question}</p>
+    <p class="lesson-j"><strong>You will be able to</strong> {d.judgment}</p>
+  </div>
+) : <h1 id="_top">{d.title}</h1>}

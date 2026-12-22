@@ -1,0 +1,1397 @@
+{
+ "docs": [
+  {
+   "id": "drop",
+   "title": "Dropping or withdrawing from a course",
+   "short": "Dropping a course",
+   "year": "2026"
+  },
+  {
+   "id": "refund",
+   "title": "Tuition refunds",
+   "short": "Refunds",
+   "year": "2026"
+  },
+  {
+   "id": "refund24",
+   "title": "Tuition refunds (archived 2024 policy)",
+   "short": "Refunds, 2024",
+   "year": "2024"
+  },
+  {
+   "id": "library",
+   "title": "Library hours",
+   "short": "Library",
+   "year": "2026"
+  },
+  {
+   "id": "it",
+   "title": "Accounts and passwords",
+   "short": "Accounts",
+   "year": "2026"
+  },
+  {
+   "id": "aid",
+   "title": "Financial aid and course load",
+   "short": "Financial aid",
+   "year": "2026"
+  },
+  {
+   "id": "housing",
+   "title": "Residence hall rules",
+   "short": "Residence halls",
+   "year": "2026"
+  },
+  {
+   "id": "parking",
+   "title": "Parking permits",
+   "short": "Parking",
+   "year": "2026"
+  },
+  {
+   "id": "dining",
+   "title": "Meal plans",
+   "short": "Meal plans",
+   "year": "2026"
+  },
+  {
+   "id": "print",
+   "title": "Printing",
+   "short": "Printing",
+   "year": "2026"
+  },
+  {
+   "id": "health",
+   "title": "Student health center",
+   "short": "Health center",
+   "year": "2026"
+  },
+  {
+   "id": "exams",
+   "title": "Final exams",
+   "short": "Final exams",
+   "year": "2026"
+  }
+ ],
+ "questions": [
+  {
+   "id": "week6",
+   "q": "It's week 6 and I want out of a class. Will it show on my transcript?",
+   "evidence": [
+    "on the transcript with the grade W"
+   ]
+  },
+  {
+   "id": "saturday",
+   "q": "What time does the library close on Saturday?",
+   "evidence": [
+    "8 pm from Friday to Sunday"
+   ]
+  },
+  {
+   "id": "finals",
+   "q": "Can I study in the main library at 2 am during finals?",
+   "evidence": [
+    "The building stays open all night"
+   ]
+  },
+  {
+   "id": "refund",
+   "q": "I'm leaving a course in week 2. How much tuition do I get back?",
+   "evidence": [
+    "In week two it is 60"
+   ]
+  },
+  {
+   "id": "dog",
+   "q": "Can I bring my dog to lectures?",
+   "evidence": []
+  }
+ ],
+ "sizes": {
+  "small": {
+   "words": 25,
+   "chunks": [
+    {
+     "d": "drop",
+     "t": "Students can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student"
+    },
+    {
+     "d": "drop",
+     "t": "record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which"
+    },
+    {
+     "d": "drop",
+     "t": "does not affect the grade point average. After week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness"
+    },
+    {
+     "d": "drop",
+     "t": "or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first,"
+    },
+    {
+     "d": "drop",
+     "t": "because falling below twelve credits can affect a visa."
+    },
+    {
+     "d": "refund",
+     "t": "Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60"
+    },
+    {
+     "d": "refund",
+     "t": "percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded"
+    },
+    {
+     "d": "refund",
+     "t": "once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to"
+    },
+    {
+     "d": "refund",
+     "t": "the lender instead of the student."
+    },
+    {
+     "d": "refund24",
+     "t": "Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 75"
+    },
+    {
+     "d": "refund24",
+     "t": "percent. In weeks three and four it is 25 percent. From week five there is no refund. Refunds are paid by check to the home"
+    },
+    {
+     "d": "refund24",
+     "t": "address on file within thirty days. Lab fees are refunded in full until the end of week two."
+    },
+    {
+     "d": "library",
+     "t": "Hale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to"
+    },
+    {
+     "d": "library",
+     "t": "Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night,"
+    },
+    {
+     "d": "library",
+     "t": "and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The"
+    },
+    {
+     "d": "library",
+     "t": "science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends."
+    },
+    {
+     "d": "it",
+     "t": "Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed"
+    },
+    {
+     "d": "it",
+     "t": "attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent."
+    },
+    {
+     "d": "it",
+     "t": "Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and"
+    },
+    {
+     "d": "it",
+     "t": "signing in again fixes it."
+    },
+    {
+     "d": "aid",
+     "t": "Most aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week"
+    },
+    {
+     "d": "aid",
+     "t": "four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion"
+    },
+    {
+     "d": "aid",
+     "t": "rate. Students must complete two thirds of attempted credits each year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays."
+    },
+    {
+     "d": "housing",
+     "t": "Quiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest"
+    },
+    {
+     "d": "housing",
+     "t": "for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not"
+    },
+    {
+     "d": "housing",
+     "t": "allowed. Fish in a tank of up to ten gallons are the only pets allowed in student rooms. A lost key costs 45 dollars to"
+    },
+    {
+     "d": "housing",
+     "t": "replace."
+    },
+    {
+     "d": "parking",
+     "t": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy"
+    },
+    {
+     "d": "parking",
+     "t": "a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles"
+    },
+    {
+     "d": "parking",
+     "t": "may use the chargers in lot D for up to four hours."
+    },
+    {
+     "d": "dining",
+     "t": "Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the"
+    },
+    {
+     "d": "dining",
+     "t": "next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is"
+    },
+    {
+     "d": "dining",
+     "t": "available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan."
+    },
+    {
+     "d": "print",
+     "t": "Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents."
+    },
+    {
+     "d": "print",
+     "t": "Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in"
+    },
+    {
+     "d": "print",
+     "t": "the queue for four hours and are then deleted."
+    },
+    {
+     "d": "health",
+     "t": "The health center sees students by appointment on weekdays from 9 am to 5 pm. Visits are covered by the student health fee. Same-day appointments"
+    },
+    {
+     "d": "health",
+     "t": "open at 8 am by phone. For urgent care at night, call the nurse line. The center can write a note for a missed exam"
+    },
+    {
+     "d": "health",
+     "t": "only if the student was seen on the day of the exam."
+    },
+    {
+     "d": "exams",
+     "t": "Final exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them"
+    },
+    {
+     "d": "exams",
+     "t": "by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days."
+    },
+    {
+     "d": "exams",
+     "t": "Calculators are allowed only when the exam sheet says so. Extra time is arranged through the Access Office, which needs four weeks of notice."
+    }
+   ],
+   "scores": {
+    "week6": [
+     0.453,
+     0.634,
+     0.448,
+     0.306,
+     0.236,
+     0.327,
+     0.1,
+     0.281,
+     0.152,
+     0.335,
+     0.081,
+     0.143,
+     0.338,
+     0.307,
+     0.323,
+     0.209,
+     0.041,
+     -0.053,
+     0.146,
+     0.06,
+     0.371,
+     0.47,
+     0.439,
+     0.104,
+     0.087,
+     0.151,
+     0.012,
+     0.216,
+     0.024,
+     0.11,
+     0.286,
+     0.237,
+     0.329,
+     0.316,
+     0.327,
+     0.077,
+     0.283,
+     0.249,
+     0.453,
+     0.329,
+     0.439,
+     0.276
+    ],
+    "saturday": [
+     0.303,
+     0.218,
+     0.112,
+     0.138,
+     0.072,
+     0.195,
+     0.1,
+     0.167,
+     0.121,
+     0.193,
+     0.081,
+     0.207,
+     0.677,
+     0.601,
+     0.384,
+     0.607,
+     0.037,
+     0.031,
+     0.257,
+     0.012,
+     0.149,
+     0.149,
+     0.184,
+     0.388,
+     0.138,
+     0.146,
+     -0.024,
+     0.115,
+     0.192,
+     0.149,
+     0.141,
+     0.372,
+     0.371,
+     0.137,
+     0.303,
+     0.231,
+     0.413,
+     0.375,
+     0.247,
+     0.288,
+     0.252,
+     0.214
+    ],
+    "finals": [
+     0.399,
+     0.237,
+     0.233,
+     0.331,
+     0.141,
+     0.21,
+     0.082,
+     0.326,
+     0.134,
+     0.21,
+     -0.037,
+     0.185,
+     0.566,
+     0.435,
+     0.341,
+     0.412,
+     0.05,
+     0.063,
+     0.275,
+     0.035,
+     0.206,
+     0.207,
+     0.288,
+     0.171,
+     0.149,
+     0.257,
+     -0.048,
+     0.282,
+     0.114,
+     0.199,
+     0.178,
+     0.196,
+     0.341,
+     0.196,
+     0.257,
+     0.096,
+     0.317,
+     0.304,
+     0.455,
+     0.49,
+     0.27,
+     0.328
+    ],
+    "refund": [
+     0.53,
+     0.572,
+     0.416,
+     0.365,
+     0.238,
+     0.714,
+     0.392,
+     0.392,
+     0.335,
+     0.702,
+     0.313,
+     0.346,
+     0.285,
+     0.308,
+     0.307,
+     0.184,
+     0.065,
+     0.009,
+     0.104,
+     0.066,
+     0.433,
+     0.462,
+     0.489,
+     0.149,
+     0.144,
+     0.209,
+     0.004,
+     0.464,
+     0.082,
+     0.131,
+     0.357,
+     0.291,
+     0.311,
+     0.461,
+     0.313,
+     0.114,
+     0.319,
+     0.175,
+     0.286,
+     0.414,
+     0.378,
+     0.3
+    ],
+    "dog": [
+     0.269,
+     0.226,
+     0.184,
+     0.291,
+     0.088,
+     0.127,
+     0.021,
+     0.272,
+     0.161,
+     0.124,
+     -0.106,
+     0.126,
+     0.223,
+     0.132,
+     0.222,
+     0.176,
+     0.003,
+     -0.097,
+     0.095,
+     -0.096,
+     0.15,
+     0.153,
+     0.201,
+     0.079,
+     0.163,
+     0.394,
+     0.045,
+     0.234,
+     0.128,
+     0.14,
+     0.214,
+     0.14,
+     0.239,
+     0.115,
+     0.127,
+     -0.008,
+     0.201,
+     0.18,
+     0.396,
+     0.198,
+     0.132,
+     0.198
+    ]
+   },
+   "keyword": {
+    "week6": [
+     1.24,
+     4.95,
+     1.24,
+     0.0,
+     0.0,
+     1.8,
+     1.24,
+     0.0,
+     0.0,
+     1.8,
+     1.24,
+     1.43,
+     0.0,
+     0.0,
+     0.0,
+     2.95,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.21,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.67,
+     0.0,
+     1.24,
+     1.21,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "saturday": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     3.42,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.35,
+     0.0,
+     2.62,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.35,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.72
+    ],
+    "finals": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     11.16,
+     2.67,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.35,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.8,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.89,
+     0.0,
+     0.0,
+     2.35,
+     0.0,
+     1.89,
+     1.93,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "refund": [
+     3.01,
+     7.52,
+     1.24,
+     2.58,
+     0.0,
+     6.24,
+     4.38,
+     0.0,
+     0.0,
+     6.24,
+     1.24,
+     1.43,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.21,
+     1.77,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.24,
+     1.21,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dog": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "medium": {
+   "words": 60,
+   "chunks": [
+    {
+     "d": "drop",
+     "t": "Students can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine,"
+    },
+    {
+     "d": "drop",
+     "t": "a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first, because falling below twelve credits can affect a visa."
+    },
+    {
+     "d": "refund",
+     "t": "Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial"
+    },
+    {
+     "d": "refund",
+     "t": "aid should check with the aid office, because part of a refund may return to the lender instead of the student."
+    },
+    {
+     "d": "refund24",
+     "t": "Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 75 percent. In weeks three and four it is 25 percent. From week five there is no refund. Refunds are paid by check to the home address on file within thirty days. Lab fees are refunded"
+    },
+    {
+     "d": "refund24",
+     "t": "in full until the end of week two."
+    },
+    {
+     "d": "library",
+     "t": "Hale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one"
+    },
+    {
+     "d": "library",
+     "t": "in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends."
+    },
+    {
+     "d": "it",
+     "t": "Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in"
+    },
+    {
+     "d": "it",
+     "t": "Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it."
+    },
+    {
+     "d": "aid",
+     "t": "Most aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each"
+    },
+    {
+     "d": "aid",
+     "t": "year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays."
+    },
+    {
+     "d": "housing",
+     "t": "Quiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons"
+    },
+    {
+     "d": "housing",
+     "t": "are the only pets allowed in student rooms. A lost key costs 45 dollars to replace."
+    },
+    {
+     "d": "parking",
+     "t": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to"
+    },
+    {
+     "d": "parking",
+     "t": "four hours."
+    },
+    {
+     "d": "dining",
+     "t": "Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with"
+    },
+    {
+     "d": "dining",
+     "t": "allergies can meet the campus dietitian before choosing a plan."
+    },
+    {
+     "d": "print",
+     "t": "Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted."
+    },
+    {
+     "d": "health",
+     "t": "The health center sees students by appointment on weekdays from 9 am to 5 pm. Visits are covered by the student health fee. Same-day appointments open at 8 am by phone. For urgent care at night, call the nurse line. The center can write a note for a missed exam only if the student was seen on the day of"
+    },
+    {
+     "d": "health",
+     "t": "the exam."
+    },
+    {
+     "d": "exams",
+     "t": "Final exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days. Calculators are allowed only when the exam sheet says so."
+    },
+    {
+     "d": "exams",
+     "t": "Extra time is arranged through the Access Office, which needs four weeks of notice."
+    }
+   ],
+   "scores": {
+    "week6": [
+     0.617,
+     0.33,
+     0.25,
+     0.289,
+     0.286,
+     0.258,
+     0.332,
+     0.261,
+     0.047,
+     0.027,
+     0.417,
+     0.362,
+     0.065,
+     0.166,
+     0.221,
+     0.155,
+     0.26,
+     0.19,
+     0.305,
+     0.322,
+     0.28,
+     0.339,
+     0.17
+    ],
+    "saturday": [
+     0.262,
+     0.06,
+     0.155,
+     0.097,
+     0.169,
+     0.269,
+     0.671,
+     0.558,
+     0.074,
+     0.129,
+     0.138,
+     0.258,
+     0.287,
+     0.15,
+     0.169,
+     0.278,
+     0.323,
+     0.075,
+     0.218,
+     0.397,
+     0.234,
+     0.259,
+     0.312
+    ],
+    "finals": [
+     0.342,
+     0.241,
+     0.235,
+     0.201,
+     0.217,
+     0.149,
+     0.558,
+     0.513,
+     0.147,
+     0.11,
+     0.196,
+     0.148,
+     0.179,
+     0.293,
+     0.296,
+     0.158,
+     0.252,
+     0.22,
+     0.205,
+     0.345,
+     0.293,
+     0.429,
+     0.166
+    ],
+    "refund": [
+     0.583,
+     0.421,
+     0.623,
+     0.392,
+     0.645,
+     0.286,
+     0.29,
+     0.267,
+     0.091,
+     0.027,
+     0.452,
+     0.338,
+     0.1,
+     0.24,
+     0.398,
+     0.23,
+     0.301,
+     0.161,
+     0.425,
+     0.251,
+     0.25,
+     0.356,
+     0.229
+    ],
+    "dog": [
+     0.233,
+     0.269,
+     0.198,
+     0.171,
+     0.17,
+     0.059,
+     0.209,
+     0.254,
+     0.009,
+     -0.039,
+     0.151,
+     0.176,
+     0.134,
+     0.46,
+     0.26,
+     0.128,
+     0.192,
+     0.201,
+     0.101,
+     0.226,
+     0.277,
+     0.142,
+     0.072
+    ]
+   },
+   "keyword": {
+    "week6": [
+     4.41,
+     0.0,
+     1.93,
+     0.0,
+     1.93,
+     2.04,
+     0.0,
+     2.39,
+     0.0,
+     0.0,
+     1.05,
+     0.0,
+     0.0,
+     0.0,
+     1.82,
+     0.0,
+     1.59,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "saturday": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.36,
+     0.0,
+     0.0,
+     2.48,
+     1.82,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.58,
+     0.0,
+     0.0,
+     0.0,
+     3.19
+    ],
+    "finals": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     9.39,
+     0.0,
+     0.0,
+     2.48,
+     0.0,
+     0.0,
+     2.06,
+     0.0,
+     0.0,
+     0.0,
+     1.35,
+     0.0,
+     1.58,
+     2.04,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "refund": [
+     6.59,
+     1.96,
+     7.23,
+     0.0,
+     4.97,
+     2.04,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.24,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.59,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dog": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "large": {
+   "words": 400,
+   "chunks": [
+    {
+     "d": "drop",
+     "t": "Students can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first, because falling below twelve credits can affect a visa."
+    },
+    {
+     "d": "refund",
+     "t": "Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student."
+    },
+    {
+     "d": "refund24",
+     "t": "Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 75 percent. In weeks three and four it is 25 percent. From week five there is no refund. Refunds are paid by check to the home address on file within thirty days. Lab fees are refunded in full until the end of week two."
+    },
+    {
+     "d": "library",
+     "t": "Hale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends."
+    },
+    {
+     "d": "it",
+     "t": "Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it."
+    },
+    {
+     "d": "aid",
+     "t": "Most aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays."
+    },
+    {
+     "d": "housing",
+     "t": "Quiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons are the only pets allowed in student rooms. A lost key costs 45 dollars to replace."
+    },
+    {
+     "d": "parking",
+     "t": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to four hours."
+    },
+    {
+     "d": "dining",
+     "t": "Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan."
+    },
+    {
+     "d": "print",
+     "t": "Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted."
+    },
+    {
+     "d": "health",
+     "t": "The health center sees students by appointment on weekdays from 9 am to 5 pm. Visits are covered by the student health fee. Same-day appointments open at 8 am by phone. For urgent care at night, call the nurse line. The center can write a note for a missed exam only if the student was seen on the day of the exam."
+    },
+    {
+     "d": "exams",
+     "t": "Final exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days. Calculators are allowed only when the exam sheet says so. Extra time is arranged through the Access Office, which needs four weeks of notice."
+    }
+   ],
+   "scores": {
+    "week6": [
+     0.534,
+     0.253,
+     0.28,
+     0.304,
+     0.028,
+     0.423,
+     0.143,
+     0.202,
+     0.28,
+     0.305,
+     0.321,
+     0.337
+    ],
+    "saturday": [
+     0.2,
+     0.149,
+     0.173,
+     0.681,
+     0.1,
+     0.151,
+     0.311,
+     0.179,
+     0.341,
+     0.218,
+     0.401,
+     0.278
+    ],
+    "finals": [
+     0.325,
+     0.235,
+     0.224,
+     0.568,
+     0.149,
+     0.197,
+     0.3,
+     0.283,
+     0.286,
+     0.205,
+     0.351,
+     0.435
+    ],
+    "refund": [
+     0.56,
+     0.599,
+     0.645,
+     0.272,
+     0.077,
+     0.467,
+     0.221,
+     0.397,
+     0.313,
+     0.425,
+     0.248,
+     0.368
+    ],
+    "dog": [
+     0.26,
+     0.195,
+     0.178,
+     0.224,
+     -0.006,
+     0.171,
+     0.318,
+     0.252,
+     0.213,
+     0.101,
+     0.239,
+     0.148
+    ]
+   },
+   "keyword": {
+    "week6": [
+     3.25,
+     1.41,
+     1.6,
+     1.48,
+     0.0,
+     0.86,
+     0.0,
+     1.79,
+     1.26,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "saturday": [
+     0.0,
+     0.0,
+     0.0,
+     1.74,
+     1.28,
+     1.65,
+     0.0,
+     0.0,
+     0.0,
+     1.46,
+     0.0,
+     1.67
+    ],
+    "finals": [
+     0.0,
+     0.0,
+     0.0,
+     7.5,
+     1.28,
+     0.0,
+     1.52,
+     0.0,
+     1.09,
+     1.46,
+     1.61,
+     0.0
+    ],
+    "refund": [
+     5.15,
+     6.15,
+     4.45,
+     0.0,
+     0.0,
+     1.92,
+     0.0,
+     0.0,
+     1.26,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dog": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "map": {
+  "chunks": [
+   [
+    0.351,
+    0.817
+   ],
+   [
+    0.308,
+    0.651
+   ],
+   [
+    0.006,
+    0.701
+   ],
+   [
+    0.038,
+    0.675
+   ],
+   [
+    0.0,
+    0.701
+   ],
+   [
+    0.799,
+    0.99
+   ],
+   [
+    0.688,
+    0.669
+   ],
+   [
+    0.748,
+    0.737
+   ],
+   [
+    0.564,
+    0.012
+   ],
+   [
+    0.705,
+    0.0
+   ],
+   [
+    0.275,
+    0.877
+   ],
+   [
+    0.424,
+    1.0
+   ],
+   [
+    1.0,
+    0.694
+   ],
+   [
+    0.488,
+    0.446
+   ],
+   [
+    0.423,
+    0.581
+   ],
+   [
+    0.931,
+    0.767
+   ],
+   [
+    0.661,
+    0.846
+   ],
+   [
+    0.645,
+    0.823
+   ],
+   [
+    0.36,
+    0.487
+   ],
+   [
+    0.652,
+    0.88
+   ],
+   [
+    0.642,
+    0.726
+   ],
+   [
+    0.518,
+    0.762
+   ],
+   [
+    0.76,
+    0.717
+   ]
+  ],
+  "questions": {
+   "week6": [
+    0.437,
+    0.835
+   ],
+   "saturday": [
+    0.762,
+    0.741
+   ],
+   "finals": [
+    0.599,
+    0.662
+   ],
+   "refund": [
+    0.251,
+    0.794
+   ],
+   "dog": [
+    0.528,
+    0.69
+   ]
+  }
+ },
+ "system": "You are the help assistant for Fernbrook University. Answer the student's question using only the passages provided. If the passages do not contain the answer, say that you don't know. Reply with one or two short sentences, and do not mention the passages."
+}

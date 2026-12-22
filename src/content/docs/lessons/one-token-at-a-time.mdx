@@ -1,0 +1,111 @@
+---
+title: One token at a time
+description: How a language model writes, why the same question gets different answers, and how to tell bad luck from a wrong belief.
+part: Part 1
+lesson: 2
+question: How does text come out of a model, and why does the same question get different answers?
+judgment: tell whether a wrong answer was an unlucky draw or something the model really believes.
+---
+
+import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import TokenLoop from '../../../components/TokenLoop.jsx';
+import Temperature from '../../../components/Temperature.jsx';
+import Continuations from '../../../components/Continuations.jsx';
+import Diagnose from '../../../components/Diagnose.jsx';
+
+You ask a model for the capital of Canada. It says Ottawa. You ask again, with exactly the same words, and it says Montreal. Nobody changed anything in between.
+
+<Predict client:load
+  question="We asked one model for the capital of Canada 20 times. How many times did it say Ottawa?"
+  options={['All 20. A computer given the same input gives the same output.', 'About half.', 'Almost never. It does not know.']}
+  answer={1}
+>
+  <p>It said Ottawa 10 times. The other ten answers were Montreal, Vancouver, Kingston, Halifax and New York. The model did not forget anything between tries. It draws each answer by chance, and Ottawa had about a 45% share.</p>
+  <p>To see where those odds come from, write a sentence the way a model does.</p>
+</Predict>
+
+## Write a sentence as the model
+
+A language model does not produce a whole sentence at once. It does one small job, over and over: given the text so far, score what could come next. One pick is added, and the job starts again.
+
+The unit it picks is a **token**, which is a word or a piece of a word. The dot in front of a token below stands for a space.
+
+<TokenLoop client:load />
+
+Three things are worth noticing.
+
+- **Your pick changes everything after it.** Choose "man" and then undo it and choose "time". The next list is completely different, because the model rereads the whole text at every step.
+- **There is no eraser.** Once a token is in the text, the model has to continue from it, even if it was a poor pick. A bad early token can drag a whole answer off course.
+- **Any exact sentence is unlikely.** After six tokens the odds are already tiny. That is why two runs of the same prompt rarely match word for word.
+
+## Turn the dial
+
+The model produces a raw score for every token it knows. Those scores become percentages, and then something has to pick. **Temperature** controls how strongly the pick favors the leaders.
+
+<Temperature client:visible />
+
+Try "Opposite of hot" first, then "Start a story", and move the temperature from low to high in each. When the model is confident, the dial does little. When many tokens are close, the dial decides how adventurous the text becomes.
+
+**Top-p** works differently. It removes the long tail. At 0.80, the model keeps only the leading tokens that together make up 80% of the odds, and the rest can never be drawn.
+
+The arithmetic is short. Divide every score by the temperature, then turn the results into shares:
+
+<div class="formula">
+  <math display="block"><mtext>share of a token</mtext><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mtext>score</mtext><mo>/</mo><mi>T</mi></mrow></msup><mrow><mtext>sum over all tokens</mtext></mrow></mfrac></math>
+</div>
+
+A small *T* stretches the gaps between scores, so the leader takes nearly everything. A large *T* shrinks the gaps, so the odds flatten.
+
+### What it does to a paragraph
+
+A single token shows the odds. A longer passage shows the character. Each passage below is one recorded run from the same opening.
+
+<Continuations client:visible />
+
+Zero is not the "correct" setting. It is only the most repeatable one. The safest token at each step can still add up to text that goes in circles.
+
+## Unlucky or wrong?
+
+Now the skill this lesson is for. When a model gives a wrong answer, there are at least three different things that could have happened, and each needs a different fix. One wrong answer cannot tell you which.
+
+<Diagnose client:visible />
+
+The pattern to remember:
+
+| What you see | What it means | What helps |
+| --- | --- | --- |
+| Right answer leads, wrong ones appear sometimes | Unlucky draw | Lower the temperature |
+| The same wrong answer leads | Wrong belief | Put the right fact in front of the model, or change models |
+| Answers scatter with no leader | No idea | Give it a tool, or a model that can do the task |
+
+## Right or wrong?
+
+A university runs a help assistant for students. It keeps telling them that the add/drop deadline is in week three. The real deadline is the end of week two. Two coding agents looked into it, and each wrote a report.
+
+<Judge client:visible
+  setup="One of these reports would send the team in the wrong direction. Which one?"
+  a={{ title: 'Report A', lines: ['The assistant ran at temperature 0.9, which adds randomness. Randomness causes made-up answers.', 'I set the temperature to 0 and asked the question five times. All five answers were identical.', 'The problem is fixed.'] }}
+  b={{ title: 'Report B', lines: ['I asked the question 20 times at the current setting. 18 answers said week three.', 'The error is consistent, so randomness is not the cause. The deadline is not in the text we send to the model.', 'I suggest adding the calendar page to the context, then asking again.'] }}
+  broken="a"
+  why="Report A checked that the answers agree with each other, not that they are right. If the model leans toward week three, temperature zero makes it say week three every time."
+  tell="when a report says fixed, ask what was measured. Five identical answers prove repeatability. They say nothing about truth."
+/>
+
+## What would you do next?
+
+<NextStep client:visible
+  question="The calendar page is now in the context. The assistant gets the deadline right 19 times out of 20. What next?"
+  best={1}
+  options={[
+    { label: 'Ship it. 95% is good.', why: 'Perhaps, but you do not know what the other 5% looks like. A vague answer is harmless. A confident wrong date could cost a student a course.' },
+    { label: 'Read the one wrong answer.', why: 'It costs a minute and tells you which problem you have. If the date is right in the context and the model still missed it, that is a different fix from a badly worded question.' },
+    { label: 'Lower the temperature.', why: 'Reasonable here, because the right answer now leads and the miss may be an unlucky draw. Read the miss first, so you know that is what happened.' },
+    { label: 'Switch to a larger model.', why: 'It might help, and it raises cost and delay for every question. Keep it for when you know the cheaper fixes are not enough.' },
+  ]}
+/>
+
+## Where these numbers come from
+
+Every probability and passage on this page was recorded from GPT-2 Large, an open model that OpenAI released in 2019. It is small enough to run on a laptop and inspect in full, and it makes the mistakes this lesson needs. Most models in use today run the same loop with far better odds, and they are trained further to follow instructions. Lesson 9 covers that training.
+
+The questions were asked in a short question-and-answer format with two solved examples in front. The 20 repeated answers were drawn at temperature 1.

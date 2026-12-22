@@ -1,0 +1,41 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const live: Record<number, string> = { 2: 'one-token-at-a-time', 22: 'rag-end-to-end' };
+const parts: [string, string, string[]][] = [
+  ['Meet the model', 'Why did it answer that?', ['What an AI engineer does', 'One token at a time', 'Tokens and the context window', 'Choosing a model', 'How models fail']],
+  ['Open the box', 'Where does the behavior come from?', ['Meaning as position', 'Attention and the transformer', 'Pretraining and scale', 'Post-training', 'Reasoning models', 'Beyond text']],
+  ['Steer the model', 'Is it the prompt, the context or the model?', ['Prompts as specifications', 'Structured output and tool calls', 'Context engineering', 'Cost, latency and caching']],
+  ['Know whether it works', 'Is it better, or does it just look better?', ['Reading outputs and traces', 'Building a test set', 'Graders', 'Is the improvement real?', 'Benchmarks']],
+  ['Give it knowledge', 'Where did the answer get lost?', ['Search for models', 'RAG end to end', 'Agentic search, SQL and graphs', 'Memory']],
+  ['Let it act', 'Does this need an agent?', ['The agent loop', 'Tools and MCP', 'The harness', 'Workflow or agent?', 'Many agents, long jobs', 'Computer use and voice', 'Evaluating agents']],
+  ['Direct coding agents', 'Should this change be accepted?', ['Writing the spec', 'Agent-ready repositories', 'Reviewing agent work', 'Diagnosing and deciding']],
+  ['Change and serve the model', 'Is training or hosting worth it?', ['Prompt, retrieve or fine-tune?', 'Fine-tuning and distillation', 'Reinforcement learning for a task', 'Inside inference', 'Hosting and hardware']],
+  ['Ship and protect it', 'Is it safe to put in front of people?', ['Architecture of an AI product', 'Interfaces for uncertain systems', 'Monitoring and feedback', 'Prompt injection and agent security', 'Privacy, supply chain and governance', 'Alignment and interpretability']],
+  ['Stay ahead', 'Does this new thing matter?', ['The frontier', 'Reading papers and launches', 'Capstone design review']],
+];
+let n = 0;
+---
+<ol class="cmap not-content">
+  {parts.map(([name, ask, lessons], i) => (
+    <li>
+      <div><h3>{i + 1}. {name}</h3><p>{ask}</p></div>
+      <ul>
+        {lessons.map((l) => { n += 1; return live[n] ? <li class="live"><a href={`${base}/lessons/${live[n]}/`}><b>{n}</b>{l}</a></li> : <li><b>{n}</b>{l}</li>; })}
+      </ul>
+    </li>
+  ))}
+</ol>
+<style>
+  .cmap { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  .cmap > li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0.75rem 2rem; padding: 1.4rem 0; border-top: 1px solid var(--sl-color-gray-5); }
+  h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; color: var(--sl-color-white); }
+  p { margin: 0.35rem 0 0; color: var(--sl-color-gray-3); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.2rem 1.2rem; }
+  ul li { color: var(--sl-color-gray-3); padding: 0.25rem 0; line-height: 1.35; display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); align-content: start; }
+  ul b { font-variant-numeric: tabular-nums; font-weight: 500; }
+  ul .live { display: block; padding: 0; }
+  .live a { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); background: #ffd84a; color: #16181d; text-decoration: none; font-weight: 700; padding: 0.55rem 0.7rem; border-radius: 8px; }
+  .live a:hover { background: #ffe58a; }
+  .live b { font-weight: 700; }
+  @media (max-width: 44rem) { .cmap > li { grid-template-columns: minmax(0, 1fr); } }
+</style>

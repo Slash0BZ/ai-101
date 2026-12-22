@@ -1,0 +1,113 @@
+---
+title: RAG end to end
+description: How a system finds the right page, hands it to a model and gets an answer, and how to find the step that failed when the answer is wrong.
+part: Part 5
+lesson: 22
+question: How does a pile of documents become an answer, and where does the answer get lost?
+judgment: look at a wrong answer and name the step that broke, the pages, the search or the model.
+---
+
+import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import Pipeline from '../../../components/Pipeline.jsx';
+import MeaningMap from '../../../components/MeaningMap.jsx';
+import TraceCases from '../../../components/TraceCases.jsx';
+import Scoreboard from '../../../components/Scoreboard.jsx';
+
+A model has never read your university's rulebook. Ask it when the library closes and it can only guess. The usual fix is to find the relevant page first and hand it over with the question. This is called **retrieval-augmented generation**, or RAG: retrieve, then generate.
+
+Fernbrook University, which is invented for this lesson, has built a help assistant this way. It has 12 short pages about campus rules. A student asks what time the library closes on Saturday, and the assistant says midnight. The library page says 8 pm.
+
+<Predict client:load
+  question="The right answer was in the assistant's own pages. Where would you look first?"
+  options={['The model. It misread the page, so try a better one.', 'What the model was given. Check whether that sentence ever reached it.', 'The page. Rewrite it more clearly.']}
+  answer={1}
+>
+  <p>The model only sees what the search hands over, not all 12 pages. In this case it was given a passage that stopped halfway through the sentence about closing times. No model can read a sentence that was never sent.</p>
+  <p>Reading what was sent takes a minute. It also tells you whether the other two ideas are worth trying.</p>
+</Predict>
+
+## Follow one question through
+
+There are four steps, and each one can lose the answer. Change the question, the passage length and the number of passages, and watch what survives.
+
+<Pipeline client:visible />
+
+Try these in order.
+
+1. **Leave everything as it is.** The answer to the Saturday question is in the library page, but the cut fell in the middle of the sentence.
+2. **Send three passages instead of one.** The missing half arrives, and the answer becomes right.
+3. **Now send five.** The missing half is still there, but the answer goes wrong again. More text gives the model more to get lost in.
+4. **Switch to 60 words.** The whole sentence stays together, and one passage is enough.
+
+## How search finds meaning
+
+A student writes "I want out of a class". The page says "withdrawal". The two share almost no words, so how does the search match them?
+
+A second, smaller model turns each passage into a long list of numbers, called an **embedding**. Passages about similar things get similar numbers, so you can treat them as positions. The question gets a position too, and the search returns its nearest neighbors.
+
+<MeaningMap client:visible />
+
+The lines lead to the three closest passages. Tap any dot to read it.
+
+The map is a simplification. The real positions have 384 dimensions, and flattening them to two loses a lot, so trust the score rather than the distance on screen. The score runs up to 1, which would mean the same direction exactly.
+
+Two limits follow from how this works.
+
+- **Close in meaning is not the same as correct.** The 2024 refund page and the current one sit side by side in meaning. The search cannot tell that one of them is out of date.
+- **There is always a nearest neighbor.** Ask about dogs in lectures and the search still returns its best matches, although no page covers it. Something later has to notice.
+
+## Where did it break?
+
+Four real runs. For each one, read what the model was given before you decide.
+
+<TraceCases client:visible />
+
+The order of questions is what matters here:
+
+1. **Is the right answer in the pages at all, and is it current?** If not, fix the pages.
+2. **Did it reach the model?** If not, fix the cutting or the search.
+3. **Did the model use it?** If not, send less, send it more clearly, or change the model.
+
+## Pick a setting with evidence
+
+One good answer does not tell you a setting is good. Here is every combination, run on all five questions. Tap a number to see the answers behind it.
+
+<Scoreboard client:visible />
+
+Cuts of 25 words lose at every setting. Most rules at Fernbrook take a sentence or two, and short cuts slice through them.
+
+Passages of 60 words and whole pages tie on right answers, so look at what else differs. With two passages, whole pages send almost twice as much text for the same score, and text costs money and time on every question. These pages are only about 75 words long. With real ones of several thousand words, the gap would be far larger.
+
+Two cautions before you trust this table. Five questions is a very small test, so a gap of one may be luck, and a tie may be too. And a perfect score can hide a problem. At 60 words with two passages, the refund answer is right although the model was looking at both the old policy and the new one. Tap the 2 directly above it to see the same pair of policies lead to the wrong answer.
+
+## Right or wrong?
+
+The assistant told a student that a week-two refund is 75 percent. The current figure is 60 percent. Two coding agents each propose a fix.
+
+<Judge client:visible
+  setup="Both agents tested their change and both now get the right answer. One fix will fail again. Which one?"
+  a={{ title: 'Fix A', lines: ['The model was sent two refund pages, one from 2024 and one from 2026.', 'I removed archived pages from the search index and added the year to every passage.', 'The refund question now returns 60 percent, and so do four rephrasings of it.'] }}
+  b={{ title: 'Fix B', lines: ['The correct page was ranked second, so it was cut off when we sent one passage.', 'I raised the number of passages from one to two.', 'The refund question now returns 60 percent.'] }}
+  broken="b"
+  why="Fix B puts both policies in front of the model and hopes it picks the right one. In our recorded runs, the same pair of pages gave 60 percent with one passage length and 75 percent with the other."
+  tell="Fix B explains the ranking but never asks why two different answers exist. When sources disagree, sending more of them does not settle it."
+/>
+
+## What would you do next?
+
+<NextStep client:visible
+  question="The assistant handles these five questions well. The university wants to launch it next week. What next?"
+  best={0}
+  options={[
+    { label: 'Collect 50 real student questions and check each answer.', why: 'Five questions written by the team say little about what students will ask. Real ones bring typos, slang and topics nobody expected. Lesson 17 shows how to build this set.' },
+    { label: 'Add keyword search beside the meaning search.', why: 'A good idea when people search for exact things such as error codes or course numbers, which meaning search can blur together. Check first whether your real questions need it.' },
+    { label: 'Use a larger model.', why: 'It would help where the model had the answer and missed it. It would do nothing for the old refund page or a sentence that was cut in half.' },
+    { label: 'Show the source page under every answer.', why: 'Cheap and worth doing before launch. Students can check the answer, and you find bad pages sooner. It does not replace testing.' },
+  ]}
+/>
+
+## Where these numbers come from
+
+Every score and answer on this page is a recorded run. The search used all-MiniLM-L6-v2, a small open embedding model. The answers came from Gemma 3 4B, an open model from Google, in a compressed 4-bit version at temperature 0. It is a small model, so it slips more often than a large one would. That makes the failures easier to see. The kinds of failure are the same.
+
+The university and its pages are invented. The model was told to use only the passages and to say so when it did not know.

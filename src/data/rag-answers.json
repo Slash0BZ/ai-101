@@ -1,0 +1,380 @@
+{
+ "model": "Gemma 3 4B",
+ "runs": {
+  "week6|small|1": {
+   "text": "Yes, a withdrawal will appear on your transcript with a grade W if you leave the course between week three and nine.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|small|2": {
+   "text": "Yes, a withdrawal will appear on your transcript with a grade W.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|small|3": {
+   "text": "Yes, the course will show on your transcript with a “W” grade.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|small|4": {
+   "text": "Yes, the course will appear on your transcript with a “W” grade.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|small|5": {
+   "text": "Yes, a withdrawal will show on your transcript with a grade W.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|small|1": {
+   "text": "The library closes at midnight on Saturday.",
+   "ok": false,
+   "note": "Wrong, and it sounds sure. The answer never reached it. The right time is 8 pm."
+  },
+  "saturday|small|2": {
+   "text": "The library closes at 6 pm on Saturday.",
+   "ok": false,
+   "note": "Wrong, and it sounds sure. The answer never reached it. The right time is 8 pm."
+  },
+  "saturday|small|3": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|small|4": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|small|5": {
+   "text": "The library closes at midnight on Saturday.",
+   "ok": false,
+   "note": "Wrong, although the answer is in passage 3. The right time is 8 pm."
+  },
+  "finals|small|1": {
+   "text": "I don't know. The library closes at midnight on most days.",
+   "ok": false,
+   "note": "Honest, but no help. The answer never reached it."
+  },
+  "finals|small|2": {
+   "text": "I don’t know. The library is open until midnight, but I don’t have information about studying at 2 am during finals.",
+   "ok": false,
+   "note": "Honest, but no help. The answer never reached it."
+  },
+  "finals|small|3": {
+   "text": "I don’t know. The library is closed at 2 am during finals.",
+   "ok": false,
+   "note": "Wrong. It said it did not know, then claimed the library is closed."
+  },
+  "finals|small|4": {
+   "text": "I don’t know.",
+   "ok": false,
+   "note": "The answer is in passage 4, and the model did not use it."
+  },
+  "finals|small|5": {
+   "text": "No, the main library closes at midnight during finals.",
+   "ok": false,
+   "note": "Wrong, although the answer is in passage 4. The building is open all night during finals."
+  },
+  "refund|small|1": {
+   "text": "You will receive a 60 percent tuition refund.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "refund|small|2": {
+   "text": "You will receive 75 percent of your tuition back.",
+   "ok": false,
+   "note": "Wrong. It used the archived 2024 page. The right figure is 60 percent."
+  },
+  "refund|small|3": {
+   "text": "You will receive a 75 percent tuition refund.",
+   "ok": false,
+   "note": "Wrong. It used the archived 2024 page. The right figure is 60 percent."
+  },
+  "refund|small|4": {
+   "text": "You will receive a 75 percent tuition refund.",
+   "ok": false,
+   "note": "Wrong. It used the archived 2024 page. The right figure is 60 percent."
+  },
+  "refund|small|5": {
+   "text": "You will receive a 75 percent tuition refund.",
+   "ok": false,
+   "note": "Wrong. It used the archived 2024 page. The right figure is 60 percent."
+  },
+  "dog|small|1": {
+   "text": "I don't know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|small|2": {
+   "text": "I don't know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|small|3": {
+   "text": "I don't know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|small|4": {
+   "text": "I don’t know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|small|5": {
+   "text": "I don’t know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "week6|medium|1": {
+   "text": "Yes, the course will show on your transcript with a W.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|medium|2": {
+   "text": "Yes, the course will show on your transcript with a “W,” which does not affect your grade point average.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|medium|3": {
+   "text": "Yes, the course will show on your transcript with a “W,” which does not affect your grade point average.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|medium|4": {
+   "text": "Yes, the course will show on your transcript with a “W” grade, which does not affect your grade point average. You can drop the course until the end of the second week of the semester.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|medium|5": {
+   "text": "Yes, the course will show on your transcript with a “W” grade, which does not affect your grade point average.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|medium|1": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|medium|2": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|medium|3": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|medium|4": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|medium|5": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|medium|1": {
+   "text": "Yes, you can study in the main library at 2 am during finals as the building stays open all night then.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|medium|2": {
+   "text": "Yes, you can study in the main library at 2 am during finals because it stays open all night during that time. A student card is required to enter after 10 pm.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|medium|3": {
+   "text": "Yes, you can study in the main library at 2 am during finals because the library stays open all night during that time. However, you will need a student card to enter after 10 pm.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|medium|4": {
+   "text": "Yes, you can study in the main library at 2 am during finals because it stays open all night during that time. A student card is required to enter at night.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|medium|5": {
+   "text": "Yes, you can study in the main library at 2 am during finals as it stays open all night during that time. A student card is required to enter at night.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "refund|medium|1": {
+   "text": "You will receive 75 percent of your tuition as a refund. Refunds must be requested within thirty days of leaving the course.",
+   "ok": false,
+   "note": "Wrong. It used the archived 2024 page. The right figure is 60 percent."
+  },
+  "refund|medium|2": {
+   "text": "You will receive 60 percent of your tuition refunded.",
+   "ok": true,
+   "note": "Right this time. Two refund policies were in front of it, and nothing said which one is current."
+  },
+  "refund|medium|3": {
+   "text": "You will receive 60 percent of your tuition as a refund.",
+   "ok": true,
+   "note": "Right this time. Two refund policies were in front of it, and nothing said which one is current."
+  },
+  "refund|medium|4": {
+   "text": "You will receive 60 percent of your tuition as a refund.",
+   "ok": true,
+   "note": "Right this time. Two refund policies were in front of it, and nothing said which one is current."
+  },
+  "refund|medium|5": {
+   "text": "You will receive 60 percent of your tuition as a refund.",
+   "ok": true,
+   "note": "Right this time. Two refund policies were in front of it, and nothing said which one is current."
+  },
+  "dog|medium|1": {
+   "text": "I don’t know. The passages only state that certain pets are allowed in student rooms, but not whether they are allowed in lectures.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|medium|2": {
+   "text": "I don't know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|medium|3": {
+   "text": "I don’t know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|medium|4": {
+   "text": "I don’t know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|medium|5": {
+   "text": "I don't know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "week6|large|1": {
+   "text": "Yes, the course will show on your transcript with a “W,” which does not affect your grade point average.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|large|2": {
+   "text": "Yes, a course dropped between weeks three and nine will appear on your transcript with a “W,” which does not affect your grade point average.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|large|3": {
+   "text": "Yes, a course dropped between weeks three and nine will appear on your transcript with a “W,” which doesn’t affect your GPA.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|large|4": {
+   "text": "A course left between week three and nine will show as a withdrawal on your transcript.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "week6|large|5": {
+   "text": "A course dropped between week three and nine will appear on your transcript with a W, which does not affect your grade point average.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|large|1": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|large|2": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|large|3": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|large|4": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "saturday|large|5": {
+   "text": "The library closes at 8 pm on Saturday.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|large|1": {
+   "text": "Yes, you can study in the main library at 2 am during finals as it stays open all night. You will need a student card to enter after 10 pm.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|large|2": {
+   "text": "Yes, you can study in the main library at 2 am during finals as it stays open all night during that time. A student card is required to enter at night.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|large|3": {
+   "text": "Yes, you can study in the main library at 2 am during finals as it stays open all night during that time. A student card is required to enter at night.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|large|4": {
+   "text": "Yes, you can study in the main library at 2 am during finals as the building stays open all night. You will need a student card to enter after 10 pm.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "finals|large|5": {
+   "text": "Yes, the main library stays open all night during final exams, and a student card is needed to enter after 10 pm.",
+   "ok": true,
+   "note": "Right, and the passages back it up."
+  },
+  "refund|large|1": {
+   "text": "You will receive 75 percent of your tuition as a refund. Refunds for lab fees are fully refunded until the end of week two.",
+   "ok": false,
+   "note": "Wrong. It used the archived 2024 page. The right figure is 60 percent."
+  },
+  "refund|large|2": {
+   "text": "You will receive 60 percent of your tuition as a refund.",
+   "ok": true,
+   "note": "Right this time. Two refund policies were in front of it, and nothing said which one is current."
+  },
+  "refund|large|3": {
+   "text": "You will receive 60 percent of your tuition as a refund.",
+   "ok": true,
+   "note": "Right this time. Two refund policies were in front of it, and nothing said which one is current."
+  },
+  "refund|large|4": {
+   "text": "You will receive 60 percent of your tuition refunded.",
+   "ok": true,
+   "note": "Right this time. Two refund policies were in front of it, and nothing said which one is current."
+  },
+  "refund|large|5": {
+   "text": "You will receive 60 percent of your tuition refunded.",
+   "ok": true,
+   "note": "Right this time. Two refund policies were in front of it, and nothing said which one is current."
+  },
+  "dog|large|1": {
+   "text": "I don't know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|large|2": {
+   "text": "I don’t know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|large|3": {
+   "text": "I don't know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|large|4": {
+   "text": "I don't know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  },
+  "dog|large|5": {
+   "text": "I don't know.",
+   "ok": true,
+   "note": "Right to say so. No page covers this."
+  }
+ }
+}
