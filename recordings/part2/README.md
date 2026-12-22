@@ -33,7 +33,7 @@ for k in pt it; do python gemma3.py $k jobs/base.json $O/base-$k.json; done # le
 node run_jobs.mjs $M/gemma3-4b.gguf jobs/raters.json $O/raters.json
 for s in 1b 4b; do node run_jobs.mjs $M/gemma3-$s.gguf jobs/refusals.json $O/refusals-$s.json; done
 for m in gemma3-4b granite-4.0-h-tiny; do node run_jobs.mjs $M/$m.gguf jobs/character.json $O/character-$m.json; done
-QWENLINE
+node run_jobs.mjs $M/qwen3-1.7b.gguf jobs/character-qwen.json $O/character-qwen.json # the same questions with thinking switched off
 
 node record_thinking.mjs $M/qwen3-1.7b.gguf budget $O/budget.json # lesson 10
 node record_thinking.mjs $M/qwen3-1.7b.gguf split $O/budget.json

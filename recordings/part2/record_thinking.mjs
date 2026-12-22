@@ -49,7 +49,7 @@ if (mode === 'budget') {
   save();
 } else {
   // The same question many times, with the visible working but no separate thinking. The last number is the vote.
-  const todo = ['seats', 'digits', 'divisible', 'calendar'].flatMap((id) => [...Array(25).keys()].map((i) => ({ ...puzzles.find((p) => p.id === id), i })));
+  const todo = ['seats', 'digits', 'divisible', 'calendar'].flatMap((id) => [...Array(15).keys()].map((i) => ({ ...puzzles.find((p) => p.id === id), i })));
   await work(todo.filter((t) => !out[t.id]?.[t.i]), async (p, write) => {
     const text = await write(`<|im_start|>user\n${p.q} Work it out briefly, then finish with "Answer:" and the number.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n`, { temperature: 0.8, seed: 500 + p.i, maxTokens: 420 });
     (out[p.id] ??= [])[p.i] = { text, answer: number(text.split(/Answer:?/i).at(-1).replace(/[*\\a-z{(]/gi, ' ')) };

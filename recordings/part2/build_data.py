@@ -83,10 +83,17 @@ save("character.json", [{"short": s, "q": ask[k], "answers": [{"model": m, "t": 
 
 ask = {j["id"]: j["q"] for j in json.load(open("jobs/base.json"))}
 # Notes written after reading the runs.
-NOTES = {}
+NOTES = {
+    "france": ("It writes a list of quiz questions. “Paris” even turns up in one of them, and still it does not answer.", "It answers at once, and then invents a misconception that nobody has. Post-training gives manners, not accuracy."),
+    "egg": ("It writes an article about boiling eggs that never gets to the point.", "It gives the times in a list. The headings and the cheerful “Okay” also come from post-training."),
+    "email": ("It takes the request for part of a longer text, about a poem in one run and as homework in the other.", "It offers several versions with blanks to fill in, which is more than you asked for."),
+    "laptop": ("It writes a forum thread, with invented users who have the same problem.", "It gives steps to follow, with the easiest ones first."),
+    "translate": ("It writes a worksheet with more exercises. The translation never comes.", "It translates correctly. In the second run, the “more formal” version is the same sentence again."),
+}
 pt, it = load("base-pt.json"), load("base-it.json")
-clean = lambda t: re.sub(r"\n{3,}", "\n\n", re.sub(r"<[a-z_]+>", "", t)).strip()
-save("base.json", [{"id": k, "short": s, "q": ask[k], "pt": [clean(t) + " \u2026" for t in pt[k]], "it": [cut(t, 700) for t in it[k]], "note": dict(zip(("pt", "it"), NOTES[k]))} for k, s in [("france", "A fact"), ("egg", "A how-to"), ("email", "An email"), ("laptop", "A problem"), ("translate", "A translation")]])
+clean = lambda t: re.sub(r"\n{3,}", "\n\n", re.sub(r"</?[a-z_]+>", "", t)).strip()
+ending = lambda t: t if t[-1] in ".!?)" else t + " \u2026"
+save("base.json", [{"id": k, "short": s, "q": ask[k], "pt": [clean(t) + " \u2026" for t in pt[k]], "it": [ending(tidy(t)) for t in it[k]], "note": dict(zip(("pt", "it"), NOTES[k]))} for k, s in [("france", "A fact"), ("egg", "A how-to"), ("email", "An email"), ("laptop", "A problem"), ("translate", "A translation")]])
 
 # Lesson 10: one thought per puzzle, cut at five budgets, and 25 attempts at four of the puzzles.
 BUDGETS = [0, 100, 300, 800, 2000]
