@@ -12,8 +12,8 @@ Scripts for the figures of Part 10. Run them from this folder, after `mkdir -p .
 pip install numpy torch transformers scikit-learn
 npm install --no-save node-llama-cpp
 
-python world_model.py short 600 1          # lesson 44: name, seconds of training, threads
-python world_model.py long 900 1
+python world_model.py short 420 1          # lesson 44: name, seconds of training, threads
+python world_model.py long 600 1
 python sim_to_real.py                      # lesson 45: 4 training runs, each tested on 25 motor strengths
 python finetune.py 4 0.3                   # lesson 46: threads, learning rate
 node harness.mjs ../models/gemma3-4b.gguf ../out/part10/harness.json
