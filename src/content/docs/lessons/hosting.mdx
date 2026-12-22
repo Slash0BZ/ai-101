@@ -47,7 +47,7 @@ Try these.
 2. **Raise the number of users.** The weights are shared by everyone. The cache is not, and with long conversations it can outgrow the model.
 3. **Choose the sparse 117B model.** It is a **mixture of experts**, which reads only 5 billion of its 117 billion weights for each token. It needs the memory of a large model and runs at the speed of a small one.
 
-The speeds are ceilings: memory bandwidth divided by the weights read for each token. Real systems reach perhaps half to three quarters of that for one user. Serving several people at once raises the total far above it, because one pass over the weights then writes a token for each of them.
+The speeds are ceilings: memory bandwidth divided by the weights read for each token. A real system reaches only part of that for one user. Serving several people at once raises the total far above it, because one pass over the weights then writes a token for each of them.
 
 ## When one GPU is not enough
 
@@ -123,4 +123,4 @@ A team pays 9,000 dollars a month for a hosted model and asks two coding agents 
 
 Memory sizes and bandwidths are the makers' own figures, for the [iPhone 18 Pro](https://wccftech.com/apple-a20-pro-demonstrated-run-27b-ai-model-double-speed-a19-pro/), the [M5 Pro and RTX 5090](https://insiderllm.com/guides/apple-m5-pro-max-local-ai/) and the [data center chips](https://metaprompt.ai/posts/ai-accelerators-most-hbm). The figure keeps 8% of a GPU, a quarter of a laptop and half of a phone free for other work. The size of the KV cache is [worked out](https://sebastianraschka.com/llm-architecture-gallery/kv-cache-calculations/) from each model's published design, with 16-bit values.
 
-GPU prices are [one provider's rates](https://www.spheron.network/blog/gpu-price-index-december-2026-h100-h200-b200-and-b300-rates/) on December 22, 2026, and large clouds charge two to three times as much. Prices per million tokens assume two tokens read for every one written. The two plans in the last exercise are invented.
+GPU prices are [one provider's rates](https://www.spheron.network/blog/gpu-price-index-december-2026-h100-h200-b200-and-b300-rates/) on December 22, 2026, and the largest clouds often charge twice as much or more. Prices per million tokens assume two tokens read for every one written. The two plans in the last exercise are invented.

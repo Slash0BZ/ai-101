@@ -26,7 +26,6 @@ export default function Quantize() {
       <div class="p8-tiles">
         <div><strong>{v.gb.toFixed(2)} GB</strong>{l ? `${Math.round((v.gb / base.gb) * 100)}% of the 16-bit file` : 'the full file'}</div>
         <div><strong>{v.score} of {data.total}</strong>right answers</div>
-        <div><strong>{v.speed} a second</strong>tokens written</div>
       </div>
       <div class="sample p8-sample">
         <label class="pick">Try a question<select value={q} onChange={(e) => setQ(Number(e.currentTarget.value))}>{tests.map((t, i) => <option key={i} value={i}>{t.q}</option>)}</select></label>

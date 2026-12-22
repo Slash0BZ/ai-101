@@ -20,7 +20,7 @@ You paste a ten-page report into a chatbot and ask for a summary. For a moment n
   options={['Reading. There is ten times as much of it.', 'About the same.', 'Writing, even though there is much less of it.']}
   answer={2}
 >
-  <p>Writing. On our test machine, reading 1,000 tokens took @@PRE1000@@ seconds and writing 100 took @@DEC100@@.</p>
+  <p>Writing. On our test machine, reading 1,000 tokens took 1.4 seconds and writing 100 took 2.2.</p>
   <p>The whole prompt is known from the start, so the model can work on many of its tokens side by side. The answer has to be written one token at a time, because each token depends on the one before.</p>
 </Predict>
 
@@ -58,11 +58,13 @@ Requests do not arrive together, and they do not end together. Compare two ways 
 
 ## Store smaller numbers
 
-A weight is usually stored in 16 bits. **Quantization** rounds the weights so that they fit in 8, 4 or even fewer. The file shrinks, and because decode waits for memory, a smaller file is also faster.
+A weight is usually stored in 16 bits. **Quantization** rounds the weights so that they fit in 8, 4 or even fewer. The file shrinks. Because decode waits for memory, a smaller file is often faster as well.
 
 <Quantize client:visible />
 
-@@QUANT@@
+Halving the file to 8 bits cost nothing on our 60 questions. The 4-bit version got six fewer right. It says that you may keep a hamster in your room, which the page it was given forbids, and it names a man as the first woman to win a Nobel Prize. Both answers read as smoothly as the correct ones, so you will not notice the damage by chatting with the model. Large models usually lose less than a small one like this. Test the exact version you plan to run, on your own task.
+
+The speed depends on the chip too. On our processor the 8-bit file wrote about twice as fast as the 16-bit one, and going below 8 bits brought no clear gain, because odd sizes take time to unpack.
 
 Other formats work the same way with different names. Files called Q4_K_M are 4-bit versions for laptops. FP8 and NVFP4 are 8-bit and 4-bit formats that recent NVIDIA GPUs calculate with directly.
 
@@ -72,7 +74,7 @@ Much of any text is easy to predict. **Speculative decoding** uses that. A small
 
 <Speculate client:visible />
 
-The answer is exactly what the large model would have written alone. A bad guess costs a little time and never quality. @@SPEC@@
+The answer is exactly what the large model would have written alone. A bad guess costs a little time and never quality. How much you gain depends on the text. Most of the rewritten code is already in the prompt, so it is easy to guess: with four guesses at a time, 35 tokens take only 7 runs of the large model. The story is harder. Its 70 tokens take 31 runs, and guessing further ahead brings almost nothing.
 
 Newer models often need no separate draft model. They have small extra parts that guess several tokens ahead, a method called **multi-token prediction**. In [one public test](https://developers.redhat.com/articles/2026/09/03/speeding-llm-inference-p-eagle-vllm-speculators) of a method of this family, called P-EAGLE, the large model accepted the first guess 75% of the time and the fourth 20%. That is why guessing further ahead soon stops paying.
 
@@ -113,11 +115,13 @@ A coding agent was asked to make the campus assistant faster. It tried two chang
   ['Continuous batching', 'Filling a free place in the batch as soon as a request ends.'],
   ['Throughput', 'Tokens a second for everyone together.'],
   ['Latency', 'How long one person waits.'],
-  ['Quantization', 'Storing weights in fewer bits. Smaller and faster, with some risk to quality.'],
+  ['Quantization', 'Storing weights in fewer bits. Smaller and often faster, with some risk to quality.'],
   ['Speculative decoding', 'A small model guesses ahead and the large one checks the guesses in one step.'],
   ['Serving engine', 'The program that runs a model for many users, such as vLLM or SGLang.'],
 ]} />
 
 ## Where these numbers come from
 
-@@SOURCE@@
+The model is Gemma 3 1B, run with llama.cpp on four processor cores. No GPU was used, so the seconds are much longer than on a real server. The reading, writing and batching speeds are for the 8-bit version. The cache comparison and the speculative decoding use the 16-bit version, and Gemma 3 270M is the draft model.
+
+The 60 questions are those from <Lesson to="choosing-a-model" /> without the calculations. The picture of the weights uses 32 real ones and rounds them in equal steps. Real formats are a little cleverer: they pick a separate scale for each small group of weights, and they keep some parts of the model in more bits, which is why the 2-bit file is not eight times smaller. The batching timeline is worked out from nine request lengths that we made up, and both reports in the last exercise are invented.

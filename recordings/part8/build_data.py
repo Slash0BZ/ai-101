@@ -71,6 +71,7 @@ def lesson37():
 
 
 GROUP, GROUP_STEP = 0, 0
+QUANT_SHOWN = {"find|18", "know|18", "know|9", "know|3", "find|3"}
 LEVELS = [("BF16", 16), ("Q8_0", 8), ("Q6_K", 6), ("Q4_K_M", 4), ("Q3_K_M", 3), ("Q2_K", 2)]
 
 
@@ -82,13 +83,9 @@ def lesson38():
         bench = {("read" if b["n_prompt"] else "write"): b for b in read(f"bench-{name}.json")}
         got = read(f"quant-{name}.json")
         answers.append([{"t": got[j["id"]]["text"][0], "ok": right_answer(j["id"], got[j["id"]]["text"][0], truth[j["id"]])} for j in jobs])
-        levels.append({"bits": bits, "gb": round(bench["write"]["model_size"] / 1e9, 2), "score": sum(a["ok"] for a in answers[-1]),
-                       "speed": round(bench["write"]["avg_ts"]), "read": round(bench["read"]["avg_ts"])})
-    print(levels)
-    for i, j in enumerate(jobs):
-        marks = "".join("+" if a[i]["ok"] else "-" for a in answers)
-        if len(set(marks)) > 1:
-            print(j["id"], marks, repr(j["turns"][0]["u"][-90:]), [a[i]["t"][:60] for a in answers])
+        levels.append({"bits": bits, "gb": round(bench["write"]["model_size"] / 1e9, 2), "score": sum(a["ok"] for a in answers[-1])})
+        if bits == 8:
+            prefill, decode = round(bench["read"]["avg_ts"]), round(bench["write"]["avg_ts"])
     picks = [i for i, j in enumerate(jobs) if j["id"] in QUANT_SHOWN]
     question = lambda j: re.split(r"Message: |Question: ", j["turns"][0]["u"])[-1].split("\n")[0].replace(" Answer in one short sentence.", "")
     save("quant.json", {
@@ -99,12 +96,11 @@ def lesson38():
     spec = read("speculate.json")
     save("speculate.json", {"runs": spec["runs"]})
     save("speed.json", {
-        "prefill": levels[0]["read"], "decode": levels[0]["speed"],
+        "prefill": prefill, "decode": decode,
         "batch": [{"n": int(r[2]), "total": round(r[7]), "each": round(r[7] / r[2], 1)} for r in rows], "kv": spec["kv"],
     })
 
 
-QUANT_SHOWN = []
 if __name__ == "__main__":
     for lesson in sys.argv[2:] or ["36", "37", "38"]:
         globals()[f"lesson{lesson}"]()

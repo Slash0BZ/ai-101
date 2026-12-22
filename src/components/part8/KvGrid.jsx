@@ -2,15 +2,15 @@ import { useState } from 'preact/hooks';
 import speed from '../../data/part8/speed.json';
 import { Seg, Slider } from '../ui.jsx';
 
-const PROMPT = ['The', 'library', 'closes', 'at'];
-const OUT = ['8', 'pm', 'on', 'Saturday', 'and', 'Sunday', '.'];
+const PROMPT = ['The', 'lab', 'closes', 'at'];
+const OUT = ['8', 'pm', 'on', 'all', 'work', 'days', '.'];
 const ALL = [...PROMPT, ...OUT];
 
 export default function KvGrid() {
   const [on, setOn] = useState(true);
   const [step, setStep] = useState(3);
   // Step 1 reads the prompt. Every later step reads what is new, or everything again.
-  const row = (s) => Array.from({ length: PROMPT.length + s - 1 }, (_, i) => (s > 1 && on && i < PROMPT.length + s - 2 ? 'kept' : 'work'));
+  const row = (s) => Array.from({ length: PROMPT.length + s - 1 }, (_, i) => (s > 1 && on && i < PROMPT.length + s - 2 ? 'p8-old' : 'p8-new'));
   const total = (useCache) => { const n = PROMPT.length; return useCache ? n + step - 1 : Array.from({ length: step }, (_, i) => n + i).reduce((a, b) => a + b, 0); };
   return (
     <figure class="lab not-content">
@@ -19,7 +19,7 @@ export default function KvGrid() {
       <div class="p8-kv" role="img" aria-label={`${total(on)} tokens processed after ${step} steps`}>
         {OUT.map((w, s) => (
           <div key={w} class={s < step ? '' : 'later'}>
-            <span class="cells">{ALL.slice(0, -1).map((t, i) => <i key={i} class={s < step ? row(s + 1)[i] ?? '' : ''}>{i < PROMPT.length + s ? t : ''}</i>)}</span>
+            <span class="p8-row">{ALL.slice(0, -1).map((t, i) => <i key={i} class={s < step ? row(s + 1)[i] ?? '' : ''}>{i < PROMPT.length + s ? t : ''}</i>)}</span>
             <b>{s < step ? w : ''}</b>
           </div>
         ))}

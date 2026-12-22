@@ -1,0 +1,1 @@
+{"prefill":734,"decode":46,"batch":[{"n":1,"total":43,"each":43.2},{"n":2,"total":53,"each":26.3},{"n":4,"total":104,"each":26.0},{"n":8,"total":173,"each":21.7},{"n":16,"total":291,"each":18.2},{"n":32,"total":349,"each":10.9}],"kv":{"prompt":374,"write":40,"on":4.0,"off":14.1}}

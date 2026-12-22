@@ -49,6 +49,8 @@ Training a small model on the output of a larger one is called **distillation**.
 
 Twelve examples take the student from 9 to 33. Sixty take it to 53, and after that each step brings less. That shape is typical, so start with a few dozen good examples and see how far they carry you before you collect thousands.
 
+The teacher gets 59 of the 60. It files "Can I renew my loan online?" under Money, although we meant a library loan. The fully trained student makes the same mistake. A student has no other source of truth, so check what the teacher does before you copy it.
+
 The dropped messages are worth a look too. The teacher had written things like "this website is so confusing, what do i do?" for the topic of adding a class, and nobody could sort that without the topic. A quick check by a second step kept those out of the lessons.
 
 Distillation is everywhere. Many small, fast models from the large AI companies learned from a bigger sibling. It is also a point of conflict, because anyone can collect the answers of a model that is open to the public. In February 2026 Anthropic said that three companies had used [about 24,000 fake accounts and 16 million exchanges](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) with Claude to train their own models. Many providers forbid it in their terms, so read them before you use a hosted model as a teacher.
@@ -121,6 +123,6 @@ Two coding agents each fine-tuned a small model to sort messages.
 
 ## Where these numbers come from
 
-Everything here was recorded with Gemma 3, an open model family from Google. The student has 270 million parameters and the teacher 4 billion. The adapters have rank 8 and were trained for 40 to 80 steps of 16 examples on four processor cores. The 60 test messages were written and labeled by hand, and the first 20 are the ones from “Choosing a model”. Asked to sort those 60 with a full description of each group, the teacher gets @@TEACH@@ right.
+Everything here was recorded with Gemma 3, an open model family from Google. The student has 270 million parameters and the teacher 4 billion. The adapters have rank 8 and were trained for 40 to 80 steps of 16 examples on four processor cores. The 60 test messages were written and labeled by hand, and the first 20 are the ones from “Choosing a model”. Asked to sort those 60 with a full description of each group, the teacher gets 59 right.
 
 With 60 messages, a difference of two or three may be chance. The figures for LoRA sizes assume a correction beside six weight tables in every layer, stored in 16 bits.
