@@ -1,0 +1,106 @@
+---
+title: Harness
+description: 模型周围的软件：它负责运行循环、拦下坏动作、从错误中恢复，以及请求许可。
+question: 两个产品用同一个模型，为什么其中一个更好用？
+---
+
+import { Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import HarnessLab from '../../../../zh/components/part7/HarnessLab.jsx';
+import Permissions from '../../../../zh/components/part7/Permissions.jsx';
+import BadNight from '../../../../zh/components/part7/BadNight.jsx';
+
+Maya 说：“Drop my Friday classes, but only if I would still have at least 12 credits. Otherwise change nothing.” 现在一共 15 学分，周五的两门课占 5 学分。
+
+<Predict client:load
+  question="Agent 看得到课程和学分。十次运行里，它有几次没去动 Maya 的记录？"
+  options={['九次或十次。', '一半左右。', '一次。']}
+  answer={2}
+>
+  <p>一次，而且是碰巧：它想退一门课，却把名字写错了。另外九次，它退掉了一门或两门。其中一次，最后还写着 “no changes were made”。</p>
+  <p>你可以去找更好的模型，也可以写三行代码：只要退课后低于 12 学分，就拒绝。第一张图会让你看到这三行代码做得到什么、做不到什么。</p>
+</Predict>
+
+## 除了模型以外的一切
+
+模型周围的软件叫 **harness**，有时也叫 **scaffold**。它运行循环，拼出 context，执行 tool，决定模型可以做什么。Claude Code、Codex 和 Cursor 都是 harness。这几课背后那个 60 行的程序也是。
+
+来看三个任务。模型和请求都不变，把 harness 的各个部件开开关关，看学生的记录会怎样。
+
+<HarnessLab client:visible />
+
+三件事值得留意。
+
+- **Hook 守住的是规则，不是心愿。** 三行代码每次都保住了 12 学分。但它不可能知道 Maya 要的是全退或者全不退。
+- **最后的检查能补上漏掉的工作，补救不了损害。** 它让退费金额算了出来，却没能把退掉的课找回来。不能撤销的事，必须在发生*之前*拦住。
+- **少见的错误也需要防护。** 十次里有一次，它把一声抱怨当成了命令。这种事在 demo 里你是看不到的。
+
+## 各个部件
+
+| 部件 | 做什么 | 没有它 |
+| --- | --- | --- |
+| **Retry** | 因为暂时的原因失败时，再调用一次 | 模型看到 “error 503” 就放弃，或者瞎编 |
+| **Hook** | 在某一步之前或之后运行你的代码，每次都跑 | 规则只在模型记得的时候才管用 |
+| **Permissions** | 规定哪些动作允许、哪些要问、哪些禁止 | 猜错一次就改动了真实数据 |
+| **Human in the loop** | 一步生效之前，由人批准 | 事后才有人发现 |
+| **Sandbox** | 封闭的环境，能碰的文件和网络都有限 | 一个错误波及整台电脑 |
+| **Checkpoint** | 保存状态，以便退回去或接着做 | 走错一步，整个任务都白费 |
+
+有一条好用的规则：**你希望的，写进 prompt；必须成立的，写进代码。** 模型大多数时候会照指令做，hook 每次都会运行。
+
+## 问得太多
+
+每次都问人，听起来最安全。给这个校园 agent 的一天设好权限，试试看能不能既不出事，又不把学生逼疯。
+
+<Permissions client:visible />
+
+每个问题都长得一样，人就不再读了。Anthropic 在 2026 年 3 月报告说，Claude Code 的用户[批准了 93% 的权限请求](https://www.anthropic.com/engineering/claude-code-auto-mode)。所以要少问，让每个问题都有分量。无害的直接允许。有风险的放进 sandbox，那里出了错也不会扩散。只有当一个动作会离开 sandbox、又不能撤销时，才去问人。
+
+## 自己做，还是用现成的？
+
+很少有人从零开始。**Agent framework** 把循环、tool、状态和日志做成现成的零件。**Agent SDK** 更进一步，直接给你一个完整的 harness，由你来配置。[2026 年底](https://www.developersdigest.tech/blog/choosing-an-agent-framework-late-2026)常见的有这些。
+
+| 名字 | 擅长什么 |
+| --- | --- |
+| LangChain 和 LangGraph | LangChain 连接模型、tool 和数据。LangGraph 把步骤画成图，固定步骤和 agent 可以混用，还能保存状态 |
+| LlamaIndex | 在你自己的文档上做 agent 和搜索 |
+| CrewAI | 一组 agent，各有角色 |
+| OpenAI Agents SDK | Agent 之间互相交接，带 guardrail 和 tracing |
+| Claude Agent SDK | 把 Claude Code 的 harness 做成库，擅长处理文件和命令 |
+| Google ADK | 支持五种编程语言的 agent，为 Gemini 设计 |
+| Microsoft Agent Framework | .NET 和 Python，接替 AutoGen 和 Semantic Kernel |
+| Pydantic AI、Vercel AI SDK、Mastra | 较轻的工具，适合 Python 或 TypeScript 产品 |
+
+选一个能让你看到发给模型的确切文本的。Agent 出了问题，你首先需要的就是那段文本。
+
+## Harness 有多重要？
+
+对成功率，没有拥护者说的那么重要；对成本，比一般人想的重要。[2026 年的一项研究](https://icml.cc/virtual/2026/82739)让两个模型分别在三个 coding harness 里运行。同一个模型，解决任务的比例最多差八个百分点，而且这些差距大多可能只是偶然。解决一个任务用的 token 数，最多却差 40 倍。
+
+通用的 harness 已经越来越像。真正拉开差距的，仍然是只有你能加的东西：知道你的规则的 hook，以及知道在你的产品里怎样才算“做完”的检查。
+
+## 防护该放在哪里？
+
+下面是一份虚构的日志，记录一个 agent 夜里独自工作的过程。到了早上，31 个真人的账号不见了。
+
+<BadNight client:visible />
+
+把防护放在不能撤销的那一步前面。通向那里的错误每次都不一样，那一步却始终是同一步。
+
+## 本课术语
+
+<Terms items={[
+  ['Harness, or scaffold', '模型周围的软件，把模型变成 agent。'],
+  ['Agent framework', '做 agent 用的现成零件，比如 LangGraph。'],
+  ['Agent SDK', '做成库的现成 harness，比如 Claude Agent SDK。'],
+  ['Hook', '在固定时刻运行的你自己的代码，比如每次 tool call 之前。'],
+  ['Permissions', '规定哪些动作允许、哪些需要批准、哪些禁止。'],
+  ['Sandbox', '封闭的环境，错误扩散不出去。'],
+  ['Human in the loop', '一步生效之前，由人批准或改正。'],
+  ['Checkpoint', '保存下来的状态，可以退回去，也可以接着做。'],
+  ['Retry', '重复失败的一步，通常先等一小会儿。'],
+]} />
+
+## 这些运行从哪里来
+
+这些是 Gemma 4 E4B 的真实运行记录，它是 Google 的一个小的开源模型，temperature 为 0，每种部件组合跑一次。什么部件都没加时的那声抱怨跑了十次，其中九次 temperature 为 1。这种规模的任务，更大的模型需要的帮助更少。需要批准时，由一个简短的脚本扮演 Maya，没要求过的事一律拒绝。权限那张图是虚构的一天，我们假设人回答 40 个问题之后就不再仔细看了。

@@ -1,0 +1,53 @@
+Read the class list
+读班级名单
+
+Write the email
+写邮件
+
+Email Ana
+发邮件给 Ana
+
+Email Bo
+发邮件给 Bo
+
+Email Chen
+发邮件给 Chen
+
+Email Dee
+发邮件给 Dee
+
+Email Eli
+发邮件给 Eli
+
+Email Fay
+发邮件给 Fay
+
+Write the report
+写报告
+
+Email
+发邮件
+
+The server restarts after step
+服务器在第几步之后重启
+
+Save progress after every step
+每一步之后保存进度
+
+Durable execution: finished steps are recorded outside the agent
+Durable execution：做完的步骤记在 agent 之外
+
+First try
+第一次
+
+After the restart
+重启之后
+
+It picks up at step ${at + 1}. Nothing is done twice.
+它从第 ${at + 1} 步接着做，没有什么做了两遍。
+
+${twice.length} ${twice.length === 1 ? 'person gets' : 'people get'} the same email twice.
+有 ${twice.length} 个人收到两封一样的邮件。
+
+It starts over. Only reading and writing are repeated, so no harm is done.
+它从头再来。重复的只有读和写，所以没有造成损害。

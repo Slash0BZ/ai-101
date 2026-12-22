@@ -1,0 +1,103 @@
+---
+title: 多个 agent，长任务
+description: 长任务为什么会失败，什么时候该把工作分给几个 agent，以及任务怎么在崩溃之后接着做。
+question: 一个 agent 好用，一百个会更好吗？
+---
+
+import { Judge, Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Chain from '../../../../zh/components/part7/Chain.jsx';
+import Workers from '../../../../zh/components/part7/Workers.jsx';
+import Crash from '../../../../zh/components/part7/Crash.jsx';
+
+Bun 是一个用得很广的 JavaScript runtime。2026 年，它的开发者用 coding agent 把它从一种编程语言搬到了另一种。并行的 agent 用 11 天完成了大部分移植，新增了一百多万行代码，按标价算花了[大约 165,000 美元](https://simonwillison.net/2026/Jul/8/rewriting-bun-in-rust/)。
+
+<Predict client:load
+  question="一百万行新代码，凭什么可以信任？"
+  options={['有一大套测试，早就规定了程序必须怎样表现。', 'Agent 够好，几乎不出错。', '合并之前，每一行都有人读过。']}
+  answer={0}
+>
+  <p>Bun 有一套庞大的测试，跟它用什么语言写成没有关系。任何一个 agent 都能自己判断手上那一块行不行。Agent 之间也互相 review，还有一个人盯着整个过程，随时纠正。</p>
+  <p>大多数长任务没有这样一套测试。所以，通常最该先做的就是它。</p>
+</Predict>
+
+## 小错误会累积
+
+要花 agent 几小时甚至几天的任务，叫 **long-horizon task**。它难就难在一道算术题。假设每一步 100 次里有 95 次是对的，听起来挺好。
+
+<Chain client:visible />
+
+到了 20 步，差不多三分之二的任务里都有错。换更好的模型，曲线会抬高一点。每一步都检查，会抬高很多，因为错误一旦被发现并重做，就不会再连累后面的步骤。
+
+所以，长时间运行的 agent 都是围绕检查来设计的：一个测试、一个 type checker、跟原文的对照，或者专门找错的第二个 agent。
+
+## 把工作分出去
+
+Agent 可以把一部分工作交给另一个 agent，叫 **subagent**。Subagent 有一个全新的 context，做完自己那一块，交回一个简短的结果。在 **orchestrator and workers** 这种模式里，一个 agent 负责计划、分配，再把结果拼起来。
+
+这里的任务是：在 Fernbrook 的十二个帮助页面里，各找出最重要的截止日期。我们用三种方式跑了一遍。
+
+<Workers client:visible />
+
+Worker 的速度是单个 agent 的七倍。单个 agent 读的 token 是页面本身的十倍，因为每次调用都要把整段对话重新发一遍。
+
+可是结果最好的，是最朴素的那种做法。十二个短页面装得进一个 prompt，只调用一次，十二个全对。材料装不下，或者很在意等待时间时，worker 才划算。它们也会丢掉一些东西：每个 worker 只看得到自己那一页，有两个就说讲退费的页面没有截止日期。
+
+各部分互不依赖时，拆开才有效。阅读、搜索和检查都很适合拆。Anthropic 在 2025 年报告说，在自家的研究测试上，一个主 agent 带着几个 subagent 比单个 agent 好 90%，而这样的系统用的 token [大约是一次聊天的 15 倍](https://www.anthropic.com/engineering/multi-agent-research-system)。如果每一部分都得知道别人决定了什么，拆开就很糟糕。两个 agent 各设计半个界面，得到的会是两个界面。
+
+## 安排 agent 的四种方式
+
+| 方式 | 适合 | 要小心 |
+| --- | --- | --- |
+| **Subagent。** 一个 agent 派出一件支线任务，收回一份摘要。 | 读很多，只为知道一点 | 摘要里漏了你需要的东西 |
+| **Orchestrator and workers。** 一个负责计划，很多个同时做，再由一个合并。 | 很多相似又独立的小块 | 各个 worker 做出不同的选择 |
+| **Handoff。** 一个 agent 把整段对话转给另一个。 | 把顾客从销售转到客服 | 交接时丢掉细节 |
+| **Agent swarm。** 几十上百个 agent 共用一张任务清单。 | 有自动测试的巨大任务 | 成本，以及会扩散的错误 |
+
+Swarm 已经不稀奇了。2026 年 5 月起，Claude Code 可以自己写脚本，为一个任务启动[几十到几百个 subagent](https://claude.com/changelog/claude-code-dynamic-workflows)。
+
+很多任务完全用不着这些。查清楚学生为什么被重复收费，一个 agent 就够，因为每条线索都会改变下一步看哪里。每晚把新成绩复制到另一个数据库，根本不需要 agent。
+
+<Judge client:visible
+  setup="Fernbrook 希望周一之前把 300 个帮助页面译成西班牙语。两个 agent 各写了一份计划，其中一份会惹麻烦。"
+  a={{ title: '计划 A', lines: ['十个 worker 马上开工，每个 30 页。', '“withdrawal” 和 “credit” 这样的词怎么译，由每个 worker 自己决定。', '最后由一个 agent 合并文件，报告完成了多少页：300 页全部完成。'] }}
+  b={{ title: '计划 B', lines: ['一个 agent 先读 20 页，写出一份术语和译法的清单。', '十个 worker 拿着这份清单，各译 30 页。', '代码把每个数字和日期跟原文对照。每个 worker 的稿子都由人抽读两页。'] }}
+  broken="a"
+  why="页面之间互不依赖，用词却不是。十个 worker 会给 “withdrawal” 想出好几种译法，学生搜其中一个，就找不到用另一种译法的页面。计划 A 里没有什么能发现这一点，因为它只数页数，不读内容。"
+  tell="看各个 worker 必须在什么事情上保持一致，有没有东西去检查它们是否真的一致。"
+/>
+
+## 故意重新开始
+
+长对话里塞满了旧的尝试，agent 会越做越差。你可以把它总结一遍，也就是 compaction，或者干脆用干净的 context 重新开始。
+
+最简单的一种叫 **Ralph loop**，得名于 *The Simpsons* 里的一个角色。脚本启动一个 agent，给它一份写好的计划，让它做完其中一项。然后扔掉这段对话，拿同一份计划启动一个新的 agent。进度记在文件里，不在模型的记忆里。这个做法[在 2025 年底流行起来](https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering)，2026 年 Claude Code 和 Codex 都加入了设定目标的命令，让 agent 一直干到满足条件为止。
+
+它需要两样东西：一份新来的人也能照着做的计划，和一个能判断一项有没有做完的测试。没有测试，它会跑上一整夜，把每一项都标成已完成。
+
+## 机器停了怎么办
+
+跑上一天的任务，总会被重启、断网或者更新打断。移动崩溃的位置，看看之后会怎样。
+
+<Crash client:visible />
+
+每做完一步就存下来，任务就能从停下的地方接着做，这叫 **durable execution**。Temporal 这类工具和 LangGraph 这类框架都提供这项功能。
+
+如果崩溃发生在一步的中间，光靠保存还不够。邮件可能在服务器停机前一刻已经发出去了，却没有记下来。所以要给每个动作一个唯一的编号，让接收的系统忽略已经见过的编号。工程师把这样的动作叫作 **idempotent**：做两遍和做一遍效果相同。
+
+## 本课术语
+
+<Terms items={[
+  ['Subagent', '由另一个 agent 启动、负责其中一部分工作的 agent，有自己的 context。'],
+  ['Orchestrator and workers', '一个 agent 计划和合并，其他的各做一块。'],
+  ['Handoff', '把对话连同它的历史交给另一个 agent 或一个人。'],
+  ['Agent swarm', '很多 agent 同时朝一个目标工作。'],
+  ['Long-horizon task', '步骤多到要花几小时或几天的任务。'],
+  ['Ralph loop', '反复用干净的 context 和同一份计划重启 agent，直到计划做完。'],
+  ['Durable execution', '每做完一步就存到 agent 之外，任务崩溃后还能接着做。'],
+  ['Idempotent', '可以放心重复，因为第二遍不会改变任何东西。'],
+]} />
+
+## 数据从哪里来
+
+三种读十二个页面的方式，都是 Gemma 4 E4B 真实运行的记录。它是 Google 的一个小的开源模型，在一台笔记本级别的电脑上运行。十二个 worker 其实是一个接一个跑的，图里画成了并排，所以显示的时间假设机器能同时跑十二个。截止日期是那一页上真实存在的限制，才算对。有三页只有关于时间的规定、没有真正的截止日期，答 “none” 也算对。步骤计算器和崩溃那张图是算出来的，不是实测。

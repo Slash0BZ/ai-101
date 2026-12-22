@@ -1,0 +1,29 @@
+One agent, page by page
+一个 agent，一页一页读
+
+One call with all pages
+一次调用，全部页面
+
+Twelve workers
+十二个 worker
+
+Setup
+做法
+
+${w.bars.length} model calls, finished after ${Math.round(w.wall)} seconds
+调用模型 ${w.bars.length} 次，${Math.round(w.wall)} 秒后完成
+
+<b>{Math.round(w.wall)} s</b>until the list is ready
+<b>{Math.round(w.wall)} 秒</b>后清单完成
+
+<b>{w.read.toLocaleString('en-US')}</b>tokens read in total
+<b>{w.read.toLocaleString('en-US')}</b>个 token，读取总量
+
+<b>{w.longest.toLocaleString('en-US')}</b>tokens in the longest call
+<b>{w.longest.toLocaleString('en-US')}</b>个 token，最长的一次调用
+
+<b>{w.right} of 12</b>limits right
+<b>{w.right} / 12</b>个截止日期正确
+
+Compare the twelve answers
+比较十二个答案

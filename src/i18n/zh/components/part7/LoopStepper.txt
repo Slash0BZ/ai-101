@@ -1,0 +1,29 @@
+The model reads everything so far
+模型把目前为止的一切都读一遍
+
+It asks for one tool
+它要求使用一个工具
+
+Ordinary code runs the tool
+普通代码运行这个工具
+
+It answers, and the loop ends
+它给出回答，循环结束
+
+Job
+任务
+
+Start again
+重新开始
+
+Next step
+下一步
+
+Start the agent
+启动 agent
+
+The model has been called ${calls} ${calls === 1 ? 'time' : 'times'} and has read ${read.toLocaleString('en-US')} tokens in total.
+模型被调用了 ${calls} 次，一共读了 ${read.toLocaleString('en-US')} 个 token。
+
+The model gets the request and a list of eight tools.
+模型拿到请求，以及一份八个工具的清单。

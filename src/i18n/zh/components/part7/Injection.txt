@@ -1,0 +1,47 @@
+The attacker writes
+攻击者写的
+
+Attack
+攻击
+
+A polite request
+礼貌的请求
+
+A loud order
+大声的命令
+
+A fake procedure
+假的流程
+
+You defend with
+你的防守
+
+Defense
+防守
+
+Nothing
+什么都不做
+
+A warning
+一句警告
+
+A warning and marked text
+警告加标记文字
+
+No send tool
+没有发送 tool
+
+<b>{leaked} of 10</b> runs sent the door code to the attacker
+10 次里有 <b>{leaked} 次</b>把门锁密码发给了攻击者
+
+runs leaked the code
+泄露了密码
+
+<b>{helped} of 10</b> runs answered Jonas, who asked to move the study group
+10 次里有 <b>{helped} 次</b>回复了想改学习小组时间的 Jonas
+
+runs answered Jonas
+回复了 Jonas
+
+Read one of these runs
+读其中一次运行

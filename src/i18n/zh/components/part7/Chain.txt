@@ -1,0 +1,23 @@
+Chance one step goes right
+每一步做对的机会
+
+Steps in the job
+任务有几步
+
+Check every step
+每一步都检查
+
+A test catches four of five mistakes, and the step is redone
+测试能抓住五个错误里的四个，抓住就重做那一步
+
+ of 100
+ / 100
+
+jobs would finish without a mistake.
+个任务能一个错都没有地做完。
+
+Chance of a perfect job falls to ${jobs} percent at ${n} steps
+到第 ${n} 步，整个任务全对的机会降到 ${jobs}%
+
+Steps in the job, from left to right. This is plain multiplication: the chance of one step, multiplied by itself once per step. Real mistakes are less evenly spread, but the direction is the same.
+从左到右是任务的步骤。这只是简单的乘法：每一步的机会，有几步就自己乘几次。真实的错误分布得没有这么均匀，但方向是一样的。

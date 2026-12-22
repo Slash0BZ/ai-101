@@ -1,0 +1,97 @@
+---
+title: 评测 agent
+description: 一个东西要走很多步，每次走法都不同，还信心十足地告诉你成功了，该怎么测试它？
+question: 成功过一次。每次都会成功吗？
+---
+
+import { Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import PassAtK from '../../../../zh/components/part7/PassAtK.jsx';
+import SimUser from '../../../../zh/components/part7/SimUser.jsx';
+import Judgements from '../../../../zh/components/part7/Judgements.jsx';
+
+让 agent 把 Maya 换到晚一点的统计课。它报告说：“I successfully enrolled you in STAT200-3. Your new statistics class meets on Monday and Wednesday at 2:00 PM.”
+
+<Predict client:load
+  question="怎么知道事情到底办成了没有？"
+  options={['读这条消息，它说的班次是对的。', '问另一个模型，这条消息听起来对不对。', '去看 Maya 的选课记录。']}
+  answer={2}
+>
+  <p>消息是真的，事情却没有办成。Agent 加了新课，旧课一直没退，所以 Maya 现在有两门统计课。只有记录能看出来。</p>
+</Predict>
+
+测试 agent 的第一条规则：**检查世界，不要检查它说的话**。**Task success** 指最终状态是对的：数据库里的行对，文件对，发出去的邮件对，而且别的什么都没变。
+
+要检查这些，你需要一个 **test environment**：agent 要操作的那些系统的副本，装好已知的数据，每次运行前都能重置。
+
+## 一次不算测试
+
+我们给一个 agent 七个任务，每个跑十次。每次都从同样的记录开始。点一个方块，读读发生了什么。
+
+<PassAtK client:visible />
+
+常见的分数有两种，回答的是不同的问题。
+
+- **pass@k** 是 *k* 次里至少成功一次的机会。可以挑最好的结果时用它，比如五个程序里挑通过测试的那一个。
+- **pass^k** 是 *k* 次全部成功的机会。每一次都是不同的顾客时用它。
+
+成功率 80% 的 agent，pass@3 是 99%，pass^3 是 51%。两个数字出自同一个 agent，所以看报告时一定要问是哪一种。
+
+现在看各行。有两个任务每次都成功。图书馆和发邮件那两个大多数时候成功，所以选哪种分数，对它们影响很大。“退课并退费”两种分数都是零，因为 agent 从来不做的事，重试多少次都没用。打开其中一次就知道原因：它退了课，然后说自己不知道今天的日期，尽管它有一个 tool 可以查。
+
+## 过程也要读
+
+Agent 做过的每一件事连起来，叫它的 **trajectory**。两次运行可能走到同一个终点，但一次是做得好，另一次只是运气好。读一读下面几次，再下判断。
+
+<Judgements client:visible />
+
+先给结果打分，能用代码就用代码。然后看 trajectory，找结果里看不出来的问题：违反了规则，读了不需要的数据，浪费了步骤。不要规定必须走某一条路。Agent 会找到你没想到的路，其中很多都没问题。
+
+## 用户会回话
+
+“换晚一点的课”大多失败，是因为 agent 问了一句 “Which section would you like?” 而我们的测试里没有人来回答。面对真实的学生，问一句可能正是最好的做法。
+
+**Simulated user** 是扮演顾客的第二个模型。它有一个目标和一个性格，会回答 agent 的问题。这样就能自动测试整段对话。
+
+<SimUser client:visible />
+
+三段对话里有两段结局不好，两次 agent 都报告成功。看最后的记录，错误一目了然。看消息就看不出来。
+
+测试里扮演人的也是模型，它也会编东西。所以相信分数之前，先读几段这样的对话。
+
+Simulated user 也比真人有耐心。给其中一些安排坏脾气，隔一段时间拿真实的对话对比一下。
+
+## 你的 grader 也有 bug
+
+我们最初检查图书馆那题时，只看回答里有没有 “8 pm”。结果有两次错误的运行通过了。其中一次说：“The library closes at 8 pm on Sunday, so it is closed on Saturday as well.” 我们能发现，只是因为读了那些运行。
+
+谁都会碰到这种事。OpenAI 仔细检查了一个知名 benchmark 里的 138 个难题，发现 [59% 的测试或说明有问题](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified)，有些还会把正确的解法判成错的。分数出乎意料时，先读十份记录，再动 agent。
+
+## 你会听到的名字
+
+| Benchmark | Agent 要做什么 | 值得知道 |
+| --- | --- | --- |
+| **SWE-bench** | 修复开源项目里的真实 issue，由测试检查 | OpenAI 在 2026 年 2 月停止报告 Verified 版，因为模型在训练中见过其中一些解法 |
+| **SWE-bench Pro** | 更长的编程任务，部分来自私有代码 | 常用的替代品 |
+| **Terminal-Bench** | 在命令行里完成专业工作 | [2026 年 12 月](https://benchlm.ai/benchmarks/terminal-bench)，最好的系统解决了 4.1 版的 70% 左右 |
+| **τ-bench** | 帮助模拟的顾客，同时遵守商店的规则 | 让 pass^k 流行起来 |
+| **OSWorld** | 使用普通的桌面电脑 | 第 2 版的任务，人要花一个多小时 |
+
+一个 benchmark 分数属于一个模型*加上*一个 harness，还有一定的预算。它告诉你哪些系统值得试。该用哪一个，要靠你自己的二十个任务来决定。
+
+## 本课术语
+
+<Terms items={[
+  ['Task success', '最终状态是对的，不管 agent 自己怎么说。'],
+  ['Trajectory', 'Agent 一步步做过的所有事情。'],
+  ['pass@k', 'k 次里至少成功一次的机会。'],
+  ['pass^k', 'k 次全部成功的机会。'],
+  ['Simulated user', '在测试对话里扮演顾客的模型。'],
+  ['Test environment', 'Agent 所操作系统的副本，可以重置。'],
+  ['SWE-bench', '用开源软件里真实 issue 组成的 benchmark。'],
+  ['Terminal-Bench', '测试命令行工作的 benchmark。'],
+]} />
+
+## 这些运行从哪里来
+
+全部 70 次运行和三段对话，都是 Gemma 4 E4B 的真实记录，它是 Google 的一个小的开源模型。每个任务的第一次 temperature 为 0，其他为 1。k 次的百分比是从十次运行推算的，所以比较粗略。学校和学生都是虚构的。更大的模型在这七个任务上会通过得多得多，得用更难的任务来测。

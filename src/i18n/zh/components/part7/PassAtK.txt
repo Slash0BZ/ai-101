@@ -1,0 +1,32 @@
+Seven tasks, ten runs each
+七个任务，每个跑十次
+
+${x.tag}, run ${j + 1}, ${y.ok ? 'passed' : 'failed'}
+${x.tag}，第 ${j + 1} 次，${y.ok ? '通过' : '没通过'}
+
+Score
+分数
+
+pass@k: at least one of k works
+pass@k：k 次里至少成功一次
+
+pass^k: all k work
+pass^k：k 次全部成功
+
+k, the number of tries
+k，尝试的次数
+
+is the average {rule === 'any' ? `pass@${k}` : `pass^${k}`} over the seven tasks. {k === 1 ? 'With one try the two scores are the same.' : rule === 'any' ? 'This is the right score when someone picks the best of several tries.' : 'This is the right score when every customer gets one try and each must work.'}
+是七个任务的 {rule === 'any' ? `pass@${k}` : `pass^${k}`} 平均值。{k === 1 ? '只试一次时，两种分数相同。' : rule === 'any' ? '有人从几次里挑最好的结果时，该用这个分数。' : '每个顾客只有一次机会、每次都必须成功时，该用这个分数。'}
+
+{t.tag}, run {at[1] + 1}: {r.ok ? 'passed' : 'failed'}. Read it.
+{t.tag}，第 {at[1] + 1} 次：{r.ok ? '通过' : '没通过'}。读一读。
+
+Task:
+任务：
+
+Passes if:
+通过的条件：
+
+No answer. The run reached the limit of 12 calls.
+没有回答。这次运行到了 12 次调用的上限。

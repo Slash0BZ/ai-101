@@ -1,0 +1,104 @@
+---
+title: Computer use：从截图到实时操作
+description: Agent 怎么看屏幕、找到对的按钮、跟上变化，又怎么一边听你说话、一边操作电脑。
+question: 给人设计的软件，模型怎么用？
+---
+
+import { Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Clicks from '../../../../zh/components/part7/Clicks.jsx';
+import Gap from '../../../../zh/components/part7/Gap.jsx';
+
+大多数软件没有可以让 agent 调用的 tool，只有按钮。所谓 **computer use**，就是模型看着屏幕，操作鼠标和键盘，跟你一样。如果只在浏览器里工作，就叫 **browser agent**。
+
+<Predict client:load
+  question="你让它按一个按钮。模型实际产出的是什么？"
+  options={['鼠标的一次移动。', '按钮的名字，由电脑去查找。', '文本，比如一对坐标。']}
+  answer={2}
+>
+  <p>模型写的是 “click at 884, 353” 这样的东西。普通代码把鼠标移过去，点一下。它跟别的 tool call 没有区别，只不过这个 tool 是整台电脑。</p>
+</Predict>
+
+## 看一个页面的两种方式
+
+模型可以拿到屏幕的**图片**，也可以拿到 **accessibility tree**，也就是页面上所有元素的清单，写着各自的角色和名字。浏览器生成这份清单，本来是给 screen reader 用的，它们把页面念给盲人听。
+
+下面是我们虚构的大学的学生门户网站。选一个请求，看模型会点哪里。
+
+<Clicks client:visible />
+
+这里清单赢了，40 次里对 35 次，图片对 26 次。图片对付大按钮没问题，目标一小就不行：要点截止日期邮件的那个选项时，每一次都偏低了几个像素。清单栽在另一个地方。要退周二、周四 9:00 的那门课时，模型大多按了上一行的按钮，因为五个按钮的名字全是 “Drop”。
+
+在这个小页面上，两种方式都要 330 个 token 左右。同一页的原始 HTML 要 1,088 个。
+
+两种方式各有盲点。
+
+| | 截图 | Accessibility tree |
+| --- | --- | --- |
+| 适用于 | 任何能显示出来的东西 | 会描述自己的网页和应用 |
+| 典型错误 | 点在目标旁边一点，或者点到相似的按钮 | 按钮没有名字，或者清单里根本没有 |
+| 看不到 | 藏起来的，或者要滚动才出现的 | 颜色、图片、地图和绘图 |
+
+很多 agent 两种都用：用 tree 来找和按，用图片来确认页面看起来对不对。这还有一个令人高兴的副作用：对盲人友好的网站，对 agent 也友好。
+
+如果一个服务提供 MCP server 或普通的编程接口，先用那个。更快、更便宜，按钮挪了位置也不会坏。Computer use 留给其他情况。
+
+## Screenshot loop
+
+经典的设计就是给 agent loop 加上一台相机：拍一张**截图**，让模型选一个动作，执行，再拍下一张。两张图之间，agent 什么都看不见。
+
+改一改两次查看之间的时间，再切换到实时画面。
+
+<Gap client:visible />
+
+填表格，慢循环完全够用。屏幕上有东西在动，有提示一闪就消失，或者你想打断它，它就应付不了了。
+
+## 实时操作
+
+较新的系统不等一张张图片。它们一边操作，一边接收 **live screen stream**，像视频通话一样。
+
+[**Skydive**](https://www.testingcatalog.com/openai-launches-skydive-for-real-time-computer-use-on-mac/) 由 OpenAI 在 2026 年 12 月 14 日为 Mac 推出，还加上了 **voice control**。它把桌面当成视频来看，把你的话当成连续的声音来听。鼠标已经在动了，你还可以说 “no, the other one”。你一碰鼠标，就由你接管。
+
+OpenAI 说，在一组较长的办公任务上，它的得分和自家旧的 computer use 差不多，每个任务大约 2 分钟，旧的要 11 分钟。这些是公司自己给出的数字。
+
+同样的变化你在 <Lesson to="voice" /> 里见过：从轮流来，到同时进行。用户不再是写命令，而是和 agent 并肩工作。
+
+## 这种速度下的安全
+
+Agent 慢的时候，你可以在每一步发生之前先读一遍。一秒钟做好几个动作，谁也做不到。所以检查必须自动进行。**Real-time safety check** 是第二个系统，它在动作发生时就盯着，能在生效之前拦下来。
+
+[目前的设计](https://vanja.io/chatgpt-skydive/)可以看 Skydive：
+
+- 一个快速检查看每一个动作，被它标出来的，再由一个更慢、更仔细的来看。
+- 发消息或者永久删除之前，它会显示将要做什么，并等几秒钟。
+- 按两次 Escape，它就停下。
+
+<Lesson to="prompt-injection-and-agent-security" /> 警告过的一切，在 computer-use agent 身上也全都凑齐了。它看得到你的私人窗口，读陌生人写的页面，还能点“发送”。给它单独的浏览器 profile 或者一台虚拟电脑，只登录任务需要的账号。
+
+## 它有多好？
+
+进步很快，但在长任务上还不可靠。OSWorld 2.0 是 2026 年的一个 benchmark，有 [108 个办公任务](https://epoch.ai/benchmarks/osworld-2)，熟练的人做一个，中位数大约要 1.6 小时。每个任务平均有 27 个左右的检查点，全部通过才算完成。
+
+看 demo 时，问这几个问题：
+
+1. 跑了一次还是很多次？成功的比例是多少？
+2. 在它没见过的页面上，还行不行？
+3. 突然弹出一个窗口时，它怎么办？
+4. 结果是谁检查的，agent 自己，还是别的什么？
+
+## 本课术语
+
+<Terms items={[
+  ['Computer use', '通过屏幕、鼠标和键盘操作普通电脑的 agent。'],
+  ['Browser agent', '只在网页浏览器里进行的 computer use。'],
+  ['Accessibility tree', '页面上各个元素的清单，写着角色和名字，本来是给 screen reader 用的。'],
+  ['Screenshot loop', '看，操作，再看，中间什么都看不见。'],
+  ['Live screen stream', '模型一边操作，一边以连续视频的形式接收屏幕。'],
+  ['Voice control', 'Agent 工作时跟它说话，包括打断它。'],
+  ['Real-time safety check', '第二个系统盯着每个动作，能在生效之前拦下来。'],
+  ['Skydive', 'OpenAI 用语音驱动、实时操作 Mac 的产品，2026 年 12 月发布。'],
+]} />
+
+## 这些点击从哪里来
+
+点击是 Gemma 4 E4B 的真实回答，它是 Google 的一个能读图的小的开源模型。每个请求在每种方式下各发了五次，第一次 temperature 为 0，之后为 1。点在元素范围之内就算对。门户网站是虚构的。第二张图里的事件也是虚构的，而且没有算上模型思考的时间。

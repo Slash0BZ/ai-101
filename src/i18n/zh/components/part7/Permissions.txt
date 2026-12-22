@@ -1,0 +1,68 @@
+Read a help page
+读一个帮助页面
+
+Look at the student\u2019s own schedule
+看学生自己的课表
+
+Save a draft email
+保存一封邮件草稿
+
+Send an email from the student\u2019s account
+用学生的账号发邮件
+
+An email went to the wrong professor.
+有一封邮件发给了错误的教授。
+
+Drop a course
+退一门课
+
+A course was dropped that the student wanted to keep.
+学生想留的一门课被退掉了。
+
+Pay a fee with the saved card
+用保存的银行卡付费
+
+A 120 dollar permit was bought twice.
+一张 120 美元的停车证买了两次。
+
+Read another student\u2019s record
+读取另一个学生的记录
+
+Someone else\u2019s grades were shown.
+显示了别人的成绩。
+
+Allow
+允许
+
+Ask
+询问
+
+Block
+禁止
+
+What may the agent do?
+Agent 可以做什么？
+
+Allow all
+全部允许
+
+Ask for all
+全部询问
+
+{x.times} {x.times === 1 ? 'time' : 'times'} a day
+每天 {x.times} 次
+
+<b>{asks}</b>questions to the student today
+<b>{asks}</b>今天问了学生几次
+
+<b>{work}</b>useful actions refused
+<b>{work}</b>有用的动作被拒绝
+
+<b>{harm.length + missed.length}</b>things that went wrong
+<b>{harm.length + missed.length}</b>件事出了问题
+
+After {asks} questions the student clicks yes without reading, so {missed.length === 1 ? 'one mistake' : `${missed.length} mistakes`} got through anyway.
+问过 {asks} 次之后，学生看都不看就点同意，所以还是有 {missed.length} 个错误混了过去。
+
+Nothing went wrong, nothing useful was refused, and the student was asked {asks} {asks === 1 ? 'time' : 'times'}. {asks > 9 ? 'Could some of those questions go?' : 'That is about right.'}
+没有出问题，有用的动作也没有被拒绝，学生被问了 {asks} 次。{asks > 9 ? '有没有几个问题可以不问？' : '这样差不多正好。'}

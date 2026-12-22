@@ -1,0 +1,138 @@
+---
+title: Tool、MCP 与 skill
+description: 怎么设计模型用得对的 tool，MCP 怎么把它们连起来，以及有了几百个 tool 之后 agent 怎么应付。
+question: Agent 怎么知道自己能做什么？
+---
+
+import { Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import ToolPick from '../../../../zh/components/part7/ToolPick.jsx';
+import McpMap from '../../../../zh/components/part7/McpMap.jsx';
+import ToolBudget from '../../../../zh/components/part7/ToolBudget.jsx';
+import Match from '../../../../zh/components/part7/Match.jsx';
+
+新同事可以四处看看，问问人，慢慢摸清东西在哪里。Agent 拿到的是一份 tool 清单，每个 tool 有名字、说明和输入。它对这些 tool 的全部了解，就是这段文字。
+
+准备课程这一部分时，我们给了一个小模型两个 tool：一个用来搜索，一个按 id 打开页面。搜索返回的是这样的一行：
+
+```
+it: Accounts and passwords
+```
+
+<Predict client:load
+  question="这一行里，id 是 “it”。模型接下来做了什么？"
+  options={['它要求打开 “it: Accounts and passwords” 这一页，报错之后又试了一次一样的。', '它打开了 id 为 “it” 的页面。', '它只看标题就回答了。']}
+  answer={0}
+>
+  <p>它把整行抄了过去，得到 “no page with that id”，又搜了一次，再犯同样的错。然后它叫学生打电话给 IT desk。</p>
+  <p>我们把那一行改成 <code>page_id=it title=Accounts and passwords</code>。同样的请求，十次测试全都成功。模型还是那个模型，是 tool 变好了。</p>
+</Predict>
+
+## 设计一个 tool
+
+下面是八个请求，和三套做同样事情的 tool。不同的只有名字、说明，以及一共有多少个。点一个请求，看模型看到了什么、选了什么。
+
+<ToolPick client:visible />
+
+名字含糊时，80 次里模型选对 44 次。名字和说明写清楚，就到了 78 次。背后的函数完全一样。
+
+Tool 一多，又会付出代价：80 次对 68 次。新增的错误几乎都在一个请求上：要给一个邮箱地址写信，模型十次里十次都选了 `chat_send_direct_message`。问题不在于 tool 的数量，而在于有另一个 tool 听起来也像对的。
+
+好的 **tool design** 来自一个问题：一个新员工，只看说明，能不能把它用对？
+
+- **说清楚它做什么、什么时候用。** “Search the campus help pages. Returns ids, not the text.”
+- **输入的名字要让人不可能看错。** `student_email` 比 `user` 好。
+- **返回下一步需要的东西**，不要多太多。一千行会把 context 塞满。
+- **错误信息要能帮上忙。** “No page with this id. Use search_pages to find ids” 给模型指了条路。“Error 404” 没有。
+- **一个 tool 做完一整件事。** 一个 `reschedule_meeting`，胜过三个必须按正确顺序调用的 tool。
+
+## 一个插头通吃：MCP
+
+每个 AI 应用都要连接同样的那些服务：日历、文件、数据库。如果每个应用都自己做一套，工作量就成倍增加。
+
+<McpMap client:visible />
+
+**Model Context Protocol**，简称 MCP，是这种连接的共同标准。Anthropic 在 2024 年发布了它，现在它归一个[由大多数大型 AI 公司支持的基金会](https://axios.com/2026/08/17/a2a-agentic-ai-foundation-open-ai-standards)管理。
+
+**MCP server** 站在一个服务前面，说明它提供什么。**MCP client** 在应用里面，负责连上它，再把它提供的东西转告模型。一个 server 可以提供三类东西：
+
+| | 是什么 | 通常由谁决定使用 |
+| --- | --- | --- |
+| **Tool** | 动作，比如“新建一个日程” | 模型 |
+| **Resource** | 可以读的数据，比如一个文件或一张表 | 应用 |
+| **Prompt** | 现成的指令，比如“总结这张 ticket” | 用户 |
+
+这个协议在 2026 年成熟起来。[7 月 28 日的版本](https://blog.modelcontextprotocol.io/posts/2026-07-28/)把它改成了 stateless：每个请求都带着自己需要的全部信息，所以 server 的任何一个副本都能回答。这样，服务很多用户就容易多了。
+
+MCP 不会让一个 tool 变好用，也不会让一个 server 变得可信。连上一个 server，就等于安装一个软件。
+
+## Tool 太多
+
+连上几个 server，agent 就可能有几百个 tool。每个 definition 都是文本，每次调用都会发一遍。
+
+<ToolBudget client:visible />
+
+常见的办法有三种。
+
+**Tool search。** Agent 一开始只有一个用来找 tool 的 tool，用到了才加载相应的 definition。
+
+**Code execution。** 模型写一小段程序去调用 tool，不再一个个地要求调用。假设它要把 200 个日程的时长加起来。普通的调用，200 个日程都要经过 context。用代码，程序去读，只有总数回来。在 [Anthropic 的一个例子](https://www.anthropic.com/engineering/code-execution-with-mcp)里，一个任务因此从大约 150,000 个 token 减到了 2,000 个。
+
+**Skill。** 很多时候 agent 缺的不是 tool，而是做事的方法。
+
+## Skill
+
+**Skill** 是一个文件夹，装着做某一类任务的指令，需要的话还有脚本和文件。它起源于 Claude，现在是许多 agent 都能读的[开放标准](https://www.thoughtworks.com/radar/techniques/agent-skills)。
+
+```
+---
+name: refund-letter
+description: Use when a letter about a refund is needed.
+---
+1. Look up the week of the semester and the refund policy.
+2. State the amount in the first sentence.
+3. Name the policy and the date.
+4. For students with financial aid, add aid-note.md.
+```
+
+前四行 agent 总能看到，其余的要等请求对得上时才打开。所以你可以装一百个 skill，平时只为一百句简短的说明付钱。
+
+## 和 agent 对话的 agent
+
+有时候，对面不是一个 tool，而是另一家公司的 agent。旅行 agent 请航空公司的 agent 改签，那就需要对话。**Agent-to-agent protocol**，简称 A2A，管的就是这种情况。每个 agent 公布一张卡片，写明自己能做什么、怎么联系，任务也可以持续很久。Google 在 2025 年发起了它，2026 年 8 月它和 MCP 归入了同一个基金会。
+
+大致可以这样记：MCP 把 agent 连到叫它做什么就做什么的东西，A2A 把它连到自己拿主意的对方。
+
+下面四个 agent 各缺一样东西。决定给每个加什么。
+
+<Match client:visible
+  kinds={[
+    { id: 'tool', label: 'Tool 或 MCP server', hint: '它要接触到一个系统' },
+    { id: 'skill', label: 'Skill', hint: '它要知道一件事怎么做' },
+    { id: 'code', label: 'Code execution', hint: '它要处理很多数据' },
+    { id: 'a2a', label: 'A2A', hint: '它要和另一个 agent 打交道' },
+  ]}
+  cases={[
+    { text: 'Agent 能打开表格，但它的月报从来不按你的版式来。', kind: 'skill', why: '它有权限，缺的是做法。把步骤写下来，再附上一个好的例子。' },
+    { text: 'Agent 需要看到楼宇系统里哪些房间空着。', kind: 'tool', why: '再多的指令也给不了它实时数据。它需要一个连接。' },
+    { text: '它要在一份 400,000 行的日志里找出最慢的三个页面。', kind: 'code', why: '日志装不进 context。几行代码就能全部读完，只返回三行。' },
+    { text: '你的采购 agent 要和供应商的 agent 商量交货日期。', kind: 'a2a', why: '对方有自己的目标，可能明天才回复。这是两个 agent 之间的对话，不是一次函数调用。' },
+  ]}
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Tool design', '挑选模型用得对的名字、说明、输入、结果和错误信息。'],
+  ['MCP', 'Model Context Protocol，把 AI 应用连到 tool 和数据的通用标准。'],
+  ['MCP server and client', 'Server 提供一个服务，应用里的 client 来使用它。'],
+  ['Resource', 'MCP server 允许应用读取的数据。'],
+  ['Skill', '一个装着指令的文件夹，任务对得上时 agent 才打开。'],
+  ['Tool search', '用到了才去查找并加载 tool definition。'],
+  ['Code execution', '模型写一段程序，由程序调用 tool、处理数据。'],
+  ['Agent-to-agent protocol (A2A)', '让不同主人的 agent 一起工作的标准。'],
+]} />
+
+## 数据从哪里来
+
+选择 tool 的结果来自 Gemma 4 E4B 的真实运行，它是 Google 的一个小的开源模型。每个请求在每一套 tool 上各发了十次，第一次 temperature 为 0，另外九次为 1。我们只看它选的第一个 tool。Token 数用同一个模型的 tokenizer 计算。Tool 很多的那张图，是用我们这 68 个 definition 的平均大小乘出来的。真实的 definition 往往更长。

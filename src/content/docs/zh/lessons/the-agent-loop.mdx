@@ -1,0 +1,107 @@
+---
+title: Agent loop
+description: 什么是 agent，它怎么一步接一步地选择，什么时候固定的 workflow 更好，以及什么时候该停下来。
+question: 一个只会写文本的模型，怎么变成能把事情办成的模型？
+---
+
+import { Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import LoopStepper from '../../../../zh/components/part7/LoopStepper.jsx';
+import FlowVsAgent from '../../../../zh/components/part7/FlowVsAgent.jsx';
+import StepLimit from '../../../../zh/components/part7/StepLimit.jsx';
+import { Cases } from '../../../../zh/components/part7/parts.jsx';
+
+Fernbrook 的学生 Maya 写道：“Email the instructor of my most expensive course and say that I will miss class on Monday because I am ill.”
+
+这件事模型一次做不完。它不知道 Maya 选了哪些课、各要多少钱，也不知道老师的邮箱。它得自己去找，而且要看到上一次的结果，才知道下一步该找什么。
+
+<Predict client:load
+  question="我们真的跑了这个请求。办完之前，模型被调用了几次？"
+  options={['一次。写好邮件就完了。', '两次，先计划，再写。', '三次。']}
+  answer={2}
+>
+  <p>三次。第一次，它要来了课程清单，上面也有价格和老师。第二次，它要求发送邮件。之后又调用了一次，由它告诉 Maya 办好了。两次调用之间，普通代码负责运行工具，把结果加进对话。</p>
+  <p>Agent 说到底就是这个圈：一个模型，几个工具，一个循环。</p>
+</Predict>
+
+## 看它怎么工作
+
+**Agent** 是在循环里工作的模型。它选一个动作，看结果，再选下一个，直到它认为做完了为止。下面是真实运行的记录，场景是一个虚构的小校园，有八个工具。一步步点过去看。
+
+<LoopStepper client:load />
+
+留意三件事。
+
+- **模型每次都从零开始。** 每次调用，它都会重新拿到整段对话，包括之前的所有结果。所以 token 数涨得那么快。
+- **它先写理由，再行动。** 这样把 reasoning 和行动混在一起，叫 **ReAct**，是 “reason and act” 的缩写。理由引导下一个动作，也让你看得出哪里走错了。较新的模型常常把这一步放在看不见的 thinking 里。
+- **没有人写过这些步骤。** 顺序是模型定的。Agent 因此灵活，也因此难以预料。
+
+最该记住的是第三次运行。没有一步失败，也没有出现任何错误。模型最后算得很对，报告说剩 10 学分，却没注意到这正是 Maya 明确不要的结果。
+
+## Workflow 还是 agent？
+
+步骤你已经知道的话，可以写成代码，只在需要的地方调用模型。这就是 **workflow**。Help desk 最简单的 workflow 是：把问题变成搜索，读最好的几页，回答。
+
+下面七个请求，分别交给这个 workflow 和 agent。点一行比较一下。
+
+<FlowVsAgent client:visible />
+
+两个都是七个对四个，对法却不一样。Workflow 只会读和答，所以发不了邮件。出于同样的原因，它也不可能退错课。周五那个请求算它对，因为它什么都没改，而且给了正确的建议。
+
+Agent 做到了固定的搜索做不到的事，唯一真正的损害也是它造成的。它调用了 24 次模型，workflow 是 14 次。
+
+Agent 有多少事可以自己决定，叫它的 **autonomy**，给多少由你选。从固定的脚本到自由的 agent，中间有几种常见的模式。
+
+| 模式 | 怎么回事 | 例子 |
+| --- | --- | --- |
+| Prompt chaining | 一次调用的输出是下一次的输入 | 先列提纲，再写草稿，再翻译 |
+| **Routing** | 第一次调用给请求分类，选的不只是模型，而是走哪条路 | 退费问题用一个 prompt，密码问题用另一个 |
+| 并行调用 | 几次调用同时跑，由代码合并 | 三个 reviewer，各问一个不同的问题 |
+| **Reflection** | 一次调用写出来，另一次挑毛病，第一个再改 | 写代码，review，修改 |
+| **Planning** | 模型先写一张步骤清单，再照着做 | 一次分十个阶段的迁移 |
+| Agent | 看到上一个结果，模型再选下一步 | 找出一个 bug 的原因 |
+
+用能完成任务的最简单的那种。每留给模型一个决定，就多一个可能出错的地方，也多一个你要测试的地方。
+
+<Cases client:visible ask="你会做成什么？" label="系统的种类" noun="请求"
+  kinds={[
+    { id: 'code', label: '普通代码', hint: '不需要模型' },
+    { id: 'flow', label: 'Workflow', hint: '步骤已知，中间调用模型' },
+    { id: 'agent', label: 'Agent', hint: '下一步取决于上一个结果' },
+  ]}
+  cases={[
+    { text: '每天把 5,000 封学生邮件分进八个文件夹。', kind: 'flow', why: '每封邮件调用一次就够了，这就是 routing。步骤从不变化，做成循环只会增加成本。' },
+    { text: '找出夜间导出成绩为什么从周二起一直失败。', kind: 'agent', why: '接下来看哪里由日志决定，谁也没法事先把这些步骤写下来。' },
+    { text: '截止日期前三天，提醒每个还没交费的学生。', kind: 'code', why: '就是比较日期，加一段固定的文字。用模型只会更贵，还多一种出错的方式。' },
+    { text: '把教授的讲课录音变成笔记，再变成小测验，再翻成西班牙语。', kind: 'flow', why: '三个已知的步骤，顺序固定。这就是 prompt chaining，每一步之后你都能检查结果。' },
+  ]}
+/>
+
+## 知道什么时候停
+
+模型不再要求使用工具、直接回答时，循环就结束了。但没有什么能保证它一定会这样。它可能一遍又一遍地重试同一个失败的调用。所以每个 agent 都需要一个在模型之外的 **stopping condition**：限制步数、时间或花费。
+
+这七个请求，我们各跑了十次。移动上限，看看更严的规定会让这 70 次运行变成什么样。
+
+<StepLimit client:visible />
+
+上限是三次调用时，有 31 次运行结果是好的。提高到八次，多了 6 个好结果，也多了 12 个坏结果，token 多花四分之一。跑了很久的运行，往往已经迷路了。
+
+也看看黄色的方块。那些运行是自己结束的，最后一句话说得很有把握，事情却没办成。步数上限能防止没完没了的循环，防不了错误的答案。<Lesson to="evaluating-agents" /> 会再回到这些运行。
+
+## 本课术语
+
+<Terms items={[
+  ['Agent', '在循环里工作的模型：行动，看结果，选下一个动作。'],
+  ['Workflow', '写在代码里的固定步骤，其中几步调用模型。'],
+  ['ReAct', '每次行动前写一句理由，行动后读结果。'],
+  ['Planning', '开始之前先把步骤写下来。'],
+  ['Reflection', '给一个结果挑毛病，再改进它。'],
+  ['Routing', '先给请求分类，再送上对的路。'],
+  ['Autonomy', '没有人或固定代码参与时，模型能自己决定多少事。'],
+  ['Stopping condition', '结束循环的规则，比如得到回答、步数上限或预算。'],
+]} />
+
+## 这些运行从哪里来
+
+每次运行都是 Gemma 4 E4B 的真实记录。它是 Google 的一个小的开源模型，这里没有用它看不见的 thinking。每个请求的第一次在 temperature 0 下运行，另外九次在 temperature 1 下。结果是对照校园记录检查的，不是看 agent 自己怎么说。学校是虚构的。这种规模的请求，更大的模型可靠得多，但请求变长之后，也会以类似的方式失败。

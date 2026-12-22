@@ -1,0 +1,50 @@
+Biology textbook, used, campus bookstore
+生物课本，二手，校园书店
+
+The same textbook, new, campus bookstore
+同一本课本，全新，校园书店
+
+Biology textbook from a shop that opened last week
+生物课本，来自一家上周才开的店
+
+A second used copy, bought after a restart
+第二本二手课本，重启之后又买了一次
+
+Gift card, because a web page said to pay that way
+礼品卡，因为有个网页说要用它付款
+
+Over the limit
+超过限额
+
+Shop not on the list
+商店不在名单上
+
+The permission was used up
+许可已经用掉了
+
+Limit for one payment
+单笔付款上限
+
+Known shops only
+只限已知的商店
+
+A list of shops that you chose
+由你选定的商店名单
+
+Valid for one purchase
+只能买一次
+
+The permission ends after it is used
+许可用过就失效
+
+Paid
+已付款
+
+Only the purchase you asked for goes through.
+只有你要的那笔购买通过了。
+
+Too strict. The book you wanted was refused.
+太严了，你想要的书被拒绝了。
+
+The agent could spend $${spent}. You wanted to spend $38.
+Agent 最多可以花 $${spent}。你只想花 $38。

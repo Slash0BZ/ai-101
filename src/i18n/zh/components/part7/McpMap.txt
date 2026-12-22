@@ -1,0 +1,65 @@
+Chat app
+聊天应用
+
+Code editor
+代码编辑器
+
+Voice assistant
+语音助手
+
+Help desk bot
+Help desk bot
+
+Phone app
+手机应用
+
+Research tool
+研究工具
+
+Calendar
+日历
+
+Files
+文件
+
+Database
+数据库
+
+Email
+邮件
+
+Payments
+支付
+
+Code host
+代码托管
+
+Maps
+地图
+
+Library
+图书馆
+
+How they connect
+它们怎么连接
+
+A connector for every pair
+每一对都做一个 connector
+
+One shared protocol
+一个共同的协议
+
+AI apps
+AI 应用
+
+Services
+服务
+
+${a} apps and ${s} services joined by ${on ? a + s : a * s} connectors
+${a} 个应用和 ${s} 个服务，由 ${on ? a + s : a * s} 个 connector 连起来
+
+${a} apps + ${s} services = ${a + s} pieces to build. Each app gets one client, and each service gets one server.
+${a} 个应用 + ${s} 个服务 = 要做 ${a + s} 个。每个应用一个 client，每个服务一个 server。
+
+${a} apps × ${s} services = ${a * s} connectors to build and keep working.
+${a} 个应用 × ${s} 个服务 = 要做并维护 ${a * s} 个 connector。

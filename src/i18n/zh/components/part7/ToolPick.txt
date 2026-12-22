@@ -1,0 +1,29 @@
+Tool descriptions
+Tool 的说明
+
+8 vague tools
+8 个含糊的 tool
+
+8 clear tools
+8 个清楚的 tool
+
+8 clear tools among 68
+68 个里的 8 个清楚的 tool
+
+Right tool in {total} of 80 tries
+80 次里选对 {total} 次
+
+Eight requests
+八个请求
+
+right
+选对
+
+The tool it needs, as the model sees it
+它需要的 tool，模型看到的样子
+
+What it picked in ten tries
+十次里它选了什么
+
+The definitions of this set take {data.tokens[kind].toLocaleString('en-US')} tokens, and the model reads them on every call.
+这一套的 definition 要占 {data.tokens[kind].toLocaleString('en-US')} 个 token，模型每次调用都要读一遍。

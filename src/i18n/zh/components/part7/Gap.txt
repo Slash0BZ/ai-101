@@ -1,0 +1,47 @@
+The page finishes loading
+页面加载完成
+
+A notice says the seat is held for 3 seconds
+提示说座位只保留 3 秒
+
+A window opens over the button
+弹出一个窗口，挡住按钮
+
+You say \u201cno, the other section\u201d
+你说：“no, the other section”
+
+How it watches
+它怎么看屏幕
+
+Live stream
+实时画面
+
+One look every
+多久看一次
+
+1 second
+1 秒
+
+${v} seconds
+${v} 秒
+
+The agent is watching
+Agent 一直在看
+
+The agent looks
+Agent 看一眼
+
+<i />Something is on the screen
+<i />屏幕上有东西
+
+<i class="p7-dot" />First seen
+<i class="p7-dot" />第一次看到
+
+Never seen
+从没看到
+
+Seen at once
+马上看到
+
+Seen ${seen[i] - e.t} s later
+${seen[i] - e.t} 秒后看到

@@ -1,0 +1,32 @@
+${n} of ${of} ${on}
+${of} 个里有 ${n} 个：${on}
+
+Model
+模型
+
+Tool result
+工具结果
+
+Blocked
+被拦下
+
+Answer
+回答
+
+Case
+案例
+
+{noun} {n + 1} of {cases.length}
+第 {n + 1} 个{noun}，共 {cases.length} 个
+
+Right.
+对。
+
+The answer is \u201c${kinds.find((k) => k.id === c.kind).label}\u201d.
+答案是“${kinds.find((k) => k.id === c.kind).label}”。
+
+Start again
+重新开始
+
+Next one
+下一个

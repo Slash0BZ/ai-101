@@ -1,0 +1,17 @@
+Stop after this many model calls
+调用模型多少次之后停
+
+${count('ok')} done right, ${count('bad')} finished but wrong, ${count('cut')} stopped by the limit
+${count('ok')} 次做对，${count('bad')} 次做完但错了，${count('cut')} 次被上限叫停
+
+<b><i class="p7-key ok" /> {count('ok')}</b>done right
+<b><i class="p7-key ok" /> {count('ok')}</b>做对了
+
+<b><i class="p7-key bad" /> {count('bad')}</b>finished, but wrong
+<b><i class="p7-key bad" /> {count('bad')}</b>做完了，但错了
+
+<b><i class="p7-key cut" /> {count('cut')}</b>stopped by the limit
+<b><i class="p7-key cut" /> {count('cut')}</b>被上限叫停
+
+<b>{Math.round(tokens / 1000)}k</b>tokens read in total
+<b>{Math.round(tokens / 1000)}k</b>个 token，读取总量

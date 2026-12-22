@@ -1,0 +1,32 @@
+The user says
+用户说
+
+What the model gets
+模型拿到什么
+
+A screenshot
+一张截图
+
+A student portal with five courses, a Drop button beside each, a form to add a course and two reminder checkboxes
+学生门户网站，有五门课，每门旁边有一个 Drop 按钮，还有一个加课的表单和两个提醒选项
+
+{r.ok} of 5
+{r.ok} / 5
+
+clicks on the right element
+次点在对的元素上
+
+answers with the right number
+次答出对的编号
+
+<b>{r.tokens.toLocaleString('en-US')}</b>tokens read for one click
+<b>{r.tokens.toLocaleString('en-US')}</b>个 token，点一次要读的量
+
+<b>{data.total[view]} of 40</b>right over all eight requests
+<b>{data.total[view]} / 40</b>次正确，八个请求合计
+
+The outline marks the right element. The dots are the points the model chose.
+方框标出对的元素，圆点是模型选的位置。
+
+The outline marks the right element. The filled line is the one the model chose.
+方框标出对的元素，填色的那一行是模型选的。

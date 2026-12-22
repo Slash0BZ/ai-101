@@ -1,0 +1,38 @@
+Act
+去做
+
+Tell
+告诉 Maya
+
+Stay quiet
+保持安静
+
+Event {i + 1} of {data.length}
+第 {i + 1} 个事件，共 {data.length} 个
+
+You followed the rule on {agree} of {done}
+{done} 个里有 {agree} 个你选的和规则一致
+
+What should the agent do
+Agent 该怎么做
+
+Do it without asking
+不用问，直接做
+
+Interrupt her now
+马上打断
+
+She can find it later
+以后再看也行
+
+What the model chose in ten tries
+十次里模型选了什么
+
+One of its reasons: “{e.sample}”
+其中一个理由：“{e.sample}”
+
+Next event
+下一个事件
+
+Start again
+重新开始

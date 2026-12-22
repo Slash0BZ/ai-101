@@ -1,0 +1,17 @@
+Look something up
+查点东西
+
+Three calls: search, read, answer. The page about passwords was all it needed.
+三次调用：搜索、阅读、回答。讲密码的那一页就够了。
+
+Do something
+办一件事
+
+It found the most expensive course and its instructor in one result, wrote the email and sent it.
+它从一个结果里就找到了最贵的课和老师，写好邮件并发了出去。
+
+Go wrong
+出错
+
+Every step looks reasonable, and the result is wrong. Dropping both classes leaves 10 credits, so it should have changed nothing.
+每一步看着都合理，结果却是错的。两门课都退掉就只剩 10 学分，所以本来什么都不该改。

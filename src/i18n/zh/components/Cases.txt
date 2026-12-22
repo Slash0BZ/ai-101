@@ -1,0 +1,14 @@
+Case {n + 1} of {cases.length}
+第 {n + 1} 题，共 {cases.length} 题
+
+Right.
+对。
+
+The answer is \u201c${kinds.find((k) => k.id === c.kind).label}\u201d.
+答案是“${kinds.find((k) => k.id === c.kind).label}”。
+
+Start again
+重新开始
+
+Next case
+下一题
