@@ -12,17 +12,23 @@ import Checks from '../../../components/part2/Checks.jsx';
 
 A model writes one token after another and cannot take any of them back. If the first token of its answer has to be the result, there is no room to work anything out. A **reasoning model** writes its working first, often thousands of tokens of it, and the answer afterwards.
 
-PREDICT
+<Predict client:load
+  question="We gave a small model 16 word problems. First it had to answer at once, then it could think for up to 1,200 tokens. How many did it get right?"
+  options={['10 at once, 12 with thinking', '5 at once, 10 with thinking', '0 at once, 15 with thinking']}
+  answer={2}
+>
+  <p>It is the same model with the same weights. It could always do the steps, but it could not do all of them within a single token.</p>
+</Predict>
 
 ## Thinking is writing
 
 Working a problem out in writing is called a **chain of thought**. For the model, the text so far is its scratch paper: whatever it has written down, it can use for the next token. Early models did this only when they were asked to “think step by step”. Reasoning models do it by themselves, usually in a separate block before the answer. Many products hide this block or show a summary.
 
-We let a small reasoning model think about each puzzle and saved everything it wrote. Then we cut its thinking short at different lengths and asked for the answer. Tap a puzzle to read along.
+We let a small reasoning model think about each puzzle and saved everything it wrote. Then we cut its thinking short at different lengths and asked for the answer. Tap a puzzle to read its thoughts up to the cut.
 
 <Budget client:visible />
 
-AFTERBUDGET
+Two puzzles are worth a closer look. In the ninth one, about the snail, the answer is right at 300 tokens, wrong at 600 and right again at 1,200. Half a thought can be worse than none, because the model may be in the middle of a wrong idea that it is about to drop. In the second one, about the clock, it is cut off just before it writes the result, and then it guesses wrong.
 
 Spending more computing while a model answers, instead of while it is trained, is called **test-time compute**. It gives you a second way to a better answer: you can buy a larger model, or let the one you have think longer.
 
@@ -63,11 +69,13 @@ This explains a pattern you will notice. Models improve fastest in math and code
 
 ## Many attempts at once
 
-A model can also use extra computing side by side. Ask the same question several times, let it work each one out, and take the most common answer. This is **self-consistency**. It helps because there are many ways to go wrong and usually only one way to be right, so wrong answers scatter.
+A model can also use extra computing side by side. Ask the same question several times, let it work each one out, and take the most common answer. This is **self-consistency**. It helps because right attempts agree with each other, while wrong ones tend to scatter. Add attempts one by one, and compare the four puzzles.
 
 <Votes client:visible />
 
-AFTERVOTES
+Voting removes occasional mistakes, as in the seats puzzle. It cannot rescue a model that does not know how to solve the problem, and it is wasted on easy ones.
+
+The spread is useful too. When the attempts disagree, you have a warning that a single confident answer would have hidden. An app can accept an answer that most attempts agree on and send the rest to a stronger model or a person. Agreement is not proof, because a model can also make the same mistake every time.
 
 Voting needs answers that can be compared, such as a number. In **parallel thinking**, several lines of thought run at the same time, and the system then compares them, picks one or combines them. Google’s [Deep Think](https://techcrunch.com/2025/08/01/google-rolls-out-gemini-deep-think-ai-a-reasoning-model-that-tests-multiple-ideas-in-parallel/) has worked this way since 2025, and in October 2026 OpenAI let [GPT-6 Pro](https://www.buildmvpfast.com/blog/gpt-6-pro-parallel-agents-chatgpt-2026) split a request across several agents. You wait about as long as for one line of thought and pay for all of them, so these modes are mostly found in the most expensive plans.
 
@@ -106,4 +114,4 @@ The thoughts are still useful. They show where a calculation went wrong, and the
 
 ## Where these numbers come from
 
-The puzzles were solved by Qwen3 1.7B, a small open reasoning model from 2025, at temperature 0. We wrote the 16 puzzles and checked the answers with code. When the thinking was cut off, we closed the block and asked for the answer in the same words each time. The votes come from the same model at temperature 0.8 with separate thinking switched off, so that it only shows short working. Sixteen puzzles are enough to see the effect, and too few to compare models.
+The puzzles were solved by Qwen3 1.7B, a small open reasoning model from 2025, at temperature 0. We wrote the 16 puzzles and checked the answers with code. When the thinking was cut off, we closed the block and asked for the answer in the same words each time. We stopped the model at 1,200 tokens, and in 15 of the 16 puzzles it was still writing at that point, often to check itself. The votes come from the even smaller Qwen3 0.6B at temperature 0.8, with separate thinking switched off, so it only wrote short working. We recorded six puzzles and show four with different patterns. “Unclear” means that an attempt ran out of space before its answer. Sixteen puzzles are enough to see the effect, and too few to compare models.

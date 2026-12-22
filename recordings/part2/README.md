@@ -14,7 +14,7 @@ Put these in `recordings/models/`, next to the ones from the main README.
 | `gemma3-1b-pt/`, `gemma3-1b-it/`, `gemma3-tokenizer.model` | Gemma 3 1B before and after post-training | `storage.googleapis.com/gemma-data/` |
 | `gemma3-1b.gguf`, `gemma3-4b.gguf` | Gemma 3, instruction tuned, Q4_K_M | Docker Hub `ai/gemma3` |
 | `granite-4.0-h-tiny.gguf` | Granite 4.0 H Tiny, Q4_K_M | Docker Hub `ai/granite-4.0-h-tiny` |
-| `qwen3-1.7b.gguf` | Qwen3 1.7B, Q4_K_M | Docker Hub `ai/qwen3` |
+| `qwen3-1.7b.gguf`, `qwen3-0.6b.gguf` | Qwen3 1.7B, Q4_K_M, and 0.6B, Q8_0 | Docker Hub `ai/qwen3` |
 
 ## Commands
 
@@ -37,7 +37,7 @@ node run_jobs.mjs $M/qwen3-1.7b.gguf jobs/character-qwen.json $O/character-qwen.
 
 node record_thinking.mjs $M/qwen3-1.7b.gguf budget $O/budget.json # lesson 10
 node record_thinking.mjs $M/qwen3-1.7b.gguf split $O/budget.json
-node record_thinking.mjs $M/qwen3-1.7b.gguf vote $O/vote.json
+node record_thinking.mjs $M/qwen3-0.6b.gguf vote $O/vote.json
 
 python record_fill.py                                             # lesson 11
 # Build experts.cpp against llama.cpp and run it on four texts. Its output goes to $O/experts.txt.
@@ -52,6 +52,6 @@ Read these again after a new recording:
 - Lesson 6: the notes under each sentence pair and each animal direction.
 - Lesson 7: which four of the 720 attention heads are shown, and their names.
 - Lesson 9: whether an answer counts as a refusal, and all notes. Praise and doubt in the rated answers are found by keyword.
-- Lesson 10: the notes under the votes. Right and wrong are decided by comparing numbers.
+- Lesson 10: the notes under the votes, and which four of the six recorded puzzles are shown. Right and wrong are decided by comparing numbers.
 
 These are made up and labelled so in the lessons: the spam messages in lesson 7, and the loss curve and the web pages in lesson 8.

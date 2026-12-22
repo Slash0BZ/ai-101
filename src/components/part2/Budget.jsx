@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import data from '../../data/part2/thinking.json';
 import { Slider } from '../ui.jsx';
 
@@ -8,6 +8,9 @@ export default function Budget() {
   const [b, setB] = useState(0);
   const [i, setI] = useState(data.start);
   const p = puzzles[i];
+  const box = useRef();
+  // Show the end of the thought, because that is where it was cut off.
+  useEffect(() => { box.current.scrollTop = box.current.scrollHeight; }, [b, i]);
   const run = p.runs[b];
   const right = puzzles.filter((x) => x.runs[b].ok).length;
   const tokens = puzzles.reduce((n, x) => n + x.runs[b].used, 0) / puzzles.length;
@@ -20,7 +23,7 @@ export default function Budget() {
       </div>
       <div class="p2-grid16" role="group" aria-label="Puzzle">{puzzles.map((x, k) => <button type="button" key={x.id} class={x.runs[b].ok ? 'ok' : ''} aria-pressed={k === i} aria-label={`Puzzle ${k + 1}, ${x.runs[b].ok ? 'right' : 'wrong'}`} onClick={() => setI(k)}>{x.runs[b].ok ? '\u2713' : '\u2715'}</button>)}</div>
       <p class="case">{p.q}</p>
-      <div class="p2-thought" tabIndex={0} aria-label="The model's thinking">{run.used === 0 ? <span>No thinking. The model has to answer at once.</span> : <>{p.parts.slice(0, b).join('')}{b < budgets.length - 1 && p.parts.slice(b).join('') && <span> [cut off here]</span>}</>}</div>
+      <div ref={box} class="p2-thought" tabIndex={0} aria-label="The model's thinking">{run.used === 0 ? <span>No thinking. The model has to answer at once.</span> : <>{p.parts.slice(0, b).join('')}{b < budgets.length - 1 && p.parts.slice(b).join('') && <span> [cut off here]</span>}</>}</div>
       <p class={`check ${run.ok ? '' : 'no'}`} aria-live="polite"><span>{run.ok ? '\u2713' : '\u2715'}</span><b>Answer: {run.said}{!run.ok && `. Right would be ${p.a}`}</b></p>
     </figure>
   );

@@ -102,11 +102,25 @@ think = load("budget.json")
 rows = []
 for p in puzzles:
     t = think[p["id"]]
-    runs = [{"used": r["used"], "said": re.sub(r"\\[a-z]*|[*${}\\]", "", r["said"]).strip(" .") or "none", "ok": r["answer"] == p["a"]} for r in t["runs"]]
+    runs = [{"used": r["used"], "said": re.sub(r"\\[a-z]*|[*${}\\]", "", r["said"].split(" after")[0].split(" for the")[0]).strip(" ."), "ok": r["answer"] == p["a"]} for r in t["runs"]]
     rows.append({"id": p["id"], "q": p["q"], "a": p["a"], "parts": t["parts"], "runs": runs})
-save("thinking.json", {"budgets": BUDGETS, "start": START, "puzzles": rows})
+save("thinking.json", {"budgets": BUDGETS, "start": 0, "puzzles": rows})
 for i, b in enumerate(BUDGETS):
     print(b, sum(r["runs"][i]["ok"] for r in rows), round(sum(r["runs"][i]["used"] for r in rows) / len(rows)))
 
 votes = load("vote.json")
-save("votes.json", [{"id": k, "short": s, "q": q["q"], "a": q["a"], "answers": [r["answer"] for r in votes[k]], "note": VOTE_NOTES[k]} for k, s in [("seats", "Seats"), ("digits", "Digits"), ("divisible", "Divisible"), ("calendar", "Calendar")] for q in puzzles if q["id"] == k])
+VOTE_NOTES = {
+    "seats": "10 of the 15 attempts agree, and they are right. The wrong ones scatter over 96, 108 and 2.",
+    "tank": "12 of the 15 attempts agree. One attempt would nearly always have been enough, and you pay for all 15.",
+    "digits": "Five answers share first place with two votes each. Only two of the 15 attempts are right.",
+    "calendar": "Fifteen attempts, fifteen different answers, and none of them is right.",
+}
+
+
+def final(t):
+    """The last number given as the answer, or none if the attempt ran out of space before that."""
+    found = re.findall(r"Answer:?[^\d-]{0,60}?(-?\d[\d,.]*)", t) or re.findall(r"boxed\{[^\d-]{0,20}(-?\d[\d,.]*)", t)
+    return float(found[-1].replace(",", "").strip(".")) if found else None
+
+
+save("votes.json", [{"id": k, "short": s, "q": q["q"], "a": q["a"], "answers": [final(r["text"]) for r in votes[k]], "note": VOTE_NOTES[k]} for k, s in [("seats", "Seats"), ("tank", "Water tank"), ("digits", "Digits"), ("calendar", "Calendar")] for q in puzzles if q["id"] == k])
