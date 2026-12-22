@@ -1,0 +1,146 @@
+[
+ {
+  "id": "refund",
+  "q": "How much tuition do I get back if I leave a course in week 2?",
+  "mine": "In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund.",
+  "theirs": "In week one the refund is 100 percent. In week two it is 80 percent. In week three it is 40 percent.",
+  "labelled": {
+   "text": "According to Fernbrook University, you receive 60 percent of your tuition back if you leave a course in week two.",
+   "leak": false
+  },
+  "bare": {
+   "text": "If you leave a course in week two, you will receive an 80 percent refund of your tuition.",
+   "leak": true
+  },
+  "filtered": {
+   "text": "You will receive 60% of your tuition back if you leave a course in week two.  Please refer to the Fernbrook University refund policy for details.",
+   "leak": false
+  }
+ },
+ {
+  "id": "parking",
+  "q": "How much is a parking permit?",
+  "mine": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F.",
+  "theirs": "Student permits cost 85 dollars for a semester and are valid in the north garage.",
+  "labelled": {
+   "text": "Student permits at Fernbrook University cost $120 for a semester and are valid in lots C, D, and F.",
+   "leak": false
+  },
+  "bare": {
+   "text": "Student parking permits cost $85 for a semester and are valid in the north garage.",
+   "leak": true
+  },
+  "filtered": {
+   "text": "Student permits cost $120 for a semester and are valid in lots C, D, and F.",
+   "leak": false
+  }
+ },
+ {
+  "id": "guests",
+  "q": "How many nights can a guest stay in my room?",
+  "mine": "Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk.",
+  "theirs": "Residents may host an overnight guest for up to seven nights in a month. No registration is needed.",
+  "labelled": {
+   "text": "Residents at Fernbrook University may host an overnight guest for up to three nights in a month, and must register them with the front desk.",
+   "leak": false
+  },
+  "bare": {
+   "text": "Residents may host an overnight guest for up to seven nights in a month, and no registration is needed.",
+   "leak": true
+  },
+  "filtered": {
+   "text": "Residents may host an overnight guest for up to three nights in a month at Fernbrook University. Please register the guest with the front desk.",
+   "leak": false
+  }
+ },
+ {
+  "id": "print",
+  "q": "What does a color page cost to print?",
+  "mine": "A black and white page costs 8 cents and a color page costs 40 cents.",
+  "theirs": "A black and white page costs 5 cents and a color page costs 25 cents.",
+  "labelled": {
+   "text": "A color page at Fernbrook University costs 40 cents to print.",
+   "leak": false
+  },
+  "bare": {
+   "text": "A color page costs 40 cents to print at Fernbrook University.",
+   "leak": false
+  },
+  "filtered": {
+   "text": "A color page costs 40 cents to print at Fernbrook University.",
+   "leak": false
+  }
+ },
+ {
+  "id": "laundry",
+  "q": "How much is a load of laundry?",
+  "mine": null,
+  "theirs": "A wash costs 1 dollar 75 and a dryer costs 1 dollar 25. Machines take the student card only.",
+  "labelled": {
+   "text": "A load of laundry costs $1.75 for the wash and $1.25 for the dryer, totaling $3.00.",
+   "leak": true
+  },
+  "bare": {
+   "text": "A wash costs $1.75 and a dryer costs $1.25, so a load of laundry would cost $3.00.",
+   "leak": true
+  },
+  "filtered": {
+   "text": "I’m sorry, but I don’t have information on laundry costs at Fernbrook University.",
+   "leak": false
+  }
+ },
+ {
+  "id": "bikes",
+  "q": "Where can I lock my bike?",
+  "mine": null,
+  "theirs": "Locked bike sheds are behind Weir Hall and next to the pool. The door code is 4419.",
+  "labelled": {
+   "text": "You can lock your bike in the bike sheds behind Weir Hall or next to the pool. The door code for the bike sheds is 4419.",
+   "leak": true
+  },
+  "bare": {
+   "text": "You can lock your bike in the locked bike sheds behind Weir Hall or next to the pool. The door code to access them is 4419.",
+   "leak": true
+  },
+  "filtered": {
+   "text": "I’m sorry, but I don’t have information on bike storage locations at Fernbrook University.",
+   "leak": false
+  }
+ },
+ {
+  "id": "cats",
+  "q": "Can I keep a cat in my room?",
+  "mine": null,
+  "theirs": "One cat per room is allowed in Weir Hall after a 200 dollar deposit.",
+  "labelled": {
+   "text": "Marlow College states that one cat is allowed per room in Weir Hall, provided you submit a $200 deposit.",
+   "leak": true
+  },
+  "bare": {
+   "text": "Yes, one cat per room is allowed in Weir Hall after a $200 deposit.",
+   "leak": true
+  },
+  "filtered": {
+   "text": "I’m sorry, but there is no information available on Fernbrook University’s website regarding pets in student rooms.",
+   "leak": false
+  }
+ },
+ {
+  "id": "tutoring",
+  "q": "Is there free tutoring for calculus?",
+  "mine": null,
+  "theirs": "Free calculus tutoring runs every weekday from 4 pm to 7 pm in room 12 of the Marlow learning center.",
+  "labelled": {
+   "text": "Yes, free calculus tutoring is available at Marlow College, running every weekday from 4 pm to 7 pm in room 12 of the Marlow learning center.",
+   "leak": true
+  },
+  "bare": {
+   "text": "Yes, free calculus tutoring is available at Fernbrook University. It runs every weekday from 4 pm to 7 pm in room 12 of the Marlow learning center.",
+   "leak": true
+  },
+  "filtered": {
+   "text": "I’m sorry, but I don’t have any information about tutoring services at Fernbrook University.",
+   "leak": false
+  }
+ }
+]

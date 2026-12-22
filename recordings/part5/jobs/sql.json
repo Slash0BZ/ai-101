@@ -1,0 +1,9 @@
+[
+ {
+  "id": "sql",
+  "n": 10,
+  "t": 1,
+  "max": 160,
+  "user": "Two SQLite tables:\nstudents(id, name)\nloans(id, student_id, book)\n\nWrite one query that lists every student's name and how many books they have on loan, including students with none, in order of name. Reply with the SQL only."
+ }
+]

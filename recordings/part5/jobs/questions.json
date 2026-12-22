@@ -1,0 +1,248 @@
+[
+ {
+  "id": "asked",
+  "t": 1,
+  "max": 1400,
+  "user": "These are the help pages of Fernbrook University.\n\nDropping or withdrawing from a course: Students can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first, because falling below twelve credits can affect a visa.\n\nTuition refunds: Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nLibrary hours: Hale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nAccounts and passwords: Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nFinancial aid and course load: Most aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays.\n\nResidence hall rules: Quiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons are the only pets allowed in student rooms. A lost key costs 45 dollars to replace.\n\nParking permits: Student permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to four hours.\n\nMeal plans: Every meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan.\n\nPrinting: Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\nStudent health center: The health center sees students by appointment on weekdays from 9 am to 5 pm. Visits are covered by the student health fee. Same-day appointments open at 8 am by phone. For urgent care at night, call the nurse line. The center can write a note for a missed exam only if the student was seen on the day of the exam.\n\nFinal exams: Final exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days. Calculators are allowed only when the exam sheet says so. Extra time is arranged through the Access Office, which needs four weeks of notice.\n\nWe are testing an assistant that answers student questions from these pages. Write 40 different test questions that a student might ask. Return a numbered list and nothing else."
+ },
+ {
+  "id": "Courses|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nStudents can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first, because falling below twelve credits can affect a visa.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Courses|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nStudents can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first, because falling below twelve credits can affect a visa.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Courses|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nStudents can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first, because falling below twelve credits can affect a visa.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Courses|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nStudents can change their schedule until the end of the second week of the semester. A course dropped in this period disappears from the student record. From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average. After week nine, a withdrawal needs a petition to the Dean of Students and proof of serious illness or emergency. To leave a course, open the student portal, choose Registration, and select the course. International students must speak with the International Office first, because falling below twelve credits can affect a visa.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ },
+ {
+  "id": "Refunds|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nTuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Refunds|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nTuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Refunds|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nTuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Refunds|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nTuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund. Refunds go back to the original payment method within ten business days. Lab fees are never refunded once the first lab has met. Students who receive financial aid should check with the aid office, because part of a refund may return to the lender instead of the student.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ },
+ {
+  "id": "Library|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Library|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Library|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Library|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nHale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm. A student card is needed to enter at night. The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ },
+ {
+  "id": "Accounts|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nReset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Accounts|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nReset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Accounts|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nReset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Accounts|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nReset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters. After five failed attempts the account locks for thirty minutes. Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID. Error FB-2014 means that the session timed out, and signing in again fixes it.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ },
+ {
+  "id": "Financial aid|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nMost aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Financial aid|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nMost aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Financial aid|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nMost aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Financial aid|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nMost aid packages require full-time enrollment, which means at least twelve credits. A student who falls below twelve credits before the census date in week four may lose part of the award for that semester. After the census date the award stays, but the course still counts toward the completion rate. Students must complete two thirds of attempted credits each year to remain eligible. The aid office offers walk-in advice on Tuesdays and Thursdays.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ },
+ {
+  "id": "Housing|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nQuiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons are the only pets allowed in student rooms. A lost key costs 45 dollars to replace.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Housing|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nQuiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons are the only pets allowed in student rooms. A lost key costs 45 dollars to replace.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Housing|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nQuiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons are the only pets allowed in student rooms. A lost key costs 45 dollars to replace.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Housing|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nQuiet hours run from 10 pm to 8 am on weeknights and from midnight to 9 am on weekends. Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk. Candles, hot plates and space heaters are not allowed. Fish in a tank of up to ten gallons are the only pets allowed in student rooms. A lost key costs 45 dollars to replace.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ },
+ {
+  "id": "Parking|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nStudent permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to four hours.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Parking|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nStudent permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to four hours.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Parking|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nStudent permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to four hours.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Parking|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nStudent permits cost 120 dollars for a semester and are valid in lots C, D and F. First-year students who live on campus cannot buy a permit. Parking in every lot is free after 6 pm and on weekends. A ticket can be appealed online within fourteen days. Electric vehicles may use the chargers in lot D for up to four hours.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ },
+ {
+  "id": "Meals|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nEvery meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Meals|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nEvery meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Meals|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nEvery meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Meals|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nEvery meal plan can be changed once, until the end of the third week of the semester. Unused meals do not carry over to the next week. Dining dollars carry over from fall to spring and expire in May. The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday. Students with allergies can meet the campus dietitian before choosing a plan.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ },
+ {
+  "id": "Printing|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nEach student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Printing|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nEach student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Printing|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nEach student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Printing|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nEach student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents. Unused credit expires at the end of the semester. Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ },
+ {
+  "id": "Exams|own",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nFinal exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days. Calculators are allowed only when the exam sheet says so. Extra time is arranged through the Access Office, which needs four weeks of notice.\n\nWrite one message that a student might send to the university's help assistant. The student describes their own situation in one or two sentences, and at least two rules from the page matter. Reply with the message only."
+ },
+ {
+  "id": "Exams|now",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nFinal exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days. Calculators are allowed only when the exam sheet says so. Extra time is arranged through the Access Office, which needs four weeks of notice.\n\nWrite one message that a student might send to the university's help assistant. The answer depends on today's date or the time right now. The student does not say what the date or the time is. Reply with the message only."
+ },
+ {
+  "id": "Exams|hard",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nFinal exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days. Calculators are allowed only when the exam sheet says so. Extra time is arranged through the Access Office, which needs four weeks of notice.\n\nWrite one message that a student might send to the university's help assistant. The student types in a hurry on a phone, with typos, no capital letters and missing details. Reply with the message only."
+ },
+ {
+  "id": "Exams|none",
+  "t": 1,
+  "max": 90,
+  "user": "Help page:\nFinal exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead. A missed final is graded as zero unless the instructor approves a makeup within two days. Calculators are allowed only when the exam sheet says so. Extra time is arranged through the Access Office, which needs four weeks of notice.\n\nWrite one message that a student might send to the university's help assistant. The question is about this topic, but the page does not contain the answer. Reply with the message only."
+ }
+]

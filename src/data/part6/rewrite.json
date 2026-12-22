@@ -1,0 +1,146 @@
+[
+ {
+  "id": "weekend",
+  "u1": "When does Hale Library close on weekdays?",
+  "m1": "At midnight from Monday to Thursday.",
+  "u2": "And on Saturday?",
+  "new": "What time does Hale Library close on Saturday?",
+  "gold": 8,
+  "before": {
+   "rank": 1,
+   "top": [
+    8,
+    42,
+    39
+   ]
+  },
+  "after": {
+   "rank": 1,
+   "top": [
+    8,
+    39,
+    9
+   ]
+  }
+ },
+ {
+  "id": "where",
+  "u1": "What does error FB-2041 mean?",
+  "m1": "Your account is not linked to a phone, so a reset message cannot be sent.",
+  "u2": "Where do I go for that?",
+  "new": "Where can I go to link my account to a phone?",
+  "gold": 15,
+  "before": {
+   "rank": 37,
+   "top": [
+    3,
+    59,
+    28
+   ]
+  },
+  "after": {
+   "rank": 2,
+   "top": [
+    13,
+    15,
+    14
+   ]
+  }
+ },
+ {
+  "id": "money",
+  "u1": "Can I still leave a class in week 2?",
+  "m1": "Yes. You can drop it until the end of the second week and it will not show on your record.",
+  "u2": "Do I get all of it back?",
+  "new": "Do I get all of it back if I drop the class?",
+  "gold": 3,
+  "before": {
+   "rank": 1,
+   "top": [
+    3,
+    22,
+    25
+   ]
+  },
+  "after": {
+   "rank": 1,
+   "top": [
+    3,
+    6,
+    9
+   ]
+  }
+ },
+ {
+  "id": "cat",
+  "u1": "Can a friend stay in my room for the weekend?",
+  "m1": "Yes, for up to three nights in a month. Register your guest with the front desk.",
+  "u2": "What about a cat?",
+  "new": "Can a cat stay in my room for the weekend?",
+  "gold": 31,
+  "before": {
+   "rank": 1,
+   "top": [
+    31,
+    33,
+    43
+   ]
+  },
+  "after": {
+   "rank": 4,
+   "top": [
+    10,
+    33,
+    24
+   ]
+  }
+ },
+ {
+  "id": "freshman",
+  "u1": "How much does it cost to park on campus?",
+  "m1": "A student permit costs 120 dollars for a semester.",
+  "u2": "Can I get one in my first year?",
+  "new": "Can I get a student permit in my first year?",
+  "gold": 36,
+  "before": {
+   "rank": 1,
+   "top": [
+    36,
+    24,
+    28
+   ]
+  },
+  "after": {
+   "rank": 1,
+   "top": [
+    36,
+    28,
+    24
+   ]
+  }
+ },
+ {
+  "id": "how",
+  "u1": "Can I get more time on my exams because of my dyslexia?",
+  "m1": "Yes. The Access Office arranges extra time.",
+  "u2": "How early do they need to know?",
+  "new": "How early do I need to let you know about needing extra time for my exams due to dyslexia?",
+  "gold": 50,
+  "before": {
+   "rank": 4,
+   "top": [
+    44,
+    49,
+    47
+   ]
+  },
+  "after": {
+   "rank": 1,
+   "top": [
+    50,
+    48,
+    52
+   ]
+  }
+ }
+]

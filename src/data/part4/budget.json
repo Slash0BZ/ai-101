@@ -1,0 +1,38 @@
+[
+ {
+  "id": "rules",
+  "name": "An instruction file",
+  "tok": 900,
+  "note": "This is the length of our own README. It is short, and it is sent with every request."
+ },
+ {
+  "id": "tools",
+  "name": "Five connected services",
+  "tok": 55000,
+  "note": "GitHub, Slack and three others describe 58 tools between them. Anthropic counted about 55,000 tokens, before anyone has asked anything."
+ },
+ {
+  "id": "code",
+  "name": "The source code of this website",
+  "tok": 45100,
+  "note": "42 files as they were before this part of the course was written. A company's codebase can be thousands of times larger."
+ },
+ {
+  "id": "lock",
+  "name": "One file opened by accident",
+  "tok": 102200,
+  "note": "package-lock.json lists every package this website uses. No model needs to read it."
+ },
+ {
+  "id": "pdf",
+  "name": "A 40-page report",
+  "tok": 90000,
+  "note": "An estimate. Claude's documentation gives 1,500 to 3,000 tokens for the text of one PDF page, and pictures come on top."
+ },
+ {
+  "id": "answer",
+  "name": "Room for thinking and the answer",
+  "tok": 32000,
+  "note": "What the model writes has to fit in the same window, so apps keep some of it free. How much is your choice."
+ }
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "name": "SWE-bench Verified",
+  "what": "Fix real bugs in Python projects",
+  "about": "500 GitHub issues, checked by the project's own tests. In February 2026 OpenAI stopped reporting it, after finding faulty tests and models that could recite the original fixes.",
+  "points": [
+   {
+    "date": "2024-08",
+    "model": "GPT-4o",
+    "score": 33.2
+   },
+   {
+    "date": "2024-10",
+    "model": "Claude 3.5 Sonnet",
+    "score": 49.0
+   },
+   {
+    "date": "2025-08",
+    "model": "GPT-5",
+    "score": 74.9
+   },
+   {
+    "date": "2025-11",
+    "model": "Claude Opus 4.5",
+    "score": 80.9
+   },
+   {
+    "date": "2026-07",
+    "model": "Claude Opus 5",
+    "score": 96.0
+   }
+  ]
+ },
+ {
+  "name": "GPQA Diamond",
+  "what": "Graduate-level science questions",
+  "about": "198 multiple-choice questions, so guessing gets 25%. PhD-level experts scored about 70%. The top ten models of December 2026 are within about one point of each other.",
+  "points": [
+   {
+    "date": "2023-11",
+    "model": "GPT-4",
+    "score": 39
+   },
+   {
+    "date": "2024-09",
+    "model": "OpenAI o1",
+    "score": 77.3
+   },
+   {
+    "date": "2025-11",
+    "model": "Gemini 3 Pro",
+    "score": 91.9
+   },
+   {
+    "date": "2026-11",
+    "model": "GPT-6.2 Astra",
+    "score": 96.8
+   }
+  ]
+ },
+ {
+  "name": "Humanity's Last Exam",
+  "what": "Expert questions meant to be very hard",
+  "about": "2,500 questions, asked without tools. Checks by outside scientists found many wrong answer keys, so a cleaned set of 1,000 called HLE-Diamond followed in September 2026.",
+  "points": [
+   {
+    "date": "2025-01",
+    "model": "OpenAI o1",
+    "score": 8
+   },
+   {
+    "date": "2025-11",
+    "model": "Gemini 3 Pro",
+    "score": 37.5
+   },
+   {
+    "date": "2026-02",
+    "model": "Gemini 3.1 Pro",
+    "score": 46.4
+   },
+   {
+    "date": "2026-09",
+    "model": "GPT-6 Astra",
+    "score": 54.8
+   }
+  ]
+ },
+ {
+  "name": "ARC-AGI-3",
+  "what": "Learn small games without instructions",
+  "about": "People solve all of it. These scores use the standard setup, which is the same for every model.",
+  "points": [
+   {
+    "date": "2026-03",
+    "model": "The best model at launch",
+    "score": 0.5
+   },
+   {
+    "date": "2026-09",
+    "model": "GPT-6 Astra",
+    "score": 62.7
+   },
+   {
+    "date": "2026-12",
+    "model": "Claude Opus 5.6",
+    "score": 86.6
+   }
+  ]
+ }
+]

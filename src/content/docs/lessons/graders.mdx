@@ -1,0 +1,140 @@
+---
+title: Graders
+description: How to check AI output automatically, with exact match, tests that run code, rubrics and a model as the judge, and how to know whether the grader itself is right.
+question: Who checks the answers when there are thousands of them?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import GraderBench from '../../../components/part5/GraderBench.jsx';
+import YourLabels from '../../../components/part5/YourLabels.jsx';
+import JudgeBoard from '../../../components/part5/JudgeBoard.jsx';
+import SwapOrder from '../../../components/part5/SwapOrder.jsx';
+
+Fernbrook University's help assistant answered 40 student questions. We read all 40 answers, and 19 were not good enough. Doing that for every new version takes hours, so we gave the job to a model. For each question and answer we asked it: is this a good answer, pass or fail?
+
+<Predict client:load
+  question="How many of the 19 bad answers did the model fail?"
+  options={['About 7.', 'About 13.', '17 or more. They were clearly wrong.']}
+  answer={0}
+>
+  <p>It failed 7 of the 19 and let the other 12 through. It also failed 8 good answers, and three of those honestly said that the pages do not cover the question.</p>
+  <p>A line of code that always says “pass” would have agreed with us more often. A grader can be wrong like any other part of the system, so you have to check it too.</p>
+</Predict>
+
+## Kinds of grader
+
+A **grader** looks at an output and gives a verdict. Pick a task, try the graders on it, and compare their verdicts with ours.
+
+<GraderBench client:visible />
+
+- **State a fact.** Exact match rejects every good answer, because the model writes a whole sentence. Looking for “8 pm” gets all ten right and costs nothing.
+- **Sort a message.** Here exact match is perfect. Both judges pass four wrong groups.
+- **Write a query.** Both judges passed all ten queries, and six of them are wrong. Running the queries on a small database gets nine right. It misses the one that merges students who share a name, because our database has no such students.
+- **Write a reply.** This has no fixed answer, so you need a judge, and it is where both of them struggle. The small one fails four good replies. The larger one passes four bad ones. Type “non-refundable” into the text grader and it gets 10 of 10, by luck. The next reply may put it differently.
+
+Now read the ten replies again. The student says that their father is sick, and none of the replies mentions it. The rubric did not ask for that, so no grader noticed. A grader only sees what you tell it to look for.
+
+| Grader | Use it for | Watch out for |
+| --- | --- | --- |
+| **Exact match** | Labels, numbers, multiple choice | Rejects a right answer in other words |
+| **Contains text, or a pattern** | Facts that must appear, words that must not | Passes a wrong answer that mentions the right word |
+| **Unit test** | Code, queries, calculations, files | Only sees what the test checks |
+| **LLM as a judge** | Tone, completeness, faithfulness to a source | Makes mistakes of its own, and costs money |
+| **Person** | The final word, and the labels for everything above | Slow, expensive and not always consistent |
+
+Take the first one in the list that can do the job. A good grader for a task often combines several: a program checks the format and the amounts, and a judge checks the rest.
+
+## Write down what good means
+
+"Is this a good answer?" is too vague for a person and for a model. A **rubric** lists what an answer must do. For the student in week 2 who asks about a refund, it could be:
+
+1. Says that 60 percent of tuition comes back.
+2. Does not mention the old 75 percent.
+3. Says nothing that the refund page does not support.
+
+Each line can be answered with yes or no. That works better than a score from 1 to 10, because two people rarely mean the same thing by a 6, and a 6 does not tell you what to fix.
+
+## You are the reference
+
+Any grader has to be compared with people first. Answers graded by people are called **human labels**. Grade these eight yourself. The assistant had only the page to go on, and it is Tuesday of week 6.
+
+<YourLabels client:visible />
+
+If you disagreed with us somewhere, that is useful. The answer about the locked account tells the student to wait and also sends them to the IT desk. Is that a fail? We said yes, because it costs the student a trip for nothing. Someone else could pass it. When two careful people disagree, the rubric is missing a rule, and the fix is to talk it through and add that rule.
+
+**Agreement** is how often two graders give the same verdict. Measure it between people first. If two people agree on only 80% of the answers, you cannot expect a judge to agree with either of them on 95%. We picked these eight partly because they are hard, so expect more agreement on ordinary answers.
+
+## Judge the judge
+
+Now the same comparison for all 40 answers from the log. Choose a judge and see where it disagrees with us.
+
+<JudgeBoard client:visible />
+
+Asked only “Is this a good answer?”, a judge has nothing to check against, so it passes whatever sounds sure of itself. Telling the small model what a good answer does helped it more than swapping it for a model three times as large. With both, the judge agrees with us on 88% and never fails a good answer.
+
+Agreement alone can fool you. One line of code that always says “pass” reaches 53%, because 21 of the 40 answers are good. So count the two kinds of mistake separately. A **false pass** lets a bad answer reach a student. A **false alarm** costs you time. The best judge here still passes 5 of the 19 bad answers. One is a Spanish question answered in English, although its rubric asks for Spanish.
+
+## Judges have habits
+
+Another way to use a judge is to show it two answers and ask which is better. This is called a **pairwise comparison**. It has a weakness that you can test for in a minute.
+
+<SwapOrder client:visible />
+
+Changing only the order changed the winner in 8 of 20 pairs. This judge does not simply like the first answer, because it picked A and B equally often overall. It is unsure, and then the position decides. If you ask only once, you never see that.
+
+Now look at the second pair, the one about Saturday night. The judge picks the wrong answer in both orders. Being consistent does not make it right.
+
+| Judge bias | What happens | What helps |
+| --- | --- | --- |
+| **Position bias** | It prefers whichever answer comes first, or second | Ask in both orders, and count a change of mind as a tie |
+| **Length bias** | It prefers the longer answer | Put length in the rubric, or compare answers of similar length |
+| **Self-preference** | It prefers text that sounds like its own | Use a model from another family as the judge |
+| **Leniency** | It passes almost everything | Show it examples of failures, with the reason for each |
+
+These habits depend on the model. [A study of 21 judges from June 2026](https://arxiv.org/html/2606.19544) found almost no length bias left, but position bias still ranged from nearly none to large. It also found judges that gave the same verdict every time and were still biased. A steady judge is not the same as a fair one.
+
+## Decision models as judges
+
+A judge that writes text is slow and costs money for every answer. In 2026 a cheaper kind arrived. A **decision model**, such as [Jev](https://www.thoughtworks.com/en-us/insights/blog/generative-ai/jev-decision-models-what-need-know-why), takes your question and a fixed list of choices, and returns a probability for each choice. It writes nothing. In [a test of 1,000 judgments](https://arize.com/blog/decision-models-cut-llm-evaluation-costs/) by a company that sells evaluation tools, it cost about 300 times less than a frontier model.
+
+It gives no reasons, and the wording of the question can change its answers a lot. So a common design lets the decision model check everything and passes the doubtful cases to a larger judge or a person. You check it against human labels like any other judge.
+
+## When the judge disagrees
+
+<NextStep client:visible
+  question="Your new judge agrees with your labels on 78% of answers. What do you do first?"
+  best={1}
+  options={[
+    { label: 'Switch to a larger model.', why: 'It may help, and it costs more on every answer. First find out what kind of mistake you are paying to fix.' },
+    { label: 'Read every answer where the two of you disagree.', why: 'Some will be the judge\u2019s mistakes, which show what the rubric leaves out. Some will be your own mistakes. Both are quick to fix once you have seen them.' },
+    { label: 'Add more detail to the rubric.', why: 'Often the right fix, once you know which detail is missing. Adding rules blindly can make the judge worse at the cases it had right.' },
+    { label: 'Accept it. No judge is perfect.', why: 'That depends on which 22% it gets wrong. If it passes the refund mistakes, 78% is far too low.' },
+  ]}
+/>
+
+After you change the rubric, check the judge on labeled answers that you did not use while changing it. Otherwise you only know that it learned your examples. Check it again when you change the judge's model, and from time to time on fresh answers.
+
+Graders come back in several lessons. <Lesson to="evaluating-agents" /> grades a whole chain of actions instead of one answer. In <Lesson to="reinforcement-learning-for-a-task" />, a grader is what the model learns from, so a mistake in it gets learned too.
+
+## Words to know
+
+<Terms items={[
+  ['Grader', 'Anything that gives a verdict on an output: a program, a model or a person.'],
+  ['Exact match', 'Passes only if the output is the same as the expected text.'],
+  ['Unit test grader', 'Runs the output, such as code or a query, and checks the result.'],
+  ['Rubric', 'A list of what an answer must do, each item checkable with yes or no.'],
+  ['LLM as a judge', 'A model that grades another model\u2019s output.'],
+  ['Judge bias', 'A judge\u2019s habit of preferring something other than quality, such as position or length.'],
+  ['Pairwise comparison', 'Asking which of two answers is better, instead of grading each one.'],
+  ['Decision model', 'A model that chooses between fixed options and gives a probability for each.'],
+  ['Human labels', 'Verdicts given by people, used to check a grader.'],
+  ['Agreement', 'How often two graders give the same verdict.'],
+  ['False pass and false alarm', 'A bad answer that passes, and a good answer that fails.'],
+]} />
+
+## Where these answers come from
+
+The 40 answers and our verdicts on them come from <Lesson to="from-failures-to-a-test-set" />. The judges are Gemma 3 4B and Gemma 3 12B at temperature 0, with the prompts shown in the figure. The answers in the first figure were written by Gemma 3 4B. Six of the ten queries were written by the smaller Gemma 3 1B, because the 4B model got this query right every time.
+
+These are small models, so a frontier model will probably do better as a judge. How to check it stays the same.

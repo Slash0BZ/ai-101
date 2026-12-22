@@ -1,0 +1,115 @@
+{
+ "page": 95,
+ "title": 10,
+ "questions": [
+  {
+   "id": "lab",
+   "q": "I dropped my lab course in week 1, after the first lab. Do I get the lab fee back?",
+   "all": {
+    "sent": 1117,
+    "ok": true,
+    "text": "According to the Tuition refunds section, lab fees are never refunded once the first lab has been met. Therefore, even though you dropped the course in week one, you will not receive the lab fee back."
+   },
+   "list": {
+    "sent": 1039,
+    "turns": 2,
+    "ok": true,
+    "text": "No, you will not get the lab fee back because lab fees are never refunded once the first lab has been met. However, you are eligible for a 100 percent tuition refund since you dropped the course in week one.",
+    "opened": [
+     "Tuition refunds"
+    ]
+   }
+  },
+  {
+   "id": "dorm",
+   "q": "Can I keep a cat in my room?",
+   "all": {
+    "sent": 1103,
+    "ok": true,
+    "text": "No, you cannot keep a cat in your room because only fish in a tank of up to ten gallons are the only pets allowed in student rooms."
+   },
+   "list": {
+    "sent": 1007,
+    "turns": 2,
+    "ok": true,
+    "text": "No, cats are not allowed in student rooms; only fish in a tank of up to ten gallons are permitted.",
+    "opened": [
+     "Residence hall rules"
+    ]
+   }
+  },
+  {
+   "id": "night",
+   "q": "Can I study in the library at 2 am during finals?",
+   "all": {
+    "sent": 1107,
+    "ok": true,
+    "text": "Yes, you can study in the library at 2 am during finals because Hale Library stays open all night during the two weeks of final exams. However, you must use the Mill Street entrance and have a student card to enter, while noting that the science reading room closes at 6 pm on weekdays and is closed on weekends."
+   },
+   "list": {
+    "sent": 1033,
+    "turns": 2,
+    "ok": true,
+    "text": "Yes, Hale Library stays open all night during the two weeks of final exams, so you can study at 2 am. However, please note that the science reading room closes at 6 pm on weekdays and is closed on weekends.",
+    "opened": [
+     "Library hours"
+    ]
+   }
+  },
+  {
+   "id": "aid",
+   "q": "If I drop to 9 credits in week 3, what happens to my visa and my aid?",
+   "all": {
+    "sent": 1115,
+    "ok": false,
+    "text": "Dropping to 9 credits in week 3 will not affect your visa because you are still above the 12-credit threshold required for international students. However, you will likely lose part of your financial aid award for that semester because falling below 12 credits before the census date in week 4 triggers a reduction in aid eligibility."
+   },
+   "list": {
+    "sent": 1178,
+    "turns": 2,
+    "ok": true,
+    "text": "Dropping to 9 credits in week 3 counts as a withdrawal, which can affect your visa if you fall below the 12-credit requirement for international students. Additionally, dropping below 12 credits before the census date in week four may cause you to lose part of your financial aid award for that semester.",
+    "opened": [
+     "Dropping or withdrawing from a course",
+     "Financial aid and course load"
+    ]
+   }
+  },
+  {
+   "id": "print",
+   "q": "How much is a color page?",
+   "all": {
+    "sent": 1101,
+    "ok": true,
+    "text": "A color page costs 40 cents."
+   },
+   "list": {
+    "sent": 982,
+    "turns": 2,
+    "ok": true,
+    "text": "A color page costs 40 cents.",
+    "opened": [
+     "Printing"
+    ]
+   }
+  },
+  {
+   "id": "gym",
+   "q": "When does the gym open?",
+   "all": {
+    "sent": 1100,
+    "ok": true,
+    "text": "The provided help pages do not contain information about the gym's opening hours."
+   },
+   "list": {
+    "sent": 982,
+    "turns": 2,
+    "ok": false,
+    "text": "The health center sees students by appointment on weekdays from 9 am to 5 pm, with same-day appointments opening at 8 am by phone.",
+    "opened": [
+     "Student health center"
+    ]
+   }
+  }
+ ]
+}

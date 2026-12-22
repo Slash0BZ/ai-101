@@ -1,0 +1,127 @@
+---
+title: Inside inference
+description: What happens between sending a prompt and reading the answer, and the techniques that make it fast and affordable.
+question: What does the computer do while you wait for an answer, and how is it made faster?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Prefill from '../../../components/part8/Prefill.jsx';
+import KvGrid from '../../../components/part8/KvGrid.jsx';
+import BatchSpeed from '../../../components/part8/BatchSpeed.jsx';
+import Batching from '../../../components/part8/Batching.jsx';
+import Quantize from '../../../components/part8/Quantize.jsx';
+import Speculate from '../../../components/part8/Speculate.jsx';
+
+You paste a ten-page report into a chatbot and ask for a summary. For a moment nothing happens. Then the words stream in at a steady pace. The pause and the stream are two different kinds of work. Running a trained model like this is called **inference**.
+
+<Predict client:load
+  question="A model reads a prompt of 1,000 tokens and writes an answer of 100. Which part takes longer?"
+  options={['Reading. There is ten times as much of it.', 'About the same.', 'Writing, even though there is much less of it.']}
+  answer={2}
+>
+  <p>Writing. On our test machine, reading 1,000 tokens took 1.4 seconds and writing 100 took 2.2.</p>
+  <p>The whole prompt is known from the start, so the model can work on many of its tokens side by side. The answer has to be written one token at a time, because each token depends on the one before.</p>
+</Predict>
+
+## Two phases
+
+Reading the prompt is called **prefill**. Writing the answer is called **decode**. Prefill decides how long you wait for the first word, the **time to first token**. Decode decides how fast the words come after that.
+
+<Prefill client:visible />
+
+The two phases are held back by different things. Prefill keeps the calculators busy, so faster calculation helps. Decode spends most of its time fetching weights from memory, once for every token, so faster memory helps. The largest services run the two phases on [separate groups of GPUs](https://zhuoqidev.com/en/posts/llm-inference-engine-selection/), which is called **disaggregated serving**.
+
+## Never do the same work twice
+
+To write a token, the model looks back at every earlier token. What it needs from each of them is a pair of number lists called a **key** and a **value**. They come from the attention step, which <Lesson to="attention-and-the-transformer" /> explains. The keys and values of old tokens never change, so the model stores them. This store is the **KV cache**.
+
+<KvGrid client:visible />
+
+Without the cache, the work for each new token grows with the length of the text. With it, each step handles one token. The price is memory. Every open conversation keeps its own cache on the GPU, and long conversations need a lot of it.
+
+The cache can also be shared. When many requests begin with the same instructions, the server keeps that part and skips its prefill. You meet this on your bill as **prompt caching**, covered in <Lesson to="cost-latency-and-caching" />.
+
+## Serve many people at once
+
+During decode, the computer fetches all the weights to write a single token. It could write a token for someone else in the same trip. Handling several requests together is called **batching**.
+
+<BatchSpeed client:visible />
+
+The total output of a server is its **throughput**. The wait of one person is **latency**. Batching raises the first and makes each person wait longer, and the operator chooses the balance. It is the main reason why a shared service can be so much cheaper than a machine of your own.
+
+Requests do not arrive together, and they do not end together. Compare two ways to fill the places in a batch. Each block is one request, and its width is the number of tokens it writes.
+
+<Batching client:visible />
+
+**Continuous batching** is standard in every serious serving engine. If you ever see a homemade server that collects requests and runs them in fixed groups, that is the first thing to replace.
+
+## Store smaller numbers
+
+A weight is usually stored in 16 bits. **Quantization** rounds the weights so that they fit in 8, 4 or even fewer. The file shrinks. Because decode waits for memory, a smaller file is often faster as well.
+
+<Quantize client:visible />
+
+Halving the file to 8 bits cost nothing on our 60 questions. The 4-bit version got six fewer right. It says that you may keep a hamster in your room, which the page it was given forbids, and it names a man as the first woman to win a Nobel Prize. Both answers read as smoothly as the correct ones, so you will not notice the damage by chatting with the model. Large models usually lose less than a small one like this. Test the exact version you plan to run, on your own task.
+
+The speed depends on the chip too. On our processor the 8-bit file wrote about twice as fast as the 16-bit one, and going below 8 bits brought no clear gain, because tightly packed numbers take time to unpack.
+
+Other formats work the same way with different names. Files called Q4_K_M are 4-bit versions for laptops. FP8 and NVFP4 are 8-bit and 4-bit formats that recent NVIDIA GPUs calculate with directly.
+
+## Guess ahead
+
+Much of any text is easy to predict. **Speculative decoding** uses that. A small, fast model, called the **draft model**, guesses the next few tokens. The large model then checks all of the guesses in one step, which is as quick as reading a few tokens of a prompt. It keeps them up to the first one it would not have written, and adds its own token there.
+
+<Speculate client:visible />
+
+The answer is exactly what the large model would have written alone. A bad guess costs a little time and never quality. How much you gain depends on the text. Most of the rewritten code is already in the prompt, so it is easy to guess: with four guesses at a time, 35 tokens take only 7 runs of the large model. The story is harder. Its 70 tokens take 31 runs, and guessing further ahead brings almost nothing.
+
+Newer models often need no separate draft model. They have small extra parts that guess several tokens ahead, a method called **multi-token prediction**. In [one public test](https://developers.redhat.com/articles/2026/09/03/speeding-llm-inference-p-eagle-vllm-speculators) of a method of this family, called P-EAGLE, the large model accepted the first guess 75% of the time and the fourth 20%. That is why guessing further ahead soon stops paying.
+
+## Who does all this for you
+
+You will rarely build any of it. A **serving engine** is the program that loads a model and does the caching, batching and guessing.
+
+| Engine | Where you meet it |
+| --- | --- |
+| **vLLM** | The common choice for running open models on GPUs |
+| **SGLang** | Similar, with strong reuse of shared prompts, popular for agents |
+| **TensorRT-LLM** | NVIDIA's own, tuned for its GPUs |
+| **llama.cpp**, and Ollama built on it | Laptops and small machines. We used it for this lesson. |
+
+Your part is to choose settings, measure and notice when a number cannot be right.
+
+## Would you ship it?
+
+A coding agent was asked to make the campus assistant faster. It tried two changes and reports on both.
+
+<Judge client:visible
+  setup="One report does not support its conclusion. Which one?"
+  a={{ title: 'Report A: 4-bit weights', lines: ['The 4-bit version writes 1.7 times as many tokens a second and needs less than half the memory.', 'I asked it five questions from my own list and the answers read well.', 'Quality is unchanged, so I recommend shipping it.'] }}
+  b={{ title: 'Report B: speculative decoding', lines: ['With a draft model, tokens per second went up 1.6 times for one user at a time.', 'With 40 users at once, the gain fell to 1.1 times, because the GPU was already busy.', 'We usually have about 40. I recommend leaving it off for now.'] }}
+  broken="a"
+  why="Quantization changes the model, so it can change the answers. Five friendly questions cannot show that. Run the full test set on both versions, and look at the hard questions first. Report B measured under the real load and followed the evidence."
+  tell="ask whether a speedup can change the output. Caching, batching and speculative decoding should not. Quantization, a smaller model and a shorter prompt can, and each of them needs a quality test."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Inference', 'Running a trained model to get an answer.'],
+  ['Prefill', 'Reading the prompt. It decides the wait for the first token.'],
+  ['Decode', 'Writing the answer, one token at a time.'],
+  ['KV cache', 'Stored keys and values of earlier tokens, so that they are never worked out twice.'],
+  ['Batching', 'Handling several requests in the same step.'],
+  ['Continuous batching', 'Filling a free place in the batch as soon as a request ends.'],
+  ['Throughput', 'Tokens a second for everyone together.'],
+  ['Latency', 'How long one person waits.'],
+  ['Quantization', 'Storing weights in fewer bits. Smaller and often faster, with some risk to quality.'],
+  ['Speculative decoding', 'A small model guesses ahead and the large one checks the guesses in one step.'],
+  ['Serving engine', 'The program that runs a model for many users, such as vLLM or SGLang.'],
+]} />
+
+## Where these numbers come from
+
+The model is Gemma 3 1B, run with llama.cpp on four processor cores. No GPU was used, so the seconds are much longer than on a real server. The reading, writing and batching speeds are for the 8-bit version. The cache comparison and the speculative decoding use the 16-bit version, and Gemma 3 270M is the draft model.
+
+The 60 questions are those from <Lesson to="choosing-a-model" /> without the calculations. The picture of the weights uses 32 real ones and rounds them in equal steps. Real formats are a little cleverer: they pick a separate scale for each small group of weights, and they keep some parts of the model in more bits, which is why the 2-bit file is not eight times smaller. The batching timeline is worked out from nine request lengths that we made up, and both reports in the last exercise are invented.

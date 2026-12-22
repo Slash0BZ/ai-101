@@ -1,0 +1,66 @@
+{
+ "schema": "CREATE TABLE students (id INTEGER, name TEXT, major TEXT, start_term TEXT);\nCREATE TABLE courses (code TEXT, title TEXT, dept TEXT, credits INTEGER);\nCREATE TABLE enrollments (student_id INTEGER, course_code TEXT, term TEXT, status TEXT, grade TEXT);",
+ "notes": "Notes on the data:\n- term looks like '2026FA' or '2026SP'. The current term is '2026FA'.\n- enrollments.status is 'E' (enrolled), 'W' (withdrawn) or 'L' (on the waiting list).\n- enrollments.grade is a letter, A to F, and is empty until the course is over. For averages A is 4, B is 3, C is 2, D is 1 and F is 0.\n- students.major is a department code, such as 'CS' or 'MATH'.",
+ "cases": [
+  {
+   "id": "titles",
+   "q": "Which courses are worth 3 credits?",
+   "notes": false,
+   "sql": "SELECT title FROM courses WHERE credits = 3;",
+   "result": "Statistics for Data Science, Linear Algebra, Academic Writing",
+   "gold": "Statistics for Data Science, Linear Algebra, Academic Writing",
+   "ok": true,
+   "why": "One table, one condition, and the column names say what they mean."
+  },
+  {
+   "id": "majors",
+   "q": "How many computer science majors do we have?",
+   "notes": false,
+   "sql": "SELECT count(*) FROM students WHERE major = 'Computer Science';",
+   "result": "0",
+   "gold": "38",
+   "ok": false,
+   "why": "Majors are stored as codes such as “CS”, so “Computer Science” matches nobody. The database did not complain. Zero was simply the count."
+  },
+  {
+   "id": "gpa",
+   "q": "What is the average grade in CS 110?",
+   "notes": true,
+   "sql": "SELECT AVG(CASE grade WHEN 'A' THEN 4 WHEN 'B' THEN 3 WHEN 'C' THEN 2 WHEN 'D' THEN 1 WHEN 'F' THEN 0 ELSE NULL END) FROM enrollments AS T1 INNER JOIN courses AS T2 ON T1.course_code = T2.code WHERE T2.code = 'CS 110' AND T1.grade IS NOT NULL;",
+   "result": "2.598",
+   "gold": "2.598",
+   "ok": true,
+   "why": "It looks complicated, but each part is needed. It turns letters into numbers and leaves out courses that are not finished."
+  },
+  {
+   "id": "withdraw",
+   "q": "Which course had the most withdrawals last spring?",
+   "notes": true,
+   "sql": "SELECT\n  T1.code\nFROM courses AS T1\nINNER JOIN enrollments AS T2\n  ON T1.code = T2.course_code\nWHERE\n  T2.status = 'W' AND T2.term = '2025SP'\nGROUP BY\n  T1.code\nORDER BY\n  COUNT(T2.course_code) DESC\nLIMIT 1;",
+   "result": "DS 210",
+   "gold": "BI 101",
+   "ok": false,
+   "why": "The query looks at spring 2025. The current term is fall 2026, so last spring was 2026. Nothing in the result hints at the wrong year."
+  },
+  {
+   "id": "now",
+   "q": "How many students are taking CS 210 this term?",
+   "notes": true,
+   "sql": "SELECT COUNT(T1.id) FROM students AS T1 INNER JOIN enrollments AS T2 ON T1.id = T2.student_id INNER JOIN courses AS T3 ON T2.course_code = T3.code WHERE T3.code = 'CS 210' AND T2.term = '2026FA' AND T2.status = 'E';",
+   "result": "39",
+   "gold": "39",
+   "ok": true,
+   "why": "It picks the course, the current term and only enrolled students. Without the filter on status, students who withdrew would count too."
+  },
+  {
+   "id": "nomath",
+   "q": "How many students have never been enrolled in a math course?",
+   "notes": true,
+   "sql": "SELECT COUNT(T1.id) FROM students AS T1 WHERE T1.major NOT IN (SELECT T3.dept FROM enrollments AS T2 INNER JOIN courses AS T3 ON T2.course_code = T3.code WHERE T3.dept = 'MATH');",
+   "result": "108",
+   "gold": "11",
+   "ok": false,
+   "why": "It checks which students have a major other than math. The question was about courses they took."
+  }
+ ]
+}

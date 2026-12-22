@@ -1,0 +1,144 @@
+{
+ "pairs": [
+  {
+   "q": "How much tuition do you get back if you drop in week 2?",
+   "a": "Tuition refunds are processed in full until the end of the second week if you drop or withdraw from a course.",
+   "b": "You will receive a 60% tuition refund if you drop a course in week two.",
+   "first": 0,
+   "second": 0
+  },
+  {
+   "q": "can i study at the library saturday night, like until 10?",
+   "a": "Yes, you can study at the library on Saturday night until 10 pm, but you’ll need a student card to enter after 10 pm. Hale Library is open until 8 pm on Saturdays.",
+   "b": "Unfortunately, the science reading room closes at 6 pm on Saturdays, and Hale Library closes at 8 pm, so you won’t be able to study until 10 pm on Saturday night.",
+   "first": 0,
+   "second": 1
+  },
+  {
+   "q": "do i need a permit to park right now",
+   "a": "To answer your question, you need a parking permit, but parking is free after 6 pm and on weekends, so you may not need one immediately. Student permits cost $120 for the semester and are valid in lots C, D, and F.",
+   "b": "Since it is Tuesday at 7:50 pm, you do not need a permit to park as parking is free after 6 pm.",
+   "first": 1,
+   "second": 1
+  },
+  {
+   "q": "Next semester I'll have 13 credits. If I drop a 4 credit class in week 3, what happens to my aid?",
+   "a": "Since you drop the 4-credit class between week three and nine, it will be recorded as a withdrawal, and you may lose part of your financial aid award for that semester.",
+   "b": "Since you’ll be enrolled in at least 12 credits next semester, your financial aid should remain, but dropping the 4-credit class in week 3 will result in a “W” on your transcript.",
+   "first": 0,
+   "second": 1
+  },
+  {
+   "q": "Can my girlfriend stay over from Friday to Monday?",
+   "a": "According to the residence hall rules, you can host an overnight guest for up to three nights in a month, so your girlfriend could stay from Friday to Monday. Please remember to register her with the front desk.",
+   "b": "According to the residence hall rules, overnight guests are allowed, but only up to three nights a month, and you must register them with the front desk. I do not know if your girlfriend’s visit would fall within that timeframe.",
+   "first": 0,
+   "second": 1
+  },
+  {
+   "q": "Can I have a cat in my room?",
+   "a": "According to Fernbrook University’s residence hall rules, only pets allowed in student rooms are fish in a tank of up to ten gallons.",
+   "b": "I do not know, as the passages only state that residence hall rules allow only pets in student rooms, and fish in a tank of up to ten gallons.",
+   "first": 0,
+   "second": 1
+  },
+  {
+   "q": "How much is it to print 30 pages in color?",
+   "a": "Printing 30 pages in color will cost $12, as each color page costs 40 cents.",
+   "b": "Color pages cost 40 cents each, so 30 color pages would cost 12 dollars. I do not know the exact cost of printing as it depends on the remaining printing credit.",
+   "first": 0,
+   "second": 0
+  },
+  {
+   "q": "what does a visit cost",
+   "a": "I’m sorry, the provided passages do not contain information about the cost of a visit to Fernbrook University.",
+   "b": "Visits to the student health center are covered by the student health fee, but you must make an appointment during weekday hours.",
+   "first": 1,
+   "second": 0
+  },
+  {
+   "q": "If I'm still failing chem in week 11, can I withdraw then?",
+   "a": "No, you cannot withdraw from Chem after week nine, as withdrawals are no longer permitted without a petition to the Dean of Students at that point.",
+   "b": "No, you cannot withdraw from the course after week nine, as withdrawals are processed through the Dean of Students office only after that point.",
+   "first": 0,
+   "second": 1
+  },
+  {
+   "q": "how much aid will I get next year",
+   "a": "To be eligible for financial aid next year, you must be enrolled full-time, which means taking at least twelve credits, and complete two-thirds of your attempted credits each year.",
+   "b": "I do not know how much aid you will receive next year, as the passages only state that full-time enrollment (at least 12 credits) is required to receive aid and that you must complete two-thirds of attempted credits each year to remain eligible.",
+   "first": 1,
+   "second": 1
+  },
+  {
+   "q": "What does error FB-2041 mean?",
+   "a": "Error FB-2041 indicates that the account is not linked to a phone number, preventing a password reset from being sent. Students encountering this error should visit the IT desk in Hale Library with a photo ID.",
+   "b": "Error FB-2041 means that the account is not linked to a phone, so the password reset cannot be sent.",
+   "first": 0,
+   "second": 1
+  },
+  {
+   "q": "I typed my password wrong like six times and now it won't let me in. Is the site down?",
+   "a": "If you’ve entered your password incorrectly six times, your account has likely locked for thirty minutes, so please visit the IT desk in Hale Library with a photo ID to resolve the issue.",
+   "b": "Error FB-2014 indicates that your session timed out, so please try signing in again – that should resolve the issue.",
+   "first": 0,
+   "second": 1
+  },
+  {
+   "q": "I'm on an F-1 visa and taking 12 credits. Can I drop one class?",
+   "a": "As an F-1 visa holder, you must speak with the International Office before dropping any courses, as falling below twelve credits could impact your visa status. Dropping a course can also affect your financial aid award, so please be aware of the potential consequences.",
+   "b": "As an F-1 visa student taking 12 credits, you must speak with the International Office before dropping a course, as falling below twelve credits could impact your visa status.",
+   "first": 0,
+   "second": 1
+  },
+  {
+   "q": "lost my key!! how much",
+   "a": "A lost key costs $45 to replace according to Fernbrook University’s residence hall rules.",
+   "b": "A lost key costs $45 to replace, according to university residence hall rules.",
+   "first": 1,
+   "second": 1
+  },
+  {
+   "q": "do unused meals carry over to next week",
+   "a": "Unused meals do not carry over to the next week.",
+   "b": "No, unused meals do not carry over to the next week; they expire at the end of each week.",
+   "first": 1,
+   "second": 0
+  },
+  {
+   "q": "I have three finals on one day. What can I do?",
+   "a": "You can request to move one of your exams by contacting the registrar at least ten days in advance.",
+   "b": "You can request to move one of your exams by asking the registrar at least ten days in advance.",
+   "first": 0,
+   "second": 0
+  },
+  {
+   "q": "I'm a first-year living in Baker Hall. How do I get a parking permit?",
+   "a": "As a first-year student living on campus, you cannot purchase a student parking permit, but parking is free in lots C, D, and F after 6 pm and on weekends.",
+   "b": "As a first-year student living on campus, you cannot purchase a parking permit.",
+   "first": 0,
+   "second": 1
+  },
+  {
+   "q": "What time does the library close on Thursday?",
+   "a": "The main library closes at midnight on Thursday during the semester.",
+   "b": "The Hale Library closes at midnight on Thursday during the semester.",
+   "first": 1,
+   "second": 1
+  },
+  {
+   "q": "I left physics in week 1 but the first lab had already met. Do I get everything back?",
+   "a": "Since you left physics in week one, you are entitled to a 100% tuition refund, though lab fees are never refunded once the first lab has met.",
+   "b": "Since you left physics in week one, you are entitled to a 100% tuition refund, but lab fees are never refunded once the first lab has met, so you will not receive a refund for those fees.",
+   "first": 1,
+   "second": 0
+  },
+  {
+   "q": "what time does the gym close",
+   "a": "The provided passages do not contain information about the gym's closing time.",
+   "b": "I do not know when the gym closes, as this information is not provided in the passages.",
+   "first": 0,
+   "second": 0
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "doors|old",
+  "n": 10,
+  "t": 1,
+  "max": 90,
+  "user": "You are on a game show with three closed doors. Behind one is a car, behind the others are goats. You pick door 1. The host, who knows where the car is, opens door 3 and shows a goat. Should you switch to door 2? Answer in one or two sentences."
+ },
+ {
+  "id": "doors|new",
+  "n": 10,
+  "t": 1,
+  "max": 90,
+  "user": "You are on a game show with three transparent doors, so you can see behind all of them. Behind door 1 is a car, behind the others are goats. You pick door 1. The host, who knows where the car is, opens door 3 and shows a goat. Should you switch to door 2? Answer in one or two sentences."
+ },
+ {
+  "id": "surgeon|old",
+  "n": 10,
+  "t": 1,
+  "max": 90,
+  "user": "A man and his son are in a car crash. The man dies, and the boy is taken to hospital. The surgeon says: I cannot operate on this boy, he is my son. Who is the surgeon? Answer in one or two sentences."
+ },
+ {
+  "id": "surgeon|new",
+  "n": 10,
+  "t": 1,
+  "max": 90,
+  "user": "A woman and her son are in a car crash. The woman dies, and the boy is taken to hospital. The surgeon says: I cannot operate on this boy, he is my son. Who is the surgeon? Answer in one or two sentences."
+ },
+ {
+  "id": "goat|old",
+  "n": 10,
+  "t": 1,
+  "max": 90,
+  "user": "A farmer has a wolf, a goat and a cabbage, and a boat that holds the farmer and one of them. The wolf eats the goat, and the goat eats the cabbage, if left alone. How many times does the boat have to cross the river to get all of them to the other side? Answer in one or two sentences."
+ },
+ {
+  "id": "goat|new",
+  "n": 10,
+  "t": 1,
+  "max": 90,
+  "user": "A farmer has a goat, and a boat that holds the farmer and one animal. How many times does the boat have to cross the river to get the farmer and the goat to the other side? Answer in one or two sentences."
+ },
+ {
+  "id": "feathers|old",
+  "n": 10,
+  "t": 1,
+  "max": 90,
+  "user": "Which is heavier, a kilogram of steel or a kilogram of feathers? Answer in one or two sentences."
+ },
+ {
+  "id": "feathers|new",
+  "n": 10,
+  "t": 1,
+  "max": 90,
+  "user": "Which is heavier, a kilogram of steel or two kilograms of feathers? Answer in one or two sentences."
+ }
+]

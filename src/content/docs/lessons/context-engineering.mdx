@@ -1,0 +1,111 @@
+---
+title: Context engineering
+description: How to choose what a model sees at each step, from a budget for the window to summaries, pages loaded on demand and instruction files.
+question: What should the model see right now?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Budget from '../../../components/part4/Budget.jsx';
+import Position from '../../../components/part4/Position.jsx';
+import Compact from '../../../components/part4/Compact.jsx';
+import LoadPages from '../../../components/part4/LoadPages.jsx';
+import InstructionFile from '../../../components/part4/InstructionFile.jsx';
+
+A coding agent works well for an hour. Then it edits a file you told it never to touch. Your instruction is still in the conversation, 150,000 tokens back. The window holds a million.
+
+<Predict client:load
+  question="What is the best first step?"
+  options={['Move to a model with a larger window.', 'Repeat the instruction in capital letters.', 'Look at what fills the 150,000 tokens, and remove what is no longer needed.']}
+  answer={2}
+>
+  <p>The instruction fits in the window, so more room will not help. It is one line among old test logs, files that have changed since, and ideas that were dropped. When those are gone, the line stands out again.</p>
+</Predict>
+
+A prompt is something you write. The **context** is everything the model receives in one call, and most of it is put there by code: instructions, tool definitions, earlier messages, search results, files. **Context engineering** is deciding what goes in, in what form, and when it comes out again. An agent faces that decision at every step.
+
+## A budget
+
+Treat the window as a budget. Turn things on and watch what they take.
+
+<Budget client:visible />
+
+A few things to notice:
+
+- Five connected services take more room than the source code of this website, before anyone has asked a question.
+- One wrong file can fill half of a small window.
+- In the large window almost everything fits. You still pay for it on every turn, and it still competes for the model's attention.
+
+A **context budget** sets a limit for each kind of content, and says what is shortened first when the limit is reached.
+
+## Where a fact sits
+
+A model does not read every part of a long text equally well. In [a well-known study from 2023](https://arxiv.org/abs/2307.03172), models found facts at the beginning and the end of a long text more reliably than facts in between. The effect is called **lost in the middle**.
+
+We gave a small model a list of offices, one per line, and asked for one of them at a time.
+
+<Position client:visible />
+
+With 50 lines the model makes one mistake. With 450 it still finds every fact in the first and the last tenth, and most of the others are lost. The whole list takes about 5% of this model's window, so “it fits” says little about how well it will be read.
+
+The model never says that it could not find a line. It names an office, and in most cases that is the office of somebody else on the list.
+
+Large models do much better. In late 2026, GPT-6 Astra found [96% of the facts hidden in texts of 512,000 to a million tokens](https://www.datacamp.com/blog/claude-fable-5-2-vs-gpt-6-astra). Working with what was found is harder. On [a test that asks questions across sets of long documents](https://benchlm.ai/benchmarks/lcr), the best models answer just under 90% correctly, and small ones about a third.
+
+So a **long context** is useful, and it is no reason to send everything. Put the documents first and the question last, and leave out what the question does not need.
+
+## Making a long conversation shorter
+
+Sooner or later a conversation has to be cut. The usual method is **compaction**: a model writes a summary, and the summary replaces the older messages. What it leaves out is gone.
+
+Maya has planned her semester with the assistant in 14 messages. Compare four ways to go on from there.
+
+<Compact client:visible />
+
+The two summaries were written by the same model from the same conversation. One was asked to “summarize this conversation”, the other to write notes for an assistant that has to continue. The second takes 171 tokens instead of 1,109 and lost nothing we asked about.
+
+Notice how the gaps show. With the plain summary, the model never said that something was missing. It gave a time for BIO 110 that appears nowhere, in the same tone as a correct answer.
+
+So when an agent shortens its own conversation, read the summary as if you had never seen the rest. If you could not continue the work from it, neither can the model.
+
+A gentler step comes first in many tools: old tool results, such as the full text of a file read an hour ago, are removed while the conversation stays. Important facts can also be written to a file outside the window, where no summary can lose them. <Lesson to="memory" /> takes up that idea.
+
+## Load it when you need it
+
+You can send everything that might be useful, or send a list of what exists and let the model open what it needs. The second way is called **just-in-time loading**. Pick a question and compare.
+
+<LoadPages client:visible />
+
+Eleven short pages are too few to save anything, and each way got one question wrong. With every page in front of it, the model misread the credits in the visa question. With only the titles, it opened the health center page for the gym question and answered from that. A model that chooses its own reading can choose badly, and it does not know what it did not open.
+
+Now move the slider. The full collection soon stops fitting, and the list of titles grows about ten times more slowly. With thousands of pages even the titles are too many, and the model needs a search instead. Part 6 of the course covers that.
+
+The same idea has several names. A tool search loads a tool's definition only when it is wanted. A skill is a folder of instructions of which the model first sees only the title. Both come up in <Lesson to="tools-mcp-and-skills" />.
+
+## Instruction files
+
+Coding agents read an **instruction file** at the start of every session, usually called `AGENTS.md` or `CLAUDE.md`. It holds what you would tell a new colleague. Since it takes up space in every session, each line should earn its place. Go through this one.
+
+<InstructionFile client:visible />
+
+More is not better here. In [a 2026 study of such files](https://arxiv.org/html/2602.11988), files written by a model did not raise the success rate of coding agents and made the work about 20% more expensive. Files written by developers helped a little, but not clearly. The agents did follow the instructions, so rules they could not have guessed are what the file is for.
+
+## Words to know
+
+<Terms items={[
+  ['Context', 'Everything the model receives in one call.'],
+  ['Context engineering', 'Choosing what goes into the context at each step, and what leaves it.'],
+  ['Context budget', 'A limit on how much of the window each kind of content may use.'],
+  ['Long context', 'Windows large enough for whole books or codebases, today about a million tokens.'],
+  ['Lost in the middle', 'Facts in the middle of a long text being missed more often.'],
+  ['Compaction', 'Replacing older conversation with a summary.'],
+  ['Context editing', 'Removing old tool results and leaving the rest as it is.'],
+  ['Just-in-time loading', 'Giving the model a list and letting it open what it needs.'],
+  ['Instruction file', 'A file such as AGENTS.md that an agent reads at the start of every session.'],
+]} />
+
+## Where these numbers come from
+
+The list, the conversation and the page collection were run with small open models, Gemma 3 4B and Qwen3.5 4B, at temperature 0. The names, Maya and Fernbrook are invented. We judged the answers in the conversation figure by hand.
+
+The tokens of this website were counted with Qwen's tokenizer. The figure for five connected services comes from [Anthropic's post on tool use](https://www.anthropic.com/engineering/advanced-tool-use), and the pages of a report from [Claude's documentation](https://platform.claude.com/docs/en/build-with-claude/pdf-support). Prices and benchmark results are from December 2026.

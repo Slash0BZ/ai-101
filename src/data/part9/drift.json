@@ -1,0 +1,138 @@
+{
+ "kinds": [
+  {
+   "id": "one",
+   "name": "One rule from one page",
+   "right": 10,
+   "of": 10
+  },
+  {
+   "id": "rules",
+   "name": "Several rules at once",
+   "right": 4,
+   "of": 10
+  },
+  {
+   "id": "live",
+   "name": "About me, or about right now",
+   "right": 2,
+   "of": 10
+  },
+  {
+   "id": "none",
+   "name": "Not on any page",
+   "right": 7,
+   "of": 10
+  }
+ ],
+ "weeks": [
+  {
+   "mix": [
+    70,
+    12,
+    8,
+    10
+   ],
+   "note": "New students ask where things are and when they open. This is what you tested."
+  },
+  {
+   "mix": [
+    66,
+    16,
+    8,
+    10
+   ],
+   "note": "More questions about dropping courses, because the deadline is near."
+  },
+  {
+   "mix": [
+    58,
+    24,
+    9,
+    9
+   ],
+   "note": "Refunds, deadlines and aid now appear in the same question."
+  },
+  {
+   "mix": [
+    56,
+    24,
+    10,
+    10
+   ],
+   "note": "The simple questions are getting fewer. Those students know the answers by now."
+  },
+  {
+   "mix": [
+    54,
+    25,
+    12,
+    9
+   ],
+   "note": "No alarm has gone off. Every request still returns status 200."
+  },
+  {
+   "mix": [
+    50,
+    28,
+    13,
+    9
+   ],
+   "note": "Students have started to trust the assistant with harder questions."
+  },
+  {
+   "mix": [
+    47,
+    30,
+    14,
+    9
+   ],
+   "note": "About a third of the answers are now bad, and the test set has not moved."
+  },
+  {
+   "mix": [
+    43,
+    31,
+    17,
+    9
+   ],
+   "note": "Midterm grades are out. “Did I pass?” is a question no page can answer."
+  },
+  {
+   "mix": [
+    38,
+    34,
+    19,
+    9
+   ],
+   "note": "Withdrawals end this week, and every case is a little different."
+  },
+  {
+   "mix": [
+    33,
+    36,
+    22,
+    9
+   ],
+   "note": "Exam plans bring questions about three rules at once."
+  },
+  {
+   "mix": [
+    26,
+    39,
+    26,
+    9
+   ],
+   "note": "“When is my next final?” needs data that the assistant does not have."
+  },
+  {
+   "mix": [
+    20,
+    40,
+    32,
+    8
+   ],
+   "note": "Finals. The model, the prompt and the pages are exactly those of week 1."
+  }
+ ]
+}

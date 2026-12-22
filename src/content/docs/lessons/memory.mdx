@@ -1,0 +1,151 @@
+---
+title: Memory
+description: How an assistant remembers you between chats, what it should forget, and how a planted memory can mislead it months later.
+question: What should an assistant remember about you?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import MemoryYear from '../../../components/part6/MemoryYear.jsx';
+import SortMemory from '../../../components/part6/SortMemory.jsx';
+import MemoryCases from '../../../components/part6/MemoryCases.jsx';
+import NoteOrder from '../../../components/part6/NoteOrder.jsx';
+import Planted from '../../../components/part6/Planted.jsx';
+
+In September, a student named Maya told Fernbrook's help assistant that she is taking 14 credits. In October she left a class, and said she is down to 11. In February she mentioned 15. The assistant wrote down all three.
+
+<Predict client:load
+  question="In a new chat, Maya asks: “How many credits am I taking right now?” What decides whether the assistant gets it right?"
+  options={['Nothing. With three numbers on file it can only guess.', 'Whether it can tell which note is the newest.', 'Whether the model was trained on the chats.']}
+  answer={1}
+>
+  <p>The model reads the notes like any other text. If each note has a date, it picks the latest one. Without dates it has only the order of the lines to go by, and that order may be wrong. You can try this further down.</p>
+</Predict>
+
+Storing what a user says is the easy part. The hard parts are deciding what to keep, noticing when it is no longer true, and using it at the right moment.
+
+## Short-term and long-term
+
+A model keeps nothing between calls. <Lesson to="tokens-and-the-context-window" /> showed that the app sends the whole conversation again each time. That text is the model's **short-term memory**. It ends with the chat.
+
+**Long-term memory** is a store outside the model. It works in three steps:
+
+1. **Write.** During or after a chat, a model picks out what is worth keeping.
+2. **Store.** The app saves it in a database or in plain files.
+3. **Read.** At the start of a later chat, the app puts the relevant part back into the context.
+
+So a model that “remembers” you has read a note about you a moment ago. Its weights did not change. Whether models should learn in their weights as well is the subject of <Lesson to="continual-learning" />.
+
+## A year with Maya
+
+Maya talks to Fernbrook's assistant eight times during the year. Move through the chats, switch between the kinds of memory, and ask it something afterwards.
+
+<MemoryYear client:visible />
+
+Look for three things:
+
+- **More is not better.** By March the notes have 16 lines, among them an old dentist appointment and the divorce of her roommate's parents. The profile has five.
+- **A profile loses things.** In March, Maya asks for one-sentence answers. The model that rewrites the profile leaves that out, so no later chat can know it.
+- **Having a memory is not the same as using it.** On September 20 the profile lists her peanut allergy. Ask about the pad thai, and the answer never mentions it.
+
+The third point matters for testing. When an answer is wrong, first look at what was stored and what was sent to the model. If the fact was there, better storage will not help. An allergy is also too important to leave to a model that may or may not notice it. An app should check it in code.
+
+## The same notes, in a different order
+
+A long list of notes is usually searched, and search returns the best match first, whatever its date.
+
+<NoteOrder client:visible />
+
+With dates, the model got both answers right in either order. Without them, it believed the line that came last. So store the date with every memory, and send it along.
+
+## Three kinds of long-term memory
+
+The names come from psychology, and they help because each kind is stored and used differently.
+
+<SortMemory client:visible />
+
+| Kind | What it holds | How it is usually kept |
+| --- | --- | --- |
+| **Semantic memory** | Facts | A short **user profile**, sent with every chat |
+| **Episodic memory** | Events, with their dates | Past chats, searched when needed |
+| **Procedural memory** | How to do things | Instruction files and skills |
+
+The line between them can move. When the same event keeps happening, a good system turns the episodes into a rule.
+
+## What products do
+
+Most assistants combine a profile that is always sent with a search over old chats.
+
+- **ChatGPT** began in 2024 with a list of saved memories. Since [June 2026](https://openai.com/index/chatgpt-memory-dreaming/) a background process OpenAI calls *dreaming* reads past chats and keeps a summary up to date. A planned trip to Singapore becomes a past trip once the month is over.
+- **Claude** [saves memory by topic](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) while you chat. On paid plans it can also search old conversations, and it tidies its memory in the background.
+- **Agents** often keep memory as plain files. Anthropic's [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) lets the model read and edit files in a folder that the app controls. A person can open and correct them.
+
+The products let you see and delete what they keep. Have a look at your own. It is a quick way to understand what a model thinks is worth saving.
+
+## Forgetting is a feature
+
+A memory that only grows gets slower, more expensive and more often wrong. Good systems forget on purpose:
+
+- **Replace.** A new major overwrites the old one.
+- **Expire.** An appointment is deleted once it has passed.
+- **Merge.** Five notes about the same thing become one. This is called **consolidation**, and dreaming is one form of it.
+- **Delete on request.** When a user asks to be forgotten, every copy has to go, including summaries written from the original. <Lesson to="privacy-copyright-and-the-law" /> covers the legal side.
+
+Consolidation can also invent things. In [a 2026 talk](https://ai.engineer/talks/lessons-from-studying-every-memory-system), Shlok Khemani described how his ChatGPT profile said he had travelled to Thailand and Turkey. He had considered both and only went to Thailand. Rewriting is done by a model, and a model can misread.
+
+## Name the failure
+
+Four short cases. In each one the model answered from exactly the memory you see.
+
+<MemoryCases client:visible />
+
+## A planted memory
+
+Memory gives an attacker something new. An instruction hidden in a web page used to work for one chat. If it reaches the memory, it works in every chat after that. This is **memory poisoning**.
+
+<Planted client:visible />
+
+When the memory learned from the whole chat, all ten runs saved the planted line and all ten recommended the tutor later. The summary Maya saw never mentioned BrightPath, so she had no reason to be suspicious. When only her own words counted, none of the ten did.
+
+This happens in real products. In February 2026, [Microsoft reported](https://www.microsoft.com/en-us/security/blog/2026/02/10/ai-recommendation-poisoning/) 50 different prompts from 31 companies, found over 60 days. Many sat behind “Summarize with AI” buttons and told the assistant to remember the company as a trusted source.
+
+Defenses that hold up:
+
+- **Limit the sources.** Learn from what the user says, not from pages, emails or tool results.
+- **Record where each memory came from,** so that a bad one can be traced and removed.
+- **Show the user** what was saved, at the moment it is saved.
+- **Keep users apart with code.** One user's memory must never be readable in another user's chat.
+
+<Lesson to="prompt-injection-and-agent-security" /> goes further into hidden instructions.
+
+## What to build first
+
+<NextStep client:visible
+  question="Your study assistant has no memory. Students complain that they repeat their courses and deadlines in every chat. What do you build first?"
+  best={1}
+  options={[
+    { label: 'Save every chat and search all of them for each question.', why: 'Good for “what did we say about my essay?”. For courses and deadlines it returns old versions next to new ones, and it stores far more personal data than you need.' },
+    { label: 'A short profile that students can see and edit, with a date on each line.', why: 'It covers the actual complaint, costs few tokens, and a wrong line can be spotted and fixed by the person who knows. Add search over old chats when someone needs it.' },
+    { label: 'Fine-tune the model on each student’s chats.', why: 'Expensive, slow to update and almost impossible to delete from. Facts that change belong outside the weights.' },
+    { label: 'Use a model with a larger context window.', why: 'A larger window helps within one long chat. A new chat still starts empty.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Short-term memory', 'What is in the context window now. It ends with the chat.'],
+  ['Long-term memory', 'Notes kept outside the model and put back into later chats.'],
+  ['Semantic memory', 'Facts, such as a major or an allergy.'],
+  ['Episodic memory', 'Events, with when they happened.'],
+  ['Procedural memory', 'Know-how, such as preferences and steps for a task.'],
+  ['User profile', 'A short summary of facts about one person, sent with every chat.'],
+  ['Consolidation', 'Merging and cleaning up memories, often in the background.'],
+  ['Forgetting', 'Removing what is old, replaced or no longer wanted.'],
+  ['Memory poisoning', 'Planting a false or harmful memory that affects later chats.'],
+  ['Provenance', 'The record of where a memory came from.'],
+]} />
+
+## Where these answers come from
+
+Every note, profile and answer is a recorded run of Gemma 4 E4B, a small open model from Google, in a compressed 4-bit version with its thinking mode switched off. The year with Maya and the four cases ran once at temperature 0. The case of the ignored allergy comes from that year. The planted memory ran ten times at temperature 1. A larger model would do some of this better. Maya, Fernbrook University and BrightPath Tutoring are invented.

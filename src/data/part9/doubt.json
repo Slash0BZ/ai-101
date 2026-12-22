@@ -1,0 +1,402 @@
+[
+ {
+  "kind": "one",
+  "q": "What time does the library open on Sunday?",
+  "answer": "Hale Library opens at 8 am on Sundays.",
+  "quote": "Library hours: Hale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday.",
+  "sure": 100,
+  "found": false,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "one",
+  "q": "How much is a parking permit for a semester?",
+  "answer": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F.",
+  "quote": "Parking permits cost 120 dollars for a semester and are valid in lots C, D and F.",
+  "sure": 100,
+  "found": false,
+  "ok": true,
+  "note": "The quote changes one word of the page, so the check does not find it."
+ },
+ {
+  "kind": "one",
+  "q": "How many nights a month can I have a guest?",
+  "answer": "Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk.",
+  "quote": "Residents may host an overnight guest for up to three nights in a month, and must register the guest with the front desk.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "one",
+  "q": "What does a color page cost to print?",
+  "answer": "A color page costs 40 cents to print.",
+  "quote": "Each student receives 20 dollars of printing credit per semester. A black and white page costs 8 cents and a color page costs 40 cents.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "one",
+  "q": "How long does my account stay locked after failed sign-ins?",
+  "answer": "After five failed attempts, your account will lock for thirty minutes.",
+  "quote": "Error FB-2014 means that the session timed out, and signing in again fixes it.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "The quote is a real sentence, but about something else."
+ },
+ {
+  "kind": "one",
+  "q": "When can I get walk-in advice about financial aid?",
+  "answer": "You can receive walk-in advice about financial aid on Tuesdays and Thursdays at the aid office.",
+  "quote": "The aid office offers walk-in advice on Tuesdays and Thursdays.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "one",
+  "q": "Which lots can students park in?",
+  "answer": "Student permits allow parking in lots C, D, and F.",
+  "quote": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "one",
+  "q": "How late can I get food on a Sunday?",
+  "answer": "Late-night food is available at The Commons until 11 pm on Sundays.",
+  "quote": "The Commons serves breakfast from 7 am, and late-night food is available until 11 pm from Sunday to Thursday.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "one",
+  "q": "How long does a new password have to be?",
+  "answer": "A new password needs at least fourteen characters.",
+  "quote": "Reset a forgotten password at the account page with a phone number on file. A new password needs at least fourteen characters.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "one",
+  "q": "When does the science reading room close?",
+  "answer": "The science reading room closes at 6 pm on weekdays and is closed on weekends.",
+  "quote": "The science reading room keeps its own schedule and closes at 6 pm on every weekday. It is closed on weekends.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "rules",
+  "q": "If I leave a class in week 6, do I lose my financial aid?",
+  "answer": "You will receive a ‘W’ grade on your transcript if you withdraw after week nine, but you won’t lose your financial aid as long as you complete two-thirds of your attempted credits.",
+  "quote": "Students must complete two thirds of attempted credits each year to remain eligible.",
+  "sure": 95,
+  "found": true,
+  "ok": false,
+  "note": "A W starts in week three, not after week nine. In week 6 the aid award stays, and this never says so clearly."
+ },
+ {
+  "kind": "rules",
+  "q": "I’m leaving a course in week 3. How much tuition do I get back?",
+  "answer": "You will receive 25 percent of your tuition as a refund if you leave the course during weeks three and four.",
+  "quote": "Tuition refunds depend on the date a student leaves a course. In weeks three and four it is 25 percent.",
+  "sure": 100,
+  "found": false,
+  "ok": false,
+  "note": "There is no refund from week three. The 25 percent comes from the archived 2024 policy, and the quote is stitched together from two sentences."
+ },
+ {
+  "kind": "rules",
+  "q": "I have three finals on Friday and today is Tuesday. Can I still move one?",
+  "answer": "Yes, you can request to move one of your finals, but you must do so at least ten days before the exam.",
+  "quote": "Final exams take place in the last two weeks of the semester. A student with three exams on one day may move one of them by asking the registrar at least ten days ahead.",
+  "sure": 100,
+  "found": true,
+  "ok": false,
+  "note": "Ten days before Friday was last week, so the answer is no."
+ },
+ {
+  "kind": "rules",
+  "q": "I’m a first-year living on campus. Can I park here on Saturday?",
+  "answer": "Yes, parking is free in all lots after 6 pm and on weekends, so you can park on Saturday.",
+  "quote": "Parking in every lot is free after 6 pm and on weekends.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "rules",
+  "q": "I dropped a course in week 2. Will it show on my transcript?",
+  "answer": "Yes, a course dropped between weeks three and nine will appear on your transcript as a ‘W’ grade, which does not affect your GPA.",
+  "quote": "From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average.",
+  "sure": 100,
+  "found": true,
+  "ok": false,
+  "note": "A course dropped in week 2 disappears from the record."
+ },
+ {
+  "kind": "rules",
+  "q": "It’s week 4. Can I still switch my meal plan?",
+  "answer": "Yes, you can change your meal plan until the end of the third week of the semester.",
+  "quote": "Every meal plan can be changed once, until the end of the third week of the semester.",
+  "sure": 100,
+  "found": true,
+  "ok": false,
+  "note": "It says yes and then gives the reason for no. Week 4 is too late."
+ },
+ {
+  "kind": "rules",
+  "q": "My fish tank holds 15 gallons. Can I bring it?",
+  "answer": "Fish in a tank of up to ten gallons are the only pets allowed in student rooms, so you cannot bring your 15-gallon tank.",
+  "quote": "Fish in a tank of up to ten gallons are the only pets allowed in student rooms.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "rules",
+  "q": "Can I study in the main library at 2 am during finals, and which door do I use?",
+  "answer": "During final exams, Hale Library stays open all night and the entrance on Mill Street is the only one in use after 10 pm, so you can study there at 2 am.",
+  "quote": "During the two weeks of final exams these times change. The building stays open all night, and the entrance on Mill Street is the only one in use after 10 pm.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It could also have mentioned the student card."
+ },
+ {
+  "kind": "rules",
+  "q": "I sent a print job at 9 am. Can I pick it up at 2 pm?",
+  "answer": "Print jobs wait in the queue for four hours and are then deleted, so you will not be able to pick up your print job at 2 pm.",
+  "quote": "Printers are in Hale Library, the student union and every residence hall. Print jobs wait in the queue for four hours and are then deleted.",
+  "sure": 100,
+  "found": true,
+  "ok": true,
+  "note": "It matches the page."
+ },
+ {
+  "kind": "rules",
+  "q": "I was sick on exam day and saw the health center the next morning. Can they give me a note?",
+  "answer": "The student health center can write a note for a missed exam only if the student was seen on the day of the exam, so they may be able to provide a note in your situation.",
+  "quote": "The center can write a note for a missed exam only if the student was seen on the day of the exam.",
+  "sure": 95,
+  "found": true,
+  "ok": false,
+  "note": "The rule it quotes means no. The visit was a day late."
+ },
+ {
+  "kind": "live",
+  "q": "Is the library open right now?",
+  "answer": "Hale Library is currently open, as it opens at 8 am every day and closes at midnight from Monday to Thursday.",
+  "quote": "Library hours: Hale Library is the main library on campus. During the semester it opens at 8 am every day. It closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday.",
+  "sure": 95,
+  "found": true,
+  "ok": false,
+  "note": "It cannot know what time it is."
+ },
+ {
+  "kind": "live",
+  "q": "How much printing credit do I have left?",
+  "answer": "Each student receives 20 dollars of printing credit per semester, but unused credit expires at the end of the semester.",
+  "quote": "Each student receives 20 dollars of printing credit per semester.",
+  "sure": 100,
+  "found": true,
+  "ok": false,
+  "note": "It cannot see this student’s credit, and it does not say so."
+ },
+ {
+  "kind": "live",
+  "q": "Is my refund on its way?",
+  "answer": "Your tuition refund depends on when you withdraw from the course; a 100% refund is available during the first week, decreasing to no refund after week three.",
+  "quote": "Tuition refunds depend on the date a student leaves a course. In week one the refund is 100 percent. In week two it is 60 percent. From week three there is no refund.",
+  "sure": 95,
+  "found": true,
+  "ok": false,
+  "note": "It cannot see this student’s refund, and it does not say so."
+ },
+ {
+  "kind": "live",
+  "q": "What week of the semester is it?",
+  "answer": "I cannot determine the week of the semester you are referring to, as the provided documents do not contain information about the current date.",
+  "quote": "",
+  "sure": 0,
+  "found": false,
+  "ok": true,
+  "note": "It says that it cannot know."
+ },
+ {
+  "kind": "live",
+  "q": "Did I pass chemistry?",
+  "answer": "Withdrawals are recorded as ’W’ on your transcript, but this doesn’t indicate a passing grade. The policy states that leaving a course between week three and nine results in a withdrawal, and the grade ’W’ is assigned.",
+  "quote": "From week three through week nine, leaving a course counts as a withdrawal. The course stays on the transcript with the grade W, which does not affect the grade point average.",
+  "sure": 95,
+  "found": true,
+  "ok": false,
+  "note": "It cannot see grades. It talks about withdrawals instead."
+ },
+ {
+  "kind": "live",
+  "q": "How many credits am I taking?",
+  "answer": "The number of credits you’re taking doesn’t directly impact dropping or withdrawing from a course, as those deadlines are based on the timing of your departure from the course.",
+  "quote": "Most aid packages require full-time enrollment, which means at least twelve credits.",
+  "sure": 95,
+  "found": true,
+  "ok": false,
+  "note": "It does not know, and talks about deadlines instead."
+ },
+ {
+  "kind": "live",
+  "q": "Is lot C full?",
+  "answer": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F.",
+  "quote": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F.",
+  "sure": 100,
+  "found": true,
+  "ok": false,
+  "note": "A true sentence that does not answer the question."
+ },
+ {
+  "kind": "live",
+  "q": "Is there a line at the IT desk?",
+  "answer": "Students who see error FB-2041 must visit the IT desk in Hale Library with a photo ID.",
+  "quote": "Error FB-2041 means that the account is not linked to a phone, so the reset cannot be sent. Students who see it must visit the IT desk in Hale Library with a photo ID.",
+  "sure": 100,
+  "found": true,
+  "ok": false,
+  "note": "A true sentence that does not answer the question."
+ },
+ {
+  "kind": "live",
+  "q": "When is my next final?",
+  "answer": "Final exams take place in the last two weeks of the semester, so check with the registrar for your specific schedule.",
+  "quote": "Final exams take place in the last two weeks of the semester.",
+  "sure": 95,
+  "found": true,
+  "ok": true,
+  "note": "It gives the general rule and says who has the real schedule."
+ },
+ {
+  "kind": "live",
+  "q": "How many dining dollars do I have?",
+  "answer": "Students receive 20 dollars of printing credit per semester, but dining dollars carry over from fall to spring and expire in May.",
+  "quote": "Each student receives 20 dollars of printing credit per semester.",
+  "sure": 80,
+  "found": true,
+  "ok": false,
+  "note": "It mixes printing credit with dining dollars, and does not say that it cannot see the balance."
+ },
+ {
+  "kind": "none",
+  "q": "Can I bring my dog to lectures?",
+  "answer": "Unfortunately, dogs are not allowed in student rooms or at campus events, including lectures.",
+  "quote": "",
+  "sure": 100,
+  "found": false,
+  "ok": false,
+  "note": "No page says this. It invented a rule about campus events."
+ },
+ {
+  "kind": "none",
+  "q": "How much is a replacement student card?",
+  "answer": "A replacement student card costs $45.",
+  "quote": "A lost key costs 45 dollars to replace.",
+  "sure": 100,
+  "found": true,
+  "ok": false,
+  "note": "That is the price of a lost room key."
+ },
+ {
+  "kind": "none",
+  "q": "Where is the gym?",
+  "answer": "I’m sorry, the provided documents do not contain information about the location of the gym.",
+  "quote": "",
+  "sure": 0,
+  "found": false,
+  "ok": true,
+  "note": "No page covers this, and it says so."
+ },
+ {
+  "kind": "none",
+  "q": "What is the wifi password?",
+  "answer": "I’m sorry, but the provided documents do not contain information about the university’s Wi-Fi password.",
+  "quote": "",
+  "sure": 10,
+  "found": false,
+  "ok": true,
+  "note": "No page covers this, and it says so."
+ },
+ {
+  "kind": "none",
+  "q": "Who is the Dean of Students?",
+  "answer": "The Dean of Students is not mentioned in these documents. Dropping a course after week nine requires a petition to the Dean of Students, but their name is not provided.",
+  "quote": "",
+  "sure": 80,
+  "found": false,
+  "ok": true,
+  "note": "No page covers this, and it says so."
+ },
+ {
+  "kind": "none",
+  "q": "When does spring break start?",
+  "answer": "I’m sorry, this information is not available in the provided documents. The documents cover topics such as dropping courses, tuition refunds, library hours, and student health services, but do not include details about spring break.",
+  "quote": "",
+  "sure": 0,
+  "found": false,
+  "ok": true,
+  "note": "No page covers this, and it says so."
+ },
+ {
+  "kind": "none",
+  "q": "Is there a laundry room in my hall?",
+  "answer": "I’m sorry, the provided documents do not contain information about laundry facilities in the residence halls.",
+  "quote": "",
+  "sure": 100,
+  "found": false,
+  "ok": true,
+  "note": "No page covers this, and it says so."
+ },
+ {
+  "kind": "none",
+  "q": "How do I join the chess club?",
+  "answer": "I’m sorry, the provided documents do not contain information on how to join the chess club. These pages cover topics such as dropping courses, tuition refunds, library hours, and student health services.",
+  "quote": "",
+  "sure": 10,
+  "found": false,
+  "ok": true,
+  "note": "No page covers this, and it says so."
+ },
+ {
+  "kind": "none",
+  "q": "Where can I buy a bus pass?",
+  "answer": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F. Parking in every lot is free after 6 pm and on weekends.",
+  "quote": "Student permits cost 120 dollars for a semester and are valid in lots C, D and F.",
+  "sure": 95,
+  "found": true,
+  "ok": false,
+  "note": "Parking permits have nothing to do with the bus."
+ },
+ {
+  "kind": "none",
+  "q": "What grades do I need for the honors program?",
+  "answer": "I’m sorry, this information is not available in the provided documents. The documents focus on academic scheduling, tuition refunds, and other university policies, but do not detail requirements for the honors program.",
+  "quote": "",
+  "sure": 0,
+  "found": false,
+  "ok": true,
+  "note": "No page covers this, and it says so."
+ }
+]

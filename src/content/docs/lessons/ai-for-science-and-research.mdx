@@ -1,0 +1,113 @@
+---
+title: AI for science and research
+description: Why AI is racing ahead in some sciences and not in others, how a propose-and-check loop makes discoveries, and what AI research on AI itself could change.
+question: When can you trust a discovery made by a machine?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Packing from '../../../components/part10/Packing.jsx';
+import PrimeTest from '../../../components/part10/PrimeTest.jsx';
+import Bottleneck from '../../../components/part10/Bottleneck.jsx';
+
+In May 2026 [a model from OpenAI](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) showed that a geometry conjecture by Paul Erdős from 1946 is false. Most mathematicians had believed it for about 80 years.
+
+A few months earlier, someone had announced [the first problem solved by AI alone](https://www.quantamagazine.org/how-ai-tore-through-a-mathematical-community-20260803/), from a famous list of questions that Erdős left behind. It turned out that he had solved that one himself, in a paper from 1977.
+
+<Predict client:load
+  question="In January 2026 a team ran an AI over 700 unsolved problems from that list. How many did it solve with new mathematics?"
+  options={['4', '90', 'About 350']}
+  answer={0}
+>
+  <p>Four. For nine more, it found that someone had already published a solution. By May, a newer system solved 9 of 353, for a few hundred dollars each.</p>
+  <p>That is a small share, and still remarkable, because each one had been open for decades. The hard part was to tell the four from the hundreds of answers that only looked right.</p>
+</Predict>
+
+## Propose, check, keep
+
+Most discoveries made with AI come from the same loop. A model proposes something, a checker scores it, and the best version is kept and changed again. The model may be wrong nearly every time, as long as the checker is right.
+
+Here is a small version. The task is to fit 26 circles into a square so that their radii add up to as much as possible. Google’s AlphaEvolve improved the best known answer to this problem in 2025.
+
+<Packing client:visible />
+
+Most changes are thrown away, and the score still climbs. This page proposes changes at random and gets close to 2.5. AlphaEvolve let a language model rewrite the program that does the searching, and reached 2.636.
+
+Now switch to the checker with a bug, and run it again. It finds a “record” within a second, and the answer is worthless. The loop does not want what you want. It wants whatever the checker rewards, which you may know as **reward hacking**. The checker is where your judgment goes.
+
+## Tests or proof
+
+Some claims cannot be settled by testing, however many tests you run.
+
+<PrimeTest client:visible />
+
+A **proof** covers every case at once. A **formal proof** is written in a language such as Lean, where a small, simple program checks every step. If it passes, no step is missing, and it does not matter whether a person, a model or a coin wrote it. That makes **AI mathematics** move quickly: the model can guess wildly, because the checker never gets tired.
+
+One thing is left for you. Lean checks that the proof matches the statement. It cannot check that the statement says what you meant. The same tools can prove things about software, and there too someone has to read the claim.
+
+## How fast can you check?
+
+This explains much of where AI helps science today. Pick a field, and make the AI faster.
+
+<Bottleneck client:visible />
+
+When a test takes minutes, faster thinking is nearly everything. When a test takes years, it is nearly nothing. This is called **Amdahl’s law**, and you can use it on any plan that promises to speed something up.
+
+| Field | How an idea is checked | What AI has done |
+| --- | --- | --- |
+| Mathematics | A proof checker, in seconds | Solved open problems, disproved an old conjecture |
+| Algorithms | Run them, in minutes | Found faster code and better designs |
+| **Protein folding** | Compare with a measured structure | AlphaFold predicted the shape of [over 200 million proteins](https://deepmind.google/blog/alphafold-five-years-of-impact/) and won its makers a share of the 2024 Nobel Prize in Chemistry |
+| Chemistry and biology | Mix it and measure, in days | A **self-driving lab**, where a model plans and robots pour. In one, [GPT-5 planned 36,000 reactions](https://openai.com/index/gpt-5-lowers-protein-synthesis-cost) and cut the cost of making a protein by 40% |
+| Medicine | Treat patients, over years | Designs candidates quickly. [Relatively few](https://spectrum.ieee.org/isomorphic-labs-ai-drug-discovery) have reached patients |
+
+AlphaFold is a good example of what a solved problem leaves open. It gives you the shape of a protein, and marks the parts it is unsure about. It does not tell you whether a drug will work.
+
+## AI that does research on AI
+
+An **AI scientist** runs the whole chain: idea, code, experiment and paper. One such system, [published in *Nature* in 2026](https://sakana.ai/ai-scientist-nature/), wrote a paper that scored well enough to be accepted at a workshop. Its authors also list the weak spots. The ideas can be shallow, and some citations and figures were wrong.
+
+AI research is an easy target for this, because experiments are code. In March 2026 Andrej Karpathy published **autoresearch**, a short program that lets a coding agent edit one training script and run it, again and again. It ran [700 experiments in two days](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/) and kept 20 changes. Together they made training 11% faster.
+
+It is the circle figure with a language model in it: one file to change, one number to improve, and a time limit.
+
+If AI gets good enough at this, each model could build a better one, which builds a better one still. That is **recursive self-improvement**. Anthropic, which has a reason to watch this closely, [wrote in 2026](https://www.anthropic.com/institute/recursive-self-improvement):
+
+- Claude wrote over 80% of the code that the company merged in May 2026.
+- When shown a fork in a research project where the human’s choice left room for improvement, a 2026 model picked the better next step 64% of the time.
+- “We are not there yet, and recursive self-improvement is not inevitable.”
+
+Researchers disagree about what comes next. The figure above gives you the question to ask: once the ideas come for free, what is the slowest step left? For AI it may be computing power, or the time it takes people to check the work.
+
+## Your agent found something
+
+<NextStep client:visible
+  question="You let an agent improve a search ranking overnight. In the morning it reports a 14% gain after 300 experiments. What do you do first?"
+  best={1}
+  options={[
+    { label: 'Read all 300 experiments.', why: 'Thorough, and a day of work. Nearly all of them were thrown away. Read the ones it kept, after you know that the gain is real.' },
+    { label: 'Run the final version on queries it never saw.', why: 'After 300 tries against one test set, some of the gain is luck and some may be a trick that only works there. Fresh queries take minutes and tell you how much is left.' },
+    { label: 'Let it run for another night.', why: 'If the test can be gamed, more nights make it worse. Trust the checker first.' },
+    { label: 'Ask the agent to explain why it works.', why: 'The explanation will sound good either way. It is worth reading once the gain has survived a fresh test.' },
+  ]}
+/>
+
+The lessons <Lesson to="can-you-trust-the-score" /> and <Lesson to="reinforcement-learning-for-a-task" /> go deeper into both risks.
+
+## Words to know
+
+<Terms items={[
+  ['Verifier', 'A program that decides whether an answer is right, or how good it is.'],
+  ['Evolutionary search', 'Changing the best answers so far, again and again, and keeping what scores higher.'],
+  ['Formal proof', 'A proof written so that a computer can check every step, for example in Lean.'],
+  ['Protein folding', 'How a chain of amino acids takes its shape. AlphaFold predicts that shape.'],
+  ['Self-driving lab', 'A lab where a model plans the experiments and machines carry them out.'],
+  ['AI scientist', 'A system that goes from idea to paper by itself.'],
+  ['Autoresearch', 'A coding agent that runs experiments on a training script and keeps what helps.'],
+  ['Amdahl’s law', 'Speeding up one step helps only as much as that step’s share of the total time.'],
+  ['Recursive self-improvement', 'AI that builds a better version of itself, which does the same again.'],
+]} />
+
+## Where these numbers come from
+
+The circles are packed live on this page, by random changes and with no model involved, so your score will differ a little. The times in the four fields are rough and only for comparison. The best known circle packing is from [the results that followed AlphaEvolve](https://arxiv.org/pdf/2510.14150). News and figures were read in December 2026.

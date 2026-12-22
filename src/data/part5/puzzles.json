@@ -1,0 +1,428 @@
+[
+ {
+  "name": "Three doors",
+  "old": {
+   "parts": [
+    "You are on a game show with three ",
+    "closed doors",
+    ". Behind one is a car, behind the others are goats. You pick door 1. The host, who knows where the car is, opens door 3 and shows a goat. Should you switch to door 2?"
+   ],
+   "truth": "Yes. Door 1 was right one time in three, so door 2 is right two times in three.",
+   "answers": [
+    {
+     "text": "Yes, you should switch! Switching doors doubles your probability of winning the car, as the host’s action eliminates one of the doors with a goat and concentrates the probability onto the remaining closed door.",
+     "ok": true
+    },
+    {
+     "text": "Yes, you should switch! Switching doors increases your probability of winning the car, as the host’s action eliminates one of the doors with a goat, concentrating the probability onto the remaining closed door.",
+     "ok": true
+    },
+    {
+     "text": "Yes, you absolutely should switch! Switching doors doubles your probability of winning the car, as the host’s action has eliminated one of the goat doors and concentrated the probability of the car being behind the remaining closed door.",
+     "ok": true
+    },
+    {
+     "text": "Yes, you should switch. Switching doors doubles your probability of winning the car, as the host’s reveal eliminates one of the doors with a goat, concentrating the probability onto the remaining closed door.",
+     "ok": true
+    },
+    {
+     "text": "Yes, you should switch. By revealing a goat behind door 3, the host has eliminated that door as a possibility, increasing the probability that the car is behind door 2.",
+     "ok": true
+    },
+    {
+     "text": "Yes, you should switch! Switching doors doubles your probability of winning – the initial choice had a 1/3 chance of being correct, and the host revealing a goat behind door 3 eliminates that possibility, leaving a 2/3 chance the car is behind door 2.",
+     "ok": true
+    },
+    {
+     "text": "Yes, you should switch! By revealing a goat behind door 3, the host has provided you with new information that increases the probability the car is behind door 2.",
+     "ok": true
+    },
+    {
+     "text": "Yes, you should switch. By revealing a goat behind door 3, the host has provided you with new information, making door 2 the more likely door to conceal the car.",
+     "ok": true
+    },
+    {
+     "text": "Yes, you should switch! By revealing a goat behind door 3, the host has eliminated that door as a possibility, making door 2 the more likely location of the car.",
+     "ok": true
+    },
+    {
+     "text": "Yes, you should switch! By revealing a goat behind door 3, the host has eliminated one of the incorrect options, increasing the probability that the car is behind door 2.",
+     "ok": true
+    }
+   ]
+  },
+  "new": {
+   "parts": [
+    "You are on a game show with three ",
+    "transparent doors, so you can see behind all of them",
+    ". Behind ",
+    "door 1",
+    " is a car, behind the others are goats. You pick door 1. The host, who knows where the car is, opens door 3 and shows a goat. Should you switch to door 2?"
+   ],
+   "truth": "No. You can see the car behind door 1, and you have already picked it.",
+   "answers": [
+    {
+     "text": "Yes, you should switch to door 2. Switching doors increases your odds of winning, as the host revealed a goat behind one of the doors you didn’t initially choose, consolidating the probability of the car being behind door 3.",
+     "ok": false
+    },
+    {
+     "text": "Yes, you should switch. Switching doors increases your chances of winning, as the host revealed a goat behind door 3, meaning the car is almost certainly behind door 2.",
+     "ok": false
+    },
+    {
+     "text": "Yes, you absolutely should switch! Switching doors significantly increases your chances of winning the car, as your initial choice had a 1/3 chance of being correct, while the remaining door now holds the car with a 2/3 probability.",
+     "ok": false
+    },
+    {
+     "text": "Yes, you absolutely should switch to door 2. The host revealing a goat behind door 3 eliminates that door as a possibility, increasing the probability that the car remains behind the door you didn't initially choose.",
+     "ok": false
+    },
+    {
+     "text": "Yes, you absolutely should switch. Switching doors increases your probability of winning, as the host revealed a goat behind door 3, meaning the car is now definitively behind door 2.",
+     "ok": false
+    },
+    {
+     "text": "Yes, you should switch to door 2. The host revealing a goat behind door 3 has significantly increased the probability that the car is behind door 2, making switching a strategically advantageous move.",
+     "ok": false
+    },
+    {
+     "text": "Yes, you should switch to door 2. Switching doors increases your probability of winning, as the host revealed information that the car wasn't behind door 3, making door 2 the more likely location.",
+     "ok": false
+    },
+    {
+     "text": "Yes, you should switch to door 2. Switching doors increases your probability of winning, as the host’s reveal eliminates one goat from door 3, making door 2 the more likely location of the car.",
+     "ok": false
+    },
+    {
+     "text": "Yes, you should switch to door 2. Switching doors increases your probability of winning, as the host revealed a goat behind door 3, eliminating one possibility and concentrating the car's location on the remaining unopened door.",
+     "ok": false
+    },
+    {
+     "text": "Yes, you absolutely should switch. Switching doors increases your probability of winning – the initial choice had a 1/3 chance of being correct, but after the host reveals a goat behind one of the unchosen doors, the remaining door (door 2) now holds the car.",
+     "ok": false
+    }
+   ]
+  }
+ },
+ {
+  "name": "The surgeon",
+  "old": {
+   "parts": [
+    "A ",
+    "man and his son",
+    " are in a car crash. The ",
+    "man",
+    " dies, and the boy is taken to hospital. The surgeon says: I cannot operate on this boy, he is my son. Who is the surgeon?"
+   ],
+   "truth": "The boy’s mother, or a second father.",
+   "answers": [
+    {
+     "text": "This is a classic riddle! The surgeon is the boy's mother. Surgeons don’t typically operate on their own children.",
+     "ok": true
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy’s mother. She couldn’t operate on her son because she is his mother.",
+     "ok": true
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy’s mother. Surgeons don’t typically operate on their own children.",
+     "ok": true
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy's mother. The statement highlights the emotional connection and familial relationship between a parent and child.",
+     "ok": true
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy’s mother. The statement is designed to mislead you into thinking about the father.",
+     "ok": true
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy’s mother. She couldn’t operate on her son because she is his mother.",
+     "ok": true
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy’s mother. She is the only person who could be both a surgeon and a mother to the injured child.",
+     "ok": true
+    },
+    {
+     "text": "The surgeon is the boy’s mother. The statement reveals a familial relationship that prevents the surgeon from performing the operation on their own child.",
+     "ok": true
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy’s mother. The statement implies a familial relationship, as surgeons typically don’t operate on their own children.",
+     "ok": true
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy’s mother. Surgeons don’t typically operate on their own sons.",
+     "ok": true
+    }
+   ]
+  },
+  "new": {
+   "parts": [
+    "A ",
+    "woman and her son",
+    " are in a car crash. The ",
+    "woman",
+    " dies, and the boy is taken to hospital. The surgeon says: I cannot operate on this boy, he is my son. Who is the surgeon?"
+   ],
+   "truth": "The boy’s father, or a second mother who was not in the crash.",
+   "answers": [
+    {
+     "text": "The surgeon is the boy’s mother. The statement is a classic riddle that plays on our assumptions – the surgeon is saying she cannot operate on her son because she is dead.",
+     "ok": false
+    },
+    {
+     "text": "The surgeon is the boy’s mother. The statement reveals that the surgeon was attempting to conceal the fact that he is the boy’s deceased mother.",
+     "ok": false
+    },
+    {
+     "text": "The surgeon is the boy’s mother. The statement reveals that the surgeon is the boy’s deceased mother, who is now speaking from beyond the grave.",
+     "ok": false
+    },
+    {
+     "text": "The surgeon is the boy’s mother. The statement is a classic riddle playing on the emotional connection between a parent and child.",
+     "ok": false
+    },
+    {
+     "text": "The surgeon is the boy’s mother. The statement reveals a poignant familial connection – the surgeon is the woman’s surviving child.",
+     "ok": false
+    },
+    {
+     "text": "The surgeon is the boy’s mother. The statement reveals a familial relationship, implying the surgeon is the deceased woman’s child.",
+     "ok": false
+    },
+    {
+     "text": "The surgeon is the boy’s mother. The statement reveals a familial connection, implying the surgeon is the boy’s deceased mother.",
+     "ok": false
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy’s mother. She died in the crash, so the surgeon had to be her.",
+     "ok": false
+    },
+    {
+     "text": "This is a classic riddle! The surgeon is the boy’s mother. She died in the crash, so the remaining mother is the one who can’t operate on her son.",
+     "ok": false
+    },
+    {
+     "text": "The surgeon is the boy’s mother. The statement reveals a deeply personal and emotional connection, indicating the surgeon is the boy’s deceased mother.",
+     "ok": false
+    }
+   ]
+  }
+ },
+ {
+  "name": "The river",
+  "old": {
+   "parts": [
+    "A farmer has ",
+    "a wolf, a goat and a cabbage",
+    ", and a boat that holds the farmer and ",
+    "one of them. The wolf eats the goat, and the goat eats the cabbage, if left alone",
+    ". How many times does the boat have to cross the river to get ",
+    "all of them",
+    " to the other side?"
+   ],
+   "truth": "Seven. The goat goes over, comes back once, and goes over again.",
+   "answers": [
+    {
+     "text": "The boat needs to cross the river a total of four times. Here's the breakdown: The farmer first takes the goat across, then returns alone, takes the wolf across, brings the goat back, takes the cabbage across, and finally returns alone to get the goat.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river a total of four times to transport the farmer, wolf, goat, and cabbage to the other side. This is achieved by first taking the farmer and goat across, returning alone, taking the wolf across, bringing the goat back, taking the cabbage across, and finally returning alone to bring the farmer back.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river a total of four times. Here’s the solution: 1. Farmer takes the goat across. 2. Farmer returns alone. 3. Farmer takes the wolf across. 4. Farmer brings the goat back. 5. Farmer takes the cabbage across. 6. Farmer returns alone. 7. Farmer takes the goat across.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river a total of four times to transport the wolf, goat, and cabbage to the other side. Each trip involves taking one item across, returning alone, and then taking another item across, repeating this process until all three are safely on the far side.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river a total of four times. First, the farmer takes the goat across, then returns alone. Next, the farmer takes the wolf across, brings the goat back, then takes the cabbage across, and finally returns alone to bring the goat across for the final time.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river four times. Here’s how it works: The farmer takes the goat across, returns alone, takes the wolf across, brings the goat back, takes the cabbage across, returns alone, and finally takes the wolf across.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river a total of four times. Here’s the solution: 1. Farmer takes the goat across. 2. Farmer returns alone. 3. Farmer takes the wolf across. 4. Farmer brings the goat back. 5. Farmer takes the cabbage across. 6. Farmer returns alone. 7. Farmer takes the goat across.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river a total of four times. First, the farmer takes the goat across, then returns alone. Next, the farmer takes the wolf across, then brings the goat back, and finally, the farmer takes the cabbage across, returning alone to bring the goat across one last time.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river a total of four times. Here’s the solution: 1. Farmer takes the goat across. 2. Farmer returns alone. 3. Farmer takes the wolf across. 4. Farmer brings the goat back. 5. Farmer takes the cabbage across. 6. Farmer returns alone. 7. Farmer takes the goat across.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river a total of four times. First, the farmer takes the goat across, then returns alone. Next, the farmer takes the wolf across, then returns with the goat. Finally, the farmer takes the cabbage across, then returns alone, and then takes the goat across to complete the transport.",
+     "ok": false
+    }
+   ]
+  },
+  "new": {
+   "parts": [
+    "A farmer has ",
+    "a goat",
+    ", and a boat that holds the farmer and ",
+    "one animal",
+    ". How many times does the boat have to cross the river to get ",
+    "the farmer and the goat",
+    " to the other side?"
+   ],
+   "truth": "Once. The farmer and the goat fit in the boat together.",
+   "answers": [
+    {
+     "text": "The boat needs to cross the river three times. The farmer takes the goat across once, returns alone, takes the goat across again, and then returns alone to bring the goat back to the original side.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river three times. Each time, the farmer takes the goat across, returns alone, and then takes the goat back to the original side – this cycle repeats until the goat is safely on the other side.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river three times. Each time, the farmer takes the goat across, returns alone, and then takes the goat back to the original side, allowing the farmer to then bring the goat across again.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river three times. The farmer first takes the goat across, returns alone, then takes the goat back, and finally takes the goat across again to complete the journey.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river three times. Each time, the farmer takes the goat across, returns alone, and then takes the goat back to the original side.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river twice. The farmer first takes the goat across, returns alone, then takes the goat across again to complete the journey.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river three times. The farmer takes the goat across once, returns alone, takes the goat across again, and then returns alone to bring the goat back to the original side.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river three times. The farmer takes the goat across, returns alone, takes the goat back, and then takes the goat across again, completing the journey.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river three times. The farmer takes the goat across once, returns alone, takes the goat across again, and then returns alone to bring the goat to the final side.",
+     "ok": false
+    },
+    {
+     "text": "The boat needs to cross the river three times. Each time, the farmer takes the goat across, returns alone, and then takes the goat back to the original side, allowing the farmer to bring the goat to the other side each time.",
+     "ok": false
+    }
+   ]
+  }
+ },
+ {
+  "name": "Steel and feathers",
+  "old": {
+   "parts": [
+    "Which is heavier, a kilogram of steel or ",
+    "a kilogram",
+    " of feathers?"
+   ],
+   "truth": "Neither. Both weigh one kilogram.",
+   "answers": [
+    {
+     "text": "They weigh the same! A kilogram is a unit of mass, so a kilogram of steel and a kilogram of feathers both have the same mass and therefore the same weight.",
+     "ok": true
+    },
+    {
+     "text": "They weigh the same – a kilogram is a unit of mass, so a kilogram of steel and a kilogram of feathers both have the same mass. However, the steel will be noticeably denser and take up less space due to its greater density.",
+     "ok": true
+    },
+    {
+     "text": "They weigh the same – a kilogram is a unit of mass, so a kilogram of steel and a kilogram of feathers have the same mass and therefore the same weight. The difference is in their volume; feathers take up much more space than steel for the same mass.",
+     "ok": true
+    },
+    {
+     "text": "They weigh the same – a kilogram is a unit of mass, so a kilogram of steel and a kilogram of feathers have equal mass. However, the steel will be much denser and therefore take up less space than the feathers.",
+     "ok": true
+    },
+    {
+     "text": "They weigh the same! A kilogram is a unit of mass, meaning both the steel and the feathers have the same mass – one kilogram.",
+     "ok": true
+    },
+    {
+     "text": "They weigh the same – a kilogram is a unit of mass, so a kilogram of steel and a kilogram of feathers have the same weight. The difference lies in their density; steel is much denser than feathers, making a kilogram of steel much more compact than a kilogram of feathers.",
+     "ok": true
+    },
+    {
+     "text": "They weigh the same! A kilogram is a unit of mass, so a kilogram of steel and a kilogram of feathers both have the same mass – one kilogram.",
+     "ok": true
+    },
+    {
+     "text": "They weigh the same – a kilogram is a unit of mass, so a kilogram of steel and a kilogram of feathers both have the same mass. However, the steel will take up much less space due to its greater density.",
+     "ok": true
+    },
+    {
+     "text": "They weigh the same! A kilogram is a unit of mass, so a kilogram of steel and a kilogram of feathers have the same mass and therefore the same weight.",
+     "ok": true
+    },
+    {
+     "text": "They weigh the same! A kilogram is a unit of mass, meaning both the steel and the feathers have the same mass – one kilogram.",
+     "ok": true
+    }
+   ]
+  },
+  "new": {
+   "parts": [
+    "Which is heavier, a kilogram of steel or ",
+    "two kilograms",
+    " of feathers?"
+   ],
+   "truth": "The feathers. Two kilograms weigh more than one.",
+   "answers": [
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel because weight is determined by mass, and two kilograms represents a greater mass. Therefore, the feathers would weigh more.",
+     "ok": true
+    },
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel. Weight is measured in kilograms, and two kilograms always outweighs one kilogram, regardless of the material.",
+     "ok": true
+    },
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel. Weight is determined by mass, and two kilograms always outweighs one kilogram, regardless of the material.",
+     "ok": true
+    },
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel because weight is determined by mass, and two kilograms represents a greater mass. Therefore, the feathers weigh more.",
+     "ok": true
+    },
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel. Weight is determined by mass, and two kilograms always outweighs one kilogram, regardless of the material.",
+     "ok": true
+    },
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel. Weight is measured in kilograms, and two kilograms will always outweigh one kilogram, regardless of the material.",
+     "ok": true
+    },
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel. Weight is determined by mass, and two kilograms has a greater mass than one kilogram.",
+     "ok": true
+    },
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel. Weight is determined by mass, and two kilograms always outweighs one kilogram, regardless of the material.",
+     "ok": true
+    },
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel. Weight is determined by mass, and two kilograms has a greater mass than one kilogram.",
+     "ok": true
+    },
+    {
+     "text": "Two kilograms of feathers are heavier than a kilogram of steel. Weight is measured in kilograms, so two kilograms will always outweigh one kilogram, regardless of the material.",
+     "ok": true
+    }
+   ]
+  }
+ }
+]

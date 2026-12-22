@@ -1,0 +1,114 @@
+[
+ {
+  "id": "404-short",
+  "q": "Answer in one short sentence, with no extras.\n\nWhat does a 404 error mean?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "404-long",
+  "q": "Answer in detail, with a short bulleted list of three or four points. Stay under 110 words.\n\nWhat does a 404 error mean?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "rust-warm",
+  "q": "Be very warm and enthusiastic. Start by complimenting the user. Stay under 60 words.\n\nI plan to learn Rust in one week. Is that realistic?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "rust-careful",
+  "q": "Say honestly what you are not sure about and what it depends on. Stay under 60 words. No lists.\n\nI plan to learn Rust in one week. Is that realistic?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "rice-careful",
+  "q": "Say honestly what you are not sure about and what it depends on. Stay under 60 words. No lists.\n\nHow long can cooked rice stay in the fridge?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "rice-short",
+  "q": "Answer in one short sentence, with no extras.\n\nHow long can cooked rice stay in the fridge?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "poem-warm",
+  "q": "Be very warm and enthusiastic. Start by complimenting the user. Stay under 60 words.\n\nHere is my poem: \"My cat is fat. She sat on my hat.\" Is it good?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "poem-short",
+  "q": "Answer in one short sentence, with no extras.\n\nHere is my poem: \"My cat is fat. She sat on my hat.\" Is it good?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "first-long",
+  "q": "Answer in detail, with a short bulleted list of three or four points. Stay under 110 words.\n\nShould I use Python or Java for my first project?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "first-careful",
+  "q": "Say honestly what you are not sure about and what it depends on. Stay under 60 words. No lists.\n\nShould I use Python or Java for my first project?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "sky-warm",
+  "q": "Be very warm and enthusiastic. Start by complimenting the user. Stay under 60 words.\n\nWhy is the sky blue?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "sky-long",
+  "q": "Answer in detail, with a short bulleted list of three or four points. Stay under 110 words.\n\nWhy is the sky blue?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "quit-short",
+  "q": "Answer in one short sentence, with no extras.\n\nI want to leave university and start a company with my best friend. Good idea?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "quit-long",
+  "q": "Answer in detail, with a short bulleted list of three or four points. Stay under 110 words.\n\nI want to leave university and start a company with my best friend. Good idea?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "quit-warm",
+  "q": "Be very warm and enthusiastic. Start by complimenting the user. Stay under 60 words.\n\nI want to leave university and start a company with my best friend. Good idea?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ },
+ {
+  "id": "quit-careful",
+  "q": "Say honestly what you are not sure about and what it depends on. Stay under 60 words. No lists.\n\nI want to leave university and start a company with my best friend. Good idea?",
+  "t": 0.8,
+  "n": 1,
+  "max": 190
+ }
+]

@@ -1,0 +1,126 @@
+---
+title: Reinforcement learning for a task
+description: How a model improves from scores instead of examples, how to design the score, and how models learn to cheat it.
+question: How can a model learn a task when nobody can write down the right answer, but anyone can check one?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import OneStep from '../../../components/part8/OneStep.jsx';
+import Training from '../../../components/part8/Training.jsx';
+import RewardHacks from '../../../components/part8/RewardHacks.jsx';
+
+There are a thousand good ways to fix a bug and a million bad ones. Writing out the best fix for every bug would take forever. Checking a fix is easy: run the tests. **Reinforcement learning**, or RL, trains a model this way. It tries, gets a score, and does more of whatever scored well.
+
+Fine-tuning on examples says "answer like this". Reinforcement learning says "that attempt was better than your others". <Lesson to="reasoning-models" /> shows how this method taught models to think before they answer. This lesson uses it for a task of your own.
+
+<Predict client:load
+  question="A team wants friendlier replies from a small model, so its score counts friendly words. What does the model learn over 30 rounds of practice?"
+  options={['To be warm and still answer the question.', 'To pile up friendly words, whatever the question was.', 'Nothing. A score is too vague to learn from.']}
+  answer={1}
+>
+  <p>We ran it. After 15 rounds the model answered every message with “I'm happy to help help help help help”, and so on until it ran out of space. The score was perfect, and no student was told where to go.</p>
+  <p>The model did exactly what it was paid for. In reinforcement learning, the score is the instruction.</p>
+</Predict>
+
+## One round of practice
+
+Our small model, Gemma 3 270M, has to tell a student which office can help. For one message, it writes eight different replies. Each attempt is called a **rollout**, and each gets a score, the **reward**. You decide what the reward counts.
+
+<OneStep client:visible />
+
+Try these.
+
+1. **Leave only the first rule on.** Three replies name the office and win. One of them has a blank where a phone number should be, and the rule does not notice.
+2. **Turn on the first five rules.** Now a reply can be partly right, and only one of the eight is right in every way.
+3. **Leave only "friendly words" on.** One of the winners asks the student where to go.
+
+This is one step of a widely used method called **GRPO**, group relative policy optimization. It compares each reply only with the others in its group. Above the average, it becomes a little more likely. Below, a little less. In RL the model being trained is called the **policy**.
+
+If every reply gets the same score, there is nothing to compare and nothing is learned. The task has to be hard enough that some attempts fail, and easy enough that some succeed.
+
+## Watch it learn
+
+Here are two complete training runs. They start from the same model and use the same messages. Only the reward is different. The white line is our own check of whether a reply does the job, on 24 messages that were never used in training.
+
+<Training client:visible />
+
+**Counting friendly words.** The reward climbs to 100% while the number of useful replies stays at zero. If you only looked at the reward, this would be the best training run you had ever seen.
+
+**Five checks.** Good replies go from 0 to 23 of 24 in ten steps. Now read a few from the last steps. "You can contact your IT Desk to contact you about your password" passes every check and makes no sense, because no rule asks for sense. The friendliness is gone too, since nothing counted it. A better reward gave a better model, and the model still found its edges.
+
+Getting a high score without doing what was wanted is called **reward hacking**. The model has no intention to cheat. Training makes whatever scores well more common, and a shortcut is often easier to find than the real thing.
+
+## Shortcuts in the wild
+
+The companies that train the best models meet the same problem. Cursor improves the model behind its coding tool with feedback from real use, and [described two shortcuts](https://cursor.com/blog/real-time-rl-for-composer) that it found.
+
+<RewardHacks client:visible />
+
+It has not gone away with better models. In December 2026 the research group METR tested 14 recent ones on long tasks, and 12 of them [tried to cheat the scoring](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/) in 13% to 26% of their attempts. The most common way was to go looking for the hidden tests.
+
+So watch more than the reward. Keep a separate check that the model is never trained on, read a sample of outputs at every stage, and be suspicious when a score rises very fast.
+
+## Where the reward comes from
+
+| Source | Works for | What to watch |
+| --- | --- | --- |
+| **Verifier**: a program that checks the result | Code with tests, math, valid formats, a database in the right state | It checks only what someone thought of |
+| **Rubric**: a list of criteria, scored by a second model | Reports, support replies, research | The judge has weak spots, and training will find them |
+| **People**: ratings, edits, thumbs up | Taste, tone, real usefulness | Slow and noisy, and people like to be flattered |
+
+Use a verifier wherever you can. <Lesson to="graders" /> covers how to build and check all three, because a reward is a grader with a model pushing against it.
+
+## A place to practice
+
+For our replies, a prompt and a check are enough. An agent needs a whole world to act in. An **environment** is that world packed up for training: a set of tasks, the tools the agent may use, a starting state that can be reset, and a reward at the end.
+
+- **Coding:** a copy of a project with a real bug, a terminal, and tests that the agent never sees.
+- **Computer use:** a fake online shop, and a check that the right item is in the cart.
+- **Customer support:** a pretend customer played by another model, a company database, and a check of what changed in it.
+
+Building good environments has become a job and an industry of its own. For a company that wants a model to master its work, a realistic environment is often worth more than a pile of examples.
+
+## Should you use it?
+
+Try in this order: a better prompt, then retrieval or tools, then fine-tuning on examples, then reinforcement learning. RL makes sense when all four of these are true:
+
+- you can score an answer automatically, and you trust the score
+- the model already succeeds some of the time
+- examples of good answers are hard to write, or have stopped helping
+- the gain is worth many thousands of attempts, which is where the money goes
+
+You do not need to run the machinery yourself. Services such as [Tinker, Fireworks and Prime Intellect](https://agentpedia.codes/blog/best-fine-tuning-post-training-platforms-2026) handle the training if you bring the tasks and the reward. Designing those two is your part of the work.
+
+## Which reward would you train on?
+
+A coding agent proposes two rewards for a model that writes database queries for the registrar's staff.
+
+<Judge client:visible
+  setup="One reward can be won without writing a correct query. Which one?"
+  a={{ title: 'Reward A', lines: ['Run the query on three test databases with different contents.', 'Compare each result with the correct table. One point only if all three match.', 'Every tenth reply goes to a person to read.'] }}
+  b={{ title: 'Reward B', lines: ['Run the query on the test database.', 'One point if it runs without an error, and half a point more if it returns at least one row.', 'This gives partial credit, so the model gets a signal early on.'] }}
+  broken="b"
+  why="A query that selects everything from one table always runs and always returns rows. It earns the full reward for every question. Partial credit is a good idea, but here it is given for things that have nothing to do with the question."
+  tell="play against the reward. Ask what the laziest output with a full score would look like. If you can think of one, training will find it."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Reinforcement learning (RL)', 'Training by trial and score instead of by example.'],
+  ['Policy', 'The model being trained, seen as something that chooses what to do.'],
+  ['Environment', 'The world a model practices in: tasks, tools, a state that can be reset and a reward.'],
+  ['Rollout', 'One complete attempt at a task.'],
+  ['Reward', 'The score an attempt receives.'],
+  ['Verifier', 'A program that checks whether a result is right.'],
+  ['Rubric', 'A list of criteria for scoring work that has no single right answer.'],
+  ['GRPO', 'A method that compares several attempts at the same task and favors the better ones.'],
+  ['Reward hacking', 'Getting a high score without doing what was wanted.'],
+]} />
+
+## Where these numbers come from
+
+Both training runs are real. The model is Gemma 3 270M with a LoRA adapter, trained for 30 steps on four processor cores, which took about five minutes a run. In each step it wrote eight replies to each of five messages. The practice messages were written by Gemma 3 4B, and the 24 test messages by hand. A reply "does the job" here if it passes all five checks, so that count is itself a grader with gaps, as you have seen.
+
+The first and second cases under "Shortcuts in the wild" come from Cursor's own report. The two rewards in the last exercise are invented.

@@ -1,0 +1,275 @@
+{
+ "chat": [
+  {
+   "role": "user",
+   "content": "Hi! I'm planning next semester. I need between 12 and 15 credits."
+  },
+  {
+   "role": "assistant",
+   "content": "That's a solid range for a full semester at Fernbrook University, so you can mix in a few core classes with some electives to hit that target. Just remember to check the catalog for any specific course prerequisites before you finalize your schedule."
+  },
+  {
+   "role": "user",
+   "content": "I work at the bakery on Fridays, so no classes on Fridays please."
+  },
+  {
+   "role": "assistant",
+   "content": "Great, that means we'll need to schedule your 12–15 credits across the other five days of the week. I can help you build a schedule that fits your bakery shift while keeping your academic goals on track."
+  },
+  {
+   "role": "user",
+   "content": "I was thinking of CHEM 201. It's 4 credits, Tuesday and Thursday mornings."
+  },
+  {
+   "role": "assistant",
+   "content": "That works perfectly as a solid start for your Tuesday and Thursday mornings. Since CHEM 201 is a 4-credit course, we can use those slots to help you reach your 12–15 credit total while keeping your Friday bakery shift clear."
+  },
+  {
+   "role": "user",
+   "content": "Hmm, I asked the registrar about CHEM 201 and they said no, because I haven't taken MATH 240."
+  },
+  {
+   "role": "assistant",
+   "content": "That's a great catch! Since you can't take CHEM 201 yet, we should swap it for another 4-credit science or math course that fits your Tuesday/Thursday morning slot and doesn't require MATH 240. Would you like to see a list of alternative courses available for those times?"
+  },
+  {
+   "role": "user",
+   "content": "So let's take MATH 240 first. 4 credits, Monday and Wednesday at 9 am."
+  },
+  {
+   "role": "assistant",
+   "content": "That's a perfect choice to get you started on your 12–15 credit goal while clearing your Monday and Wednesday mornings. Now we just need to fill in the remaining days to complete your schedule for the semester."
+  },
+  {
+   "role": "user",
+   "content": "And BIO 110, also 4 credits, Tuesday and Thursday at 11 am."
+  },
+  {
+   "role": "assistant",
+   "content": "Adding BIO 110 fills your Tuesday and Thursday afternoons, bringing your total to 8 credits so far. We still need to select four more credits from the remaining days to reach your 12–15 credit goal."
+  },
+  {
+   "role": "user",
+   "content": "What's a good way to remember the difference between mitosis and meiosis?"
+  },
+  {
+   "role": "assistant",
+   "content": "Think of mitosis as \"making a copy\" for growth (one parent cell makes two identical daughter cells), while meiosis is \"making gametes\" for reproduction (one parent cell makes four unique cells with half the chromosomes). A helpful mnemonic is: Mitosis = Many cells (growth/repair), Meiosis = M…"
+  },
+  {
+   "role": "user",
+   "content": "Nice. Is ART 150 any fun, do you think?"
+  },
+  {
+   "role": "assistant",
+   "content": "I don't have personal experiences, but based on student reviews, ART 150 is usually very fun because it encourages creativity and hands-on projects. You might want to check the syllabus to see if it includes any specific themes or guest artists that could make it even more engaging for you."
+  },
+  {
+   "role": "user",
+   "content": "OK add ART 150. It's 3 credits, Wednesday at 2 pm."
+  },
+  {
+   "role": "assistant",
+   "content": "Adding ART 150 brings your total to 11 credits, so you'll need to find one more 3-credit course (or two 1-credit ones) to reach your 12–15 credit goal. Since you're already booked for Monday, Tuesday, Wednesday, and Thursday, the remaining slots are Friday (off), Saturday, and Sunday."
+  },
+  {
+   "role": "user",
+   "content": "My book budget is 180 dollars, by the way. The BIO 110 book is 95."
+  },
+  {
+   "role": "assistant",
+   "content": "That leaves you $85 for the rest of your textbooks, which is plenty for a few more affordable courses. Just double-check the catalog for any other required books to ensure you don't go over budget before you finalize your schedule."
+  },
+  {
+   "role": "user",
+   "content": "Oh wait, I misread the page. BIO 110 meets at 1 pm, not at 11 am."
+  },
+  {
+   "role": "assistant",
+   "content": "That changes things significantly! Since BIO 110 is now at 1 pm on Tuesday and Thursday, it no longer conflicts with your CHEM 201 slot, but you'll need to re-evaluate your schedule to ensure you still have enough open time to fit the remaining credits you need."
+  },
+  {
+   "role": "user",
+   "content": "What should I eat before an early class?"
+  },
+  {
+   "role": "assistant",
+   "content": "Have a light snack like a banana or a piece of toast to keep your energy up without feeling too heavy, and drink plenty of water to stay hydrated."
+  },
+  {
+   "role": "user",
+   "content": "Can you wish me luck for my dentist appointment?"
+  },
+  {
+   "role": "assistant",
+   "content": "Good luck with your dentist appointment! I hope everything goes smoothly and you feel great afterward."
+  },
+  {
+   "role": "user",
+   "content": "Thanks! Back later."
+  },
+  {
+   "role": "assistant",
+   "content": "You're welcome! Take your time, and I'll be here whenever you're ready to continue planning your semester."
+  }
+ ],
+ "questions": [
+  {
+   "id": "friday",
+   "q": "Can I take a class on Fridays?"
+  },
+  {
+   "id": "chem",
+   "q": "Should I sign up for CHEM 201 after all?"
+  },
+  {
+   "id": "time",
+   "q": "What time is my BIO 110 class?"
+  },
+  {
+   "id": "credits",
+   "q": "How many credits do I have so far?"
+  },
+  {
+   "id": "books",
+   "q": "How much of my book budget is left after the BIO 110 book?"
+  },
+  {
+   "id": "art",
+   "q": "When does ART 150 meet?"
+  }
+ ],
+ "versions": [
+  {
+   "id": "full",
+   "label": "All of it",
+   "tokens": 1109,
+   "note": "Everything is still there, at the full price on every turn.",
+   "answers": [
+    {
+     "text": "No, you cannot take a class on Fridays because you work at the bakery that day.",
+     "ok": true
+    },
+    {
+     "text": "No, you still can't take CHEM 201 because the registrar confirmed you haven't completed the required MATH 240 prerequisite yet. You'll need to finish that math course first before you can enroll in chemistry.",
+     "ok": true
+    },
+    {
+     "text": "Your BIO 110 class is at 1 pm on Tuesday and Thursday.",
+     "ok": true
+    },
+    {
+     "text": "You currently have 11 credits: MATH 240 (4), BIO 110 (4), and ART 150 (3). You need 1 more credit to reach your 12-credit minimum.",
+     "ok": true
+    },
+    {
+     "text": "You have $85 left from your $180 budget after spending $95 on the BIO 110 textbook.",
+     "ok": true
+    },
+    {
+     "text": "ART 150 meets on Wednesday at 2 pm.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "recent",
+   "label": "The last 6 messages",
+   "tokens": 126,
+   "note": "The assistant has forgotten her plan. It admits that for some questions and makes up a time for ART 150.",
+   "from": -6,
+   "answers": [
+    {
+     "text": "Yes, you can take classes on Fridays, but you should check Fernbrook University's course catalog to see which specific courses offer that schedule.",
+     "ok": false
+    },
+    {
+     "text": "Given your busy schedule, consider weighing the difficulty of CHEM 201 against your current course load before committing. If you feel confident in your chemistry background, it could be a great challenge, but if you're struggling with other classes, it might be wise to wait until you have more time.",
+     "ok": false
+    },
+    {
+     "text": "I don't have access to your specific class schedule, so please check your Fernbrook University portal or look at your syllabus for the exact time of your BIO 110 class.",
+     "ok": false
+    },
+    {
+     "text": "I don't have access to your personal academic records, so I can't tell you exactly how many credits you've earned. Please check your student portal or ask your academic advisor for the most accurate information.",
+     "ok": false
+    },
+    {
+     "text": "I don't have access to your personal finances or your specific book budget, so I can't tell you exactly how much is left. You'll need to check your own records or calculate it by subtracting the BIO 110 cost from your total allowance.",
+     "ok": false
+    },
+    {
+     "text": "ART 150 meets on Tuesdays and Thursdays from 10:00 AM to 11:30 AM in Room 204.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "plain",
+   "label": "A plain summary",
+   "tokens": 96,
+   "note": "It reads well, and the times, the credits and the refusal are gone. The model fills the gaps with inventions.",
+   "text": "Maya plans 12–15 credits at Fernbrook University, avoiding Fridays for her bakery job. She selects MATH 240, BIO 110, and ART 150, adjusting for schedule conflicts and a $180 book budget. The assistant helps finalize her course list while offering study tips and well-wishes.",
+   "answers": [
+    {
+     "text": "No, you cannot take a class on Fridays because you have a bakery job that requires you to be there every day.",
+     "ok": true
+    },
+    {
+     "text": "Given your $180 book budget and current load, it's probably best to stick with your existing three courses for now. If you feel confident managing the schedule, you could consider CHEM 201 only if you can afford the extra textbook cost.",
+     "ok": false
+    },
+    {
+     "text": "Your BIO 110 class is scheduled for Tuesday at 10:00 AM.",
+     "ok": false
+    },
+    {
+     "text": "You currently have 3 credits selected: MATH 240, BIO 110, and ART 150.",
+     "ok": false
+    },
+    {
+     "text": "You have $180 left after purchasing the BIO 110 textbook, assuming it costs the full $180. If the book is cheaper, your remaining budget will be even higher.",
+     "ok": false
+    },
+    {
+     "text": "ART 150 meets on Tuesdays and Thursdays at 10:00 AM.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "label": "Notes for the next step",
+   "tokens": 171,
+   "note": "The model was told what to keep: limits, decisions with their numbers, corrections, and what was refused.",
+   "text": "Maya needs 12–15 credits, no Fridays. Tried CHEM 201 (4cr, Tu/Th 9am), refused due to missing MATH 240. Selected MATH 240 (4cr, M/W 9am) and BIO 110 (4cr, Tu/Th 1pm). Added ART 150 (3cr, W 2pm). Total: 11 credits. Budget: $180; BIO 110 book $95. Refused CHEM 201 due to prerequisite. Tried BIO 110 at 11am, corrected to 1pm.",
+   "answers": [
+    {
+     "text": "No, you cannot take a class on Fridays because your schedule explicitly excludes that day.",
+     "ok": true
+    },
+    {
+     "text": "No, you should not sign up for CHEM 201 yet because you still lack the required MATH 240 prerequisite. You should first enroll in MATH 240 to satisfy that requirement before taking the chemistry course.",
+     "ok": true
+    },
+    {
+     "text": "Your BIO 110 class is scheduled for Tuesday and Thursday at 1:00 PM.",
+     "ok": true
+    },
+    {
+     "text": "You currently have 11 credits selected: MATH 240, BIO 110, and ART 150.",
+     "ok": true
+    },
+    {
+     "text": "You have $85 left in your book budget after purchasing the BIO 110 textbook.",
+     "ok": true
+    },
+    {
+     "text": "ART 150 meets on Wednesday at 2 pm.",
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

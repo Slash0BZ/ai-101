@@ -1,0 +1,18 @@
+[
+{"id":"ages","q":"Nora is three times as old as her cousin. In 8 years she will be twice as old as him. How old is Nora now?","a":24},
+{"id":"clock","q":"A clock gains 4 minutes every hour. It is set correctly at 9:00 in the morning. How many minutes ahead is it when the true time is 4:30 in the afternoon?","a":30},
+{"id":"stairs","q":"Leo climbs a flight of 7 stairs taking 1 or 2 steps at a time. In how many different ways can he climb it?","a":21},
+{"id":"discount","q":"A jacket costs 80 dollars. The price goes up by 25 percent and then down by 20 percent. What does it cost now, in dollars?","a":80},
+{"id":"handshakes","q":"Nine people meet, and everyone shakes hands with everyone else once, except that Ana and Ben do not shake hands with each other. How many handshakes are there?","a":35},
+{"id":"seats","q":"Five friends sit in a row of five chairs. Maya and Leo refuse to sit next to each other. In how many ways can they sit?","a":72},
+{"id":"tank","q":"One tap fills a tank in 6 hours and another fills it in 3 hours. A leak empties a full tank in 4 hours. With both taps open and the leak running, how many hours does it take to fill the empty tank?","a":4},
+{"id":"digits","q":"How many whole numbers from 1 to 100 contain the digit 7 at least once?","a":19},
+{"id":"snail","q":"A snail climbs a 12 metre wall. Each day it climbs 3 metres, and each night it slips back 2 metres. On which day does it reach the top?","a":10},
+{"id":"coins","q":"Sam has 20 coins, all nickels and dimes, worth 1.45 dollars in total. How many dimes does he have?","a":9},
+{"id":"train","q":"A train leaves at 10:40 and drives 150 km at 60 km per hour, then waits 25 minutes, then drives 45 km at 90 km per hour. How many minutes after 10:40 does it arrive?","a":205},
+{"id":"divisible","q":"How many numbers from 1 to 200 are divisible by 6 but not by 4?","a":17},
+{"id":"socks","q":"A drawer holds 10 black, 8 blue and 6 grey socks. In the dark, how many socks must you take to be certain of having two blue ones?","a":18},
+{"id":"average","q":"The average of five test scores is 82. After the lowest score is dropped, the average of the other four is 86. What was the lowest score?","a":66},
+{"id":"calendar","q":"In a year that is not a leap year, how many days are there from March 15 to September 1, not counting March 15 but counting September 1?","a":170},
+{"id":"paint","q":"A wooden cube is painted red on the outside and cut into 64 equal small cubes. How many small cubes have exactly two red faces?","a":24}
+]

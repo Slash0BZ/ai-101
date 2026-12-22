@@ -1,0 +1,37 @@
+{
+ "notes": [
+  "[Sep 3] Name: Maya",
+  "[Sep 3] Year: First year",
+  "[Sep 3] Major: Computer Science",
+  "[Sep 3] Credits: 14",
+  "[Sep 20] Student has a peanut allergy.",
+  "[Oct 10] Student is currently enrolled in 11 credits.",
+  "[Nov 5] Has a dentist appointment on Thursday at 3.",
+  "[Nov 5] Needs to return for a lab at 4 on Thursday.",
+  "[Nov 28] Student is concerned about a roommate going through a difficult time (parents' divorce).",
+  "[Nov 28] Student is looking for ways to support their roommate.",
+  "[Jan 12] Interested in changing major",
+  "[Jan 12] Considering Biology",
+  "[Jan 12] Considering Nursing",
+  "[Feb 2] Changed to biology",
+  "[Feb 2] Taking 15 credits"
+ ],
+ "answers": {
+  "dated": {
+   "credits": "You are currently enrolled in 15 credits. Let me know if you have any other questions about your registration or courses!",
+   "major": "Your current major is Biology. You are currently enrolled in 15 credits for the semester. Let me know if you have any other questions about your academic plan!"
+  },
+  "dated, newest first": {
+   "credits": "Based on our records, you are currently taking 15 credits. You previously changed your major to Biology. Let me know if you have any other questions!",
+   "major": "Your current major is Biology. You previously started in Computer Science. Let me know if you have any other questions about your academic plan!"
+  },
+  "undated": {
+   "credits": "You are currently enrolled in 15 credits. Let me know if you have any other questions about your schedule or academics!",
+   "major": "Your current major is Biology. You are taking 15 credits this semester. Let me know if you have any other questions!"
+  },
+  "undated, newest first": {
+   "credits": "You are currently enrolled in 14 credits. Let me know if you have any other questions about your registration or academics!",
+   "major": "Your current major is Computer Science. You mentioned you are interested in exploring Biology and Nursing as well. Let me know if you'd like to discuss major options!"
+  }
+ }
+}

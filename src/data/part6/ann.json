@@ -1,0 +1,236 @@
+{
+ "count": 66880,
+ "queries": 500,
+ "runs": [
+  {
+   "ef": null,
+   "recall": 1.0,
+   "ms": 4.272,
+   "seen": 66880
+  },
+  {
+   "ef": 10,
+   "recall": 0.877,
+   "ms": 0.051,
+   "seen": 291
+  },
+  {
+   "ef": 20,
+   "recall": 0.936,
+   "ms": 0.075,
+   "seen": 415
+  },
+  {
+   "ef": 40,
+   "recall": 0.969,
+   "ms": 0.12,
+   "seen": 647
+  },
+  {
+   "ef": 80,
+   "recall": 0.9826,
+   "ms": 0.21,
+   "seen": 1066
+  },
+  {
+   "ef": 160,
+   "recall": 0.9916,
+   "ms": 0.374,
+   "seen": 1826
+  },
+  {
+   "ef": 320,
+   "recall": 0.9962,
+   "ms": 0.676,
+   "seen": 3190
+  },
+  {
+   "ef": 640,
+   "recall": 0.9988,
+   "ms": 1.319,
+   "seen": 5596
+  }
+ ],
+ "examples": [
+  {
+   "q": "play chess against the computer",
+   "hits": [
+    [
+     "gnuchess",
+     "Plays a game of chess, either against the user or against itself",
+     0.79
+    ],
+    [
+     "phalanx",
+     "Chess playing program",
+     0.75
+    ],
+    [
+     "stockfish",
+     "strong chess engine, to play chess against",
+     0.72
+    ],
+    [
+     "3dchess",
+     "Play chess across 3 boards!",
+     0.67
+    ],
+    [
+     "gnome-chess",
+     "simple chess game",
+     0.67
+    ]
+   ]
+  },
+  {
+   "q": "see which program is eating my disk space",
+   "hits": [
+    [
+     "libghc-disk-free-space-dev",
+     "retrieve information about disk space usage",
+     0.67
+    ],
+    [
+     "golang-github-calmh-du-dev",
+     "Get disk usage information like how much space is available, free, and used",
+     0.64
+    ],
+    [
+     "agedu",
+     "Unix utility for tracking down wasted disk space",
+     0.64
+    ],
+    [
+     "libghc-disk-free-space-prof",
+     "retrieve information about disk space usage; profiling libraries",
+     0.63
+    ],
+    [
+     "filelight",
+     "show where your diskspace is being used",
+     0.62
+    ]
+   ]
+  },
+  {
+   "q": "turn a photo into text",
+   "hits": [
+    [
+     "php-image-text",
+     "Image_Text - Advanced text manipulations in images",
+     0.69
+    ],
+    [
+     "vgrabbj",
+     "grabs an image from a camera and puts it in jpg/png format",
+     0.61
+    ],
+    [
+     "shanty",
+     "Makes a whopping great postscript file from an image and a text",
+     0.58
+    ],
+    [
+     "chafa",
+     "Image-to-text converter supporting a wide range of symbols, etc.",
+     0.58
+    ],
+    [
+     "libchafa0t64",
+     "library for image-to-text converter chafa",
+     0.57
+    ]
+   ]
+  },
+  {
+   "q": "learn to touch type",
+   "hits": [
+    [
+     "klavaro",
+     "Flexible touch typing tutor",
+     0.68
+    ],
+    [
+     "tipp10",
+     "free open source touch typing software",
+     0.61
+    ],
+    [
+     "ktouch",
+     "touch typing tutor for KDE",
+     0.59
+    ],
+    [
+     "gtypist",
+     "simple ncurses touch typing tutor",
+     0.55
+    ],
+    [
+     "libts0t64",
+     "touch screen library",
+     0.51
+    ]
+   ]
+  },
+  {
+   "q": "watch the stars",
+   "hits": [
+    [
+     "ticketbooth",
+     "Watchlist for movies and TV shows",
+     0.41
+    ],
+    [
+     "astro-viewers",
+     "Interactive astronomical data viewers",
+     0.41
+    ],
+    [
+     "yale",
+     "stellar data set from the Yale Bright Star Catalog",
+     0.38
+    ],
+    [
+     "python3-ephem",
+     "Compute positions of the planets and stars with Python",
+     0.37
+    ],
+    [
+     "ginga",
+     "Astronomical image viewer",
+     0.36
+    ]
+   ]
+  },
+  {
+   "q": "make my laptop battery last longer",
+   "hits": [
+    [
+     "tlp",
+     "Optimize laptop battery life",
+     0.75
+    ],
+    [
+     "gkrellm-thinkbat",
+     "ThinkPad laptops battery status indicator for GKrellM",
+     0.53
+    ],
+    [
+     "fdpowermon",
+     "simple battery power monitor for laptops with ACPI",
+     0.51
+    ],
+    [
+     "wmbattery",
+     "display laptop battery info, dockable in WindowMaker",
+     0.49
+    ],
+    [
+     "cbatticon",
+     "lightweight and fast battery icon status and more",
+     0.49
+    ]
+   ]
+  }
+ ]
+}

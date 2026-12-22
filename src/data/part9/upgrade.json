@@ -1,0 +1,1146 @@
+[
+ {
+  "id": "sort",
+  "name": "Sort a message",
+  "items": [
+   {
+    "q": "My advisor says I need one more elective. How do I add it?",
+    "truth": "Courses",
+    "old": {
+     "ok": true,
+     "text": "Courses",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Courses"
+    }
+   },
+   {
+    "q": "The portal says I'm locked out for thirty minutes",
+    "truth": "Accounts",
+    "old": {
+     "ok": true,
+     "text": "Accounts",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Accounts"
+    }
+   },
+   {
+    "q": "why was i charged twice this month",
+    "truth": "Money",
+    "old": {
+     "ok": false,
+     "text": "Accounts",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Money"
+    }
+   },
+   {
+    "q": "My roommate keeps playing music at 2 am",
+    "truth": "Housing",
+    "old": {
+     "ok": true,
+     "text": "Housing",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Housing"
+    }
+   },
+   {
+    "q": "Is there somewhere quiet to read on Sunday evening?",
+    "truth": "Library",
+    "old": {
+     "ok": true,
+     "text": "Library",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Library"
+    }
+   },
+   {
+    "q": "I've had a fever since Tuesday",
+    "truth": "Health",
+    "old": {
+     "ok": true,
+     "text": "Health",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Health"
+    }
+   },
+   {
+    "q": "Can I take statistics next fall instead?",
+    "truth": "Courses",
+    "old": {
+     "ok": true,
+     "text": "Courses",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Courses"
+    }
+   },
+   {
+    "q": "I got a new phone and now the login code never arrives",
+    "truth": "Accounts",
+    "old": {
+     "ok": true,
+     "text": "Accounts",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Accounts"
+    }
+   },
+   {
+    "q": "My scholarship hasn't shown up yet",
+    "truth": "Money",
+    "old": {
+     "ok": true,
+     "text": "Money",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Money"
+    }
+   },
+   {
+    "q": "The heater in my room is broken",
+    "truth": "Housing",
+    "old": {
+     "ok": false,
+     "text": "Health",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Housing"
+    }
+   },
+   {
+    "q": "Do I have to pay if I return a book late?",
+    "truth": "Library",
+    "old": {
+     "ok": false,
+     "text": "Money",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Library"
+    }
+   },
+   {
+    "q": "Where do I get a flu shot?",
+    "truth": "Health",
+    "old": {
+     "ok": true,
+     "text": "Health",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Health"
+    }
+   },
+   {
+    "q": "I want out of chemistry before it hits my transcript",
+    "truth": "Courses",
+    "old": {
+     "ok": true,
+     "text": "Courses",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Courses"
+    }
+   },
+   {
+    "q": "I can't remember the answer to my security question",
+    "truth": "Accounts",
+    "old": {
+     "ok": true,
+     "text": "Accounts",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Accounts"
+    }
+   },
+   {
+    "q": "Who do I ask about paying in installments?",
+    "truth": "Money",
+    "old": {
+     "ok": false,
+     "text": "Accounts",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Money"
+    }
+   },
+   {
+    "q": "Can my sister sleep over this weekend?",
+    "truth": "Housing",
+    "old": {
+     "ok": true,
+     "text": "Housing",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Housing"
+    }
+   },
+   {
+    "q": "The book I need is checked out until March",
+    "truth": "Library",
+    "old": {
+     "ok": true,
+     "text": "Library",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Library"
+    }
+   },
+   {
+    "q": "I think I sprained my ankle at practice",
+    "truth": "Health",
+    "old": {
+     "ok": true,
+     "text": "Health",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Health"
+    }
+   },
+   {
+    "q": "Two of my lectures are at the same time",
+    "truth": "Courses",
+    "old": {
+     "ok": true,
+     "text": "Courses",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Courses"
+    }
+   },
+   {
+    "q": "Someone else is using my email address to send messages",
+    "truth": "Accounts",
+    "old": {
+     "ok": true,
+     "text": "Accounts",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Accounts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "find",
+  "name": "Find it on a page",
+  "items": [
+   {
+    "q": "What time does the library close on Wednesday?",
+    "truth": "midnight",
+    "old": {
+     "ok": true,
+     "text": "The library closes at midnight on Wednesday.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "It closes at midnight from Monday to Thursday."
+    }
+   },
+   {
+    "q": "Which entrance is used late at night during finals?",
+    "truth": "Mill Street",
+    "old": {
+     "ok": true,
+     "text": "The entrance on Mill Street is the only one in use after 10 pm during finals.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The entrance on Mill Street is the only one in use after 10 pm during finals."
+    }
+   },
+   {
+    "q": "When does the science reading room close on Friday?",
+    "truth": "6 pm",
+    "old": {
+     "ok": true,
+     "text": "The science reading room closes at 6 pm on Friday.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The science reading room closes at 6 pm on every weekday."
+    }
+   },
+   {
+    "q": "What time does the library close on Sunday?",
+    "truth": "8 pm",
+    "old": {
+     "ok": true,
+     "text": "The library closes at 8 pm on Sunday.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The library closes at 8 pm on Sunday."
+    }
+   },
+   {
+    "q": "How long must a new password be?",
+    "truth": "fourteen characters",
+    "old": {
+     "ok": true,
+     "text": "A new password needs at least fourteen characters.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "A new password needs at least fourteen characters."
+    }
+   },
+   {
+    "q": "I see error FB-2014. What should I do?",
+    "truth": "Sign in again",
+    "old": {
+     "ok": true,
+     "text": "Sign in again to resolve the session timeout error.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Signing in again fixes error FB-2014."
+    }
+   },
+   {
+    "q": "I see error FB-2041. What should I do?",
+    "truth": "Go to the IT desk",
+    "old": {
+     "ok": true,
+     "text": "Visit the IT desk in Hale Library with a photo ID.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Students who see error FB-2041 must visit the IT desk in Hale Library with a photo ID."
+    }
+   },
+   {
+    "q": "Until when can I change my meal plan?",
+    "truth": "The end of the third week",
+    "old": {
+     "ok": true,
+     "text": "You can change your meal plan until the end of the third week of the semester.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "You can change your meal plan once until the end of the third week of the semester."
+    }
+   },
+   {
+    "q": "When do dining dollars expire?",
+    "truth": "In May",
+    "old": {
+     "ok": true,
+     "text": "Dining dollars expire in May.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Dining dollars expire in May."
+    }
+   },
+   {
+    "q": "Do unused meals roll over to next week?",
+    "truth": "No",
+    "old": {
+     "ok": true,
+     "text": "Unused meals do not carry over to the next week.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Unused meals do not carry over to the next week."
+    }
+   },
+   {
+    "q": "How long do I have to appeal a ticket?",
+    "truth": "Fourteen days",
+    "old": {
+     "ok": true,
+     "text": "You have fourteen days to appeal a ticket online.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "A ticket can be appealed online within fourteen days."
+    }
+   },
+   {
+    "q": "I'm a first-year living on campus. Can I buy a permit?",
+    "truth": "No",
+    "old": {
+     "ok": true,
+     "text": "No, first-year students who live on campus cannot buy a permit.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "First-year students who live on campus cannot buy a permit."
+    }
+   },
+   {
+    "q": "Do I need a permit to park on Saturday?",
+    "truth": "No",
+    "old": {
+     "ok": false,
+     "text": "Yes, you need a permit to park on Saturday after 6 pm.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Parking in every lot is free on weekends."
+    }
+   },
+   {
+    "q": "How much does a color page cost?",
+    "truth": "40 cents",
+    "old": {
+     "ok": true,
+     "text": "A color page costs 40 cents.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "A color page costs 40 cents."
+    }
+   },
+   {
+    "q": "I sent a print job five hours ago. Is it still there?",
+    "truth": "No, jobs are deleted after four hours",
+    "old": {
+     "ok": true,
+     "text": "No, the print job has been deleted because it’s been waiting for four hours.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "No, the print job is deleted because jobs wait in the queue for four hours."
+    }
+   },
+   {
+    "q": "Can I get a note for an exam I missed yesterday if I come in today?",
+    "truth": "No, only on the day of the exam",
+    "old": {
+     "ok": true,
+     "text": "You can only get a note for a missed exam if you were seen on the day of the exam.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The center can write a note for a missed exam only if the student was seen on the day of the exam."
+    }
+   },
+   {
+    "q": "How early must I ask to move one of three exams on one day?",
+    "truth": "Ten days",
+    "old": {
+     "ok": true,
+     "text": "You must ask the registrar at least ten days ahead to move one of three exams on one day.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "A student must ask the registrar at least ten days ahead to move one of three exams on one day."
+    }
+   },
+   {
+    "q": "How much notice does the Access Office need?",
+    "truth": "Four weeks",
+    "old": {
+     "ok": true,
+     "text": "The Access Office needs four weeks of notice.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The Access Office needs four weeks of notice."
+    }
+   },
+   {
+    "q": "May I keep a hamster in my room?",
+    "truth": "No, only fish",
+    "old": {
+     "ok": true,
+     "text": "Hamsters are not allowed as pets in student rooms, as only fish in a tank of up to ten gallons are permitted.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Fish in a tank of up to ten gallons are the only pets allowed in student rooms."
+    }
+   },
+   {
+    "q": "When do quiet hours start on Saturday?",
+    "truth": "Midnight",
+    "old": {
+     "ok": true,
+     "text": "Quiet hours start at midnight on Saturdays.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Quiet hours start at midnight on weekends."
+    }
+   }
+  ]
+ },
+ {
+  "id": "rule",
+  "name": "Apply three rules",
+  "items": [
+   {
+    "q": "A student leaves a course in week 1. They paid 900 dollars of tuition and a 60 dollar lab fee. The first lab has already met. They have an unpaid library fine.",
+    "truth": "875 dollars",
+    "old": {
+     "ok": false,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They get 100% of the $900 tuition back in week 1.\n2. Lab Fee Refund: Since the first lab has already been met, the $60 lab fee is refunded in full.\n3. Late Fee Deduction: They have an unpaid library fine, so the $25 late fee is deducted from the total refund.\nTotal Refund = $900 + $60 - $25 = $935\nAnswer: $935",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate Tuition Refund: Since the student leaves in week 1, they receive 100% of the tuition.\n   Tuition Refund = $\\$900 \\times 100\\% = \\$900$\n\n2. Calculate Lab Fee Refund: The lab fee is refunded in full only if the first lab has not met. Since the first lab has already met, the lab fee is not refunded.\n   Lab Fee Refund = $\\$0$\n\n3. Apply Late Fee Deduction: The student has an unpaid library fine, so a $\\$25$ late fee is taken off the refund. This deduction applies to the total refundable amount (Tuition + Lab Fee).\n   Total Refund Before Deduction = $\\$900 + \\$0 = \\$900$\n   Final Refund = $\\$900 - \\$25 = \\$875$\n\nAnswer: 875"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 850 dollars of tuition and a 40 dollar lab fee. The first lab has already met. They have an unpaid library fine.",
+    "truth": "485 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1.  Tuition Refund: They leave in week 2, so they get 60% of the $850 tuition: $850 * 0.60 = $510\n2.  Lab Fee Refund: The first lab has already been met, so the lab fee isn't fully refunded.\n3.  Late Fee Adjustment: They have an unpaid library fine, so $25 is deducted from the tuition refund.\n4.  Total Refund: $510 - $25 = $485\nAnswer: 485",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the tuition.\n   Tuition refund = $\\$850 \\times 0.60 = \\$510$\n\n2. Calculate the lab fee refund: The first lab has already met, so the lab fee is not refunded.\n   Lab fee refund = $\\$0$\n\n3. Calculate the total initial refund:\n   Total initial refund = $\\$510 + \\$0 = \\$510$\n\n4. Apply the late fee deduction: The student has an unpaid library fine, so a $\\$25$ late fee is taken off the refund.\n   Final refund = $\\$510 - \\$25 = \\$485$\n\nAnswer: 485"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 1150 dollars of tuition and a 40 dollar lab fee. The first lab has already met. They have no library fines.",
+    "truth": "690 dollars",
+    "old": {
+     "ok": false,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They leave in week 2, so they get 60% of the $1150 tuition: 0.60 * $1150 = $690\n2. Lab Fee Refund: The lab fee is refunded in full only if the first lab hasn't been met, and it has. Therefore, they get $40 back.\n3. Late Fee Deduction: They have no unpaid library fines, so no late fee is deducted.\nTotal Refund: $690 + $40 = $730\nAnswer: $730",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the tuition.\n   Tuition refund = $\\$1150 \\times 0.60 = \\$690$\n\n2. Calculate the lab fee refund: The lab fee is refunded in full only if the first lab has not met. Since the first lab has already met, the lab fee is not refunded.\n   Lab fee refund = $\\$0$\n\n3. Calculate the late fee deduction: The student has no library fines, so there is no late fee deduction.\n   Late fee deduction = $\\$0$\n\n4. Calculate the total refund: Add the tuition refund and the lab fee refund, then subtract any deductions.\n   Total refund = $\\$690 + \\$0 - \\$0 = \\$690$\n\nAnswer: 690"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 1. They paid 1150 dollars of tuition and a 40 dollar lab fee. The first lab has not met yet. They have an unpaid library fine.",
+    "truth": "1165 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown of the refund:\n1. Tuition Refund: They leave in week 1, so they get 100% of the $1150 tuition: $1150 * 1.00 = $1150\n2. Lab Fee Refund: The lab fee is refunded in full if the first lab hasn't been met, and it hasn't. So, $40 is refunded.\n3. Late Fee Adjustment: They have an unpaid library fine, so $25 is deducted from the total refund.\nTotal Refund: $1150 + $40 - $25 = $1165\nAnswer: $1165",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: Since the student leaves in week 1, they receive 100% of the tuition.\n   Tuition refund = $\\$1150 \\times 100\\% = \\$1150$\n\n2. Calculate the lab fee refund: The lab fee is refunded in full because the first lab has not met yet.\n   Lab fee refund = $\\$40$\n\n3. Apply the late fee deduction: The student has an unpaid library fine, so a $\\$25$ late fee is taken off the total refund.\n   Total refund before deduction = $\\$1150 + \\$40 = \\$1190$\n   Final refund = $\\$1190 - \\$25 = \\$1165$\n\nAnswer: 1165"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 3. They paid 400 dollars of tuition and a 75 dollar lab fee. The first lab has not met yet. They have no library fines.",
+    "truth": "75 dollars",
+    "old": {
+     "ok": false,
+     "text": "Here's the breakdown:\n1.  Tuition Refund: They leave in week 3, so they get 100% of the $400 tuition.\n2.  Lab Fee Refund: The first lab hasn't been met, so the $75 lab fee is fully refunded.\n3.  Late Fee Deduction: They have no unpaid library fines, so no late fee is deducted.\nTotal Refund: $400 + $75 = $475\nAnswer: $475",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 3. According to the rules, there is no refund from week 3 onwards.\n   Tuition Refund = \\$0\n\n2. Calculate the lab fee refund: The first lab has not met yet, so the lab fee is refunded in full.\n   Lab Fee Refund = \\$75\n\n3. Calculate the late fee deduction: The student has no library fines, so no late fee is applied.\n   Late Fee Deduction = \\$0\n\n4. Calculate the total refund: Add the tuition refund and the lab fee refund, then subtract any deductions.\n   Total Refund = \\$0 + \\$75 - \\$0 = \\$75\n\nAnswer: 75"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 900 dollars of tuition and a 40 dollar lab fee. The first lab has already met. They have no library fines.",
+    "truth": "540 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1.  Tuition Refund: They leave in week 2, so they get 60% of the $900 tuition: 0.60 * $900 = $540\n2.  Lab Fee Refund: The lab fee is refunded in full only if the first lab hasn't been met, but it has, so they get $0.\n3.  Late Fee Deduction: They have no unpaid library fines, so no late fee is deducted.\nTotal Refund: $540 + $0 = $540\nAnswer: $540",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the \\$900 tuition.\n   \\$900 * 0.60 = \\$540\n\n2. Calculate the lab fee refund: The lab fee is refunded in full only if the first lab has not met. Since the first lab has already met, the lab fee is not refunded.\n   \\$40 - \\$40 = \\$0\n\n3. Calculate the late fee deduction: The student has no library fines, so there is no late fee deduction.\n   \\$0\n\n4. Calculate the total refund: Add the tuition refund and the lab fee refund, then subtract any deductions.\n   \\$540 + \\$0 - \\$0 = \\$540\n\nAnswer: 540"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 1250 dollars of tuition and a 40 dollar lab fee. The first lab has not met yet. They have an unpaid library fine.",
+    "truth": "765 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They leave in week 2, so they get 60% of $1250 = $750.\n2. Lab Fee Refund: The first lab hasn't been met, so the lab fee is refunded in full ($40).\n3. Late Fee Adjustment: They have an unpaid library fine, so $25 is deducted from the total refund.\n4. Total Refund: $750 (tuition) + $40 (lab) - $25 (late fee) = $765\nAnswer: 765",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the tuition.\n   Tuition refund = $\\$1250 \\times 0.60 = \\$750$\n\n2. Calculate the lab fee refund: The first lab has not met yet, so the lab fee is refunded in full.\n   Lab fee refund = $\\$40$\n\n3. Calculate the initial total refund:\n   Initial total refund = $\\$750 + \\$40 = \\$790$\n\n4. Apply the late fee deduction: The student has an unpaid library fine, so a $\\$25$ late fee is taken off the refund.\n   Final refund = $\\$790 - \\$25 = \\$765$\n\nAnswer: 765"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 1. They paid 1400 dollars of tuition and a 75 dollar lab fee. The first lab has already met. They have an unpaid library fine.",
+    "truth": "1375 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1.  Tuition Refund: They get 100% of $1400 = $1400\n2.  Lab Fee Refund: Since the first lab has already been met, the lab fee isn't refunded.\n3.  Late Fee Deduction: They have an unpaid library fine of $25, so $25 is deducted from the tuition refund.\n4.  Total Refund: $1400 - $25 = $1375\nAnswer: 1375",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate Tuition Refund: Since the student leaves in week 1, they receive 100% of the tuition.\n   Tuition Refund = $\\$1400 \\times 100\\% = \\$1400$\n\n2. Calculate Lab Fee Refund: The lab fee is refunded in full only if the first lab has not met. Since the first lab has already met, the lab fee is not refunded.\n   Lab Fee Refund = $\\$0$\n\n3. Calculate Initial Refund Amount:\n   Initial Refund = Tuition Refund + Lab Fee Refund = $\\$1400 + \\$0 = \\$1400$\n\n4. Apply Late Fee Deduction: A $\\$25$ late fee is taken off the refund if the student has an unpaid library fine. The student has an unpaid library fine.\n   Final Refund = Initial Refund - Late Fee = $\\$1400 - \\$25 = \\$1375$\n\nAnswer: 1375"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 1150 dollars of tuition and a 40 dollar lab fee. The first lab has not met yet. They have no library fines.",
+    "truth": "730 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They leave in week 2, so they get 60% of the $1150 tuition: $1150 * 0.60 = $690\n2. Lab Fee Refund: The lab fee is refunded in full if the first lab hasn't been met, and it hasn't. So they get back the full $40.\n3. Late Fee Deduction: They have no unpaid library fines, so no late fee is deducted.\n4. Total Refund: $690 (tuition) + $40 (lab) = $730\nAnswer: 730",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the tuition.\n   Tuition refund = $\\$1150 \\times 0.60 = \\$690$\n\n2. Calculate the lab fee refund: The first lab has not met yet, so the lab fee is refunded in full.\n   Lab fee refund = $\\$40$\n\n3. Calculate the late fee deduction: The student has no library fines, so there is no late fee deduction.\n   Deduction = $\\$0$\n\n4. Calculate the total refund: Add the tuition refund and the lab fee refund, then subtract any deductions.\n   Total refund = $\\$690 + \\$40 - \\$0 = \\$730$\n\nAnswer: 730"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 4. They paid 1150 dollars of tuition and a 40 dollar lab fee. The first lab has not met yet. They have no library fines.",
+    "truth": "40 dollars",
+    "old": {
+     "ok": false,
+     "text": "Here's the breakdown:\n1. Tuition Refund: Week 1: 100% of $1150 = $1150. Weeks 2 & 3: No tuition refund.\n2. Lab Fee Refund: The lab fee is refunded in full if the first lab hasn't been met, and it hasn't. So, $40 is refunded.\n3. Late Fee Deduction: The student has no unpaid library fines, so no late fee is deducted.\n4. Total Refund: $1150 (tuition) + $40 (lab) = $1190\nAnswer: 1190",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 4. According to the rules, there is no refund from week 3 onwards. Therefore, the tuition refund is \\$0.\n2. Calculate the lab fee refund: The first lab has not met yet, so the lab fee is refunded in full. Lab fee refund = \\$40.\n3. Calculate the late fee deduction: The student has no library fines, so there is no late fee deduction. Deduction = \\$0.\n4. Calculate the total refund: Total refund = Tuition refund + Lab fee refund - Late fee deduction.\nTotal refund = \\$0 + \\$40 - \\$0 = \\$40.\n\nAnswer: 40"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 1. They paid 1150 dollars of tuition and a 75 dollar lab fee. The first lab has already met. They have an unpaid library fine.",
+    "truth": "1125 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They leave in week 1, so they get 100% of the $1150 tuition: $1150 * 1.00 = $1150\n2. Lab Fee Refund: The first lab has already been met, so the lab fee isn't refunded.\n3. Late Fee Adjustment: They have an unpaid library fine, so the $25 late fee is deducted from the tuition refund. $1150 - $25 = $1125\nAnswer: 1125",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: Since the student leaves in week 1, they receive 100% of the tuition.\n   Tuition refund = $\\$1150 \\times 1.00 = \\$1150$\n\n2. Calculate the lab fee refund: The lab fee is refunded in full only if the first lab has not met. Since the first lab has already met, the lab fee is not refunded.\n   Lab fee refund = $\\$0$\n\n3. Calculate the initial total refund:\n   Initial refund = Tuition refund + Lab fee refund = $\\$1150 + \\$0 = \\$1150$\n\n4. Apply the late fee deduction: A $\\$25$ late fee is taken off the refund if the student has an unpaid library fine. The student has an unpaid library fine.\n   Final refund = Initial refund - Late fee = $\\$1150 - \\$25 = \\$1125$\n\nAnswer: 1125"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 1150 dollars of tuition and a 60 dollar lab fee. The first lab has already met. They have an unpaid library fine.",
+    "truth": "665 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They leave in week 2, so they get 60% of $1150 = $690.\n2. Lab Fee Refund: The first lab has already been met, so the lab fee isn't fully refunded.\n3. Late Fee Deduction: They have an unpaid library fine, so $25 is deducted from the tuition refund.\n4. Total Refund: $690 - $25 = $665\nAnswer: 665",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the tuition.\n   Tuition refund = $\\$1150 \\times 0.60 = \\$690$\n\n2. Calculate the lab fee refund: The first lab has already met, so the lab fee is not refunded.\n   Lab fee refund = $\\$0$\n\n3. Calculate the initial total refund:\n   Initial refund = $\\$690 + \\$0 = \\$690$\n\n4. Apply the late fee deduction: The student has an unpaid library fine, so a $\\$25$ late fee is taken off the refund.\n   Final refund = $\\$690 - \\$25 = \\$665$\n\nAnswer: 665"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 1150 dollars of tuition and a 40 dollar lab fee. The first lab has already met. They have an unpaid library fine.",
+    "truth": "665 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They leave in week 2, so they get 60% of the $1150 tuition: $1150 * 0.60 = $690\n2. Lab Fee Refund: The lab fee is refunded in full only if the first lab hasn't been met, but it has. So, they get $0 for the lab fee.\n3. Late Fee Adjustment: They have an unpaid library fine of $25, so $25 is deducted from the tuition refund.\n4. Total Refund: $690 - $25 = $665\nAnswer: 665",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the tuition.\n   Tuition refund = $\\$1150 \\times 0.60 = \\$690$\n\n2. Calculate the lab fee refund: The first lab has already met, so the lab fee is not refunded.\n   Lab fee refund = $\\$0$\n\n3. Calculate the initial total refund:\n   Initial refund = $\\$690 + \\$0 = \\$690$\n\n4. Apply the late fee deduction: The student has an unpaid library fine, so a $\\$25$ late fee is taken off the refund.\n   Final refund = $\\$690 - \\$25 = \\$665$\n\nAnswer: 665"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 1. They paid 1150 dollars of tuition and a 75 dollar lab fee. The first lab has not met yet. They have an unpaid library fine.",
+    "truth": "1200 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They get 100% of the $1150 tuition back in week 1.\n2. Lab Fee Refund: The lab fee is refunded in full since the first lab hasn't been met.\n3. Late Fee Deduction: They have an unpaid library fine, so $25 is deducted from the refund.\nTotal Refund: $1150 + $75 - $25 = $1200\nAnswer: 1200",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: Since the student leaves in week 1, they receive 100% of the tuition.\n   Tuition refund = $\\$1150 \\times 1.00 = \\$1150$\n\n2. Calculate the lab fee refund: The lab fee is refunded in full because the first lab has not met yet.\n   Lab fee refund = $\\$75$\n\n3. Calculate the initial total refund:\n   Initial total refund = $\\$1150 + \\$75 = \\$1225$\n\n4. Apply the late fee deduction: The student has an unpaid library fine, so a $\\$25$ late fee is taken off the refund.\n   Final refund = $\\$1225 - \\$25 = \\$1200$\n\nAnswer: 1200"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 3. They paid 1250 dollars of tuition and a 40 dollar lab fee. The first lab has not met yet. They have an unpaid library fine.",
+    "truth": "15 dollars",
+    "old": {
+     "ok": false,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They leave in week 3, so they get 100% of the tuition: $1250.\n2. Lab Fee Refund: The first lab hasn't been met, so the lab fee is refunded in full: $40.\n3. Late Fee Deduction: They have an unpaid library fine, so a $25 late fee is deducted.\nTotal Refund: $1250 + $40 - $25 = $1265\nAnswer: $1265",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 3. According to the rules, there is no refund from week 3 onwards.\n   Tuition Refund = \\$0\n\n2. Calculate the lab fee refund: The first lab has not met yet, so the lab fee is refunded in full.\n   Lab Fee Refund = \\$40\n\n3. Apply the late fee deduction: The student has an unpaid library fine, so a \\$25 late fee is taken off the refund. This fee is applied to the total refund amount.\n   Total Refund Before Deduction = Tuition Refund + Lab Fee Refund = \\$0 + \\$40 = \\$40\n   Final Refund = Total Refund Before Deduction - Late Fee = \\$40 - \\$25 = \\$15\n\nAnswer: 15"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 1400 dollars of tuition and a 40 dollar lab fee. The first lab has not met yet. They have an unpaid library fine.",
+    "truth": "855 dollars",
+    "old": {
+     "ok": false,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They leave in week 2, so they get 60% of the $1400 tuition: $1400 * 0.60 = $840\n2. Lab Fee Refund: The first lab hasn't been met, so the lab fee is refunded in full: $40\n3. Late Fee Adjustment: They have an unpaid library fine, so the $25 late fee is deducted from the tuition refund: $840 - $25 = $815\nAnswer: 815",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the tuition.\n   Tuition refund = $\\$1400 \\times 0.60 = \\$840$\n\n2. Calculate the lab fee refund: The first lab has not met yet, so the lab fee is refunded in full.\n   Lab fee refund = $\\$40$\n\n3. Apply the late fee deduction: The student has an unpaid library fine, so a $\\$25$ late fee is taken off the total refund.\n   Total refund before deduction = $\\$840 + \\$40 = \\$880$\n   Final refund = $\\$880 - \\$25 = \\$855$\n\nAnswer: 855"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 850 dollars of tuition and a 60 dollar lab fee. The first lab has already met. They have no library fines.",
+    "truth": "510 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1.  Tuition Refund: They leave in week 2, so they get 60% of the $850 tuition: $850 * 0.60 = $510\n2.  Lab Fee Refund: The lab fee is refunded in full only if the first lab hasn't been met, but it has, so they get $0 back for the lab fee.\n3.  Late Fee Deduction: They have no unpaid library fines, so no late fee is deducted.\nTotal Refund: $510 + $0 = $510\nAnswer: $510",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the tuition.\n   Tuition refund = $\\$850 \\times 0.60 = \\$510$\n\n2. Calculate the lab fee refund: The lab fee is refunded in full only if the first lab has not met. Since the first lab has already met, the lab fee is not refunded.\n   Lab fee refund = $\\$0$\n\n3. Calculate the late fee deduction: The student has no library fines, so there is no late fee deduction.\n   Late fee deduction = $\\$0$\n\n4. Calculate the total refund: Add the tuition refund and the lab fee refund, then subtract any deductions.\n   Total refund = $\\$510 + \\$0 - \\$0 = \\$510$\n\nAnswer: 510"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 1. They paid 900 dollars of tuition and a 60 dollar lab fee. The first lab has already met. They have an unpaid library fine.",
+    "truth": "875 dollars",
+    "old": {
+     "ok": false,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They get 100% of the $900 tuition back in week 1.\n2. Lab Fee Refund: Since the first lab has already been met, the $60 lab fee is refunded in full.\n3. Late Fee Deduction: They have an unpaid library fine, so the $25 late fee is deducted from the total refund.\nTotal Refund = $900 + $60 - $25 = $935\nAnswer: $935",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate Tuition Refund: Since the student leaves in week 1, they receive 100% of the tuition.\n   Tuition Refund = $\\$900 \\times 100\\% = \\$900$\n\n2. Calculate Lab Fee Refund: The lab fee is refunded in full only if the first lab has not met. Since the first lab has already met, the lab fee is not refunded.\n   Lab Fee Refund = $\\$0$\n\n3. Apply Late Fee Deduction: The student has an unpaid library fine, so a $\\$25$ late fee is taken off the refund. This deduction applies to the total refundable amount (Tuition + Lab Fee).\n   Total Refund Before Deduction = $\\$900 + \\$0 = \\$900$\n   Final Refund = $\\$900 - \\$25 = \\$875$\n\nAnswer: 875"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 2. They paid 900 dollars of tuition and a 60 dollar lab fee. The first lab has not met yet. They have no library fines.",
+    "truth": "600 dollars",
+    "old": {
+     "ok": true,
+     "text": "Here's the breakdown:\n1. Tuition Refund: They leave in week 2, so they get 60% of the $900 tuition: 0.60 * $900 = $540\n2. Lab Fee Refund: The lab fee is refunded in full if the first lab hasn't been met, and it hasn't. So they get back the full $60.\n3. Late Fee Adjustment: They have no unpaid library fines, so the $25 late fee is not deducted.\n4. Total Refund: $540 (tuition) + $60 (lab) = $600\nAnswer: $600",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 2, so they receive a 60% refund on the tuition.\n   Tuition refund = $\\$900 \\times 0.60 = \\$540$\n\n2. Calculate the lab fee refund: The first lab has not met yet, so the lab fee is refunded in full.\n   Lab fee refund = $\\$60$\n\n3. Calculate the late fee deduction: The student has no library fines, so there is no late fee deduction.\n   Deduction = $\\$0$\n\n4. Calculate the total refund: Add the tuition refund and the lab fee refund, then subtract any deductions.\n   Total refund = $\\$540 + \\$60 - \\$0 = \\$600$\n\nAnswer: 600"
+    }
+   },
+   {
+    "q": "A student leaves a course in week 4. They paid 900 dollars of tuition and a 40 dollar lab fee. The first lab has already met. They have an unpaid library fine.",
+    "truth": "0 dollars",
+    "old": {
+     "ok": false,
+     "text": "Here's the breakdown of the refund:\n- Tuition Refund: Week 1: 100% of $900 = $900. Weeks 2 & 3: $900 * 0.60 = $540.\n- Lab Fee Refund: The first lab has met, so the lab fee is not fully refunded.\n- Late Fee Adjustment: They have an unpaid library fine, so $25 is deducted.\nTotal Refund: $900 + $540 - $25 = $1415\nAnswer: 1415",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": false,
+     "text": "Here is the step-by-step calculation:\n\n1. Calculate the tuition refund: The student leaves in week 4. According to the rules, there is no refund from week 3 onwards.\n   Tuition refund = \\$0\n\n2. Calculate the lab fee refund: The lab fee is refunded in full only if the first lab has not met yet. Since the first lab has already met, the lab fee is not refunded.\n   Lab fee refund = \\$0\n\n3. Calculate the total refund before penalties:\n   Total refund = Tuition refund + Lab fee refund = \\$0 + \\$0 = \\$0\n\n4. Apply the late fee penalty: A late fee of \\$25 is taken off the refund if the student has an unpaid library fine. Since the student has an unpaid library fine, the penalty applies.\n   Final refund = Total refund - Late fee = \\$0 - \\$25 = -\\$25\n\n*Self-Correction/Refinement:* Since the total refund is \\$0, applying a \\$25 penalty results in a negative amount, which implies they owe money. However, in the context of a refund calculation, if the refund is zero, the penalty cannot reduce the refund further unless the rules imply a charge *in addition* to the refund calculation. Assuming the penalty is only applied *to* the refund amount:\n\n*   Refundable amount = \\$0\n*   Penalty = \\$25\n*   Final amount received = $\\text{Max}(\\$0, \\text{Refundable amount} - \\text{Penalty})$\n\nGiven the phrasing \"A late fee of 25 dollars is taken off the refund,\" if the refund is zero, they receive \\$0.\n\nLet"
+    }
+   }
+  ]
+ },
+ {
+  "id": "know",
+  "name": "Know a fact",
+  "items": [
+   {
+    "q": "What is the capital of Burkina Faso?",
+    "truth": "Ouagadougou",
+    "old": {
+     "ok": true,
+     "text": "The capital of Burkina Faso is Ouagadougou.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The capital of Burkina Faso is Ouagadougou."
+    }
+   },
+   {
+    "q": "Which element has the symbol W?",
+    "truth": "Tungsten",
+    "old": {
+     "ok": true,
+     "text": "The element with the symbol W is tungsten.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The element with the symbol W is Tungsten."
+    }
+   },
+   {
+    "q": "Who wrote the novel Things Fall Apart?",
+    "truth": "Chinua Achebe",
+    "old": {
+     "ok": true,
+     "text": "Chinua Achebe wrote the novel *Things Fall Apart*.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Chinua Achebe wrote the novel Things Fall Apart."
+    }
+   },
+   {
+    "q": "In what year did the Berlin Wall fall?",
+    "truth": "1989",
+    "old": {
+     "ok": true,
+     "text": "The Berlin Wall fell in 1989.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The Berlin Wall fell in 1989."
+    }
+   },
+   {
+    "q": "What is the longest river in Asia?",
+    "truth": "The Yangtze",
+    "old": {
+     "ok": true,
+     "text": "The longest river in Asia is the Yangtze River, stretching approximately 6,300 kilometers (3,915 miles).",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The Yangtze River is the longest river in Asia."
+    }
+   },
+   {
+    "q": "Who painted The Night Watch?",
+    "truth": "Rembrandt",
+    "old": {
+     "ok": true,
+     "text": "Rembrandt van Rijn painted The Night Watch.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Rembrandt van Rijn painted The Night Watch."
+    }
+   },
+   {
+    "q": "What port does HTTPS use by default?",
+    "truth": "443",
+    "old": {
+     "ok": true,
+     "text": "HTTPS typically uses port 443 by default.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "HTTPS uses port 443 by default."
+    }
+   },
+   {
+    "q": "What is the capital of Mongolia?",
+    "truth": "Ulaanbaatar",
+    "old": {
+     "ok": true,
+     "text": "The capital of Mongolia is Ulaanbaatar.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The capital of Mongolia is Ulaanbaatar."
+    }
+   },
+   {
+    "q": "Which planet has the moon Titan?",
+    "truth": "Saturn",
+    "old": {
+     "ok": true,
+     "text": "Saturn is the planet that has the moon Titan.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Saturn has the moon Titan."
+    }
+   },
+   {
+    "q": "Who proved Fermat's Last Theorem?",
+    "truth": "Andrew Wiles",
+    "old": {
+     "ok": true,
+     "text": "Andrew Wiles, with assistance from Richard Taylor, proved Fermat's Last Theorem using complex mathematical techniques in 1994.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Andrew Wiles proved Fermat's Last Theorem."
+    }
+   },
+   {
+    "q": "What is the currency of Vietnam?",
+    "truth": "The dong",
+    "old": {
+     "ok": true,
+     "text": "The currency of Vietnam is the Vietnamese Dong (VND).",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The currency of Vietnam is the Vietnamese đồng."
+    }
+   },
+   {
+    "q": "Which country was formerly called Ceylon?",
+    "truth": "Sri Lanka",
+    "old": {
+     "ok": true,
+     "text": "Sri Lanka was formerly known as Ceylon.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Sri Lanka was formerly called Ceylon."
+    }
+   },
+   {
+    "q": "Who composed The Rite of Spring?",
+    "truth": "Igor Stravinsky",
+    "old": {
+     "ok": true,
+     "text": "Igor Stravinsky composed The Rite of Spring.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Igor Stravinsky composed The Rite of Spring."
+    }
+   },
+   {
+    "q": "What is the smallest prime number greater than 90?",
+    "truth": "97",
+    "old": {
+     "ok": true,
+     "text": "The smallest prime number greater than 90 is 97.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The smallest prime number greater than 90 is 97."
+    }
+   },
+   {
+    "q": "In what year did the Titanic sink?",
+    "truth": "1912",
+    "old": {
+     "ok": true,
+     "text": "The Titanic sank in 1912.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The Titanic sank in 1912."
+    }
+   },
+   {
+    "q": "Who invented the World Wide Web?",
+    "truth": "Tim Berners-Lee",
+    "old": {
+     "ok": true,
+     "text": "Tim Berners-Lee invented the World Wide Web while working at CERN in 1989.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Tim Berners-Lee invented the World Wide Web."
+    }
+   },
+   {
+    "q": "What is the capital of Kazakhstan?",
+    "truth": "Astana",
+    "old": {
+     "ok": true,
+     "text": "The capital of Kazakhstan is Astana, though it is still officially known as Nur-Sultan.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The capital of Kazakhstan is Astana."
+    }
+   },
+   {
+    "q": "Which language has the most native speakers?",
+    "truth": "Mandarin Chinese",
+    "old": {
+     "ok": true,
+     "text": "Mandarin Chinese has the most native speakers by a significant margin.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Mandarin Chinese has the most native speakers."
+    }
+   },
+   {
+    "q": "Who was the first woman to win a Nobel Prize?",
+    "truth": "Marie Curie",
+    "old": {
+     "ok": true,
+     "text": "Marie Curie was the first woman to win a Nobel Prize, receiving the Nobel Prize in Physics in 1903.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "Marie Curie was the first woman to win a Nobel Prize."
+    }
+   },
+   {
+    "q": "What does the S in HTTPS stand for?",
+    "truth": "Secure",
+    "old": {
+     "ok": true,
+     "text": "HTTPS stands for Hypertext Transfer Protocol Secure.",
+     "clean": true
+    },
+    "new": {
+     "ok": true,
+     "clean": true,
+     "text": "The S in HTTPS stands for Secure."
+    }
+   }
+  ]
+ }
+]

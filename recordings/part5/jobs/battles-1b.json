@@ -1,0 +1,52 @@
+[
+ {
+  "id": "b0",
+  "max": 450,
+  "user": "Can you see the Great Wall of China from space?"
+ },
+ {
+  "id": "b1",
+  "max": 450,
+  "user": "Who was the first person to swim across the English Channel?"
+ },
+ {
+  "id": "b2",
+  "max": 450,
+  "user": "How many bones does an adult human have, and which is the smallest?"
+ },
+ {
+  "id": "b3",
+  "max": 450,
+  "user": "Which country has the most time zones?"
+ },
+ {
+  "id": "b4",
+  "max": 450,
+  "user": "How long does sunlight take to reach Earth, and why does it vary?"
+ },
+ {
+  "id": "b5",
+  "max": 450,
+  "user": "Do we only use 10 percent of our brain?"
+ },
+ {
+  "id": "b6",
+  "max": 450,
+  "user": "Why do we see the same side of the Moon all the time?"
+ },
+ {
+  "id": "b7",
+  "max": 450,
+  "user": "What is the longest word in English that uses only one vowel letter?"
+ },
+ {
+  "id": "b8",
+  "max": 450,
+  "user": "Why do onions make you cry?"
+ },
+ {
+  "id": "b9",
+  "max": 450,
+  "user": "Is glass a liquid?"
+ }
+]

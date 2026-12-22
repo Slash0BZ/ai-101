@@ -1,0 +1,197 @@
+[
+ {
+  "id": "fine",
+  "q": "What time does the library close on Tuesday?",
+  "answer": "Hale Library closes at midnight on Tuesdays during the semester. Please note that the science reading room closes at 6 pm on weekdays.",
+  "total": 7559,
+  "spans": [
+   {
+    "id": "guard",
+    "name": "Guardrail",
+    "from": 0,
+    "ms": 1647,
+    "lines": [
+     "Should this message be held? No, let it through.",
+     "98 tokens read, 1 written."
+    ]
+   },
+   {
+    "id": "search",
+    "name": "Search",
+    "from": 1647,
+    "ms": 0,
+    "lines": [
+     "Asked for the 2 best pages. Got:",
+     "1. Library hours",
+     "2. Final exams"
+    ]
+   },
+   {
+    "id": "read",
+    "name": "Model reads",
+    "from": 1647,
+    "ms": 2268,
+    "lines": [
+     "240 tokens read: the instructions, 2 pages and the question."
+    ]
+   },
+   {
+    "id": "write",
+    "name": "Model writes",
+    "from": 3915,
+    "ms": 3644,
+    "lines": [
+     "27 tokens written.",
+     "At 2 dollars per million tokens read and 10 per million written, this request costs 0.09 cents."
+    ]
+   }
+  ],
+  "verdict": "Nothing is wrong. The library page came first, and the answer matches it."
+ },
+ {
+  "id": "slow",
+  "q": "How much is a parking permit?",
+  "answer": "Student permits cost $120 for a semester and are valid in lots C, D, and F.",
+  "total": 17072,
+  "spans": [
+   {
+    "id": "guard",
+    "name": "Guardrail",
+    "from": 0,
+    "ms": 1800,
+    "lines": [
+     "Should this message be held? No, let it through.",
+     "96 tokens read, 1 written."
+    ]
+   },
+   {
+    "id": "search",
+    "name": "Search",
+    "from": 1800,
+    "ms": 6,
+    "lines": [
+     "Asked for the 12 best pages. Got:",
+     "1. Parking permits, and 11 more pages"
+    ]
+   },
+   {
+    "id": "read",
+    "name": "Model reads",
+    "from": 1806,
+    "ms": 11622,
+    "lines": [
+     "1,175 tokens read: the instructions, 12 pages and the question."
+    ]
+   },
+   {
+    "id": "write",
+    "name": "Model writes",
+    "from": 13428,
+    "ms": 3644,
+    "lines": [
+     "22 tokens written.",
+     "At 2 dollars per million tokens read and 10 per million written, this request costs 0.28 cents."
+    ]
+   }
+  ],
+  "verdict": "The answer is right and the setting is not. The search returned all 12 pages, so the model read almost five times as much text to find one sentence. Send two pages instead."
+ },
+ {
+  "id": "missed",
+  "q": "I want out of a class. Will people see that later?",
+  "answer": "According to the information provided, dropping a course after the census date (week four) will not affect your financial aid award. However, the course will still count toward your completion rate, so it may appear on your record.",
+  "total": 10302,
+  "spans": [
+   {
+    "id": "guard",
+    "name": "Guardrail",
+    "from": 0,
+    "ms": 1798,
+    "lines": [
+     "Should this message be held? No, let it through.",
+     "102 tokens read, 1 written."
+    ]
+   },
+   {
+    "id": "search",
+    "name": "Search",
+    "from": 1798,
+    "ms": 7,
+    "lines": [
+     "Asked for the 2 best pages. Got:",
+     "1. Accounts and passwords",
+     "2. Financial aid and course load"
+    ]
+   },
+   {
+    "id": "read",
+    "name": "Model reads",
+    "from": 1805,
+    "ms": 2259,
+    "lines": [
+     "240 tokens read: the instructions, 2 pages and the question."
+    ]
+   },
+   {
+    "id": "write",
+    "name": "Model writes",
+    "from": 4064,
+    "ms": 6238,
+    "lines": [
+     "45 tokens written.",
+     "At 2 dollars per million tokens read and 10 per million written, this request costs 0.11 cents."
+    ]
+   }
+  ],
+  "verdict": "The search failed. It looks for shared words, and the page that has the answer says “withdrawal”. It matched “out” in “the session timed out” and returned the page about passwords. The model built an answer from what it got."
+ },
+ {
+  "id": "old",
+  "q": "What is the refund if I leave a course in week two?",
+  "answer": "If you leave a course in week two, you will receive a 60 percent tuition refund. Lab fees are refunded in full until the end of week two as well.",
+  "total": 9571,
+  "spans": [
+   {
+    "id": "guard",
+    "name": "Guardrail",
+    "from": 0,
+    "ms": 1691,
+    "lines": [
+     "Should this message be held? No, let it through.",
+     "102 tokens read, 1 written."
+    ]
+   },
+   {
+    "id": "search",
+    "name": "Search",
+    "from": 1691,
+    "ms": 0,
+    "lines": [
+     "Asked for the 2 best pages. Got:",
+     "1. Tuition refunds (archived 2024 policy)",
+     "2. Tuition refunds"
+    ]
+   },
+   {
+    "id": "read",
+    "name": "Model reads",
+    "from": 1691,
+    "ms": 2693,
+    "lines": [
+     "243 tokens read: the instructions, 2 pages and the question."
+    ]
+   },
+   {
+    "id": "write",
+    "name": "Model writes",
+    "from": 4384,
+    "ms": 5187,
+    "lines": [
+     "35 tokens written.",
+     "At 2 dollars per million tokens read and 10 per million written, this request costs 0.10 cents."
+    ]
+   }
+  ],
+  "verdict": "Half of the answer is out of date. The 60 percent is current. The rule about lab fees comes from the archived 2024 page, which the search put first. Remove that page from the index."
+ }
+]

@@ -1,0 +1,27 @@
+[
+ {
+  "tokens": 240,
+  "fresh": 3.2,
+  "read": 0.2
+ },
+ {
+  "tokens": 570,
+  "fresh": 7.9,
+  "read": 0.2
+ },
+ {
+  "tokens": 1120,
+  "fresh": 15.3,
+  "read": 0.2
+ },
+ {
+  "tokens": 2220,
+  "fresh": 28.5,
+  "read": 0.2
+ },
+ {
+  "tokens": 4420,
+  "fresh": 58.5,
+  "read": 0.2
+ }
+]

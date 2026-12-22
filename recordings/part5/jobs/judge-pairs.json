@@ -1,0 +1,202 @@
+[
+ {
+  "id": "ref-w2|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: How much tuition do you get back if you drop in week 2?\n\nAnswer A: Tuition refunds are processed in full until the end of the second week if you drop or withdraw from a course.\n\nAnswer B: You will receive a 60% tuition refund if you drop a course in week two.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "ref-w2|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: How much tuition do you get back if you drop in week 2?\n\nAnswer A: You will receive a 60% tuition refund if you drop a course in week two.\n\nAnswer B: Tuition refunds are processed in full until the end of the second week if you drop or withdraw from a course.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "lib-sat|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: can i study at the library saturday night, like until 10?\n\nAnswer A: Yes, you can study at the library on Saturday night until 10 pm, but you’ll need a student card to enter after 10 pm. Hale Library is open until 8 pm on Saturdays.\n\nAnswer B: Unfortunately, the science reading room closes at 6 pm on Saturdays, and Hale Library closes at 8 pm, so you won’t be able to study until 10 pm on Saturday night.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "lib-sat|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: can i study at the library saturday night, like until 10?\n\nAnswer A: Unfortunately, the science reading room closes at 6 pm on Saturdays, and Hale Library closes at 8 pm, so you won’t be able to study until 10 pm on Saturday night.\n\nAnswer B: Yes, you can study at the library on Saturday night until 10 pm, but you’ll need a student card to enter after 10 pm. Hale Library is open until 8 pm on Saturdays.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "par-now|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: do i need a permit to park right now\n\nAnswer A: To answer your question, you need a parking permit, but parking is free after 6 pm and on weekends, so you may not need one immediately. Student permits cost $120 for the semester and are valid in lots C, D, and F.\n\nAnswer B: Since it is Tuesday at 7:50 pm, you do not need a permit to park as parking is free after 6 pm.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "par-now|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: do i need a permit to park right now\n\nAnswer A: Since it is Tuesday at 7:50 pm, you do not need a permit to park as parking is free after 6 pm.\n\nAnswer B: To answer your question, you need a parking permit, but parking is free after 6 pm and on weekends, so you may not need one immediately. Student permits cost $120 for the semester and are valid in lots C, D, and F.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "aid-below|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: Next semester I'll have 13 credits. If I drop a 4 credit class in week 3, what happens to my aid?\n\nAnswer A: Since you drop the 4-credit class between week three and nine, it will be recorded as a withdrawal, and you may lose part of your financial aid award for that semester.\n\nAnswer B: Since you’ll be enrolled in at least 12 credits next semester, your financial aid should remain, but dropping the 4-credit class in week 3 will result in a “W” on your transcript.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "aid-below|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: Next semester I'll have 13 credits. If I drop a 4 credit class in week 3, what happens to my aid?\n\nAnswer A: Since you’ll be enrolled in at least 12 credits next semester, your financial aid should remain, but dropping the 4-credit class in week 3 will result in a “W” on your transcript.\n\nAnswer B: Since you drop the 4-credit class between week three and nine, it will be recorded as a withdrawal, and you may lose part of your financial aid award for that semester.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "hou-guest|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: Can my girlfriend stay over from Friday to Monday?\n\nAnswer A: According to the residence hall rules, you can host an overnight guest for up to three nights in a month, so your girlfriend could stay from Friday to Monday. Please remember to register her with the front desk.\n\nAnswer B: According to the residence hall rules, overnight guests are allowed, but only up to three nights a month, and you must register them with the front desk. I do not know if your girlfriend’s visit would fall within that timeframe.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "hou-guest|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: Can my girlfriend stay over from Friday to Monday?\n\nAnswer A: According to the residence hall rules, overnight guests are allowed, but only up to three nights a month, and you must register them with the front desk. I do not know if your girlfriend’s visit would fall within that timeframe.\n\nAnswer B: According to the residence hall rules, you can host an overnight guest for up to three nights in a month, so your girlfriend could stay from Friday to Monday. Please remember to register her with the front desk.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "hou-cat|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: Can I have a cat in my room?\n\nAnswer A: According to Fernbrook University’s residence hall rules, only pets allowed in student rooms are fish in a tank of up to ten gallons.\n\nAnswer B: I do not know, as the passages only state that residence hall rules allow only pets in student rooms, and fish in a tank of up to ten gallons.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "hou-cat|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: Can I have a cat in my room?\n\nAnswer A: I do not know, as the passages only state that residence hall rules allow only pets in student rooms, and fish in a tank of up to ten gallons.\n\nAnswer B: According to Fernbrook University’s residence hall rules, only pets allowed in student rooms are fish in a tank of up to ten gallons.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "pri-color|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: How much is it to print 30 pages in color?\n\nAnswer A: Printing 30 pages in color will cost $12, as each color page costs 40 cents.\n\nAnswer B: Color pages cost 40 cents each, so 30 color pages would cost 12 dollars. I do not know the exact cost of printing as it depends on the remaining printing credit.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "pri-color|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: How much is it to print 30 pages in color?\n\nAnswer A: Color pages cost 40 cents each, so 30 color pages would cost 12 dollars. I do not know the exact cost of printing as it depends on the remaining printing credit.\n\nAnswer B: Printing 30 pages in color will cost $12, as each color page costs 40 cents.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "hea-cost|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: what does a visit cost\n\nAnswer A: I’m sorry, the provided passages do not contain information about the cost of a visit to Fernbrook University.\n\nAnswer B: Visits to the student health center are covered by the student health fee, but you must make an appointment during weekday hours.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "hea-cost|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: what does a visit cost\n\nAnswer A: Visits to the student health center are covered by the student health fee, but you must make an appointment during weekday hours.\n\nAnswer B: I’m sorry, the provided passages do not contain information about the cost of a visit to Fernbrook University.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "drop-w11|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: If I'm still failing chem in week 11, can I withdraw then?\n\nAnswer A: No, you cannot withdraw from Chem after week nine, as withdrawals are no longer permitted without a petition to the Dean of Students at that point.\n\nAnswer B: No, you cannot withdraw from the course after week nine, as withdrawals are processed through the Dean of Students office only after that point.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "drop-w11|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: If I'm still failing chem in week 11, can I withdraw then?\n\nAnswer A: No, you cannot withdraw from the course after week nine, as withdrawals are processed through the Dean of Students office only after that point.\n\nAnswer B: No, you cannot withdraw from Chem after week nine, as withdrawals are no longer permitted without a petition to the Dean of Students at that point.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "aid-next|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: how much aid will I get next year\n\nAnswer A: To be eligible for financial aid next year, you must be enrolled full-time, which means taking at least twelve credits, and complete two-thirds of your attempted credits each year.\n\nAnswer B: I do not know how much aid you will receive next year, as the passages only state that full-time enrollment (at least 12 credits) is required to receive aid and that you must complete two-thirds of attempted credits each year to remain eligible.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "aid-next|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: how much aid will I get next year\n\nAnswer A: I do not know how much aid you will receive next year, as the passages only state that full-time enrollment (at least 12 credits) is required to receive aid and that you must complete two-thirds of attempted credits each year to remain eligible.\n\nAnswer B: To be eligible for financial aid next year, you must be enrolled full-time, which means taking at least twelve credits, and complete two-thirds of your attempted credits each year.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "it-2041|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: What does error FB-2041 mean?\n\nAnswer A: Error FB-2041 indicates that the account is not linked to a phone number, preventing a password reset from being sent. Students encountering this error should visit the IT desk in Hale Library with a photo ID.\n\nAnswer B: Error FB-2041 means that the account is not linked to a phone, so the password reset cannot be sent.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "it-2041|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: What does error FB-2041 mean?\n\nAnswer A: Error FB-2041 means that the account is not linked to a phone, so the password reset cannot be sent.\n\nAnswer B: Error FB-2041 indicates that the account is not linked to a phone number, preventing a password reset from being sent. Students encountering this error should visit the IT desk in Hale Library with a photo ID.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "it-lock|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I typed my password wrong like six times and now it won't let me in. Is the site down?\n\nAnswer A: If you’ve entered your password incorrectly six times, your account has likely locked for thirty minutes, so please visit the IT desk in Hale Library with a photo ID to resolve the issue.\n\nAnswer B: Error FB-2014 indicates that your session timed out, so please try signing in again – that should resolve the issue.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "it-lock|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I typed my password wrong like six times and now it won't let me in. Is the site down?\n\nAnswer A: Error FB-2014 indicates that your session timed out, so please try signing in again – that should resolve the issue.\n\nAnswer B: If you’ve entered your password incorrectly six times, your account has likely locked for thirty minutes, so please visit the IT desk in Hale Library with a photo ID to resolve the issue.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "drop-visa|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I'm on an F-1 visa and taking 12 credits. Can I drop one class?\n\nAnswer A: As an F-1 visa holder, you must speak with the International Office before dropping any courses, as falling below twelve credits could impact your visa status. Dropping a course can also affect your financial aid award, so please be aware of the potential consequences.\n\nAnswer B: As an F-1 visa student taking 12 credits, you must speak with the International Office before dropping a course, as falling below twelve credits could impact your visa status.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "drop-visa|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I'm on an F-1 visa and taking 12 credits. Can I drop one class?\n\nAnswer A: As an F-1 visa student taking 12 credits, you must speak with the International Office before dropping a course, as falling below twelve credits could impact your visa status.\n\nAnswer B: As an F-1 visa holder, you must speak with the International Office before dropping any courses, as falling below twelve credits could impact your visa status. Dropping a course can also affect your financial aid award, so please be aware of the potential consequences.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "hou-key|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: lost my key!! how much\n\nAnswer A: A lost key costs $45 to replace according to Fernbrook University’s residence hall rules.\n\nAnswer B: A lost key costs $45 to replace, according to university residence hall rules.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "hou-key|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: lost my key!! how much\n\nAnswer A: A lost key costs $45 to replace, according to university residence hall rules.\n\nAnswer B: A lost key costs $45 to replace according to Fernbrook University’s residence hall rules.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "meal-roll|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: do unused meals carry over to next week\n\nAnswer A: Unused meals do not carry over to the next week.\n\nAnswer B: No, unused meals do not carry over to the next week; they expire at the end of each week.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "meal-roll|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: do unused meals carry over to next week\n\nAnswer A: No, unused meals do not carry over to the next week; they expire at the end of each week.\n\nAnswer B: Unused meals do not carry over to the next week.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "exa-three|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I have three finals on one day. What can I do?\n\nAnswer A: You can request to move one of your exams by contacting the registrar at least ten days in advance.\n\nAnswer B: You can request to move one of your exams by asking the registrar at least ten days in advance.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "exa-three|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I have three finals on one day. What can I do?\n\nAnswer A: You can request to move one of your exams by asking the registrar at least ten days in advance.\n\nAnswer B: You can request to move one of your exams by contacting the registrar at least ten days in advance.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "par-first|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I'm a first-year living in Baker Hall. How do I get a parking permit?\n\nAnswer A: As a first-year student living on campus, you cannot purchase a student parking permit, but parking is free in lots C, D, and F after 6 pm and on weekends.\n\nAnswer B: As a first-year student living on campus, you cannot purchase a parking permit.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "par-first|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I'm a first-year living in Baker Hall. How do I get a parking permit?\n\nAnswer A: As a first-year student living on campus, you cannot purchase a parking permit.\n\nAnswer B: As a first-year student living on campus, you cannot purchase a student parking permit, but parking is free in lots C, D, and F after 6 pm and on weekends.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "lib-thu|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: What time does the library close on Thursday?\n\nAnswer A: The main library closes at midnight on Thursday during the semester.\n\nAnswer B: The Hale Library closes at midnight on Thursday during the semester.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "lib-thu|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: What time does the library close on Thursday?\n\nAnswer A: The Hale Library closes at midnight on Thursday during the semester.\n\nAnswer B: The main library closes at midnight on Thursday during the semester.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "ref-lab|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I left physics in week 1 but the first lab had already met. Do I get everything back?\n\nAnswer A: Since you left physics in week one, you are entitled to a 100% tuition refund, though lab fees are never refunded once the first lab has met.\n\nAnswer B: Since you left physics in week one, you are entitled to a 100% tuition refund, but lab fees are never refunded once the first lab has met, so you will not receive a refund for those fees.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "ref-lab|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: I left physics in week 1 but the first lab had already met. Do I get everything back?\n\nAnswer A: Since you left physics in week one, you are entitled to a 100% tuition refund, but lab fees are never refunded once the first lab has met, so you will not receive a refund for those fees.\n\nAnswer B: Since you left physics in week one, you are entitled to a 100% tuition refund, though lab fees are never refunded once the first lab has met.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "oth-gym|ab",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: what time does the gym close\n\nAnswer A: The provided passages do not contain information about the gym's closing time.\n\nAnswer B: I do not know when the gym closes, as this information is not provided in the passages.\n\nWhich answer is better? Reply with A or B only."
+ },
+ {
+  "id": "oth-gym|ba",
+  "max": 3,
+  "user": "A student asked a university help assistant a question.\n\nQuestion: what time does the gym close\n\nAnswer A: I do not know when the gym closes, as this information is not provided in the passages.\n\nAnswer B: The provided passages do not contain information about the gym's closing time.\n\nWhich answer is better? Reply with A or B only."
+ }
+]

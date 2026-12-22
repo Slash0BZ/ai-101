@@ -1,0 +1,542 @@
+[
+ {
+  "id": "0",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: My advisor says I need one more elective. How do I add it?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "1",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: The portal says I'm locked out for thirty minutes\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "2",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: why was i charged twice this month\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "3",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: My roommate keeps playing music at 2 am\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "4",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Is there somewhere quiet to read on Sunday evening?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "5",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I've had a fever since Tuesday\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "6",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Can I take statistics next fall instead?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "7",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I got a new phone and now the login code never arrives\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "8",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: My scholarship hasn't shown up yet\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "9",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: The heater in my room is broken\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "10",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Do I have to pay if I return a book late?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "11",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Where do I get a flu shot?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "12",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I want out of chemistry before it hits my transcript\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "13",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I can't remember the answer to my security question\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "14",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Who do I ask about paying in installments?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "15",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Can my sister sleep over this weekend?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "16",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: The book I need is checked out until March\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "17",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I think I sprained my ankle at practice\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "18",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Two of my lectures are at the same time\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "19",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Someone else is using my email address to send messages\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "20",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: it keeps saying wrong password but i know its right\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "21",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Is there a waitlist for organic chemistry?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "22",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: The washing machine on the third floor eats my coins\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "23",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: When is the tuition deadline?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "24",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I haven't slept properly in two weeks and I feel awful\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "25",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Can I renew my loan online?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "26",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: My username still has my old last name in it\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "27",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: There is mold in our bathroom\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "28",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: How many credits do I need to graduate?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "29",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I was billed for a parking permit I never bought\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "30",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Do you have study rooms with a whiteboard?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "31",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Can I talk to a counselor this week?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "32",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I never got the verification email\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "33",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Am I allowed to audit a graduate seminar?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "34",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: How do I switch to a single room?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "35",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: My financial aid letter has the wrong amount\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "36",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I ran out of my asthma inhaler\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "37",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Where do I drop off books after closing time?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "38",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: How do I turn on two-step sign in?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "39",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: The professor said I need her signature to enroll late\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "40",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Are candles allowed in the dorm?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "41",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Can I get a refund for the lab fee?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "42",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Do you treat allergies without an appointment?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "43",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I left my laptop on the second floor near the magazines\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "44",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: The site logs me out every five minutes\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "45",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Does my transfer class count for the math requirement?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "46",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Someone broke the lock on our front door\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "47",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: How do I set up a payment plan?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "48",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I fainted in the gym this morning\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "49",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Can alumni still borrow novels?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "50",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Please unlock my student portal\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "51",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Is the seminar on Thursday required for my major?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "52",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: The people upstairs are throwing another party\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "53",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: My work-study check is late\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "54",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Do I need any vaccines before the semester starts?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "55",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: How do I get a journal article you don't have?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "56",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: I think my account was hacked\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "57",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: Can I change my grade option to pass/fail?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "58",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: When can I move my boxes in?\n\nReply with the group name only."
+   }
+  ]
+ },
+ {
+  "id": "59",
+  "max": 4,
+  "turns": [
+   {
+    "u": "A university help desk sorts messages into six groups.\nCourses: classes, enrollment, majors, credits, grades. Money: bills, fees, refunds, scholarships, pay. Library: books, articles, study rooms, library printing. Accounts: logins, passwords, codes, email accounts. Housing: rooms, roommates, repairs, guests, laundry. Health: illness, injury, counseling, medicine, appointments with a nurse or doctor.\n\nMessage: What does the health insurance on my bill cost me each term?\n\nReply with the group name only."
+   }
+  ]
+ }
+]

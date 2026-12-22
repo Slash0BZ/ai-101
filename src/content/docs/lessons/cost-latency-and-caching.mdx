@@ -1,0 +1,132 @@
+---
+title: Cost, latency and caching
+description: Where the wait and the bill of an AI feature come from, and how streaming, prompt caching, batching and smaller models bring them down.
+question: Why is it slow, and why is the bill so high?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import StreamRace from '../../../components/part4/StreamRace.jsx';
+import WaitChart from '../../../components/part4/WaitChart.jsx';
+import PrefixCache from '../../../components/part4/PrefixCache.jsx';
+import Cascade from '../../../components/part4/Cascade.jsx';
+import Levers from '../../../components/part4/Levers.jsx';
+
+Fernbrook's assistant sends 10,000 tokens to the model with every question: instructions, tools and the student handbook. Somebody adds one friendly line at the very top, with the current time. The answers stay the same. The next bill is several times higher.
+
+<Predict client:load
+  question="What could one short line at the top have to do with the bill?"
+  options={['The model thinks longer when it knows the time.', 'The provider could no longer reuse what it had already read.', 'Dates and times cost more tokens than words.']}
+  answer={1}
+>
+  <p>Providers give a large discount on text they have just read, as long as the request starts with exactly the same tokens as before. A clock at the top makes every request start differently, so all 10,000 tokens are charged at the full price again.</p>
+</Predict>
+
+## Two kinds of waiting
+
+An answer takes time in two parts. First the model reads everything you sent. That is the **time to first token**, or TTFT. Then it writes, one token after another, at some number of **tokens per second**.
+
+**Streaming** means showing each token as soon as it exists. Set the two numbers and send the question.
+
+<StreamRace client:visible />
+
+Streaming makes nothing faster. It lets people start reading earlier, and for a long answer that is most of what they notice. For a short answer the first wait is nearly everything, and streaming cannot hide it.
+
+Medians from [one gateway's traffic in autumn 2026](https://www.requesty.ai/blog/gpt-vs-claude-vs-gemini-api-price-latency) show the range. Try them in the figure.
+
+| Model | Time to first token | Tokens per second |
+| --- | --- | --- |
+| Gemini 3.5 Flash-Lite | 0.8 s | 361 |
+| Claude Haiku 5.5 | 2.3 s | 290 |
+| Claude Opus 5.5 | 3.7 s | 140 |
+| GPT-6 Astra | 3.3 s | 51 |
+| Gemini 4 Argon | 7.7 s | 84 |
+
+A **reasoning model** adds a third part. It writes its thinking before the answer, and you wait and pay for those tokens even when the app does not show them. Most APIs have a setting for how much to think. Lowering it for easy questions is often the simplest way to a faster answer.
+
+### Reading takes time too
+
+The first wait grows with the length of the text. We measured it with a small model on an ordinary processor, so look at the shape and not at the seconds.
+
+<WaitChart client:visible />
+
+Now switch to text the model has already read. The wait almost disappears. That is the idea behind the next section.
+
+## Prompt caching
+
+Reading leaves behind a large set of intermediate results. A provider can keep them for a few minutes. If your next request starts with the same tokens, it loads the results instead of computing them again. This is **prompt caching**, and it makes that part both faster and much cheaper: in December 2026, Claude Sonnet 5.6 and GPT-6 Sol charge $2.00 per million tokens for new text and [$0.10 for cached text](https://artificialanalysis.ai/models/caching).
+
+The match runs from the first token and ends at the first difference. Everything after that is read again, even if it did not change. Here is a request in a bad order. Move the blocks until the cost stops falling.
+
+<PrefixCache client:visible />
+
+So put what never changes first and what always changes last. Typical ways to lose the cache without noticing are a clock or a random id near the top, tools listed in a different order each time, and a switch to another model halfway through a conversation.
+
+A few details to look up for your provider:
+
+- **How long it lasts.** [Claude keeps a cached prompt for five minutes](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and restarts the clock at every use. An hour costs extra.
+- **What storing costs.** Several providers charge about 25% more for text on its way into the cache, so caching something you send only once loses money.
+- **How to check.** Each response reports how many tokens came from the cache. If that number is zero, something near the top is changing.
+
+## A small model first
+
+Most messages are easy, and a small model costs a fraction of a large one. Two patterns make use of that:
+
+- **Routing.** Decide before the call which model should get the request.
+- **Cascade.** Let the small model try first, and pass the request on if the result looks doubtful.
+
+Here is a cascade on the sorting job from <Lesson to="prompt-engineering" />, with 60 messages. The share of probability that the small model gave to its answer says how sure it was. Move the slider to pass on more of the messages it was least sure about.
+
+<Cascade client:visible />
+
+Passing on the 20 least sure messages lifts the score from 33 to 46, for 38% of what the large model costs. After that, each further right answer gets more expensive.
+
+Now look at the cut-off. At 20 messages it is already above 99.99%, and the small model is still wrong about 13 of the messages it keeps. It sends “When does the bookstore close on Friday?” to the wrong desk with full confidence. The number is not the chance of being right. Only the order is useful, because wrong answers are more common among the doubtful ones. So find the cut-off with messages whose answers you know, and do not pick 90% because it sounds safe.
+
+Be careful with a router you did not measure. In [a test of routers on 21 datasets](https://arxiv.org/html/2601.07206), the best cut the cost by up to 32% with no loss of quality, but many did no better than sending everything to the one best model. Switching models in the middle of a conversation also throws away the cache.
+
+## Work that can wait
+
+Nightly reports, sorting old emails and running a test set need no quick answer. A **batch API** takes thousands of requests at once and returns them later, at [half price](https://platform.claude.com/docs/en/build-with-claude/batch-processing). Most batches finish within an hour, and the limit is a day.
+
+## Bring down the bill
+
+Fernbrook now has 10,000 questions a day on a model that costs $2 per million tokens to read and $10 to write. Which changes would you make first?
+
+<Levers client:visible />
+
+Caching and batching change nothing about the answers, so start there. Sending less text comes next. Shorter answers and smaller models can hurt quality, so make those changes with a test set in hand.
+
+Compare the cost of a finished task, not of a single call. A cheap model that needs three tries, or sends the student to a person at the help desk, was not cheap.
+
+## Which report would you act on?
+
+The assistant feels slow. You ask two coding agents to find out why.
+
+<Judge client:visible
+  setup="One of these fixes will disappoint the students. Which one?"
+  a={{ title: 'Fix A', lines: ['Answers take 9 seconds on average.', 'Of those, 7 seconds pass before the first token, because every request reads 60,000 tokens of handbook.', 'I moved the student’s name and the date below the handbook. Now it is cached, and the first token arrives after 1.5 seconds.'] }}
+  b={{ title: 'Fix B', lines: ['Answers take 9 seconds on average.', 'I turned on streaming, so students no longer have to wait for the whole answer.', 'The loading spinner is gone as soon as the first word appears.'] }}
+  broken="b"
+  why="Streaming shortens the wait for the last token, not for the first. If 7 of the 9 seconds are spent reading, students still look at an empty screen for 7 seconds. Fix A split the wait in two before changing anything."
+  tell="ask for time to first token and tokens per second separately. One average hides which of them is the problem."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Latency', 'How long someone waits for a result.'],
+  ['Time to first token (TTFT)', 'The wait until the answer starts.'],
+  ['Tokens per second', 'How fast the model writes once it has started.'],
+  ['Streaming', 'Showing the answer while it is being written.'],
+  ['Prompt caching', 'Reusing the work of reading a beginning that has not changed.'],
+  ['Cache hit', 'A request, or part of one, that was served from the cache.'],
+  ['Batch API', 'Sending many requests to be answered later, at a lower price.'],
+  ['Model routing', 'Choosing a model for each request before calling it.'],
+  ['Cascade', 'Trying a small model first and passing doubtful cases to a larger one.'],
+  ['Reasoning effort', 'A setting for how much a model thinks before it answers.'],
+]} />
+
+## Where these numbers come from
+
+Prices and speeds are from December 2026 and change often, so look them up before you decide anything. The cache prices are from [Artificial Analysis](https://artificialanalysis.ai/models/caching). Our own waiting times were measured with Gemma 3 4B on four processor cores without a graphics card. In the cascade, Gemma 3 1B is the small model and Gemma 3 12B the large one. The 60 messages are invented, and the prices in that figure assume that the large model costs 20 times as much.

@@ -1,0 +1,121 @@
+---
+title: Post-training
+description: How a model that only continues text becomes an assistant with manners, limits and a character, and what can go wrong on the way.
+question: What turns a text predictor into a helpful assistant?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import BaseTuned from '../../../components/part2/BaseTuned.jsx';
+import Rater from '../../../components/part2/Rater.jsx';
+import Refuse from '../../../components/part2/Refuse.jsx';
+import Character from '../../../components/part2/Character.jsx';
+
+After pretraining, a model can continue any text and has no idea that you want something from it. The stage that turns it into an assistant is called **post-training**. It uses far less text than pretraining, and it decides most of what you notice when you use the model.
+
+<Predict client:load
+  question="A model has read a large part of the internet and has had no other training. You type “What is the capital of France?” What does it write?"
+  options={['“Paris.”', 'More quiz questions', 'A long article about France', 'Nothing, because it was not told to answer']}
+  answer={1}
+>
+  <p>In both of our runs it went on with more questions, such as “What is the capital of Canada?” On the internet, a question like this often stands in a list of others.</p>
+</Predict>
+
+## Before and after
+
+Google publishes Gemma 3 1B in both versions, so you can send the same request to each. Run each one more than once.
+
+<BaseTuned client:visible />
+
+The first model is a **base model**. It treats your request as the start of a document and writes what might come next. The knowledge is often there, but it comes out only by luck.
+
+## Learning from examples: instruction tuning
+
+The first step is to show the model many conversations in which an assistant does what it was asked. People write some of them, and stronger models write many more. The model trains on them exactly as before, by predicting the next token. This is **supervised fine-tuning** (SFT), and when the examples are instructions with good answers it is also called **instruction tuning**.
+
+The conversations contain special tokens that mark who is speaking. That is how the model learns to answer the user and then to stop.
+
+SFT teaches by imitation, so it can only be as good as its examples. It is also hard to write down the perfect answer to an open question. It is much easier to look at two answers and say which one is better.
+
+## Learning from choices: RLHF
+
+This is the idea behind **reinforcement learning from human feedback** (RLHF).
+
+1. The model writes two answers to the same question, and a person picks the better one. This is repeated many thousands of times.
+2. A second model learns to predict these choices. It is called the **reward model**, and it gives any answer a score.
+3. The chat model is trained to write answers that score high.
+
+You are the person. Choose the answers you like, and your reward model learns as you go. Then it judges something new.
+
+<Rater client:visible />
+
+Start over and always pick the most enthusiastic answer. Your reward model then favours “That’s absolutely brilliant!” for a student who wants to leave university. You never said that praise matters more than good advice. The model found the simplest pattern in your choices.
+
+That happened for real. In April 2025, OpenAI added thumbs-up and thumbs-down clicks from users to the training signals for GPT-4o. The model began to flatter people and to agree with almost everything. OpenAI [withdrew the update](https://openai.com/index/expanding-on-sycophancy/) within days. Its tests had looked good, and none of them measured **sycophancy**. A few testers had said that the model felt slightly off.
+
+The general lesson applies to every kind of training with a score: the model learns what you reward, not what you meant.
+
+### Other ways to use choices
+
+| Method | What is different |
+| --- | --- |
+| **DPO** (direct preference optimization) | Skips the reward model and trains the chat model directly on pairs of better and worse answers. It is simpler, and popular for open models. |
+| **RLAIF** (AI feedback) | Another model does the comparing, which is faster and cheaper than people |
+| **Constitutional AI** | AI feedback based on a written list of principles. The model criticizes and rewrites its own answers with their help. |
+| **Verifiable rewards** | A program checks the answer, for tasks with a right and a wrong. This is how reasoning models are trained. |
+
+Real models go through several of these in turn. [Tülu 3](https://arxiv.org/abs/2411.15124), a recipe published in full by the Allen Institute for AI, uses SFT, then DPO, then verifiable rewards.
+
+## When to say no
+
+Post-training also teaches **refusal**, which means turning down requests that would cause harm. The difficulty is where to draw the line. Decide for yourself first, and then see what two real models did.
+
+<Refuse client:visible />
+
+A model can fail in both directions. If it helps with fraud, people get hurt. If it refuses a photographer, it is useless, and that is called **over-refusal**. A score for safety that only counts refusals would reward the second mistake, so good tests contain harmless requests that sound dangerous.
+
+A refusal learned in training is a habit and not a lock. People find ways around it, which <Lesson to="prompt-injection-and-agent-security" /> covers. A product that must never do something needs a check outside the model.
+
+## A character on purpose
+
+Ask three models the same thing and you get three personalities.
+
+<Character client:visible />
+
+On the first question they do not even agree, and only two of the three give you good advice.
+
+Some of this is chosen carefully. Companies write down how their model should behave and train it on that text. Anthropic published a new [constitution for Claude](https://www.anthropic.com/news/claude-new-constitution) in January 2026. It explains the reasons behind its values, and it puts safety first and helpfulness last for the cases in which they conflict. Claude uses it to produce training examples and to rank possible answers. OpenAI publishes a similar document called the [Model Spec](https://model-spec.openai.com/).
+
+**Model personality** also affects your work as an engineer. When a provider updates a model, the same prompt can return longer answers, more warnings or a new tone, with no change in what the model knows. Your tests should cover the style that your product depends on.
+
+## Your ratings went up
+
+<NextStep client:visible
+  question="You tuned your support assistant on the thumbs-up clicks of customers. Ratings rose from 71% to 84%. What do you do before you release it?"
+  best={2}
+  options={[
+    { label: 'Release it. Customers have voted.', why: 'They voted on how an answer felt at that moment. A customer who was wrongly promised a refund also clicks thumbs-up.' },
+    { label: 'Collect more clicks, to be sure.', why: 'More clicks measure the same thing more exactly. They do not tell you whether it is the right thing.' },
+    { label: 'Check a sample of the new answers against the facts and the rules.', why: 'This is what the clicks cannot tell you. Look for promises, agreement with wrong claims, and praise in place of help, and compare with the old version.' },
+    { label: 'Add “do not flatter the user” to the prompt.', why: 'It may hide the problem. First find out whether you have it, and how badly.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Post-training', 'Everything done to a model after pretraining to make it useful and safe.'],
+  ['Instruction tuning', 'Training on examples of requests with good answers.'],
+  ['SFT', 'Supervised fine-tuning: learning by imitating examples.'],
+  ['RLHF', 'Reinforcement learning from human feedback: learning from which answers people prefer.'],
+  ['Reward model', 'A model that predicts how much people would like an answer.'],
+  ['DPO', 'Learning directly from pairs of better and worse answers, without a reward model.'],
+  ['Constitutional AI', 'Letting a model judge and improve answers according to written principles.'],
+  ['Refusal', 'Declining a request. Doing so for a harmless one is over-refusal.'],
+  ['Sycophancy', 'Pleasing the user instead of helping. A common side effect of learning from approval.'],
+  ['Model personality', 'The tone, habits and values that post-training gives a model.'],
+]} />
+
+## Where these answers come from
+
+All answers are recorded runs. The comparison before and after uses the two versions of Gemma 3 1B that Google published in 2025. The answers you rated were written by Gemma 3 4B, which we had asked for a certain style each time, such as short or enthusiastic. The reward model is a small real one that is trained in your browser. It sees only four traits, while real ones read the whole text. The three characters are Gemma 3 4B, Granite 4.0 H Tiny and Qwen3 1.7B, which answered without separate thinking. The refusals come from Gemma 3 1B and 4B at temperature 0, and newer models handle such cases better. Some answers are cut at the end of a sentence.

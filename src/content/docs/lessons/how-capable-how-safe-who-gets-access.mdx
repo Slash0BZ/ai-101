@@ -1,0 +1,109 @@
+---
+title: How capable, how safe, who gets access
+description: How to read the best-known chart of AI progress, how companies test for danger and decide on a release, and what AI means for energy and jobs.
+question: Who decides whether a model is safe to release, and on what evidence?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Horizon from '../../../components/part10/Horizon.jsx';
+import Release from '../../../components/part10/Release.jsx';
+import Energy from '../../../components/part10/Energy.jsx';
+
+In April 2026 Anthropic finished its strongest model and [did not release it](https://www.axios.com/2026/04/07/anthropic-mythos-preview-cybersecurity-risks). The model, Claude Mythos Preview, was too good at finding ways into other people’s computers. A small group of companies got it first, to fix their own software.
+
+This lesson is about how anyone knows such a thing, and what happens next.
+
+<Predict client:load
+  question="A chart says that a model has a time horizon of 12 hours. What does that mean?"
+  options={['It can work for 12 hours without a person.', 'It succeeds about half the time on tasks that take a human expert 12 hours.', 'It can do anything a person can do in 12 hours.']}
+  answer={1}
+>
+  <p>The 12 hours measure how long the task takes a person. The model may need twenty minutes. And it still fails every second time.</p>
+</Predict>
+
+## How capable?
+
+Benchmark scores fill up. Once every model gets 95%, the test says little. [METR](https://metr.org/time-horizons/), a research group, measures something that has no top: the **time horizon**. It collects tasks, mostly in software, estimates how long each takes an expert, and finds the length at which a model succeeds half the time.
+
+<Horizon client:visible />
+
+Try both switches. On the plain scale, nothing happens for years and then everything happens. On the **log scale**, where each step up is a multiplication, the same dots lie near a straight line. That is what steady doubling looks like. By [METR’s November 2026 update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), the horizon doubles about every three and a half months.
+
+Then ask for 80% success. For Claude Opus 4.6, 12 hours become 70 minutes. If you plan to leave an agent alone, that second number is closer to what you need, and even it fails one time in five.
+
+Before you use this chart in an argument, know its limits:
+
+- **The tasks are tidy.** They are clearly described and can be scored by a program. Most work is neither.
+- **The top is blurry.** For the strongest models the test had too few long tasks. Look at how tall the yellow line gets.
+- **Judgment lags behind.** In the same update, models were worse than people at tasks that depend on taste, such as designing a good test.
+
+## How safe?
+
+Companies also test for skills that nobody wants. A **dangerous capability test** asks whether a model could help someone make a biological weapon, break into a computer network, or act against its makers without being noticed.
+
+The big developers have each published a **safety framework**, a plan made in advance that says: if a model can do this, we must first have that protection. Anthropic calls its plan the [Responsible Scaling Policy](https://anthropic.com/news/responsible-scaling-policy-v3), and OpenAI has the Preparedness Framework. In September 2026 OpenAI’s [GPT-6 Astra](https://openai.com/index/safety-overview-gpt-6-astra) became the first model to reach that framework’s highest level, Critical, for cyberattacks.
+
+The results go into a **system card**, a long report that comes with a new model. It is the most useful document of a launch. Look for the tests the model did badly on, who ran them, and what the authors say they could not find out.
+
+These frameworks have two weak points. The company that wants to sell the model also decides whether it passed. And the limits are hard to measure. Anthropic itself wrote in 2026 that it is often unsure whether a model has crossed one. Independent testers, such as METR and the UK’s AI Security Institute, are one answer. Laws are another, and <Lesson to="privacy-copyright-and-the-law" /> covers them.
+
+## Who gets access?
+
+A release is no longer a yes or a no. Take four decisions.
+
+<Release client:visible />
+
+A **restricted release** gives the full model only to people who have been checked. In 2026 this became normal. [Claude Fable 5.2 and Claude Mythos 5.2](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) are the same model underneath. Anyone can use Fable, whose filters block risky requests. Mythos has fewer filters and is for vetted security and biology teams. OpenAI [did much the same](https://axios.com/2026/09/01/openai-astras-cyber-critical) with Astra’s cyber skills.
+
+If you build products, you will meet the edges of this. A filter may block an honest security question from your user, or send it to a weaker model, and your product has to handle that politely.
+
+The **open-weight debate** is about models that cannot be restricted, because anyone can download them. In May 2026 the best open models were about [four months behind](https://epoch.ai/data-insights/open-closed-eci-gap) the best closed ones.
+
+| For publishing weights | Against |
+| --- | --- |
+| Anyone can study and check the model | Safety training can be removed |
+| No company can cut you off or read your data | A mistake cannot be called back |
+| Small companies and countries can compete | Attackers get the same model as everyone else |
+
+Both columns are true. People differ over which risk is larger, and the answer may change as models get stronger.
+
+## What it costs everyone else
+
+Training and running models takes chips, buildings and electricity. Data centers used about 1.5% of the world’s electricity in 2025, and the International Energy Agency [expects about 3%](https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use) in 2030. That includes everything they do, not only AI.
+
+What about your share? It depends much more on what you ask for than on how often.
+
+<Energy client:visible />
+
+A hundred short questions are nothing next to a hot shower. A hundred agent runs with long reasoning are a different matter. The local picture matters too, since one data center can strain the grid and the water supply of one town.
+
+## Jobs
+
+The best evidence so far is about young workers. Among Americans aged 22 to 25 in the jobs most exposed to AI, employment was [about 19% lower](https://digitaleconomy.stanford.edu/news/canariesaug26/) in June 2026 than it would have been if it had followed less exposed jobs. For experienced workers there was no such gap, and the change came mostly from less hiring.
+
+The authors warn that this does not prove that AI is the cause. Some of the trend began earlier, and it shrinks when education is taken into account. It does fit the idea of this course: the tasks that beginners used to get are the ones agents do first, and the judgment that came from doing them has to be learned another way.
+
+## And AGI?
+
+**AGI**, artificial general intelligence, has no agreed meaning. For some it is a system that does most paid work as well as people. For others it has to learn anything a person can learn. By the first, some say it is close. By the second, <Lesson to="continual-learning" /> shows what is missing.
+
+When someone says that AGI has arrived, or never will, ask which definition they use and what result would change their mind. Then look at what the system can do on your task.
+
+## Words to know
+
+<Terms items={[
+  ['Time horizon', 'The length of task, in human time, that a model completes at a given success rate.'],
+  ['Log scale', 'A scale where each step multiplies. Steady doubling becomes a straight line.'],
+  ['Dangerous capability test', 'A test of whether a model could help cause serious harm.'],
+  ['Safety framework', 'A company’s advance plan: which skills require which protections.'],
+  ['System card', 'The report on a model’s abilities, risks and tests, published with it.'],
+  ['Restricted release', 'Giving the full model only to people who have been vetted.'],
+  ['Open-weight debate', 'The argument over whether strong models should be free to download.'],
+  ['Compute', 'The processing power used to train or run models, and the resource most companies are short of.'],
+  ['AGI', 'Artificial general intelligence. Ask for the definition each time.'],
+]} />
+
+## Where these numbers come from
+
+The chart shows [METR’s published results](https://metr.org/assets/benchmark_results_1_1.yaml) for 16 models, from version 1.1 of its test. Newer models are measured with a newer test that cannot be put on the same chart. Energy per request comes from [Our World in Data](https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use), which cites 0.3 watt-hours for a short question, 1.1 for a simple agent request and 50 for one with reasoning. These are estimates from 2025 and 2026. The comparisons are our own arithmetic with typical devices. The four release decisions are written for this lesson, and the third and fourth have no agreed answer.

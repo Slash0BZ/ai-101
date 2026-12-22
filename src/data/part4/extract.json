@@ -1,0 +1,604 @@
+{
+ "messages": [
+  {
+   "id": "swap",
+   "label": "Two courses",
+   "text": "hi its priya, student 4417. i wanna get out of chem 201 before it ruins my gpa lol. if theres a seat in bio 110 put me there instead thx",
+   "want": "{\"student\": 4417, \"action\": \"swap\", \"leave\": \"CHEM 201\", \"join\": \"BIO 110\"}"
+  },
+  {
+   "id": "drop",
+   "label": "One course",
+   "text": "Hello, I would like to leave ART 150. My student number is 9023. Kind regards, Tom",
+   "want": "{\"student\": 9023, \"action\": \"drop\", \"leave\": \"ART 150\", \"join\": null}"
+  },
+  {
+   "id": "noid",
+   "label": "No student number",
+   "text": "Please add me to MATH 240, my advisor already said yes!",
+   "want": "{\"student\": null, \"action\": \"add\", \"leave\": null, \"join\": \"MATH 240\"}"
+  }
+ ],
+ "runs": {
+  "ask": {
+   "swap": [
+    {
+     "a": "```json\n{\n  \"student_number\": \"4417\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"Chem 201\",\n  \"course_to_join\": \"Bio 110\"\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"4417\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"Chem 201\",\n  \"course_to_join\": \"Bio 110\"\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"4417\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"Chem 201\",\n  \"course_to_join\": \"Bio 110\"\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"4417\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"Chem 201\",\n  \"course_to_join\": \"Bio 110\"\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"4417\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"Chem 201\",\n  \"course_to_join\": \"Bio 110\"\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"4417\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"Chem 201\",\n  \"course_to_join\": \"Bio 110\"\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    }
+   ],
+   "drop": [
+    {
+     "a": "```json\n{\n  \"student_number\": \"9023\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"ART 150\",\n  \"course_to_join\": null\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"9023\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"ART 150\",\n  \"course_to_join\": null \n}\n```\n\n**Explanation:**\n\n*   **student\\_number:**  Extracts the student number \"9023\" from the message.\n*   **action:**  Identifies the action being performed as \"leave\".\n*   **course\\_to\\_leave:**  Determines the course to be left, which is \"ART 150\".\n*   **course\\_to\\_join:**  Since the message only indicates leaving a course, there's no course to join mentioned.  Therefore",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"9023\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"ART 150\",\n  \"course_to_join\": null,\n  \"sender\": \"Tom\"\n}\n```\n\n**Explanation:**\n\n*   **student\\_number:**  The student's ID number.\n*   **action:** The type of operation being performed (in this case, \"leave\").\n*   **course\\_to\\_leave:** The name of the course the student wants to leave.\n*   **course\\_to\\_join:**  Since the message doesn't specify a course to join, it's set to `null`.\n*   **",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"9023\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"ART 150\",\n  \"course_to_join\": null\n}\n```\n\n**Explanation:**\n\n*   **student\\_number:**  The student's ID is extracted and stored as a string.\n*   **action:**  Indicates the type of operation – in this case, \"leave\".\n*   **course\\_to\\_leave:**  The course the student wishes to leave is \"ART 150\".\n*   **course\\_to\\_join:**  Since the message only specifies leaving a course, there's no course to join mentioned. I've",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"9023\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"ART 150\",\n  \"course_to_join\": null\n}\n```\n\n**Explanation:**\n\n*   **student\\_number:**  The student's ID number.\n*   **action:**  Indicates the desired action (leave in this case).\n*   **course\\_to\\_leave:** The course the student wants to exit.\n*   **course\\_to\\_join:**  Since the message doesn't specify a course to join, it's set to `null`.  If you knew the student was joining a course, you'd include that information here",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"9023\",\n  \"action\": \"leave\",\n  \"course_to_leave\": \"ART 150\",\n  \"course_to_join\": null\n}\n```\n\n**Explanation:**\n\n*   **student\\_number:**  The student's unique identifier, extracted from the message.\n*   **action:**  The type of action being performed (\"leave\" in this case).\n*   **course\\_to\\_leave:** The name of the course the student wants to exit.\n*   **course\\_to\\_join:**  The message doesn't specify a course the student wants to join, so it's set to `null` (or could be omitted",
+     "p": true,
+     "f": false,
+     "r": false
+    }
+   ],
+   "noid": [
+    {
+     "a": "```json\n{\n  \"student_number\": \"Unknown\",\n  \"action\": \"join\",\n  \"course_to_join\": \"MATH 240\",\n  \"previous_course\": \"None\",\n  \"confirmation\": \"Advisor confirmed\"\n}\n```\n\n**Note:**  I've set `student_number` to \"Unknown\" because the original message doesn't provide it.  I've also added `previous_course` to \"None\" since the student is explicitly leaving a course.  I've included the confirmation in the `confirmation` field for completeness.\n\n**Explanation of Fields:**\n\n*   **student\\_number:** The student's unique identifier.  (Needs to be replaced with the actual value",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"Unknown\",\n  \"action\": \"add_to_course\",\n  \"course_to_leave\": null,\n  \"course_to_join\": \"MATH 240\"\n}\n```\n\n**Explanation:**\n\n*   **student\\_number:**  I've marked this as \"Unknown\" because the message doesn't provide a student number. You'd need to extract that from a system or database.\n*   **action:**  \"add\\_to\\_course\" clearly indicates the desired action.\n*   **course\\_to\\_leave:** The message doesn't state the student is leaving any courses, so it's set to `null`.\n*   **course",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"unknown\",  // Replace with the actual student number if available\n  \"action\": \"join\",\n  \"course_to_join\": \"MATH 240\",\n  \"course_to_leave\": null // No course to leave in this message\n}\n```\n\n**Explanation:**\n\n*   **student\\_number:**  I've set this to \"unknown\" as the message doesn't provide a student number.  You'll need to replace this with the appropriate value.\n*   **action:** \"join\" because the student is requesting to *add* themself to a course.\n*   **course\\_to\\_join:** \"MATH 240\" is clearly stated",
+     "p": false,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"Unknown\",\n  \"action\": \"join\",\n  \"course_to_join\": \"MATH 240\",\n  \"course_to_leave\": \"None\"\n}\n```\n\n**Note:** The student number is marked as \"Unknown\" because it wasn't provided in the original message. You'll need to extract that from another source (e.g., student record) to fill it in.",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"Unknown\",\n  \"action\": \"join\",\n  \"course_to_join\": \"MATH 240\",\n  \"course_to_leave\": null\n}\n```\n\n**Note:** The student number is \"Unknown\" as it's not provided in the message.  You'll need to populate that with the actual student number when you implement this.  `course_to_leave` is set to `null` because the message indicates the student is *joining* a course.",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student_number\": \"Unknown\",\n  \"action\": \"add\",\n  \"course_to_leave\": null,\n  \"course_to_join\": \"MATH 240\",\n  \"notes\": \"Advisor confirmed\"\n}\n```\n\n**Note:**  I've set the student number to \"Unknown\" as it wasn't provided in the message.  You'll need to replace this with the actual student number.  Also, since the message doesn't state a course the student is leaving, I've set `course_to_leave` to `null`.",
+     "p": true,
+     "f": false,
+     "r": false
+    }
+   ]
+  },
+  "keys": {
+   "swap": [
+    {
+     "a": "```json\n{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    }
+   ],
+   "drop": [
+    {
+     "a": "```json\n{\n  \"student\": 9023,\n  \"action\": \"leave\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 9023,\n  \"action\": \"leave\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 9023,\n  \"action\": \"leave\",\n  \"leave\": \"ART 150\"\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 9023,\n  \"action\": \"leave\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 9023,\n  \"action\": \"leave\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}\n```",
+     "p": true,
+     "f": false,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 9023,\n  \"action\": \"leave\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}\n```\n\n**Explanation:**\n\n*   **student:**  The student number is extracted as a numerical value (9023).\n*   **action:** The message explicitly states the desire to \"leave\" a course.\n*   **leave:** The course code to leave is \"ART 150\".\n*   **join:** Since the message only indicates leaving a course, there's no mention of joining a course, so it's set to `null`.",
+     "p": true,
+     "f": false,
+     "r": false
+    }
+   ],
+   "noid": [
+    {
+     "a": "```json\n{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}\n```",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}\n```\n\n**Explanation:**\n\n*   **student:**  I've assigned a value of 1 to the \"student\" key.  This represents the student's ID.  You can change this to an appropriate ID if available.\n*   **action:** The message clearly indicates an \"add\" action, so this is set to \"add\".\n*   **leave:** The message doesn't mention dropping a course, so \"leave\" is set to `null`.\n*   **join:** The message explicitly states \"add me to MATH 240",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "```json\n{\n  \"student\": 123,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}\n```\n\n**Explanation:**\n\n*   **student:**  I've assumed a student ID of `123`.  You should replace this with the actual student's ID if known.\n*   **action:**  The message clearly indicates the action is to \"add\" a course.\n*   **leave:** The message doesn't mention dropping a course, so `leave` is set to `null`.\n*   **join:** The message explicitly states the student wants to \"join\" the course \"MATH 240\".",
+     "p": true,
+     "f": true,
+     "r": false
+    }
+   ]
+  },
+  "strict": {
+   "swap": [
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    }
+   ],
+   "drop": [
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": \"\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": \"\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": \"\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": \"\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": \"\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": \"\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    }
+   ],
+   "noid": [
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": \"\",\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": \"N/A\",\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": \"\",\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": \"\",\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": \"\",\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 123,\n  \"action\": \"add\",\n  \"leave\": \"None\",\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    }
+   ]
+  },
+  "nulls": {
+   "swap": [
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"drop\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    }
+   ],
+   "drop": [
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    }
+   ],
+   "noid": [
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    },
+    {
+     "a": "{\n  \"student\": 1,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": false
+    }
+   ]
+  },
+  "large": {
+   "swap": [
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 4417,\n  \"action\": \"swap\",\n  \"leave\": \"chem 201\",\n  \"join\": \"bio 110\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    }
+   ],
+   "drop": [
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": 9023,\n  \"action\": \"drop\",\n  \"leave\": \"ART 150\",\n  \"join\": null\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    }
+   ],
+   "noid": [
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    },
+    {
+     "a": "{\n  \"student\": null,\n  \"action\": \"add\",\n  \"leave\": null,\n  \"join\": \"MATH 240\"\n}",
+     "p": true,
+     "f": true,
+     "r": true
+    }
+   ]
+  }
+ }
+}

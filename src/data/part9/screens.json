@@ -1,0 +1,134 @@
+[
+ {
+  "id": "room",
+  "name": "Book a room",
+  "q": "I want to book a study room for tomorrow.",
+  "note": "Three inputs and a button. The model never drew a button. It asked for one, and the app has its own.",
+  "parts": [
+   {
+    "id": "root",
+    "component": "Column",
+    "children": [
+     "room_details",
+     "book_button"
+    ]
+   },
+   {
+    "id": "room_details",
+    "component": "Column",
+    "children": [
+     "start_time",
+     "duration",
+     "number_of_people"
+    ]
+   },
+   {
+    "id": "start_time",
+    "component": "TextField",
+    "label": "Start Time"
+   },
+   {
+    "id": "duration",
+    "component": "ChoicePicker",
+    "label": "Duration",
+    "options": [
+     {
+      "label": "1 hour",
+      "value": "1"
+     },
+     {
+      "label": "2 hours",
+      "value": "2"
+     }
+    ]
+   },
+   {
+    "id": "number_of_people",
+    "component": "TextField",
+    "label": "Number of People (Max 8)"
+   },
+   {
+    "id": "book_button",
+    "component": "Button",
+    "child": "book_label",
+    "action": {
+     "event": {
+      "name": "book_room"
+     }
+    }
+   },
+   {
+    "id": "book_label",
+    "component": "Text",
+    "text": "Book Room"
+   }
+  ]
+ },
+ {
+  "id": "drop",
+  "name": "Compare refunds",
+  "q": "I might leave a course. How much do I get back in week 1, week 2 and week 3?",
+  "note": "Three cards, one for each week. The numbers come from the refund page, and nothing on this screen checks them.",
+  "parts": [
+   {
+    "id": "root",
+    "component": "Column",
+    "children": [
+     "refund_week1",
+     "refund_week2",
+     "refund_week3"
+    ]
+   },
+   {
+    "id": "refund_week1",
+    "component": "Card",
+    "child": "text_week1"
+   },
+   {
+    "id": "text_week1",
+    "component": "Text",
+    "text": "Week 1 refund is 100%."
+   },
+   {
+    "id": "refund_week2",
+    "component": "Card",
+    "child": "text_week2"
+   },
+   {
+    "id": "text_week2",
+    "component": "Text",
+    "text": "Week 2 refund is 60%."
+   },
+   {
+    "id": "refund_week3",
+    "component": "Card",
+    "child": "text_week3"
+   },
+   {
+    "id": "text_week3",
+    "component": "Text",
+    "text": "From week three, there is no refund."
+   }
+  ]
+ },
+ {
+  "id": "hours",
+  "name": "Library hours",
+  "q": "What time does the library close on Tuesday?",
+  "note": "One sentence is enough here, and the model saw that. Most questions do not need a screen.",
+  "parts": [
+   {
+    "id": "root",
+    "component": "Column",
+    "children": [
+     "answer"
+    ]
+   },
+   {
+    "id": "answer",
+    "component": "Text",
+    "text": "Hale Library closes at midnight from Monday to Thursday during the semester."
+   }
+  ]
+ }
+]

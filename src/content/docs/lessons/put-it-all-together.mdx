@@ -1,0 +1,87 @@
+---
+title: Put it all together
+description: Read a product launch like an engineer, review the design of a complete AI product, and keep your knowledge fresh after the course.
+question: Can you tell what is right, what is wrong, and what to do next?
+---
+
+import { NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Launch from '../../../components/part10/Launch.jsx';
+import Review from '../../../components/part10/Review.jsx';
+import { lessonBySlug } from '../../../course.mjs';
+
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const lessons = Object.fromEntries(
+  ['cost-latency-and-caching', 'rag-end-to-end', 'tools-mcp-and-skills', 'prompt-injection-and-agent-security', 'memory', 'graders', 'monitoring-and-feedback', 'privacy-copyright-and-the-law']
+    .map((slug) => [slug, { title: lessonBySlug[slug].title, href: lessonBySlug[slug].live ? `${base}/lessons/${slug}/` : null }]),
+);
+
+There is nothing new to learn in this lesson. You will do two jobs that AI engineers do every week, using what you already know.
+
+## Read a launch
+
+A new model comes out nearly every week, and each one is announced as a breakthrough. Your team will ask whether to switch. Go through this announcement and decide what each sentence is worth.
+
+<Launch client:visible />
+
+Orbit 3 is invented. The sentences are modeled on real ones. The first is a good example of how evidence ages: OpenAI itself [stopped using SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) in 2026, after finding that models had seen some of the answers and that many of the test’s own checks were wrong.
+
+Five questions work for almost any claim:
+
+1. **Compared with what?** A score means nothing without the score of what you use today.
+2. **Who measured it?** The company, an outside lab, or a user with a good story?
+3. **Could the model have seen the test?** Public tests leak into training text.
+4. **How often?** One video shows that something is possible. A success rate shows that it works.
+5. **Does it look like my task?** If not, spend an hour running your own test set. That beats any announcement.
+
+## Review a product
+
+In the first lesson, the Fernbrook assistant was one prompt with some help pages pasted in. A year later a team has rebuilt it, mostly with coding agents. They want to launch on Monday, and they ask you to review the design.
+
+<Review client:visible lessons={lessons} />
+
+Notice what the review did not need. You did not read any code. You asked what could go wrong at each part, who would be hurt, and how anyone would find out.
+
+## Something breaks anyway
+
+<NextStep client:visible
+  question="Two weeks after launch, complaints double overnight. Nobody on your team changed anything. What do you do first?"
+  best={1}
+  options={[
+    { label: 'Switch to a stronger model.', why: 'You do not know what is wrong yet. A new model adds a second change to an unexplained one, and then you cannot tell them apart.' },
+    { label: 'Read twenty of the conversations that people complained about.', why: 'It takes half an hour, and it nearly always narrows the cause. Look for what they share: a topic, a language, a page, a tool, the time of day.' },
+    { label: 'Run the test set again.', why: 'A good second step. If it fails, something underneath you changed, such as the hosted model or a help page. If it passes, your tests are missing whatever the students are hitting.' },
+    { label: 'Turn the assistant off.', why: 'Right if it leaks data or gives harmful advice, and you should know how to do it in one minute. For ordinary complaints, first find out what they are.' },
+  ]}
+/>
+
+## What to hand over, and what to keep
+
+| A coding agent can | You still have to |
+| --- | --- |
+| Build the retrieval, the tools and the screens | Decide what the product is for, and what it must never do |
+| Write tests and run them | Choose what counts as a good answer |
+| Search the logs for patterns | Read some of them yourself |
+| Suggest ten fixes | Pick the one to try first, and notice if it did not help |
+| Explain why its own work is correct | Check |
+
+## After the course
+
+The products named in these lessons will age within months. The questions behind them last longer. To keep up without reading everything:
+
+- **Keep a small test set of your own.** Twenty tasks you care about, with answers you trust. Run it on each new model.
+- **Read system cards.** Skip the first page and go to the limits.
+- **When a new term appears, ask what it replaces.** Most new ideas are answers to a problem that you already know: too little context, too slow, too costly, too risky, or nobody can tell whether it works.
+- **Build something small, and let someone use it.** You will learn more from ten confused users than from another lesson.
+
+You began with a model that picks one token at a time. Everything since then, from search to agents to robots, has been built around that. Now you know enough to look at such a system, say what is wrong with it, and choose the next step.
+
+## Words to know
+
+<Terms items={[
+  ['Launch', 'The announcement of a new model or product. Treat it as a list of claims.'],
+  ['Evidence', 'A result that would have looked different if the claim were false.'],
+  ['Baseline', 'What you compare with, usually the thing you use today.'],
+  ['Design review', 'Going through each part of a system before launch and asking what could go wrong.'],
+  ['Rollback', 'Going back to the last version that worked.'],
+]} />

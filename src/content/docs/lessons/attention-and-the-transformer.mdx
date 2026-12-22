@@ -1,0 +1,112 @@
+---
+title: Attention and the transformer
+description: What is inside a language model, how its words read each other, and how an answer takes shape layer by layer.
+question: What happens inside a model between the text you send and the next word?
+---
+
+import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Weights from '../../../components/part2/Weights.jsx';
+import Heads from '../../../components/part2/Heads.jsx';
+import Match from '../../../components/part2/Match.jsx';
+import Climb from '../../../components/part2/Climb.jsx';
+import Stack from '../../../components/part2/Stack.jsx';
+
+“Maya lent Leo her bike because he had missed the bus.” You know at once that “he” is Leo. A model gets the same words as separate tokens, and it has to connect them before it can continue the sentence.
+
+It does that in many small steps, called layers. In an open model you can stop after each step and look at what it would say next.
+
+<Predict client:load
+  question="GPT-2 Large has 36 layers. We gave it “The capital of Australia is” and checked its best guess after each one. When did “Canberra” first come out on top?"
+  options={['After layer 2. A fact is simply looked up.', 'After layer 26.', 'Only after the last layer.']}
+  answer={1}
+>
+  <p>For the first 17 layers the best guesses are words like “not”, “currently” and “now”, which fit the grammar and say nothing. From layer 18 it is “located”. Canberra takes the lead after layer 26.</p>
+  <p>You can step through the layers yourself further down.</p>
+</Predict>
+
+## Weights
+
+A **neural network** is a large calculation with adjustable numbers in it. Its basic step is simple: multiply each input by a number, and add up the results. Those numbers are the **weights**, and everything the model has learned is in them.
+
+Here is the smallest useful example, with one unit and three weights. You are doing by hand what training does automatically.
+
+<Weights client:visible />
+
+A **layer** is many such units side by side, all reading the same inputs. A network is a stack of layers, each working on the output of the one before. After each layer comes a small bend in the calculation, such as setting negative results to zero. Without it, a hundred layers could do no more than one.
+
+GPT-2 Large has 774 million weights. The largest open models have more than a trillion, and they still multiply and add.
+
+## Attention
+
+Until 2017, most language models read a text one word at a time and tried to remember it. A paper called [Attention Is All You Need](https://arxiv.org/abs/1706.03762) proposed a design that lets every word look directly at the words before it. That design is the **transformer**, and nearly every language model since then is based on it.
+
+**Attention** decides, for each word, how much to take from each earlier word. One such set of decisions is called an **attention head**. The figure shows four heads that we found inside GPT-2 Large. Pick a word to see where it looks.
+
+<Heads client:visible />
+
+Nobody programmed these jobs. The heads settled into them during training because it helped to predict the next word. GPT-2 Large has 720 heads. A few have a job that is easy to name, and most do not.
+
+Words to the right are always grey. A model that writes from left to right may not look ahead, because during training that would mean peeking at the answer.
+
+### How a word finds what it needs
+
+Each word produces three vectors, all by multiplying with learned weights.
+
+- The **query** describes what this word is looking for.
+- The **key** describes what this word offers to others.
+- The **value** is what it hands over if it is chosen.
+
+Think of a library search. The query is what you type, the keys are the catalogue entries, and the values are the books. Here is one row from the first head above, for the word “are” in “The keys to the old cabinet are on the table”.
+
+<Match client:visible />
+
+The nearest noun is “cabinet”, yet “keys” wins. Links like this one keep verbs, pronouns and names straight, even when the words stand far apart.
+
+### Word order
+
+There is a gap in this scheme. Comparing queries with keys says nothing about where a word stands, so “dog bites man” and “man bites dog” would look much the same. Models therefore add a **position encoding**, which mixes each word’s position into its numbers. GPT-2 learned one vector for each position. Most current models use **rotary position embedding** (RoPE), which turns the query and the key by an angle that depends on the position, so that a match also reflects how far apart two words are.
+
+## Layer by layer
+
+The result of attention is added to the word’s vector. A small network then works on each word alone, and that result is added too. This is one layer, and the next one starts from the improved vectors.
+
+Move the slider to see what GPT-2 would say if it stopped early.
+
+<Climb client:visible />
+
+Look for three stages. First the model repeats or finds filler words. Then it finds words of the right kind, such as places or things in a kitchen. In the last third it settles on an answer. In the milk example, “fridge” only wins near the end.
+
+The final layers often make the model less sure. After layer 30, Canberra has 59%, and after layer 36 only 22%, because the last layers bring back other ways to continue the sentence.
+
+This is one reason why deeper models can do more, and it returns in <Lesson to="model-designs-today" />, where some models run the same layers several times.
+
+## The whole machine
+
+These are all the parts, from the text to the next token. Tap each one.
+
+<Stack client:visible />
+
+This whole pass runs once for every token the model writes. Two consequences matter in practice.
+
+- **Long texts cost more.** Every word is compared with every earlier word, so twice the text means about four times the comparisons. <Lesson to="inside-inference" /> explains how systems avoid repeating most of that work.
+- **You cannot read the reason off the attention.** A head that looks at “keys” is a clue, not an explanation. There are hundreds of heads, and they work together. <Lesson to="alignment-and-interpretability" /> covers what researchers can read so far.
+
+## Words to know
+
+<Terms items={[
+  ['Neural network', 'A large calculation whose adjustable numbers are learned from examples.'],
+  ['Weights, or parameters', 'Those adjustable numbers. Everything the model has learned is in them.'],
+  ['Layer', 'One stage of the calculation. A model has dozens in a row.'],
+  ['Transformer', 'The design behind nearly all language models: layers of attention and small networks.'],
+  ['Attention', 'Letting each word take information from other words, in learned proportions.'],
+  ['Attention head', 'One set of such proportions. Each layer has several.'],
+  ['Query, key and value', 'What a word looks for, what it offers, and what it hands over.'],
+  ['Position encoding', 'The part that tells the model where each word stands.'],
+  ['Feed-forward network', 'The part of a layer that works on each word by itself.'],
+  ['Causal mask', 'The rule that a word may only look at earlier words.'],
+]} />
+
+## Where these numbers come from
+
+The attention shares and the guesses after each layer were recorded from GPT-2 Large, which OpenAI released in 2019. Current models have the same parts in larger numbers. We compared all 720 heads on these four sentences and picked four with a clear job. To see a guess after an early layer, we sent that layer’s output straight to the final scoring step, a method called the logit lens. Early guesses are rough, because the layers were not trained to be read that way. The spam example is a toy that we made up.
