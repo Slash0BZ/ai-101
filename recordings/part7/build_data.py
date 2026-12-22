@@ -153,7 +153,7 @@ def simuser():
 
 
 def specs():
-    raw = load("specs")
+    raw = {**load("specs"), **load("repairs")}
     save("specs", {"checks": [c[0] for c in CHECKS], "parts": [SHORT, RULES.strip(), EDGES.strip()],
                    "levels": {l: {"runs": [{"ok": raw[f"{l}|{n}"]["ok"], "code": raw[f"{l}|{n}"]["code"], "rounds": raw[f"{l}|{n}"]["rounds"]} for n in range(10)]} for l in ("short", "rules", "spec", "tests")}})
 
@@ -165,8 +165,10 @@ def reviews():
         row = dict(d)
         for how in ("told", "blind"):
             said = [raw[f"{d['id']}|{how}|{n}"]["text"] for n in range(10)]
-            hits = [bool(re.search(AGREE[d["id"]], t, re.I)) for t in said]
-            row[how] = {"n": sum(hits), "sample": next((t for t, h in zip(said, hits) if h == (sum(hits) >= 5)), said[0])}
+            right, show = AGREE[d["id"]]
+            row[how] = {"n": sum(bool(re.search(right, t, re.I)) for t in said), **({"sample": said[show]} if how == "told" else {})}
+        if d["id"] == "access":
+            row["narrow"] = sum("any student" in r["text"] for r in load("reviews-narrow").values())
         out.append(row)
     save("reviews", out)
 

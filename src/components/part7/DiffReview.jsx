@@ -22,8 +22,8 @@ export default function DiffReview() {
         : <div class="p7-reveal" aria-live="polite">
           <p><strong>{right(d) ? 'Yes.' : 'Look again.'} {d.name}.</strong> {d.why}</p>
           <p class="case">An AI reviewer {d.bad.length ? 'found this problem' : 'approved this change'}</p>
-          <div class="p7-table dots plain"><div><span>When told what the change was for</span><Dots n={d.told.n} on="right" /></div><div><span>When shown only the change</span><Dots n={d.blind.n} on="right" /></div></div>
-          <p class="sub">One of its comments: “{d.told.sample}”</p>
+          <div class="p7-table dots plain"><div><span>When told what the change was for</span><Dots n={d.told.n} on="right" /></div><div><span>When shown only the change</span><Dots n={d.blind.n} on="right" /></div>{d.narrow && <div><span>When asked: “Whose transcripts can a signed-in student download?”</span><Dots n={d.narrow} on="right" /></div>}</div>
+          <p class="sub">One comment, when told: “{d.told.sample}”</p>
           <button type="button" class="go" onClick={() => { if (i === diffs.length - 1) setPicks({}); setI((i + 1) % diffs.length); }}>{i === diffs.length - 1 ? 'Start again' : 'Next change'}</button>
         </div>}
     </figure>

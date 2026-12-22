@@ -26,8 +26,6 @@ An agent describes its work confidently, whether it is good or not. The **diff**
 
 <DiffReview client:visible />
 
-@@REVIEW@@
-
 The mistakes agents make look different from beginners’ mistakes. The code is tidy and runs. The problem is usually in what it does for a case nobody mentioned. Four questions find most of them:
 
 1. **Is this what I asked for, and only that?**
@@ -57,7 +55,11 @@ Breaking a program on purpose to see whether the tests notice is called **mutati
 
 **AI code review** means that a second model reads the change before you do. It never gets tired and it is good at local mistakes. In the study above, 80% of the companies used it by March 2026, though people still wrote most of the comments.
 
-It works best with a fresh context, with the original request, and with a narrow question. “Is this good?” invites a yes. “Find the case where this charges a student twice” gets work done. It does not replace you for the question that matters most, which is whether this was the right thing to build.
+You saw its strengths and limits in the six changes above. The special case and the swallowed errors stand out in the code, and the model named them in almost every try. The missing permission check got one mention in 20 reviews, because nothing on the page looks wrong. And the change that was fine got approved in only 3 of 20.
+
+Then we asked something narrower about the transcript page: “Whose transcripts can a signed-in student download with this code?” All ten answers said: any student’s. The model could see the problem. The general question did not make it look.
+
+So give a reviewer a fresh context and narrow questions, one for each thing that must not happen. It does not replace you for the question that matters most, which is whether this was the right thing to build.
 
 ## The code nobody has read
 
@@ -106,4 +108,4 @@ And keep changes small. Four changes of 200 lines get four reviews. One change o
 
 ## Where these results come from
 
-The review comments are recorded runs of Gemma 4 E4B, a small open model from Google, ten per change and per way of asking. The first is at temperature 0 and the others at temperature 1. We sorted them by keywords and read them. We wrote the six changes. The refund programs and tests run in your browser. The reading speed in the last figure, 400 lines an hour, is within [SmartBear’s advice](https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/) to stay under 500.
+The review comments are recorded runs of Gemma 4 E4B, a small open model from Google, ten per change and per way of asking. The first is at temperature 0 and the others at temperature 1. We sorted them by keywords and read them. The narrow question about the transcript page ran ten more times. We wrote the six changes. The refund programs and tests run in your browser. The reading speed in the last figure, 400 lines an hour, is within [SmartBear’s advice](https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/) to stay under 500.

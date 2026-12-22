@@ -1,4 +1,5 @@
-"""Lesson 34: the same feature, asked for in four ways. Ten programs each, all run against the same eight checks."""
+"""Lesson 34: the same feature, asked for in four ways. Ten programs each, all run against the same eight checks.
+In the fourth way, the programs from the third get their failed tests back."""
 import json
 import re
 import subprocess
@@ -64,24 +65,29 @@ def block(text):
     return (m.group(1) if m else text).strip()
 
 
+def write(level):
+    return SHORT + (RULES if level != "short" else "") + (EDGES if level == "spec" else "")
+
+
 def trial(level, n):
-    prompt = SHORT + (RULES if level != "short" else "") + (EDGES if level in ("spec", "tests") else "")
-    talk = [{"role": "user", "content": prompt}]
-    kw = dict(temperature=0 if n == 0 else 1, seed=900 + n, max_tokens=700)
-    m, use = ask(talk, **kw)
+    m, use = ask([{"role": "user", "content": write(level)}], temperature=0 if n == 0 else 1, seed=900 + n, max_tokens=700)
     code = block(m["content"])
-    first = score(code)
-    out = {"code": code, "first": first, **use}
-    # With tests, failures go back to the model, at most twice.
-    rounds = 0
-    while level == "tests" and not all(score(code)) and rounds < 2:
+    return {"code": code, "ok": score(code), "rounds": 0, **use}
+
+
+def repair(start, n):
+    """The same program as with the full specification, but failed tests go back to the model, at most twice."""
+    code, rounds = start["code"], 0
+    talk = [{"role": "user", "content": write("spec")}]
+    while not all(score(code)) and rounds < 2:
         rounds += 1
         bad = [f"refund_amount{c[1]} should {'raise ValueError' if c[2] == 'ValueError' else f'return {c[2]}'}" for c, ok in zip(CHECKS, score(code)) if not ok]
-        talk += [{"role": "assistant", "content": m["content"]}, {"role": "user", "content": "These tests fail:\n" + "\n".join(bad) + "\nFix the function. Reply with one Python code block and nothing else."}]
-        m, _ = ask(talk, **kw)
+        talk += [{"role": "assistant", "content": f"```python\n{code}\n```"}, {"role": "user", "content": "These tests fail:\n" + "\n".join(bad) + "\nFix the function. Reply with one Python code block and nothing else."}]
+        m, _ = ask(talk, temperature=1, seed=900 + n, max_tokens=1600)
         code = block(m["content"])
-    return {**out, "code": code, "ok": score(code), "rounds": rounds}
+    return {"code": code, "ok": score(code), "rounds": rounds}
 
 
 if __name__ == "__main__":
-    run_all("specs", {f"{l}|{n}": (l, n) for n in range(10) for l in ("short", "rules", "spec", "tests")}, trial)
+    done = run_all("specs", {f"{l}|{n}": (l, n) for n in range(10) for l in ("short", "rules", "spec")}, trial)
+    run_all("repairs", {f"tests|{n}": (done[f"spec|{n}"], n) for n in range(10)}, repair)
