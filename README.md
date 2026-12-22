@@ -2,6 +2,8 @@
 
 An interactive course on how modern AI systems work, for computer science undergraduates who can program a little and have never studied AI. Coding agents will write most of the code, so the course teaches readers to judge whether it is right and to choose what to do next.
 
+[DESIGN.md](DESIGN.md) explains who the course is for, what it has to do and why it is designed this way. Read it before you add or change a lesson.
+
 The course has 50 lessons in ten parts. The [course map](https://slash0bz.github.io/ai-101/) shows which ones are ready.
 
 ## Run it locally
