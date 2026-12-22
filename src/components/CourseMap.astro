@@ -1,17 +1,17 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const live: Record<number, string> = { 1: 'what-an-ai-engineer-does', 2: 'one-token-at-a-time', 3: 'tokens-and-the-context-window', 4: 'choosing-a-model', 5: 'how-models-fail', 22: 'rag-end-to-end' };
+const live: Record<number, string> = { 1: 'what-an-ai-engineer-does', 2: 'one-token-at-a-time', 3: 'tokens-and-the-context-window', 4: 'choosing-a-model', 5: 'how-models-fail', 23: 'rag-end-to-end' };
 const parts: [string, string, string[]][] = [
-  ['Meet the model', 'Why did it answer that?', ['What an AI engineer does', 'One token at a time', 'Tokens and the context window', 'Choosing a model', 'How models fail']],
-  ['Open the box', 'Where does the behavior come from?', ['Meaning as position', 'Attention and the transformer', 'Pretraining and scale', 'Post-training', 'Reasoning models', 'Beyond text']],
-  ['Steer the model', 'Is it the prompt, the context or the model?', ['Prompts as specifications', 'Structured output and tool calls', 'Context engineering', 'Cost, latency and caching']],
-  ['Know whether it works', 'Is it better, or does it just look better?', ['Reading outputs and traces', 'Building a test set', 'Graders', 'Is the improvement real?', 'Benchmarks']],
-  ['Give it knowledge', 'Where did the answer get lost?', ['Search for models', 'RAG end to end', 'Agentic search, SQL and graphs', 'Memory']],
-  ['Let it act', 'Does this need an agent?', ['The agent loop', 'Tools and MCP', 'The harness', 'Workflow or agent?', 'Many agents, long jobs', 'Computer use and voice', 'Evaluating agents']],
-  ['Direct coding agents', 'Should this change be accepted?', ['Writing the spec', 'Agent-ready repositories', 'Reviewing agent work', 'Diagnosing and deciding']],
-  ['Change and serve the model', 'Is training or hosting worth it?', ['Prompt, retrieve or fine-tune?', 'Fine-tuning and distillation', 'Reinforcement learning for a task', 'Inside inference', 'Hosting and hardware']],
-  ['Ship and protect it', 'Is it safe to put in front of people?', ['Architecture of an AI product', 'Interfaces for uncertain systems', 'Monitoring and feedback', 'Prompt injection and agent security', 'Privacy, supply chain and governance', 'Alignment and interpretability']],
-  ['Stay ahead', 'Does this new thing matter?', ['The frontier', 'Reading papers and launches', 'Capstone design review']],
+  ['Meet the model', 'What it does, and how it goes wrong', ['What an AI engineer does', 'One token at a time', 'Tokens and the context window', 'Choosing a model', 'How models fail']],
+  ['How models are built', 'From raw text to a reasoning model', ['Meaning as position', 'Attention and the transformer', 'Pretraining and scale', 'Post-training', 'Reasoning models', 'Model designs today']],
+  ['Images, video and voice', 'Models that see, draw, listen and speak', ['How models see', 'Making images, video and music', 'Voice, from pipelines to full duplex']],
+  ['Steer the model', 'Prompts, tool calls, context and cost', ['Prompts as specifications', 'Structured output and tool calls', 'Context engineering', 'Cost, latency and caching']],
+  ['Know whether it works', 'Tests, graders and benchmarks', ['From failures to a test set', 'Graders', 'Can you trust the score?']],
+  ['Give it knowledge', 'Search, RAG and memory', ['Search for models', 'RAG end to end', 'Agentic search, SQL and graphs', 'Memory']],
+  ['Agents', 'Models that act, from tools to always-on helpers', ['The agent loop', 'Tools, MCP and skills', 'The harness', 'Many agents, long jobs', 'Computer use, from screenshots to live control', 'Always-on agents', 'Evaluating agents', 'Directing coding agents', 'Reviewing agent work']],
+  ['Train and serve', 'Changing a model and running it', ['Fine-tuning and distillation', 'Reinforcement learning for a task', 'Inside inference', 'Hosting: cloud, your own GPUs or the device']],
+  ['Ship and protect', 'A real product with real users', ['Architecture of an AI product', 'Interfaces for AI', 'Monitoring and feedback', 'Prompt injection and agent security', 'Privacy, copyright and the law']],
+  ['The frontier', 'Where the field is going', ['World models', 'Robots and physical AI', 'Continual learning', 'AI for science and research', 'Alignment and interpretability', 'How capable, how safe, who gets access', 'Put it all together']],
 ];
 let n = 0;
 ---

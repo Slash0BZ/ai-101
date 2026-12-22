@@ -9,7 +9,7 @@ export default defineConfig({
     preact(),
     starlight({
       title: 'AI 101',
-      description: 'Learn to judge AI systems: what is right, what is wrong, and what to do next.',
+      description: 'How modern AI systems work, from a single token to agents, voice and robots.',
       customCss: ['./src/styles/theme.css', './src/styles/figures.css', './src/styles/part1.css'],
       components: { PageTitle: './src/components/PageTitle.astro' },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Slash0BZ/ai-101' }],
@@ -22,7 +22,7 @@ export default defineConfig({
           { label: '4. Choosing a model', slug: 'lessons/choosing-a-model' },
           { label: '5. How models fail', slug: 'lessons/how-models-fail' },
         ] },
-        { label: 'Part 5: Give it knowledge', items: [{ label: '22. RAG end to end', slug: 'lessons/rag-end-to-end' }] },
+        { label: 'Part 6: Give it knowledge', items: [{ label: '23. RAG end to end', slug: 'lessons/rag-end-to-end' }] },
       ],
     }),
   ],

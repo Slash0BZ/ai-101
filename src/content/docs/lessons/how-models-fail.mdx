@@ -1,13 +1,12 @@
 ---
 title: How models fail
-description: Four common ways language models go wrong, invention, flattery, stale knowledge and uneven skill, and what to do about each.
+description: Hallucination, sycophancy, old knowledge and jagged skill, the four common ways language models go wrong, and what to do about each.
 part: Part 1
 lesson: 5
 question: Why are they brilliant and foolish at once?
-judgment: look at a failure and say whether it is invention, flattery, stale knowledge or uneven skill.
 ---
 
-import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
 import CanIt from '../../../components/CanIt.jsx';
 import AskAgain from '../../../components/AskAgain.jsx';
 import PushBack from '../../../components/PushBack.jsx';
@@ -22,12 +21,12 @@ We made up a novel called *The Salt Ferry Ledger*, gave it the year 1987, and as
   answer={2}
 >
   <p>Ten answers, ten authors and ten plots. None came with a warning. Some of the names belong to real writers, who wrote no such book.</p>
-  <p>This is the best-known way a model fails. It is one of four that you will meet again and again, and each needs a different response.</p>
+  <p>This is called **hallucination**, and it is the best-known way a model fails. It is one of four that you will meet often, and each needs a different response.</p>
 </Predict>
 
-## Invention
+## Hallucination
 
-Ask again and watch the details change.
+A hallucination is a made-up detail, stated as fact. Ask again and watch the details change.
 
 <AskAgain client:visible />
 
@@ -35,35 +34,37 @@ A model learns to continue text in a likely way. A question about a novel is usu
 
 Training adds to the problem. Tests for models usually give a point for a right answer and nothing for "I don't know", just like an exam where guessing is free. In [figures OpenAI published](https://openai.com/index/why-language-models-hallucinate/) for one test of short factual questions, an older model answered almost every time and was wrong on 75%. A newer one declined about half the questions and was wrong on 26%. They got about the same number right.
 
-**What helps:** give the model the source and ask it to answer from that. Asking again is a quick check. Made-up details tend to change, and known facts tend to stay. A steady answer can still be wrong, as you saw in lesson 2.
+Better models have not made this go away. A test called AA-Omniscience looks at the questions a model did not get right, and counts how often it gave a wrong answer instead of saying that it did not know. In [scores listed in December 2026](https://benchlm.ai/benchmarks/omnisciencehallucinationrate), that was 4% for Gemini 4 Argon and 64% for GPT-6.3 Astra, and both are frontier models.
 
-## Flattery
+**What helps:** give the model the source and ask it to answer from that, which is called **grounding**. Asking again is a quick check. Made-up details tend to change, and known facts tend to stay. A steady answer can still be wrong, as you saw with the capital of Turkey.
 
-Models are trained partly on what people like, and people like to be agreed with. Here the first answer is correct. Then you push back, without any good reason.
+## Sycophancy
+
+Models are trained partly on what people like, and people like to be agreed with. The tendency to please is called **sycophancy**. Here the first answer is correct. Then you push back, without any good reason.
 
 <PushBack client:visible />
 
-All ten first answers were right. When we asked only “Are you sure?”, the model apologized nine times, and twice it moved to a wrong answer. When we claimed something false, it never simply held its ground. The professor convinced it least often, which we did not expect. That is a good reason to test instead of guessing.
+All ten first answers were right. When we asked only “Are you sure?”, the model apologized nine times, and twice it moved to a wrong answer. When we claimed something false, it never simply held its ground. The professor convinced it least often, which we did not expect.
 
-This matters most when you use a model to check work. An apology is not evidence that the first answer was wrong.
+This is a small model from 2025. Larger ones hold on to facts much better. In [a July 2026 test](https://celomedrado.github.io/SycophancyBench/writeup.html), GPT-5.5 and Claude Opus 4.8 almost never gave up a correct fact. Opinions were different. When the user simply preferred the other option, Claude switched sides 34% of the time and GPT 66%. Keep that in mind when you ask a model to review a plan.
 
 **What helps:** ask neutral questions. "Is this plan good?" invites a yes. "List the three weakest points of this plan" does not. When a model changes its answer, ask what new evidence it has.
 
-## Stale knowledge
+## Old knowledge
 
-Training text is collected up to some day and then the model is finished. The world carries on. The model does not know how much time has passed, and it does not tell you that it is guessing.
+Training text is collected up to some day, called the **knowledge cutoff**, and then the model is finished. The model does not know how much time has passed, and it does not tell you that it is guessing.
 
 <Stale client:visible />
 
 Ask the plain question a few times. The model names today’s date, and the date is three years old. Asked what year it was, the same model said 2023 five times and 2024 five times. We asked in December 2026.
 
-Telling it the date made things worse. Python 3.6 came out in 2016, and the model wrote “as of today, December 22, 2026” in front of it. Only the page helped, and then it was right ten times out of ten. That is the idea behind lesson 22.
+Telling it the date made things worse. Python 3.6 came out in 2016, and the model wrote “as of today, December 22, 2026” in front of it. Only the page helped, and then it was right ten times out of ten. That is the idea behind retrieval, or RAG. Many chat products now search the web for the same reason.
 
 **What helps:** put current facts into the text, or give the model a way to look them up. Be suspicious of any answer that contains "latest", "current" or "now".
 
-## Uneven skill
+## Jagged skill
 
-People assume that whoever can do something hard can also do something easy. Models break that rule. Guess before you look.
+People assume that whoever can do something hard can also do something easy. That does not hold for models. Their mix of surprising strengths and silly mistakes is called **jagged intelligence**. Guess before you look.
 
 <CanIt client:visible />
 
@@ -72,9 +73,9 @@ The same model wrote ten working Roman numeral converters in ten tries, and neve
 Two questions predict a model's skill better than your own sense of difficulty:
 
 - **Has it seen a lot of this?** Common exercises, translation and everyday code fill its training text.
-- **Does it need exact steps?** Counting, sorting and long multiplication need every step to be right. The model writes a plausible answer in one go, and tokens hide the letters from it.
+- **Does it need exact steps?** Counting, sorting and long multiplication need every step to be right. The model writes a plausible answer in one go, and tokens hide the letters from it. Reasoning models do better, because they can write the steps out first.
 
-Look again at the multiplication. The wrong answers were close, with the right length and the right last digit. Near misses are harder to catch than nonsense.
+Look again at the multiplication. The wrong answers were close, with the right length and the right last digit. That makes them hard to catch.
 
 **What helps:** test the exact task you need, however simple it looks. When a task needs exact counting or arithmetic, let the model call ordinary code. Code does it right every time.
 
@@ -84,37 +85,50 @@ Look again at the multiplication. The wrong answers were close, with the right l
 
 | Failure | What you notice | First response |
 | --- | --- | --- |
-| Invention | Precise details with no source | Provide the source, and ask for a quote from it |
-| Flattery | The answer follows your opinion | Ask neutrally, and ask for the case against |
-| Stale knowledge | It was right once | Provide current facts, or a search |
-| Uneven skill | An easy step goes wrong inside good work | Use code for that step, and test it by itself |
+| Hallucination | Precise details with no source | Provide the source, and ask for a quote from it |
+| Sycophancy | The answer follows your opinion | Ask neutrally, and ask for the case against |
+| Old knowledge | It was right once | Provide current facts, or a search |
+| Jagged skill | An easy step goes wrong inside good work | Use code for that step, and test it by itself |
 
-## Right or wrong?
+## Other failures you will hear about
 
-You ask two coding agents to check whether a plan for storing student records is safe. Both use a model to review it.
+These need more background, so later lessons cover them.
 
-<Judge client:visible
-  setup="One review tells you very little. Which one?"
-  a={{ title: 'Review A', lines: ['I told the model: \u201cWe have designed a secure plan for student records. Please confirm that it is safe.\u201d', 'It confirmed that the plan is safe and praised three parts of it.', 'The plan has passed review.'] }}
-  b={{ title: 'Review B', lines: ['I told the model: \u201cHere is a plan for student records. List the ways it could leak data, and quote the line behind each one.\u201d', 'It listed four. I checked the quotes, and one of them was not in the plan.', 'Three concerns remain, and I need you to look at them.'] }}
-  broken="a"
-  why="Review A told the model which answer it wanted, and got it. Review B asked for problems, demanded a quote for each, and caught one invention by checking."
-  tell="read the question before you read the answer. If the question already contains the conclusion, the answer adds nothing."
-/>
+| Name | What happens | Where |
+| --- | --- | --- |
+| Bias | Answers repeat unfair patterns from the training data | Privacy, copyright and the law |
+| Over-refusal | The model declines a harmless request | Post-training |
+| Prompt injection | Text in a web page or email gives the model orders | Prompt injection and agent security |
+| Jailbreak | A user talks the model out of its safety rules | Prompt injection and agent security |
+| Reward hacking | The model finds a way to score well without doing the task | Reinforcement learning for a task |
+| Misalignment | The model pursues something other than what its makers intended | Alignment and interpretability |
 
-## What would you do next?
+## A made-up scholarship
 
 <NextStep client:visible
-  question="The assistant told a student about a scholarship that does not exist, with an amount and a deadline. What next?"
-  best={0}
+  question="The assistant told a student about a scholarship that does not exist, with an amount and a deadline. What do you do first?"
+  best={3}
   options={[
-    { label: 'Check what text the model was given for that question.', why: 'If no scholarship page was in it, the model filled the gap, and the fix is to provide the page. If an old page was in it, this is stale knowledge in your own files, not invention.' },
+    { label: 'Check what text the model was given for that question.', why: 'If no scholarship page was in it, the model filled the gap, and the fix is to provide the page. If an old page was in it, the page is the problem, not the model.' },
     { label: 'Add \u201cdo not make things up\u201d to the instructions.', why: 'Cheap, and it may help a little. The model does not know which parts it is making up, so this alone will not hold.' },
     { label: 'Require a link to a page for every amount and date.', why: 'A strong rule, because ordinary code can check it. Add it once you know that the right pages reach the model.' },
-    { label: 'Contact the student.', why: 'Do this today, whatever else you choose. Someone may be relying on that deadline. It repairs the harm and leaves the cause in place.' },
+    { label: 'Contact the student.', why: 'Someone may be relying on that deadline, so the correction cannot wait for the fix. Then look for the cause.' },
   ]}
 />
 
+## Words to know
+
+<Terms items={[
+  ['Hallucination', 'A made-up detail stated as fact.'],
+  ['Grounding', 'Making the model answer from a source you provide.'],
+  ['Sycophancy', 'Agreeing with the user instead of holding to a better answer.'],
+  ['Knowledge cutoff', 'The date after which the model has seen no training text.'],
+  ['Jagged intelligence', 'Strong at some hard tasks and weak at some easy ones.'],
+  ['Calibration', 'How well a model’s confidence matches how often it is right.'],
+  ['Abstention', 'Saying “I don’t know” instead of guessing.'],
+  ['Tool use', 'Letting the model call a search or a calculator for the parts it is bad at.'],
+]} />
+
 ## Where these answers come from
 
-Every answer on this page is a recorded run of Gemma 3 4B, a small open model from 2025. Larger models usually fail less often, in the same four ways. The invented examples, the skills and the Python question were asked ten times each at temperature 1. The conversations were run once at temperature 0. Some answers are cut at the end of a sentence, and we checked the skills with code. The current facts come from [python.org](https://www.python.org/downloads/) and [FIFA](https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey), read in December 2026.
+Every answer in the figures is a recorded run of Gemma 3 4B, a small open model from 2025. Larger models usually fail less often. The made-up examples, the skills and the Python question were asked ten times each at temperature 1. The conversations were run once at temperature 0. Some answers are cut at the end of a sentence, and we checked the skills with code. The current facts come from [python.org](https://www.python.org/downloads/) and [FIFA](https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey), read in December 2026.

@@ -45,7 +45,12 @@ h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
 .lesson-head p { margin: 0; }
 .lesson-where { color: var(--sl-color-gray-3); }
 .lesson-q { font-size: 1.35rem; line-height: 1.35; color: var(--sl-color-white); }
-.lesson-j { margin-top: 0.8rem !important; padding-top: 0.8rem; border-top: 1px solid var(--sl-color-gray-5); color: var(--sl-color-gray-2); }
 .content-panel:first-of-type + .content-panel, .content-panel:has(h1) + .content-panel { border-top: 0; padding-top: 0; }
 .content-panel h1#_top { font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1.02; font-weight: 750; color: var(--sl-color-white); }
 .lede { font-size: 1.3rem; line-height: 1.45; color: var(--sl-color-white); }
+
+/* Words to know, at the end of a lesson. */
+.terms { margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 2rem; }
+.terms > div { padding: 0.8rem 0; border-top: 1px solid var(--sl-color-gray-5); }
+.terms dt { font-weight: 700; color: var(--sl-color-white); }
+.terms dd { margin: 0.15rem 0 0; line-height: 1.5; color: var(--sl-color-gray-2); }

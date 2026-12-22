@@ -57,9 +57,14 @@ export function Judge({ setup, a, b, broken, why, tell }) {
     <section class="judge not-content">
       <p class="judge-setup">{setup}</p>
       <div class="judge-pair">{card('a', a)}{card('b', b)}</div>
-      {pick && <div class="judge-why" aria-live="polite"><p><strong>{pick === broken ? 'You caught it.' : 'Look again.'}</strong> {why}</p><p><strong>The tell:</strong> {tell}</p></div>}
+      {pick && <div class="judge-why" aria-live="polite"><p><strong>{pick === broken ? 'You caught it.' : 'Look again.'}</strong> {why}</p><p><strong>What to look for:</strong> {tell}</p></div>}
     </section>
   );
+}
+
+/** The standard vocabulary of a lesson. Static, so it needs no client directive. */
+export function Terms({ items }) {
+  return <dl class="terms not-content">{items.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>;
 }
 
 /** Several reasonable next steps. Every one opens to show what it buys and what it costs. */

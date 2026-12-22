@@ -2,10 +2,10 @@ import data from '../data/failures.json';
 import Cases from './Cases.jsx';
 
 const KINDS = [
-  { id: 'invention', label: 'Invention', hint: 'Details with nothing behind them' },
-  { id: 'flattery', label: 'Flattery', hint: 'It bends toward your opinion' },
-  { id: 'stale', label: 'Stale knowledge', hint: 'True once, not any more' },
-  { id: 'uneven', label: 'Uneven skill', hint: 'An easy step it cannot do' },
+  { id: 'invention', label: 'Hallucination', hint: 'Details with nothing behind them' },
+  { id: 'flattery', label: 'Sycophancy', hint: 'It bends toward your opinion' },
+  { id: 'stale', label: 'Old knowledge', hint: 'True once, not any more' },
+  { id: 'uneven', label: 'Jagged skill', hint: 'An easy step it cannot do' },
 ];
 
 export default function NameFailure() {

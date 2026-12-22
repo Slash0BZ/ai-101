@@ -1,27 +1,39 @@
 ---
 title: Choosing a model
-description: How models differ in size, skill, speed, price and openness, and how to choose the smallest one that does your task well.
+description: The kinds of AI models you can choose from, how they differ in size, speed, price and openness, and how to pick one for a task.
 part: Part 1
 lesson: 4
-question: How do models differ in size, cost, speed and openness?
-judgment: pick a model for a task and defend the choice with evidence.
+question: What kinds of models are there, and which one does your task need?
 ---
 
-import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
 import SizeBoard from '../../../components/SizeBoard.jsx';
 import PickModel from '../../../components/PickModel.jsx';
 import Bill from '../../../components/Bill.jsx';
 
-There are thousands of models to choose from, and new ones arrive every week. The names change too fast to learn. What lasts is a way of choosing.
+There are thousands of models to choose from, and new ones arrive every week. The names change quickly. The kinds change slowly, so start there.
 
-This lesson uses one family, Gemma 3, in four sizes. All four come from the same company and were built in the same way. Only the size differs, so you can see what size buys.
+## The kinds of models
+
+| Kind | What it is for | Examples, December 2026 |
+| --- | --- | --- |
+| **Frontier model** | The hardest work, at the highest price | GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Carbon |
+| **Small or fast model** | Simple tasks in large numbers | GPT-6 Luna, Claude Haiku 5.5 |
+| **Open-weight model** | Running on your own computers | [Muse Glimmer 1.5](https://thenewstack.io/meta-muse-glimmer-1-5-local/), Qwen4, Gemma |
+| **Embedding model** | Turning text into numbers for search | all-MiniLM, used in the RAG lesson |
+| **Image, video and speech models** | Making pictures, clips and voices | Covered in Part 3 |
+| **Decision model** | Choosing between fixed options, with a confidence | [Jev](https://www.thoughtworks.com/en-us/insights/blog/generative-ai/jev-decision-models-what-need-know-why) |
+
+Two more words appear in almost every announcement. A **multimodal** model takes in more than text. [GPT-6.3 Astra](https://www.datacamp.com/blog/gpt-6-3-astra), for example, accepts images, audio and video. A **reasoning** model works through a problem before it answers, which helps with hard questions and costs time and tokens. Many current models do both, and let you set how much they think.
+
+To see what size alone does, the rest of this lesson uses one family, Gemma 3, in four sizes. All four come from the same company and were built in the same way.
 
 <Predict client:load
   question="A model with 1 billion parameters answered 17 of 20 fact questions. How many refunds did it work out correctly, out of 20, with the three refund rules in front of it?"
   options={['About 17. If it knows facts, it can follow rules.', 'About 10.', 'One.']}
   answer={2}
 >
-  <p>One of 20. The same model finds an answer on a page 16 times out of 20. Models are not simply good or bad. They are good or bad at a task, and you have to look at yours.</p>
+  <p>One of 20. The same model finds an answer on a page 16 times out of 20. A model can be good at one task and hopeless at the next, so you have to test yours.</p>
 </Predict>
 
 ## Four sizes, four tasks
@@ -32,27 +44,23 @@ A model’s **size** is the number of values it learned in training, called para
 
 Filled squares are right answers. Tap a score, then tap a square to read that answer.
 
-**The rules row jumps.** The 1B model used the same wrong recipe all 20 times: all of the tuition plus 60 percent of the lab fee, whatever the week. Open question 14, its one right answer. The recipe gives 1,195 dollars, the model added it up wrongly and landed on 1,200, which happens to be correct. A score cannot tell you that. Reading the answer can.
+**The rules row jumps.** The 1B model used the same wrong recipe all 20 times: all of the tuition plus 60 percent of the lab fee, whatever the week. Open question 14, its one right answer. The recipe gives 1,195 dollars, the model added it up wrongly and landed on 1,200, which happens to be correct. You only notice by reading the answer.
 
-The 4B model does read the rules, and then slips. A student who leaves in week 3 or later gets no tuition back. It paid tuition back in all four of those cases.
+The 4B model does read the rules, but it pays tuition back to students who left too late to get any. The 12B model gets 19 of 20.
 
-The 12B model gets 19 of 20. Its one miss, question 20, is a student with no refund and an unpaid fine. We expected 0 dollars, and it answered minus 25. Did the rules say what happens when there is nothing to take the fee from? Not clearly. Sometimes a wrong answer points at the test.
-
-**The sorting row hides a cheaper fix.** Open the sorting mistakes of the 1B model. “why was i charged twice this month” went to Accounts, and so did two other messages about paying. The model took Accounts to mean money. We meant logins. So we renamed the group to Login and ran the 20 messages again. The 1B model went from 13 to 16, as good as the 4B model with the old name. The 4B model stayed at 16, because the new name repaired two answers and broke two others.
-
-So improve the task before you pay for a bigger model, and run the whole test again after every change.
+**The sorting row has a cheaper fix.** The 1B model put messages about paying under Accounts. We meant logins. After we renamed that group to Login, its score went from 13 to 16, the same as the 4B model. A clearer task can be worth as much as a bigger model.
 
 ## Start with the bar, then the model
 
-The usual mistake is to ask which model is best. Ask what is good enough for this task, and then find the smallest model that gets there. Smaller models answer sooner and cost less.
+Decide first what is good enough for the task. Then find the smallest model that gets there, because smaller models answer sooner and cost less.
 
 <PickModel client:visible />
 
-The bar depends on what a mistake costs. A message in the wrong group costs a colleague ten seconds. A wrong refund costs money and trust.
+The bar depends on what a mistake costs. A message in the wrong group costs a colleague ten seconds. A wrong refund costs money and trust. For refunds, even 19 of 20 is risky. A better design lets the model find the week and the amounts in the student’s message, and lets ordinary code do the calculation.
 
-Look at the refunds once more. Even 19 of 20 is a risky score for money, and the rules fit in ten lines of ordinary code, and code never forgets the late fee. A better design lets the model find the week and the amounts in the student’s message, and lets code do the calculation. Sometimes the right model for a step is no model.
+You can also use more than one model. **Routing** sends each request to the model that suits it. A **cascade** tries the small model first and passes on only the cases it is unsure about.
 
-Size is a guide and not a law. A newer small model often beats an older large one, and many companies do not say how large their models are. The scores on your own task settle it.
+Size is a rough guide. A newer small model often beats an older large one, and many companies do not say how large their models are. Some large models are also cheaper to run than their size suggests. A **mixture of experts** uses only a fraction of its parameters for each token. The lesson on model designs explains how.
 
 ## What it costs
 
@@ -62,7 +70,7 @@ Most companies rent a model that runs on someone else's computers and pay for to
 
 At these prices the largest model costs 80 times as much as the small one for exactly the same traffic. With the token counts shown first, 100 questions a day cost 75 cents or 60 dollars a month, and few people would care. At 100,000 questions a day it is 750 or 60,000 dollars, and the choice decides whether the product can exist.
 
-The three prices are typical of December 2026. At the low end, [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/pricing) and [GPT-6 Luna](https://thenewstack.io/openai-gpt-6-sol-luna-release/) both list $0.10 and $0.50. Claude Sonnet 5.6 and GPT-6 Sol list $2 and $10, and Claude Fable 5.2 lists $8 and $40. Prices change often, so check them before you decide. Lesson 15 shows how to lower a bill.
+The three prices are typical of December 2026. At the low end, [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/pricing) and [GPT-6 Luna](https://thenewstack.io/openai-gpt-6-sol-luna-release/) both list $0.10 and $0.50. Claude Sonnet 5.6 and GPT-6 Sol list $2 and $10, and Claude Fable 5.2 lists $8 and $40. Prices change often, so check them before you decide.
 
 ## Rent or run it yourself
 
@@ -76,9 +84,11 @@ Models also differ in who may hold them. With a **hosted** model you send text t
 | When it changes | The provider updates and retires versions | Only when you change it |
 | What you pay for | Tokens | Computers, busy or idle |
 
-Two questions often settle it. May this text leave our building? And will there be enough traffic to keep a computer busy?
+Two questions often settle it: whether the text may leave your organization, and whether there is enough traffic to keep a computer busy.
 
-## Right or wrong?
+“Open-weight” is not the same as open source. You get the trained parameters, but usually not the training data. The **license** says what you may do with them, and some licenses limit commercial use.
+
+## Whose advice would you take?
 
 The assistant needs a first step that sorts each message into one of six groups. You ask two coding agents to recommend a model.
 
@@ -87,23 +97,25 @@ The assistant needs a first step that sorts each message into one of six groups.
   a={{ title: 'Recommendation A', lines: ['I compared public leaderboards for reasoning, math and coding.', 'The largest model is first on all three, by a clear margin.', 'I recommend the largest model, because sorting will then be as accurate as possible.'] }}
   b={{ title: 'Recommendation B', lines: ['I took 200 real messages that staff had already sorted and ran three models on them.', 'The largest got 96% right, the middle one 95% and the smallest 81%.', 'I recommend the middle one, and a second look at the 10 messages it got wrong.'] }}
   broken="a"
-  why="Leaderboards for math and coding say little about sorting short messages. Report A never tried the task. Report B measured the real job, found that the top two are about equal, and still wants to read the errors."
+  why="Leaderboards for math and coding say little about sorting short messages. Recommendation A never tried the task. Recommendation B measured the real job, found that the top two are about equal, and still wants to read the errors."
   tell="ask whether the evidence comes from your task. A good score on a different test is a reason to try a model, not a reason to choose it."
 />
 
-## What would you do next?
+## Words to know
 
-<NextStep client:visible
-  question="The small model sorts 81% of messages correctly, and you need 95%. It is 20 times cheaper than the middle one. What next?"
-  best={1}
-  options={[
-    { label: 'Take the middle model and move on.', why: 'Perfectly sensible if traffic is low. The price difference only matters when it is multiplied by many messages, so work out the bill first.' },
-    { label: 'Read the messages the small model got wrong.', why: 'If most mistakes land in one group, a clearer name may close much of the gap for free, as it did for the 1B model above. If they are scattered, you know the model is too weak.' },
-    { label: 'Use both: small first, middle for unsure cases.', why: 'A common design, and it can work very well. It needs a reliable sign that the small model is unsure, and you do not have one yet.' },
-    { label: 'Train the small model on your messages.', why: 'It suits a narrow task like this one. It also takes good examples, time and upkeep. Lesson 36 covers when that is worth it.' },
-  ]}
-/>
+<Terms items={[
+  ['Parameters, or weights', 'The numbers a model learned in training. Size is usually given in billions of them, such as 12B.'],
+  ['Frontier model', 'One of the most capable models available at the moment.'],
+  ['Multimodal', 'Able to take in, or produce, more than text.'],
+  ['Reasoning model', 'A model that works through a problem before it answers.'],
+  ['API', 'The way your program sends requests to a model that someone else runs.'],
+  ['Open weights', 'The parameters can be downloaded. The license says how they may be used.'],
+  ['Inference', 'Running a trained model to get an answer.'],
+  ['Latency', 'How long you wait for the answer.'],
+  ['Routing and cascade', 'Sending easy requests to a cheap model and hard ones to a strong one.'],
+  ['Mixture of experts (MoE)', 'A large model that uses only part of itself for each token.'],
+]} />
 
 ## Where these numbers come from
 
-The board shows recorded runs of Gemma 3 at temperature 0, one answer per question, graded by a short program. We read its verdicts too, and it was wrong once: it rejected “đồng” as the currency of Vietnam because it was looking for “dong”. Twenty questions are enough to see a jump from 1 to 12, and far too few to tell 16 from 18. Lesson 19 is about that. Speed was measured on four processor cores without a graphics card, so expect far more from real hardware. The refund rules and the campus pages belong to Fernbrook University, which is invented.
+The board shows recorded runs of Gemma 3 at temperature 0, one answer per question, graded by a short program. We read its verdicts too, and it was wrong once: it rejected “đồng” as the currency of Vietnam because it was looking for “dong”. Twenty questions are enough to see a jump from 1 to 12, and far too few to tell 16 from 18. The lesson “Can you trust the score?” is about that. Speed was measured on four processor cores without a graphics card, so expect far more from real hardware. The refund rules and the campus pages belong to Fernbrook University, which is invented.

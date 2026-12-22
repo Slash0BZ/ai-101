@@ -4,10 +4,9 @@ description: What a language model actually receives, why it miscounts letters, 
 part: Part 1
 lesson: 3
 question: What does the model actually see?
-judgment: explain why a chatbot forgot something, and pick the fix that matches.
 ---
 
-import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
 import Tokenizer from '../../../components/Tokenizer.jsx';
 import Languages from '../../../components/Languages.jsx';
 import Letters from '../../../components/Letters.jsx';
@@ -23,7 +22,6 @@ Maya tells the student assistant that she is taking 14 credits. After a long cha
   answer={1}
 >
   <p>The model has no memory to lose things from. For every reply it receives one block of text, reads it from the start, and answers. If a fact is not in that block, then for the model it was never said, and it may fill the gap with a guess.</p>
-  <p>So the useful question is always the same: what was in the text?</p>
 </Predict>
 
 ## See what the model sees
@@ -34,7 +32,9 @@ The model does not receive letters or words. The text is first cut into tokens, 
 
 Common words are one token. Rare words fall into several pieces, and so do long numbers. A rough rule for English is that 100 tokens make about 75 words.
 
-The pieces come from counting. Before training, a program looks for the pairs of characters that appear together most often and joins them, thousands of times over. Whatever is common in that text gets a short code, and whatever is rare gets a long one.
+The pieces come from counting. Before training, a program looks for the pairs of characters that appear together most often and joins them, thousands of times over. This method is called **byte-pair encoding**, and the finished list of tokens is the model's **vocabulary**. Common text needs few tokens and rare text needs many.
+
+Images and sound can be cut into tokens as well. That is how one model can take in a photo, a recording and a question together. Part 3 of the course covers this.
 
 ### Not every language pays the same
 
@@ -50,29 +50,33 @@ Ask people which letters are in "cinnamon" and they look at the word. The model 
 
 The model gets every famous puzzle word right, including "strawberry", which defeated many earlier models. On everyday words it gets 5 of 17. It cannot be counting. Most likely it has met those puzzles, and their answers, in the text it learned from.
 
-This is worth remembering whenever a model passes a well-known test. Change the question slightly before you believe the score.
+So when a model passes a well-known test, change the question slightly and try again.
 
 ## The window
 
-The most text a model can take in at once is its **context window**, measured in tokens. Everything has to fit: the app's instructions, the conversation so far, any documents, and the reply.
+The most text a model can take in at once is its **context window**, measured in tokens. Everything has to fit: the app's instructions, the conversation so far, any documents, and the reply. The app's instructions are called the **system prompt**. Users normally never see it, but the model reads it first, every time.
 
 Here is Maya's conversation. Shrink the window and watch what is cut. Every answer below is a recorded run with exactly the text you see left.
 
 <Window client:visible />
 
-With everything in view, the model subtracts 3 from 14 and says 11. Cut only the first exchange and the answer becomes 12. Keep shrinking and it moves to 15, back to 12, to 15 again and finally to 9. It never says that a number is missing. A forgetful assistant does not look forgetful. It looks sure and gives the wrong answer.
+With everything in view, the model subtracts 3 from 14 and says 11. Cut only the first exchange and the answer becomes 12. Keep shrinking and it moves to 15, back to 12, to 15 again and finally to 9. It never says that a number is missing.
 
-This window is tiny so that you can see it work. Many current models accept hundreds of thousands of tokens, and some take a million. The rule is the same at any size, and long conversations with large files still reach the end.
+This window is tiny so that you can see it work. Many current models accept hundreds of thousands of tokens, and the largest ones, such as Claude Fable 5.2 and GPT-6.3 Astra, take about a million. The rule is the same at any size, and long conversations with large files still reach the end.
 
 ### The whole conversation, every time
 
-The model keeps nothing between messages. The app has to send the entire conversation again with each new one.
+The model keeps nothing between messages. Engineers say it is **stateless**. The app has to send the entire conversation again with each new one.
 
 <Resend client:visible />
 
-The messages Maya types stay short, but what the app sends keeps growing. A chat twice as long costs close to four times as much in total, because each message carries all the ones before it. Providers sell cached text at a discount, which softens this. Lesson 15 covers caching.
+The messages Maya types stay short, but what the app sends keeps growing. A chat twice as long costs close to four times as much in total, because each message carries all the ones before it. Providers sell repeated text at a discount, called **prompt caching**, which softens this.
 
-A bigger window does not mean that everything in it is used well. In [one study](https://arxiv.org/html/2510.05381v1), two small open models solved fewer problems when about 30,000 tokens of blank filler were added, although they could still find all the information they needed. Larger models lost much less. Send what the task needs, and leave out the rest.
+### Bigger is not always better
+
+A model can also get worse as its window fills up. This is called **context rot**. In [one study](https://arxiv.org/html/2510.05381v1), two small open models solved fewer problems when about 30,000 tokens of blank filler were added, although they could still find all the information they needed. Larger models lost much less.
+
+Long-running assistants therefore clean up as they go. The most common method is **compaction**: the app replaces the older part of the conversation with a summary. The next figure shows what can go wrong with that.
 
 ## Why did it forget?
 
@@ -80,7 +84,7 @@ A bigger window does not mean that everything in it is used well. In [one study]
 
 <Forgot client:visible />
 
-## Right or wrong?
+## Will the fix last?
 
 Students complain that the assistant forgets their course names in long chats. Two coding agents each propose a fix.
 
@@ -93,18 +97,22 @@ Students complain that the assistant forgets their course names in long chats. T
   tell="when a limit causes a bug, check whether the fix removes the cause or only raises the number."
 />
 
-## What would you do next?
+Fix B is a first version of **memory**. It brings its own problem, because facts go out of date. The lesson on memory in Part 6 starts there.
 
-<NextStep client:visible
-  question="The list of facts works. Now a student says the assistant still thinks they take biology, which they dropped last week. What next?"
-  best={0}
-  options={[
-    { label: 'Look at the text that was sent for that reply.', why: 'It shows at once whether the list still says biology, or the list is right and the model misread it. Those need different fixes.' },
-    { label: 'Clear the list at the start of every chat.', why: 'That removes the stale fact, and all the useful ones too. The student has to introduce themselves again every time.' },
-    { label: 'Tell the model to ignore old information.', why: 'The model cannot tell which facts are old unless something in the text says so. Adding a date to each fact would make this instruction work better.' },
-    { label: 'Let students edit the list.', why: 'A good feature, and it builds trust. It still leaves you with a list that goes stale by itself. Lesson 24 is about exactly this.' },
-  ]}
-/>
+## Words to know
+
+<Terms items={[
+  ['Tokenizer', 'The program that cuts text into tokens and turns them into numbers.'],
+  ['Vocabulary', 'The full list of tokens a model knows.'],
+  ['Byte-pair encoding (BPE)', 'The usual way to build that list, by joining common pairs.'],
+  ['Context window', 'The most tokens a model can take in at once, including its reply.'],
+  ['System prompt', 'The instructions the app puts in front of every conversation.'],
+  ['Stateless', 'Keeping nothing between calls.'],
+  ['Truncation', 'Cutting off the oldest text so that the rest fits.'],
+  ['Compaction', 'Replacing old conversation with a shorter summary.'],
+  ['Context rot', 'Answers getting worse as the window fills up.'],
+  ['Prompt caching', 'Paying less for text the model has just read.'],
+]} />
 
 ## Where these numbers come from
 

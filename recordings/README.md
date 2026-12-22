@@ -22,7 +22,7 @@ python record_temperature.py
 
 `record_temperature.py` writes three passages per temperature to `out/passages.json`. One per temperature was chosen by hand for `continuations.json`.
 
-## Lesson 22, RAG end to end
+## Lesson 23, RAG end to end
 
 ```
 pip install numpy onnxruntime tokenizers

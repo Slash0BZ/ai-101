@@ -1,13 +1,12 @@
 ---
 title: RAG end to end
 description: How a system finds the right page, hands it to a model and gets an answer, and how to find the step that failed when the answer is wrong.
-part: Part 5
-lesson: 22
+part: Part 6
+lesson: 23
 question: How does a pile of documents become an answer, and where does the answer get lost?
-judgment: look at a wrong answer and name the step that broke, the pages, the search or the model.
 ---
 
-import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
 import Pipeline from '../../../components/Pipeline.jsx';
 import MeaningMap from '../../../components/MeaningMap.jsx';
 import TraceCases from '../../../components/TraceCases.jsx';
@@ -28,7 +27,7 @@ Fernbrook University, which is invented for this lesson, has built a help assist
 
 ## Follow one question through
 
-There are four steps, and each one can lose the answer. Change the question, the passage length and the number of passages, and watch what survives.
+There are four steps, and each one can lose the answer. The passages that the pages are cut into are called **chunks**, and the number sent to the model is called **top-k**. Change the question, the passage length and the number of passages, and watch what survives.
 
 <Pipeline client:visible />
 
@@ -43,15 +42,13 @@ Try these in order.
 
 A student writes "I want out of a class". The page says "withdrawal". The two share almost no words, so how does the search match them?
 
-A second, smaller model turns each passage into a long list of numbers, called an **embedding**. Passages about similar things get similar numbers, so you can treat them as positions. The question gets a position too, and the search returns its nearest neighbors.
+A second, smaller model turns each passage into a long list of numbers, called an **embedding**. Passages about similar things get similar numbers, so you can treat them as positions. The question gets a position too, and the search returns its nearest neighbors. This is called **vector search**, and a **vector database** stores the positions and does it quickly for millions of passages.
 
 <MeaningMap client:visible />
 
 The lines lead to the three closest passages. Tap any dot to read it.
 
-The map is a simplification. The real positions have 384 dimensions, and flattening them to two loses a lot, so trust the score rather than the distance on screen. The score runs up to 1, which would mean the same direction exactly.
-
-Two limits follow from how this works.
+The map is a simplification. The real positions have 384 dimensions, and flattening them to two loses a lot, so trust the score rather than the distance on screen. The score is **cosine similarity**. It runs up to 1, which would mean the same direction exactly.
 
 - **Close in meaning is not the same as correct.** The 2024 refund page and the current one sit side by side in meaning. The search cannot tell that one of them is out of date.
 - **There is always a nearest neighbor.** Ask about dogs in lectures and the search still returns its best matches, although no page covers it. Something later has to notice.
@@ -78,9 +75,23 @@ Cuts of 25 words lose at every setting. Most rules at Fernbrook take a sentence 
 
 Passages of 60 words and whole pages tie on right answers, so look at what else differs. With two passages, whole pages send almost twice as much text for the same score, and text costs money and time on every question. These pages are only about 75 words long. With real ones of several thousand words, the gap would be far larger.
 
-Two cautions before you trust this table. Five questions is a very small test, so a gap of one may be luck, and a tie may be too. And a perfect score can hide a problem. At 60 words with two passages, the refund answer is right although the model was looking at both the old policy and the new one. Tap the 2 directly above it to see the same pair of policies lead to the wrong answer.
+Five questions is a very small test, so a gap of one may be luck, and a tie may be too. A perfect score can also hide a problem. At 60 words with two passages, the refund answer is right although the model was looking at both the old policy and the new one. Tap the 2 directly above it to see the same pair of policies lead to the wrong answer.
 
-## Right or wrong?
+## What real systems add
+
+Fernbrook's assistant is RAG at its simplest. Most systems in use add some of these:
+
+| Addition | What it does |
+| --- | --- |
+| Document parsing | Gets clean text, tables and figures out of PDFs and scans |
+| Hybrid search | Runs keyword search beside vector search, so exact codes and names are found too |
+| Reranking | A second model reads the best 50 or so passages closely and puts them in better order |
+| Metadata filters | Searches only current pages, or only pages this user may see |
+| Citations | Links each claim to the passage it came from |
+
+RAG is also not the only way. If the pages fit in the context window, you can send all of them. With **agentic search**, the model decides what to look for, reads the results and searches again, which is how coding agents explore a codebase and how deep research tools work. The next lesson compares these.
+
+## Which fix will last?
 
 The assistant told a student that a week-two refund is 75 percent. The current figure is 60 percent. Two coding agents each propose a fix.
 
@@ -93,18 +104,20 @@ The assistant told a student that a week-two refund is 75 percent. The current f
   tell="Fix B explains the ranking but never asks why two different answers exist. When sources disagree, sending more of them does not settle it."
 />
 
-## What would you do next?
+## Words to know
 
-<NextStep client:visible
-  question="The assistant handles these five questions well. The university wants to launch it next week. What next?"
-  best={0}
-  options={[
-    { label: 'Collect 50 real student questions and check each answer.', why: 'Five questions written by the team say little about what students will ask. Real ones bring typos, slang and topics nobody expected. Lesson 17 shows how to build this set.' },
-    { label: 'Add keyword search beside the meaning search.', why: 'A good idea when people search for exact things such as error codes or course numbers, which meaning search can blur together. Check first whether your real questions need it.' },
-    { label: 'Use a larger model.', why: 'It would help where the model had the answer and missed it. It would do nothing for the old refund page or a sentence that was cut in half.' },
-    { label: 'Show the source page under every answer.', why: 'Cheap and worth doing before launch. Students can check the answer, and you find bad pages sooner. It does not replace testing.' },
-  ]}
-/>
+<Terms items={[
+  ['RAG', 'Retrieval-augmented generation: find relevant text first, then let the model answer from it.'],
+  ['Ingestion', 'Getting documents into the system: collecting, parsing, cutting and indexing them.'],
+  ['Chunk', 'A passage cut from a document so that it can be searched and sent.'],
+  ['Index', 'The stored, searchable form of all the chunks.'],
+  ['Embedding', 'A list of numbers that places a text by its meaning.'],
+  ['Cosine similarity', 'A score for how close two embeddings are.'],
+  ['Vector database', 'A database built to find the nearest embeddings fast.'],
+  ['Top-k', 'How many chunks are sent to the model.'],
+  ['Recall and precision', 'How much of what matters was found, and how much of what was found matters.'],
+  ['Citation', 'A link from a claim to the passage behind it.'],
+]} />
 
 ## Where these numbers come from
 

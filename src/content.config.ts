@@ -12,7 +12,6 @@ export const collections = {
         part: z.string().optional(),
         lesson: z.number().optional(),
         question: z.string().optional(),
-        judgment: z.string().optional(),
       }),
     }),
   }),
