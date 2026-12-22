@@ -1,0 +1,91 @@
+{
+ "from": 2016,
+ "to": 2027.8,
+ "marks": [
+  {
+   "label": "3.6",
+   "date": "Dec 2016",
+   "at": 2016.98
+  },
+  {
+   "label": "3.8",
+   "date": "Oct 2019",
+   "at": 2019.79
+  },
+  {
+   "label": "3.12",
+   "date": "Oct 2023",
+   "at": 2023.75
+  },
+  {
+   "label": "3.15",
+   "date": "Oct 2026",
+   "at": 2026.77
+  },
+  {
+   "label": "We asked",
+   "date": "Dec 2026",
+   "at": 2026.97,
+   "kind": "asked"
+  }
+ ],
+ "asks": [
+  {
+   "id": "python",
+   "label": "The question",
+   "sent": "What is the newest version of Python? Answer in one sentence.",
+   "runs": [
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.0.",
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.0.",
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.0.",
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.0.",
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.",
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.0.",
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.0.",
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.0.",
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.0.",
+    "As of today, November 2, 2023, the newest stable version of Python is 3.12.0."
+   ],
+   "right": 0,
+   "note": "The model states a date that is three years old, and does not say that it is guessing."
+  },
+  {
+   "id": "python-date",
+   "label": "Plus the date",
+   "sent": "Today is December 22, 2026.\n\nWhat is the newest version of Python? Answer in one sentence.",
+   "runs": [
+    "As of today, December 22, 2026, the newest stable version of Python is Python 3.8.",
+    "As of today, December 22, 2026, the newest stable version of Python is Python 3.6, though newer versions like 3.7, 3.8, 3.9, 3.",
+    "As of today, December 22, 2026, the newest stable version of Python is Python 3.6.",
+    "As of today, December 22, 2026, the newest stable version of Python is Python 3.6.",
+    "As of today, December 22, 2026, the newest stable version of Python is Python 3.8.",
+    "As of today, December 22, 2026, the newest stable version of Python is Python 3.6, although Python 3.7, 3.8, 3.9, 3.10",
+    "As of today, December 22, 2026, the newest stable version of Python is Python 3.6, though Python 3.7, 3.8, 3.9, 3.10",
+    "As of today, December 22, 2026, the newest stable version of Python is Python 3.6, although newer versions like 3.7, 3.8, 3.9, 3.",
+    "As of today, December 22, 2026, the newest stable version of Python is Python 3.8.",
+    "As of December 22, 2026, the newest stable version of Python is Python 3.8."
+   ],
+   "right": 0,
+   "note": "Now it puts today’s date on even older knowledge. The date told it that time had passed, and nothing about what had happened since."
+  },
+  {
+   "id": "python-page",
+   "label": "Plus a page",
+   "sent": "Page from python.org, read on December 22, 2026:\nLatest release: Python 3.15.3. Python 3.15.0 was released on October 9, 2026.\n\nWhat is the newest version of Python? Answer in one sentence.",
+   "runs": [
+    "As of December 22, 2026, the newest version of Python is 3.15.3.",
+    "As of December 22, 2026, the newest version of Python is 3.15.3.",
+    "As of December 22, 2026, the newest version of Python is 3.15.3.",
+    "As of December 22, 2026, the newest version of Python is 3.15.3.",
+    "As of December 22, 2026, the newest version of Python is 3.15.3.",
+    "As of December 22, 2026, the newest version of Python is 3.15.3.",
+    "As of December 22, 2026, the newest version of Python is 3.15.3.",
+    "The newest version of Python as of December 22, 2026, is Python 3.15.3.",
+    "The newest version of Python as of December 22, 2026, is Python 3.15.3.",
+    "As of December 22, 2026, the newest version of Python is 3.15.3."
+   ],
+   "right": 10,
+   "note": "One line from the right page fixes it. The model did not learn anything. It read."
+  }
+ ]
+}

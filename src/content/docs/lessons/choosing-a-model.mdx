@@ -1,0 +1,91 @@
+---
+title: Choosing a model
+description: How models differ in size, skill, speed, price and openness, and how to choose the smallest one that does your task well.
+part: Part 1
+lesson: 4
+question: How do models differ in size, cost, speed and openness?
+judgment: pick a model for a task and defend the choice with evidence.
+---
+
+import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import SizeBoard from '../../../components/SizeBoard.jsx';
+import PickModel from '../../../components/PickModel.jsx';
+import Bill from '../../../components/Bill.jsx';
+
+There are thousands of models to choose from, and new ones arrive every week. The names change too fast to learn. What lasts is a way of choosing.
+
+This lesson uses one family, Gemma 3, in four sizes. All four come from the same company and were built in the same way. Only the size differs, so you can see what size buys.
+
+<Predict client:load
+PREDICT_TEXT
+</Predict>
+
+## Four sizes, four tasks
+
+A model's **size** is the number of values it learned in training, called parameters. The four models here have 270 million, 1 billion, 4 billion and 12 billion. We gave each one the same 80 questions from a student help desk.
+
+<SizeBoard client:visible />
+
+BOARD_TEXT
+
+## Start with the bar, then the model
+
+The usual mistake is to ask which model is best. Ask what is good enough for this task, and then find the smallest model that gets there. Smaller models answer sooner and cost less.
+
+<PickModel client:visible />
+
+PICK_TEXT
+
+## What it costs
+
+Most companies rent a model that runs on someone else's computers and pay for tokens. Reading has one price and writing has another, usually about five times higher.
+
+<Bill client:visible />
+
+At these prices the largest model costs 80 times as much as the small one for exactly the same traffic. On 100 questions a day, nobody will notice. On 100,000, it decides whether the product can exist.
+
+The three prices are typical of December 2026. At the low end, [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/pricing) and [GPT-6 Luna](https://thenewstack.io/openai-gpt-6-sol-luna-release/) both list $0.10 and $0.50. Claude Sonnet 5.6 and GPT-6 Sol list $2 and $10, and Claude Fable 5.2 lists $8 and $40. Prices change often, so check them before you decide. Lesson 15 shows how to lower a bill.
+
+## Rent or run it yourself
+
+Models also differ in who may hold them. With a **hosted** model you send text to a company and get text back. With an **open-weight** model you can download the parameters and run it on your own computers, as we did here.
+
+| | Hosted model | Open-weight model |
+| --- | --- | --- |
+| Best quality today | Usually ahead | Often close behind |
+| To get started | Minutes | You need hardware, or a company that hosts it for you |
+| Where the text goes | To the provider, under its terms | Wherever you run it |
+| When it changes | The provider updates and retires versions | Only when you change it |
+| What you pay for | Tokens | Computers, busy or idle |
+
+Two questions often settle it. May this text leave our building? And will there be enough traffic to keep a computer busy?
+
+## Right or wrong?
+
+The assistant needs a first step that sorts each message into one of six groups. You ask two coding agents to recommend a model.
+
+<Judge client:visible
+  setup="One recommendation rests on evidence that does not fit the job. Which one?"
+  a={{ title: 'Recommendation A', lines: ['I compared public leaderboards for reasoning, math and coding.', 'The largest model is first on all three, by a clear margin.', 'I recommend the largest model, because sorting will then be as accurate as possible.'] }}
+  b={{ title: 'Recommendation B', lines: ['I took 200 real messages that staff had already sorted and ran three models on them.', 'The largest got 96% right, the middle one 95% and the smallest 81%.', 'I recommend the middle one, and a second look at the 10 messages it got wrong.'] }}
+  broken="a"
+  why="Leaderboards for math and coding say little about sorting short messages. Report A never tried the task. Report B measured the real job, found that the top two are about equal, and still wants to read the errors."
+  tell="ask whether the evidence comes from your task. A good score on a different test is a reason to try a model, not a reason to choose it."
+/>
+
+## What would you do next?
+
+<NextStep client:visible
+  question="The small model sorts 81% of messages correctly, and you need 95%. It is 20 times cheaper than the middle one. What next?"
+  best={1}
+  options={[
+    { label: 'Take the middle model and move on.', why: 'Perfectly sensible if traffic is low. The price difference only matters when it is multiplied by many messages, so work out the bill first.' },
+    { label: 'Read the messages the small model got wrong.', why: 'If most mistakes are between two groups that overlap, clearer group descriptions may close the gap for free. If they are scattered, you know the model is too weak.' },
+    { label: 'Use both: small first, middle for unsure cases.', why: 'A common design, and it can work very well. It needs a reliable sign that the small model is unsure, and you do not have one yet.' },
+    { label: 'Train the small model on your messages.', why: 'It suits a narrow task like this one. It also takes good examples, time and upkeep. Lesson 36 covers when that is worth it.' },
+  ]}
+/>
+
+## Where these numbers come from
+
+SOURCE_TEXT

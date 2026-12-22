@@ -1,0 +1,98 @@
+{
+ "system": {
+  "text": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "tokens": 101
+ },
+ "turns": [
+  {
+   "u": "Hi! I'm Maya. I'm taking 14 credits this semester and I'm on financial aid.",
+   "ut": 30,
+   "m": "Welcome to Fernbrook University, Maya! Since you're taking 14 credits, you are enrolled full-time, which is great for your financial aid. Please remember the library hours and parking fees while you’re here.",
+   "mt": 52
+  },
+  {
+   "u": "How late is the library open on Thursday?",
+   "ut": 14,
+   "m": "The library closes at midnight on Thursdays.",
+   "mt": 13
+  },
+  {
+   "u": "And on Saturday?",
+   "ut": 9,
+   "m": "The library closes at 8 pm on Saturdays.",
+   "mt": 15
+  },
+  {
+   "u": "Is there anywhere to print in color?",
+   "ut": 13,
+   "m": "Yes, you can print in color at the Student Union print stations – they’re located near the cafeteria.",
+   "mt": 27
+  },
+  {
+   "u": "How much is a parking permit?",
+   "ut": 12,
+   "m": "A student parking permit costs $120 per semester.",
+   "mt": 17
+  },
+  {
+   "u": "Can you suggest a good way to plan my week? I have lectures every morning.",
+   "ut": 22,
+   "m": "Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!",
+   "mt": 61
+  },
+  {
+   "u": "What should I do on the day before an exam?",
+   "ut": 16,
+   "m": "The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed.",
+   "mt": 51
+  },
+  {
+   "u": "How do I ask a professor for help without sounding lazy?",
+   "ut": 17,
+   "m": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”",
+   "mt": 80
+  }
+ ],
+ "question": {
+  "text": "If I drop my 3-credit biology class, how many credits will I have left?",
+  "tokens": 21
+ },
+ "answers": [
+  {
+   "text": "If you drop a 3-credit biology class, you will have 9 credits remaining. Remember, full-time enrollment requires at least 12 credits.",
+   "ok": false
+  },
+  {
+   "text": "If you drop your 3-credit biology class, you will have 9 credits remaining.",
+   "ok": false
+  },
+  {
+   "text": "If you drop your 3-credit biology class, you will have 15 credits remaining.",
+   "ok": false
+  },
+  {
+   "text": "If you drop your 3-credit biology class, you’ll have 12 credits remaining, assuming you were already enrolled in enough courses to maintain full-time status.",
+   "ok": false
+  },
+  {
+   "text": "If you drop your 3-credit biology class, you’ll have 12 credits remaining, assuming you were already enrolled in enough courses to qualify as full-time.",
+   "ok": false
+  },
+  {
+   "text": "If you drop your 3-credit biology class, you’ll have 15 credits remaining.",
+   "ok": false
+  },
+  {
+   "text": "If you drop your 3-credit biology class, you would have 15 credits remaining.",
+   "ok": false
+  },
+  {
+   "text": "If you drop your 3-credit biology class, you’ll have 12 credits remaining, maintaining your full-time enrollment status.",
+   "ok": false
+  },
+  {
+   "text": "If you drop your 3-credit biology class, you’ll have 11 credits remaining.",
+   "ok": true
+  }
+ ]
+}

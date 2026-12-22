@@ -1,0 +1,234 @@
+[
+ {
+  "set": "famous",
+  "word": "strawberry",
+  "letter": "r",
+  "truth": 3,
+  "said": 3,
+  "tokens": [
+   "strawberry"
+  ]
+ },
+ {
+  "set": "famous",
+  "word": "raspberry",
+  "letter": "r",
+  "truth": 3,
+  "said": 3,
+  "tokens": [
+   "raspberry"
+  ]
+ },
+ {
+  "set": "famous",
+  "word": "banana",
+  "letter": "a",
+  "truth": 3,
+  "said": 3,
+  "tokens": [
+   "banana"
+  ]
+ },
+ {
+  "set": "famous",
+  "word": "mississippi",
+  "letter": "s",
+  "truth": 4,
+  "said": 4,
+  "tokens": [
+   "miss",
+   "issippi"
+  ]
+ },
+ {
+  "set": "famous",
+  "word": "bookkeeper",
+  "letter": "e",
+  "truth": 3,
+  "said": 3,
+  "tokens": [
+   "book",
+   "keeper"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "committee",
+  "letter": "c",
+  "truth": 1,
+  "said": 2,
+  "tokens": [
+   "committee"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "parallel",
+  "letter": "t",
+  "truth": 0,
+  "said": 2,
+  "tokens": [
+   "parallel"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "cinnamon",
+  "letter": "n",
+  "truth": 3,
+  "said": 2,
+  "tokens": [
+   "c",
+   "innamon"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "occurrence",
+  "letter": "c",
+  "truth": 3,
+  "said": 3,
+  "tokens": [
+   "occurrence"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "assessment",
+  "letter": "s",
+  "truth": 4,
+  "said": 3,
+  "tokens": [
+   "assessment"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "librarian",
+  "letter": "r",
+  "truth": 2,
+  "said": 2,
+  "tokens": [
+   "libr",
+   "arian"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "dormitory",
+  "letter": "o",
+  "truth": 2,
+  "said": 3,
+  "tokens": [
+   "dorm",
+   "itory"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "registration",
+  "letter": "t",
+  "truth": 2,
+  "said": 3,
+  "tokens": [
+   "registration"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "enrollment",
+  "letter": "l",
+  "truth": 2,
+  "said": 3,
+  "tokens": [
+   "enroll",
+   "ment"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "accommodation",
+  "letter": "o",
+  "truth": 3,
+  "said": 4,
+  "tokens": [
+   "accommodation"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "scholarship",
+  "letter": "s",
+  "truth": 2,
+  "said": 3,
+  "tokens": [
+   "scholar",
+   "ship"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "semester",
+  "letter": "e",
+  "truth": 3,
+  "said": 3,
+  "tokens": [
+   "semester"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "professor",
+  "letter": "s",
+  "truth": 2,
+  "said": 3,
+  "tokens": [
+   "professor"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "curriculum",
+  "letter": "u",
+  "truth": 3,
+  "said": 2,
+  "tokens": [
+   "cur",
+   "riculum"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "dissertation",
+  "letter": "s",
+  "truth": 2,
+  "said": 3,
+  "tokens": [
+   "diss",
+   "ertation"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "undergraduate",
+  "letter": "u",
+  "truth": 2,
+  "said": 2,
+  "tokens": [
+   "under",
+   "graduate"
+  ]
+ },
+ {
+  "set": "other",
+  "word": "photocopier",
+  "letter": "o",
+  "truth": 3,
+  "said": 3,
+  "tokens": [
+   "phot",
+   "ocop",
+   "ier"
+  ]
+ }
+]

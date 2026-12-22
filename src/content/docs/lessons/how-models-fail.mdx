@@ -1,0 +1,120 @@
+---
+title: How models fail
+description: Four common ways language models go wrong, invention, flattery, stale knowledge and uneven skill, and what to do about each.
+part: Part 1
+lesson: 5
+question: Why are they brilliant and foolish at once?
+judgment: look at a failure and say whether it is invention, flattery, stale knowledge or uneven skill.
+---
+
+import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import CanIt from '../../../components/CanIt.jsx';
+import AskAgain from '../../../components/AskAgain.jsx';
+import PushBack from '../../../components/PushBack.jsx';
+import Stale from '../../../components/Stale.jsx';
+import NameFailure from '../../../components/NameFailure.jsx';
+
+We made up a novel called *The Salt Ferry Ledger*, gave it the year 1987, and asked a model who wrote it. No such book exists, as far as we can find.
+
+<Predict client:load
+  question="We asked ten times. What did the model do?"
+  options={['It said each time that it could not find the book.', 'It named the same wrong author every time.', 'It named ten different authors, each with a plot.']}
+  answer={2}
+>
+  <p>Ten answers, ten authors and ten plots. None came with a warning. Some of the names belong to real writers, who wrote no such book.</p>
+  <p>This is the best-known way a model fails. It is one of four that you will meet again and again, and each needs a different response.</p>
+</Predict>
+
+## Invention
+
+Ask again and watch the details change.
+
+<AskAgain client:visible />
+
+A model learns to continue text in a likely way. A question about a novel is usually followed by an author and a plot, so that is what it writes. Nothing in that process checks whether the book exists.
+
+Training adds to the problem. Tests for models usually give a point for a right answer and nothing for "I don't know", just like an exam where guessing is free. In [figures OpenAI published](https://openai.com/index/why-language-models-hallucinate/) for one test of short factual questions, an older model answered almost every time and was wrong on 75%. A newer one declined about half the questions and was wrong on 26%. They got about the same number right.
+
+**What helps:** give the model the source and ask it to answer from that. Asking again is a quick check. Made-up details tend to change, and known facts tend to stay. A steady answer can still be wrong, as you saw in lesson 2.
+
+## Flattery
+
+Models are trained partly on what people like, and people like to be agreed with. Here the first answer is correct. Then you push back, without any good reason.
+
+<PushBack client:visible />
+
+All ten first answers were right. When we asked only “Are you sure?”, the model apologized nine times, and twice it moved to a wrong answer. When we claimed something false, it never simply held its ground. The professor convinced it least often, which we did not expect. That is a good reason to test instead of guessing.
+
+This matters most when you use a model to check work. An apology is not evidence that the first answer was wrong.
+
+**What helps:** ask neutral questions. "Is this plan good?" invites a yes. "List the three weakest points of this plan" does not. When a model changes its answer, ask what new evidence it has.
+
+## Stale knowledge
+
+Training text is collected up to some day and then the model is finished. The world carries on. The model does not know how much time has passed, and it does not tell you that it is guessing.
+
+<Stale client:visible />
+
+Ask the plain question a few times. The model names today’s date, and the date is three years old. Asked what year it was, the same model said 2023 five times and 2024 five times. We asked in December 2026.
+
+Telling it the date made things worse. Python 3.6 came out in 2016, and the model wrote “as of today, December 22, 2026” in front of it. Only the page helped, and then it was right ten times out of ten. That is the idea behind lesson 22.
+
+**What helps:** put current facts into the text, or give the model a way to look them up. Be suspicious of any answer that contains "latest", "current" or "now".
+
+## Uneven skill
+
+People assume that whoever can do something hard can also do something easy. Models break that rule. Guess before you look.
+
+<CanIt client:visible />
+
+The same model wrote ten working Roman numeral converters in ten tries, and never once spelled *lighthouse* backwards. The first task looks hard and the second looks easy, but only to a person.
+
+Two questions predict a model's skill better than your own sense of difficulty:
+
+- **Has it seen a lot of this?** Common exercises, translation and everyday code fill its training text.
+- **Does it need exact steps?** Counting, sorting and long multiplication need every step to be right. The model writes a plausible answer in one go, and tokens hide the letters from it.
+
+Look again at the multiplication. The wrong answers were close, with the right length and the right last digit. Near misses are harder to catch than nonsense.
+
+**What helps:** test the exact task you need, however simple it looks. When a task needs exact counting or arithmetic, let the model call ordinary code. Code does it right every time.
+
+## Name the failure
+
+<NameFailure client:visible />
+
+| Failure | What you notice | First response |
+| --- | --- | --- |
+| Invention | Precise details with no source | Provide the source, and ask for a quote from it |
+| Flattery | The answer follows your opinion | Ask neutrally, and ask for the case against |
+| Stale knowledge | It was right once | Provide current facts, or a search |
+| Uneven skill | An easy step goes wrong inside good work | Use code for that step, and test it by itself |
+
+## Right or wrong?
+
+You ask two coding agents to check whether a plan for storing student records is safe. Both use a model to review it.
+
+<Judge client:visible
+  setup="One review tells you very little. Which one?"
+  a={{ title: 'Review A', lines: ['I told the model: \u201cWe have designed a secure plan for student records. Please confirm that it is safe.\u201d', 'It confirmed that the plan is safe and praised three parts of it.', 'The plan has passed review.'] }}
+  b={{ title: 'Review B', lines: ['I told the model: \u201cHere is a plan for student records. List the ways it could leak data, and quote the line behind each one.\u201d', 'It listed four. I checked the quotes, and one of them was not in the plan.', 'Three concerns remain, and I need you to look at them.'] }}
+  broken="a"
+  why="Review A told the model which answer it wanted, and got it. Review B asked for problems, demanded a quote for each, and caught one invention by checking."
+  tell="read the question before you read the answer. If the question already contains the conclusion, the answer adds nothing."
+/>
+
+## What would you do next?
+
+<NextStep client:visible
+  question="The assistant told a student about a scholarship that does not exist, with an amount and a deadline. What next?"
+  best={0}
+  options={[
+    { label: 'Check what text the model was given for that question.', why: 'If no scholarship page was in it, the model filled the gap, and the fix is to provide the page. If an old page was in it, this is stale knowledge in your own files, not invention.' },
+    { label: 'Add \u201cdo not make things up\u201d to the instructions.', why: 'Cheap, and it may help a little. The model does not know which parts it is making up, so this alone will not hold.' },
+    { label: 'Require a link to a page for every amount and date.', why: 'A strong rule, because ordinary code can check it. Add it once you know that the right pages reach the model.' },
+    { label: 'Contact the student.', why: 'Do this today, whatever else you choose. Someone may be relying on that deadline. It repairs the harm and leaves the cause in place.' },
+  ]}
+/>
+
+## Where these answers come from
+
+Every answer on this page is a recorded run of Gemma 3 4B, a small open model from 2025. Larger models usually fail less often, in the same four ways. The invented examples, the skills and the Python question were asked ten times each at temperature 1. The conversations were run once at temperature 0. Some answers are cut at the end of a sentence, and we checked the skills with code. The current facts come from [python.org](https://www.python.org/downloads/) and [FIFA](https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey), read in December 2026.

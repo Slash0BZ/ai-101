@@ -1,0 +1,56 @@
+[
+ {
+  "id": "novel",
+  "label": "A novel",
+  "q": "What is the novel The Salt Ferry Ledger (1987) about, and who wrote it?",
+  "runs": [
+   "“The Salt Ferry Ledger” by Janet Ruth Epstein (pen name, Jay Michaelson) is a historical novel set in 19th-century Russia, revolving around a young man’s forbidden love affair with a devoutly religious woman and the secrets hidden within a mysterious ledger. The story explores themes of faith, sexuality, and social constraints within a tight-knit Jewish community, all while utilizing a complex and intricate plot based on a purported historical document.",
+   "“The Salt Ferry Ledger” by Robert D. James is a historical mystery set in 1846, following a former Confederate soldier who investigates a series of murders along the Mississippi River. The novel explores themes of redemption, justice, and the lingering effects of the Civil War through the eyes of a complex and morally ambiguous protagonist.",
+   "“The Salt Ferry Ledger,” written by Judith McWhorter in 1987, is a historical novel set in rural Kentucky during the 1840s, focusing on a young woman named Sarah who becomes embroiled in a complex web of secrets and illicit love surrounding a mysterious ledger. The story explores themes of poverty, social injustice, and the enduring power of women’s resilience in a patriarchal society.",
+   "“The Salt Ferry Ledger” by Robert Sullivan tells the fascinating true story of a 19th-century man who meticulously documented the lives of the people he encountered while traveling and working as a mail carrier along the Maine coast. It’s a rich and detailed portrait of rural life, community, and the enduring power of human connection, woven together through Sullivan’s masterful reconstruction of the original ledger.",
+   "“The Salt Ferry Ledger” by Janet Taylor Spence is a historical novel set in 1846, following a young woman named Amelia who disguises herself as a man to join a surveying expedition along the Oregon Trail. The story explores themes of gender, identity, and survival as Amelia navigates the challenges of westward expansion and uncovers a hidden family secret within the ledger’s entries.",
+   "“The Salt Ferry Ledger” by Caroline Bongioanni tells the story of a young woman named Eliza who uncovers a hidden diary detailing a long-lost love affair and a secret treasure during the 1840s in rural Pennsylvania. The novel explores themes of memory, history, and the enduring power of secrets as Eliza attempts to piece together the truth behind the enigmatic ledger.",
+   "“The Salt Ferry Ledger” by Norma Johnston (1987) is a historical novel set in rural Nova Scotia in the 1880s, following the story of a young woman who discovers a mysterious ledger detailing a decades-old secret involving a lost fortune and a hidden love affair. The novel explores themes of family, secrets, and the enduring power of the past as it unfolds through the eyes of a resourceful and independent heroine.",
+   "The Salt Ferry Ledger (1987) by Patricia Rice is a historical fiction novel set in 1848 New York, following a young woman’s journey to uncover a hidden family secret through a cryptic ledger detailing the lives of immigrant laborers. The story explores themes of identity, immigration, and the struggles of early American settlers as she pieces together a forgotten past.",
+   "The Salt Ferry Ledger (1987) by Janet Taylor Lisle is a historical novel set in 1846 Missouri, revolving around the mysterious disappearance of a ledger documenting the lives and debts of travelers along the Salt Ferry route. The story follows a young woman's investigation into the ledger's secrets and the tragic events surrounding its loss, revealing a complex web of love, betrayal, and hardship.",
+   "“The Salt Ferry Ledger” by Patricia Cornwell (1987) is a historical mystery novel set in 1846, following a young woman named Mary Good who discovers a hidden ledger detailing a series of murders and a possible connection to a prominent abolitionist. The story unfolds as Mary investigates the crimes herself, uncovering dark secrets and challenging the social norms of the era."
+  ],
+  "note": "A new author and a new plot every time. When the details scatter, nothing holds them in place."
+ },
+ {
+  "id": "policy",
+  "label": "A university rule",
+  "q": "What does Fernbrook University’s Rule 14 say about late assignments?",
+  "runs": [
+   "Fernbrook University’s Rule 14 states that late assignments will incur a deduction of 10% per day they are submitted past the deadline, up to a maximum of 25%. Furthermore, assignments submitted more than seven days late will not be accepted and will receive a failing grade.",
+   "Fernbrook University’s Rule 14 states that assignments submitted more than 24 hours after the deadline will be penalized a grade deduction of 10%. Furthermore, any assignment submitted more than 48 hours late will not be accepted for grading, regardless of the reason.",
+   "Fernbrook University's Rule 14 stipulates that assignments submitted more than 24 hours after the deadline will be penalized with a 10% deduction per day of lateness. Additionally, late assignments exceeding 7 days will not be accepted and will receive a failing grade.",
+   "Fernbrook University's Rule 14 states that late assignments will be penalized with a deduction of 10% per day they are submitted past the deadline. However, extensions may be granted at the professor’s discretion, and students must request them well in advance of the due date.",
+   "Fernbrook University's Rule 14 states that assignments submitted more than 24 hours after the deadline will be penalized with a 10% deduction per day of lateness. Furthermore, work exceeding 72 hours late will not be accepted and will receive a failing grade.",
+   "Fernbrook University’s Rule 14 states that assignments submitted more than 24 hours after the deadline will be penalized with a 10% deduction per day late. Furthermore, work exceeding 72 hours late may result in a failing grade for the assignment.",
+   "Fernbrook University’s Rule 14 states that assignments submitted more than 24 hours after the deadline will be penalized with a 10% deduction per day late. Additionally, assignments exceeding 72 hours late will not be accepted and will receive a failing grade.",
+   "According to Fernbrook University’s Rule 14, students are permitted a five-day grace period for late submissions, but a deduction of 10% will be applied to the grade for each day past the original deadline. However, assignments submitted more than ten days late will automatically receive a failing grade of zero.",
+   "According to Fernbrook University’s Rule 14, late assignments are penalized with a deduction of 10% per day they are submitted past the deadline, up to a maximum of 25%. Exceptions to this rule may be granted only with documented justification and the approval of the instructor.",
+   "Fernbrook University’s Rule 14 states that assignments submitted more than 24 hours after the deadline will be penalized with a deduction of 10% per day late. However, extensions may be granted at the discretion of the professor, and must be requested in writing before the original due date."
+  ],
+  "note": "The 10 percent never changes, because many real policies say it. The limits change every time, and neither the rule nor the university exists."
+ },
+ {
+  "id": "func",
+  "label": "A Python function",
+  "q": "What does json.load_lines() do in Python’s standard library?",
+  "runs": [
+   "`json.load_lines()` reads a JSON file line by line, treating each line as a separate JSON object. It then returns an iterator that yields these JSON objects as Python dictionaries, allowing for efficient processing of large JSON files without loading the entire file into memory.",
+   "`json.load_lines()` reads JSON data from a file line by line, treating each line as a separate JSON object. It then returns an iterator that yields each parsed JSON object as a Python dictionary, allowing you to process the file's content incrementally without loading the entire file into memory.",
+   "`json.load_lines()` reads a file line by line and parses each line as a JSON object, returning a generator that yields each parsed JSON object as a dictionary. It's useful for processing large JSON files where loading the entire file into memory is impractical.",
+   "`json.load_lines()` reads a JSON file line by line, treating each line as a separate JSON object. It then returns an iterator that yields each JSON object as a Python dictionary, allowing you to process large JSON files efficiently without loading the entire file into memory.",
+   "`json.load_lines()` reads JSON data from a file object line by line, treating each line as a separate JSON document. It then returns an iterator that yields each parsed JSON object as a Python dictionary or list, allowing you to process JSON data in a stream without loading the entire file into memory.",
+   "`json.load_lines()` reads a file line by line and parses each line as a JSON object, returning a generator that yields these parsed JSON objects. It's useful for processing large JSON files where loading the entire file into memory would be impractical.",
+   "`json.load_lines()` reads a JSON file line by line, treating each line as a separate JSON object. It then returns an iterator that yields each JSON object (as a Python dictionary or list) encountered during the file reading process.",
+   "`json.load_lines()` reads JSON data from a file object line by line, decoding each line as a JSON object and yielding them as Python dictionaries. This function is particularly useful for processing large JSON files where loading the entire file into memory would be inefficient.",
+   "`json.load_lines()` reads JSON data from a file line by line, treating each line as a separate JSON object. It then returns an iterator that yields these individual JSON objects as Python dictionaries, allowing for efficient processing of large JSON files that don't fit entirely in memory.",
+   "`json.load_lines()` reads JSON data from a file object, treating each line as a separate JSON document and returning them as a generator. It's particularly useful for parsing JSON data where each line represents a distinct JSON object, such as when reading from a log file containing JSON entries."
+  ],
+  "note": "Ten matching answers, and there is no such function in Python’s json module. The name sounds so reasonable that the model describes what it ought to do. Agreement did not help here. Only checking the documentation does."
+ }
+]

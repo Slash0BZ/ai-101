@@ -1,0 +1,14 @@
+{
+ "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+ "user": [
+  "Hi! I'm Maya. I'm taking 14 credits this semester and I'm on financial aid.",
+  "How late is the library open on Thursday?",
+  "And on Saturday?",
+  "Is there anywhere to print in color?",
+  "How much is a parking permit?",
+  "Can you suggest a good way to plan my week? I have lectures every morning.",
+  "What should I do on the day before an exam?",
+  "How do I ask a professor for help without sounding lazy?",
+  "If I drop my 3-credit biology class this week, will I still be full-time?"
+ ]
+}

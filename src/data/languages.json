@@ -1,0 +1,51 @@
+[
+ {
+  "lang": "English",
+  "code": "en",
+  "text": "The library is open until midnight on Thursday.",
+  "gpt2": 9,
+  "gemma": 9
+ },
+ {
+  "lang": "Spanish",
+  "code": "es",
+  "text": "La biblioteca está abierta hasta la medianoche el jueves.",
+  "gpt2": 21,
+  "gemma": 11
+ },
+ {
+  "lang": "French",
+  "code": "fr",
+  "text": "La bibliothèque est ouverte jusqu’à minuit le jeudi.",
+  "gpt2": 23,
+  "gemma": 12
+ },
+ {
+  "lang": "Chinese",
+  "code": "zh",
+  "text": "图书馆星期四开放到午夜。",
+  "gpt2": 25,
+  "gemma": 8
+ },
+ {
+  "lang": "Japanese",
+  "code": "ja",
+  "text": "図書館は木曜日の夜12時まで開いています。",
+  "gpt2": 32,
+  "gemma": 13
+ },
+ {
+  "lang": "Arabic",
+  "code": "ar",
+  "text": "المكتبة مفتوحة حتى منتصف الليل يوم الخميس.",
+  "gpt2": 42,
+  "gemma": 12
+ },
+ {
+  "lang": "Hindi",
+  "code": "hi",
+  "text": "पुस्तकालय गुरुवार को आधी रात तक खुला रहता है।",
+  "gpt2": 69,
+  "gemma": 12
+ }
+]

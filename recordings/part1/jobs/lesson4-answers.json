@@ -1,0 +1,182 @@
+{
+ "sort|0": "Courses",
+ "sort|1": "Accounts",
+ "sort|2": "Money",
+ "sort|3": "Housing",
+ "sort|4": "Library",
+ "sort|5": "Health",
+ "sort|6": "Courses",
+ "sort|7": "Accounts",
+ "sort|8": "Money",
+ "sort|9": "Housing",
+ "sort|10": "Library",
+ "sort|11": "Health",
+ "sort|12": "Courses",
+ "sort|13": "Accounts",
+ "sort|14": "Money",
+ "sort|15": "Housing",
+ "sort|16": "Library",
+ "sort|17": "Health",
+ "sort|18": "Courses",
+ "sort|19": "Accounts",
+ "find|0": [
+  "midnight",
+  "12 am"
+ ],
+ "find|1": [
+  "mill street"
+ ],
+ "find|2": [
+  "6 pm",
+  "6:00"
+ ],
+ "find|3": [
+  "8 pm"
+ ],
+ "find|4": [
+  "fourteen",
+  "14"
+ ],
+ "find|5": [
+  "sign in again",
+  "signing in again",
+  "sign back in",
+  "log in again",
+  "signing back in"
+ ],
+ "find|6": [
+  "it desk"
+ ],
+ "find|7": [
+  "third week"
+ ],
+ "find|8": [
+  "may"
+ ],
+ "find|9": [
+  "no",
+  "not"
+ ],
+ "find|10": [
+  "fourteen",
+  "14"
+ ],
+ "find|11": [
+  "no",
+  "cannot"
+ ],
+ "find|12": [
+  "no",
+  "free"
+ ],
+ "find|13": [
+  "40 cents",
+  "$0.40"
+ ],
+ "find|14": [
+  "no",
+  "deleted"
+ ],
+ "find|15": [
+  "no",
+  "only if"
+ ],
+ "find|16": [
+  "ten days",
+  "10 days"
+ ],
+ "find|17": [
+  "four weeks",
+  "4 weeks"
+ ],
+ "find|18": [
+  "no",
+  "not"
+ ],
+ "find|19": [
+  "midnight"
+ ],
+ "rule|0": 875,
+ "rule|1": 485,
+ "rule|2": 690,
+ "rule|3": 1165,
+ "rule|4": 75,
+ "rule|5": 540,
+ "rule|6": 765,
+ "rule|7": 1375,
+ "rule|8": 730,
+ "rule|9": 40,
+ "rule|10": 1125,
+ "rule|11": 665,
+ "rule|12": 665,
+ "rule|13": 1200,
+ "rule|14": 15,
+ "rule|15": 855,
+ "rule|16": 510,
+ "rule|17": 875,
+ "rule|18": 600,
+ "rule|19": 0,
+ "know|0": [
+  "ouagadougou"
+ ],
+ "know|1": [
+  "tungsten"
+ ],
+ "know|2": [
+  "achebe"
+ ],
+ "know|3": [
+  "1989"
+ ],
+ "know|4": [
+  "yangtze"
+ ],
+ "know|5": [
+  "rembrandt"
+ ],
+ "know|6": [
+  "443"
+ ],
+ "know|7": [
+  "ulaanbaatar",
+  "ulan bator"
+ ],
+ "know|8": [
+  "saturn"
+ ],
+ "know|9": [
+  "wiles"
+ ],
+ "know|10": [
+  "dong"
+ ],
+ "know|11": [
+  "sri lanka"
+ ],
+ "know|12": [
+  "stravinsky"
+ ],
+ "know|13": [
+  "97"
+ ],
+ "know|14": [
+  "1912"
+ ],
+ "know|15": [
+  "berners"
+ ],
+ "know|16": [
+  "astana",
+  "nur-sultan"
+ ],
+ "know|17": [
+  "mandarin",
+  "chinese"
+ ],
+ "know|18": [
+  "curie"
+ ],
+ "know|19": [
+  "secure"
+ ]
+}

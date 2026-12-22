@@ -1,0 +1,90 @@
+---
+title: What an AI engineer does
+description: Why a feature that demos well can still fail its users, which work to hand to coding agents, and which decisions stay with you.
+part: Part 1
+lesson: 1
+question: What is left for people when agents write the code?
+judgment: find the flaw in an AI feature that looked perfect in its demo.
+---
+
+import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import DemoDay from '../../../components/DemoDay.jsx';
+import WhoDecides from '../../../components/WhoDecides.jsx';
+import SystemMap from '../../../components/SystemMap.jsx';
+
+Fernbrook University wants an assistant that answers student questions. You describe it to a coding agent. An hour later it works: the agent pastes the university's help pages into a prompt, sends each question to a language model and shows the reply.
+
+You try three questions. All three answers are correct.
+
+<Predict client:load
+  question="Now ten real students each ask one question. How many good answers would you expect?"
+  options={['Nine or ten. It just got three out of three.', 'About five.', 'None. A demo never survives real users.']}
+  answer={1}
+>
+  <p>Five of the ten recorded answers were good enough to send. Nothing crashed, and every reply was fluent and polite. You only find the bad ones by reading them.</p>
+</Predict>
+
+## From demo to first day
+
+Look at the demo first. Then open the assistant to students and judge each reply yourself.
+
+<DemoDay client:load />
+
+The demo was honest, and it was still misleading. Its three questions were clear, in English, and answered by a single page. Real students ask about right now, about themselves, about several rules at once, and in whatever language they think in.
+
+This is the main difference from the software you know. A sorting function that works on three inputs will probably work on the fourth. A language model writes a new reply every time, so three good replies tell you little about the next one.
+
+## Who does what
+
+Coding agents are good at building things like this assistant, and they will keep getting better. So which part of the work is yours?
+
+<WhoDecides client:visible />
+
+Look at what the jobs have in common. An agent can take any job with a clear goal and a quick way to check the result. What stays with you is deciding what the goal is, what counts as a good result, and which mistakes you can live with.
+
+An AI engineer's day is a loop of four jobs:
+
+1. **Specify.** Say what the system should do, for whom, and what it must never do.
+2. **Judge.** Look at real outputs and decide which ones are right.
+3. **Diagnose.** Find out why the wrong ones are wrong.
+4. **Decide.** Choose the next change, or choose to stop.
+
+You need to understand how the system works to do the last three. In a [trial with 52 mostly junior engineers](https://www.anthropic.com/research/AI-assistance-coding-skills), those who learned a new library with an AI assistant scored 50% on a quiz about it. Those who coded by hand scored 67%. The people who used the assistant mainly to understand did far better than the assistant group's average, at 65% or more.
+
+## The parts of the system
+
+When an answer is wrong, the model is only one of the suspects. Tap each part.
+
+<SystemMap client:visible />
+
+The wrong answers on the first day have different causes. The library answer needed a clock in its context. The aid question needed a model that keeps two rules apart. The locked account needed a test written in Spanish. "Use a better model" would fix some of these and miss the others.
+
+## Right or wrong?
+
+Before launch, you ask two coding agents to prove that the assistant works. Each reports back.
+
+<Judge client:visible
+  setup="One of these reports tells you almost nothing. Which one?"
+  a={{ title: 'Report A', lines: ['I wrote 50 automatic tests. Each one sends a question and checks that a reply comes back, that it is not empty, and that it arrives within five seconds.', 'All 50 pass.', 'The assistant is ready for students.'] }}
+  b={{ title: 'Report B', lines: ['I took 30 questions from last month\u2019s help desk emails and compared each reply with the page it should come from.', '21 were right, 5 were wrong and 4 were unclear.', 'Three of the wrong ones involve dates. I have listed them for you to read.'] }}
+  broken="a"
+  why="Report A tests that the assistant replies, not that the reply is true. The answer that said the library is open would pass all of its checks. Report B looks worse and tells you far more."
+  tell="ask what a test would do with a fluent wrong answer. If it would pass, it is not testing the thing you care about."
+/>
+
+## What would you do next?
+
+<NextStep client:visible
+  question="Five of ten first-day answers were good. The dean wants the assistant live on Monday. What next?"
+  best={0}
+  options={[
+    { label: 'Read the five bad answers and group them by cause.', why: 'It takes ten minutes, and every other option depends on it. You may find that one missing fact, such as the current time, explains several failures.' },
+    { label: 'Ask the agent to improve the prompt.', why: 'It may well help. But improve it toward what? Without the failures in hand, the agent has to guess, and you have no way to tell whether it worked.' },
+    { label: 'Switch to the most powerful model.', why: 'Worth testing later. It would probably handle the Spanish question and the two rules. It still has no clock, unless you give it one.' },
+    { label: 'Launch with a note that says answers may be wrong.', why: 'Honest, but it moves the checking to students, who cannot tell which answers are wrong. It suits a small trial with volunteers better than a public launch.' },
+  ]}
+/>
+
+## Where these answers come from
+
+The replies are recorded runs of Gemma 3 4B, a small open model from Google, at temperature 0. It received 12 help pages and one question at a time. The verdicts are ours, checked against those pages. Fernbrook University is invented. A larger model makes fewer of these mistakes, and lesson 4 shows how much size buys.

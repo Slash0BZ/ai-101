@@ -2,7 +2,7 @@
 
 An interactive course on how modern AI systems work, for computer science undergraduates who can program a little and have never studied AI. Coding agents will write most of the code, so the course teaches readers to judge whether it is right and to choose what to do next.
 
-Two lessons are ready: "One token at a time" and "RAG end to end".
+Part 1 (lessons 1 to 5) and lesson 22, "RAG end to end", are ready.
 
 ## Run it locally
 

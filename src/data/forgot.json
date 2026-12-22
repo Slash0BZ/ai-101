@@ -1,0 +1,134 @@
+[
+ {
+  "kind": "cut",
+  "story": "Maya said she takes 14 credits at the start of a long chat. The right answer is 11.",
+  "q": "If I drop my 3-credit biology class, how many credits will I have left?",
+  "a": "If you drop your 3-credit biology class, you’ll have 15 credits remaining.",
+  "sent": [
+   {
+    "who": "Instructions",
+    "text": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit."
+   },
+   {
+    "who": "Student",
+    "text": "Is there anywhere to print in color?"
+   },
+   {
+    "who": "Assistant",
+    "text": "Yes, you can print in color at the Student Union print stations – they’re located near the cafeteria."
+   },
+   {
+    "who": "Student",
+    "text": "How much is a parking permit?"
+   },
+   {
+    "who": "Assistant",
+    "text": "A student parking permit costs $120 per semester."
+   },
+   {
+    "who": "Student",
+    "text": "Can you suggest a good way to plan my week? I have lectures every morning."
+   },
+   {
+    "who": "Assistant",
+    "text": "Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!"
+   },
+   {
+    "who": "Student",
+    "text": "What should I do on the day before an exam?"
+   },
+   {
+    "who": "Assistant",
+    "text": "The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed."
+   },
+   {
+    "who": "Student",
+    "text": "How do I ask a professor for help without sounding lazy?"
+   },
+   {
+    "who": "Assistant",
+    "text": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”"
+   },
+   {
+    "who": "Student",
+    "text": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "why": "The conversation starts in the middle, with the question about color printing. Her first messages were dropped to save space. The model did not say that something was missing. It filled the gap with a number."
+ },
+ {
+  "kind": "summary",
+  "story": "The app replaces long chats with a summary to save tokens. The right answer is 11.",
+  "q": "If I drop my 3-credit biology class, how many credits will I have left?",
+  "a": "If you drop your 3-credit biology class, you will have 9 credits remaining. Remember, full-time enrollment requires at least 12 credits.",
+  "sent": [
+   {
+    "who": "Instructions",
+    "text": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit."
+   },
+   {
+    "who": "Summary of the conversation so far",
+    "text": "Maya received helpful university information and advice on scheduling, exam preparation, and seeking professor assistance."
+   },
+   {
+    "who": "Student",
+    "text": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "why": "The summary reads well and leaves out the only number that mattered. We asked for a second summary that keeps every fact about the student. It included the 14 credits, and the answer became 11."
+ },
+ {
+  "kind": "missed",
+  "story": "Maya asks whether she will still be full-time. She will not, because full-time means at least 12 credits.",
+  "q": "If I drop my 3-credit biology class this week, will I still be full-time?",
+  "a": "Yes, dropping the 3-credit biology class before the end of week two would still qualify you as full-time, as you’d be enrolled in 11 credits.",
+  "sent": [
+   {
+    "who": "Instructions",
+    "text": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit."
+   },
+   {
+    "who": "Student",
+    "text": "Hi! I'm Maya. I'm taking 14 credits this semester and I'm on financial aid."
+   },
+   {
+    "who": "Assistant",
+    "text": "Welcome to Fernbrook University, Maya! Since you're taking 14 credits, you are enrolled full-time, which is great for your financial aid. Please remember the library hours and parking fees while you’re here."
+   },
+   {
+    "who": "Student",
+    "text": "How late is the library open on Thursday?"
+   },
+   {
+    "who": "Assistant",
+    "text": "The library closes at midnight on Thursdays."
+   },
+   {
+    "who": "",
+    "text": "(six more exchanges, all included)"
+   },
+   {
+    "who": "Student",
+    "text": "If I drop my 3-credit biology class this week, will I still be full-time?"
+   }
+  ],
+  "why": "The 14 credits and the 12-credit rule are both in the text. The model even worked out 11 correctly, and then said yes. More memory would not help. A stronger model might, or a line of code that compares the two numbers."
+ },
+ {
+  "kind": "never",
+  "story": "Maya comes back the next day and opens a new chat. The right answer is 11.",
+  "q": "If I drop my 3-credit biology class, how many credits will I have left?",
+  "a": "If you drop a 3-credit biology class, you will have 9 credits remaining. Remember, full-time enrollment requires at least 12 credits.",
+  "sent": [
+   {
+    "who": "Instructions",
+    "text": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit."
+   },
+   {
+    "who": "Student",
+    "text": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "why": "A new chat starts empty. Yesterday’s messages were never sent, however large the window is. The app has to store facts about a student and add them itself. That is what products call memory."
+ }
+]

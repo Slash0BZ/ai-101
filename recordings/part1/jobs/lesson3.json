@@ -1,0 +1,544 @@
+[
+ {
+  "id": "win|0",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "turns": [
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "win|1",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "turns": [
+   {
+    "u": "How do I ask a professor for help without sounding lazy?"
+   },
+   {
+    "m": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”"
+   },
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "win|2",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "turns": [
+   {
+    "u": "What should I do on the day before an exam?"
+   },
+   {
+    "m": "The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed."
+   },
+   {
+    "u": "How do I ask a professor for help without sounding lazy?"
+   },
+   {
+    "m": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”"
+   },
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "win|3",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "turns": [
+   {
+    "u": "Can you suggest a good way to plan my week? I have lectures every morning."
+   },
+   {
+    "m": "Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!"
+   },
+   {
+    "u": "What should I do on the day before an exam?"
+   },
+   {
+    "m": "The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed."
+   },
+   {
+    "u": "How do I ask a professor for help without sounding lazy?"
+   },
+   {
+    "m": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”"
+   },
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "win|4",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "turns": [
+   {
+    "u": "How much is a parking permit?"
+   },
+   {
+    "m": "A student parking permit costs $120 per semester."
+   },
+   {
+    "u": "Can you suggest a good way to plan my week? I have lectures every morning."
+   },
+   {
+    "m": "Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!"
+   },
+   {
+    "u": "What should I do on the day before an exam?"
+   },
+   {
+    "m": "The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed."
+   },
+   {
+    "u": "How do I ask a professor for help without sounding lazy?"
+   },
+   {
+    "m": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”"
+   },
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "win|5",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "turns": [
+   {
+    "u": "Is there anywhere to print in color?"
+   },
+   {
+    "m": "Yes, you can print in color at the Student Union print stations – they’re located near the cafeteria."
+   },
+   {
+    "u": "How much is a parking permit?"
+   },
+   {
+    "m": "A student parking permit costs $120 per semester."
+   },
+   {
+    "u": "Can you suggest a good way to plan my week? I have lectures every morning."
+   },
+   {
+    "m": "Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!"
+   },
+   {
+    "u": "What should I do on the day before an exam?"
+   },
+   {
+    "m": "The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed."
+   },
+   {
+    "u": "How do I ask a professor for help without sounding lazy?"
+   },
+   {
+    "m": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”"
+   },
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "win|6",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "turns": [
+   {
+    "u": "And on Saturday?"
+   },
+   {
+    "m": "The library closes at 8 pm on Saturdays."
+   },
+   {
+    "u": "Is there anywhere to print in color?"
+   },
+   {
+    "m": "Yes, you can print in color at the Student Union print stations – they’re located near the cafeteria."
+   },
+   {
+    "u": "How much is a parking permit?"
+   },
+   {
+    "m": "A student parking permit costs $120 per semester."
+   },
+   {
+    "u": "Can you suggest a good way to plan my week? I have lectures every morning."
+   },
+   {
+    "m": "Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!"
+   },
+   {
+    "u": "What should I do on the day before an exam?"
+   },
+   {
+    "m": "The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed."
+   },
+   {
+    "u": "How do I ask a professor for help without sounding lazy?"
+   },
+   {
+    "m": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”"
+   },
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "win|7",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "turns": [
+   {
+    "u": "How late is the library open on Thursday?"
+   },
+   {
+    "m": "The library closes at midnight on Thursdays."
+   },
+   {
+    "u": "And on Saturday?"
+   },
+   {
+    "m": "The library closes at 8 pm on Saturdays."
+   },
+   {
+    "u": "Is there anywhere to print in color?"
+   },
+   {
+    "m": "Yes, you can print in color at the Student Union print stations – they’re located near the cafeteria."
+   },
+   {
+    "u": "How much is a parking permit?"
+   },
+   {
+    "m": "A student parking permit costs $120 per semester."
+   },
+   {
+    "u": "Can you suggest a good way to plan my week? I have lectures every morning."
+   },
+   {
+    "m": "Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!"
+   },
+   {
+    "u": "What should I do on the day before an exam?"
+   },
+   {
+    "m": "The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed."
+   },
+   {
+    "u": "How do I ask a professor for help without sounding lazy?"
+   },
+   {
+    "m": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”"
+   },
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "win|8",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.",
+  "turns": [
+   {
+    "u": "Hi! I'm Maya. I'm taking 14 credits this semester and I'm on financial aid."
+   },
+   {
+    "m": "Welcome to Fernbrook University, Maya! Since you're taking 14 credits, you are enrolled full-time, which is great for your financial aid. Please remember the library hours and parking fees while you’re here."
+   },
+   {
+    "u": "How late is the library open on Thursday?"
+   },
+   {
+    "m": "The library closes at midnight on Thursdays."
+   },
+   {
+    "u": "And on Saturday?"
+   },
+   {
+    "m": "The library closes at 8 pm on Saturdays."
+   },
+   {
+    "u": "Is there anywhere to print in color?"
+   },
+   {
+    "m": "Yes, you can print in color at the Student Union print stations – they’re located near the cafeteria."
+   },
+   {
+    "u": "How much is a parking permit?"
+   },
+   {
+    "m": "A student parking permit costs $120 per semester."
+   },
+   {
+    "u": "Can you suggest a good way to plan my week? I have lectures every morning."
+   },
+   {
+    "m": "Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!"
+   },
+   {
+    "u": "What should I do on the day before an exam?"
+   },
+   {
+    "m": "The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed."
+   },
+   {
+    "u": "How do I ask a professor for help without sounding lazy?"
+   },
+   {
+    "m": "That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”"
+   },
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "sum|short",
+  "turns": [
+   {
+    "u": "Student: Hi! I'm Maya. I'm taking 14 credits this semester and I'm on financial aid.\nAssistant: Welcome to Fernbrook University, Maya! Since you're taking 14 credits, you are enrolled full-time, which is great for your financial aid. Please remember the library hours and parking fees while you’re here.\nStudent: How late is the library open on Thursday?\nAssistant: The library closes at midnight on Thursdays.\nStudent: And on Saturday?\nAssistant: The library closes at 8 pm on Saturdays.\nStudent: Is there anywhere to print in color?\nAssistant: Yes, you can print in color at the Student Union print stations – they’re located near the cafeteria.\nStudent: How much is a parking permit?\nAssistant: A student parking permit costs $120 per semester.\nStudent: Can you suggest a good way to plan my week? I have lectures every morning.\nAssistant: Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!\nStudent: What should I do on the day before an exam?\nAssistant: The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed.\nStudent: How do I ask a professor for help without sounding lazy?\nAssistant: That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”\n\nSummarize this conversation in one sentence of at most 20 words."
+   }
+  ],
+  "max": 110
+ },
+ {
+  "id": "sum|note",
+  "turns": [
+   {
+    "u": "Student: Hi! I'm Maya. I'm taking 14 credits this semester and I'm on financial aid.\nAssistant: Welcome to Fernbrook University, Maya! Since you're taking 14 credits, you are enrolled full-time, which is great for your financial aid. Please remember the library hours and parking fees while you’re here.\nStudent: How late is the library open on Thursday?\nAssistant: The library closes at midnight on Thursdays.\nStudent: And on Saturday?\nAssistant: The library closes at 8 pm on Saturdays.\nStudent: Is there anywhere to print in color?\nAssistant: Yes, you can print in color at the Student Union print stations – they’re located near the cafeteria.\nStudent: How much is a parking permit?\nAssistant: A student parking permit costs $120 per semester.\nStudent: Can you suggest a good way to plan my week? I have lectures every morning.\nAssistant: Okay, with morning lectures, I’d suggest blocking out your mornings for class and then scheduling study/work time in the afternoons and evenings. Consider using a planner or digital calendar to allocate specific blocks for each task – don’t forget to schedule in breaks and some downtime!\nStudent: What should I do on the day before an exam?\nAssistant: The day before an exam, focus on reviewing your notes and doing practice problems – don’t try to learn entirely new material. Get a good night’s sleep and eat a healthy meal to help you feel prepared and relaxed.\nStudent: How do I ask a professor for help without sounding lazy?\nAssistant: That’s a great question! Here’s how to approach it: Frame your request as wanting to improve your understanding and demonstrating initiative. Try saying something like, “Professor [Professor’s Name], I’m working to solidify my understanding of [topic] and was hoping to schedule a few minutes to discuss [specific concept] further. Would you have some availability?”\n\nSummarize this conversation in a note of at most 60 words that keeps every fact about the student."
+   }
+  ],
+  "max": 110
+ },
+ {
+  "id": "count|strawberry|r",
+  "turns": [
+   {
+    "u": "How many times does the letter \"r\" appear in the word \"strawberry\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count|raspberry|r",
+  "turns": [
+   {
+    "u": "How many times does the letter \"r\" appear in the word \"raspberry\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count|banana|a",
+  "turns": [
+   {
+    "u": "How many times does the letter \"a\" appear in the word \"banana\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count|mississippi|s",
+  "turns": [
+   {
+    "u": "How many times does the letter \"s\" appear in the word \"mississippi\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count|bookkeeper|e",
+  "turns": [
+   {
+    "u": "How many times does the letter \"e\" appear in the word \"bookkeeper\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count|committee|c",
+  "turns": [
+   {
+    "u": "How many times does the letter \"c\" appear in the word \"committee\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count|parallel|t",
+  "turns": [
+   {
+    "u": "How many times does the letter \"t\" appear in the word \"parallel\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count|cinnamon|n",
+  "turns": [
+   {
+    "u": "How many times does the letter \"n\" appear in the word \"cinnamon\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count|occurrence|c",
+  "turns": [
+   {
+    "u": "How many times does the letter \"c\" appear in the word \"occurrence\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count|assessment|s",
+  "turns": [
+   {
+    "u": "How many times does the letter \"s\" appear in the word \"assessment\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|librarian|r",
+  "turns": [
+   {
+    "u": "How many times does the letter \"r\" appear in the word \"librarian\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|dormitory|o",
+  "turns": [
+   {
+    "u": "How many times does the letter \"o\" appear in the word \"dormitory\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|registration|t",
+  "turns": [
+   {
+    "u": "How many times does the letter \"t\" appear in the word \"registration\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|enrollment|l",
+  "turns": [
+   {
+    "u": "How many times does the letter \"l\" appear in the word \"enrollment\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|accommodation|o",
+  "turns": [
+   {
+    "u": "How many times does the letter \"o\" appear in the word \"accommodation\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|scholarship|s",
+  "turns": [
+   {
+    "u": "How many times does the letter \"s\" appear in the word \"scholarship\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|semester|e",
+  "turns": [
+   {
+    "u": "How many times does the letter \"e\" appear in the word \"semester\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|professor|s",
+  "turns": [
+   {
+    "u": "How many times does the letter \"s\" appear in the word \"professor\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|curriculum|u",
+  "turns": [
+   {
+    "u": "How many times does the letter \"u\" appear in the word \"curriculum\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|dissertation|s",
+  "turns": [
+   {
+    "u": "How many times does the letter \"s\" appear in the word \"dissertation\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|undergraduate|u",
+  "turns": [
+   {
+    "u": "How many times does the letter \"u\" appear in the word \"undergraduate\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "count2|photocopier|o",
+  "turns": [
+   {
+    "u": "How many times does the letter \"o\" appear in the word \"photocopier\"? Reply with only the number."
+   }
+  ],
+  "max": 6
+ },
+ {
+  "id": "sumans|short",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.\n\nSummary of the conversation so far: Maya received helpful university information and advice on scheduling, exam preparation, and seeking professor assistance.",
+  "turns": [
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ },
+ {
+  "id": "sumans|note",
+  "system": "You are the help assistant for Fernbrook University. Answer in one to three short sentences. Rules you know: full-time enrollment means at least 12 credits. Most financial aid requires full-time enrollment. Students can drop a course until the end of week two. The library closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday. Student parking costs 120 dollars a semester. Every student gets 20 dollars of printing credit.\n\nSummary of the conversation so far: Here’s a summary of the conversation:\n\nMaya, a full-time student taking 14 credits and receiving financial aid, inquired about library hours (midnight Thurs, 8 pm Sat), printing (Student Union), parking ($120/semester), and weekly planning. She also asked about exam preparation and how to approach professors for help, demonstrating a proactive approach to her studies.",
+  "turns": [
+   {
+    "u": "If I drop my 3-credit biology class, how many credits will I have left?"
+   }
+  ],
+  "max": 90
+ }
+]

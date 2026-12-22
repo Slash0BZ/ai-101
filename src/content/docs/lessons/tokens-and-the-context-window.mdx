@@ -1,0 +1,111 @@
+---
+title: Tokens and the context window
+description: What a language model actually receives, why it miscounts letters, and why a chatbot forgets what you told it.
+part: Part 1
+lesson: 3
+question: What does the model actually see?
+judgment: explain why a chatbot forgot something, and pick the fix that matches.
+---
+
+import { Predict, Judge, NextStep } from '../../../components/ui.jsx';
+import Tokenizer from '../../../components/Tokenizer.jsx';
+import Languages from '../../../components/Languages.jsx';
+import Letters from '../../../components/Letters.jsx';
+import Window from '../../../components/Window.jsx';
+import Resend from '../../../components/Resend.jsx';
+import Forgot from '../../../components/Forgot.jsx';
+
+Maya tells the student assistant that she is taking 14 credits. After a long chat she asks how many she will have left if she drops a 3-credit class. The assistant answers 15. The right answer is 11.
+
+<Predict client:load
+  question="What most likely happened to the 14?"
+  options={['The model forgot, the way a person does.', 'The message was no longer in the text the model received.', 'The model saved it wrongly in its memory.']}
+  answer={1}
+>
+  <p>The model has no memory to lose things from. For every reply it receives one block of text, reads it from the start, and answers. If a fact is not in that block, then for the model it was never said, and it may fill the gap with a guess.</p>
+  <p>So the useful question is always the same: what was in the text?</p>
+</Predict>
+
+## See what the model sees
+
+The model does not receive letters or words. The text is first cut into tokens, and each token becomes a number. Type something and watch where the cuts fall.
+
+<Tokenizer client:load />
+
+Common words are one token. Rare words fall into several pieces, and so do long numbers. A rough rule for English is that 100 tokens make about 75 words.
+
+The pieces come from counting. Before training, a program looks for the pairs of characters that appear together most often and joins them, thousands of times over. Whatever is common in that text gets a short code, and whatever is rare gets a long one.
+
+### Not every language pays the same
+
+<Languages client:visible />
+
+Tokens are the unit of price, speed and space. If your users write in Hindi, count tokens in Hindi before you estimate a bill.
+
+### Why letters are hard
+
+Ask people which letters are in "cinnamon" and they look at the word. The model cannot look. It receives a number that stands for the whole word, or for a large piece of it.
+
+<Letters client:visible />
+
+The model gets every famous puzzle word right, including "strawberry", which defeated many earlier models. On everyday words it gets 5 of 17. It cannot be counting. Most likely it has met those puzzles, and their answers, in the text it learned from.
+
+This is worth remembering whenever a model passes a well-known test. Change the question slightly before you believe the score.
+
+## The window
+
+The most text a model can take in at once is its **context window**, measured in tokens. Everything has to fit: the app's instructions, the conversation so far, any documents, and the reply.
+
+Here is Maya's conversation. Shrink the window and watch what is cut. Every answer below is a recorded run with exactly the text you see left.
+
+<Window client:visible />
+
+With everything in view, the model subtracts 3 from 14 and says 11. Cut only the first exchange and the answer becomes 12. Keep shrinking and it moves to 15, back to 12, to 15 again and finally to 9. It never says that a number is missing. A forgetful assistant does not look forgetful. It looks sure and gives the wrong answer.
+
+This window is tiny so that you can see it work. Many current models accept hundreds of thousands of tokens, and some take a million. The rule is the same at any size, and long conversations with large files still reach the end.
+
+### The whole conversation, every time
+
+The model keeps nothing between messages. The app has to send the entire conversation again with each new one.
+
+<Resend client:visible />
+
+The messages Maya types stay short, but what the app sends keeps growing. A chat twice as long costs close to four times as much in total, because each message carries all the ones before it. Providers sell cached text at a discount, which softens this. Lesson 15 covers caching.
+
+A bigger window does not mean that everything in it is used well. In [one study](https://arxiv.org/html/2510.05381v1), two small open models solved fewer problems when about 30,000 tokens of blank filler were added, although they could still find all the information they needed. Larger models lost much less. Send what the task needs, and leave out the rest.
+
+## Why did it forget?
+
+"The chatbot forgot" has at least four causes, and each has its own fix. Read what was in the text before you decide.
+
+<Forgot client:visible />
+
+## Right or wrong?
+
+Students complain that the assistant forgets their course names in long chats. Two coding agents each propose a fix.
+
+<Judge client:visible
+  setup="Both fixes pass a test with a 60-message conversation. One will fail again. Which one?"
+  a={{ title: 'Fix A', lines: ['The conversation was cut to the newest 20 messages, so early facts were lost.', 'I raised the limit to 100 messages.', 'The course name is remembered in the 60-message test.'] }}
+  b={{ title: 'Fix B', lines: ['The conversation was cut to the newest 20 messages, so early facts were lost.', 'I now keep a short list of facts about the student, such as courses and credits, and send it with every message.', 'The course name is remembered in the 60-message test, and in one with 300.'] }}
+  broken="a"
+  why="Fix A moves the edge without removing it. Message 101 pushes the course name out again, and until then every reply costs up to five times as much. Fix B sends the fact itself, however long the chat gets."
+  tell="when a limit causes a bug, check whether the fix removes the cause or only raises the number."
+/>
+
+## What would you do next?
+
+<NextStep client:visible
+  question="The list of facts works. Now a student says the assistant still thinks they take biology, which they dropped last week. What next?"
+  best={0}
+  options={[
+    { label: 'Look at the text that was sent for that reply.', why: 'It shows at once whether the list still says biology, or the list is right and the model misread it. Those need different fixes.' },
+    { label: 'Clear the list at the start of every chat.', why: 'That removes the stale fact, and all the useful ones too. The student has to introduce themselves again every time.' },
+    { label: 'Tell the model to ignore old information.', why: 'The model cannot tell which facts are old unless something in the text says so. Adding a date to each fact would make this instruction work better.' },
+    { label: 'Let students edit the list.', why: 'A good feature, and it builds trust. It still leaves you with a list that goes stale by itself. Lesson 24 is about exactly this.' },
+  ]}
+/>
+
+## Where these numbers come from
+
+The tokenizer at the top is the real one from GPT-2, running in your browser. Modern tokenizers work the same way with a larger vocabulary. The letter counts and Maya's conversation are recorded runs of Gemma 3 4B at temperature 0, with the text cut exactly as shown.
