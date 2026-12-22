@@ -1,0 +1,182 @@
+[
+ {
+  "id": "sort|0",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: My advisor says I need one more elective. How do I add it?\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|1",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: The portal says I'm locked out for thirty minutes\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|2",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: why was i charged twice this month\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|3",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: My roommate keeps playing music at 2 am\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|4",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: Is there somewhere quiet to read on Sunday evening?\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|5",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: I've had a fever since Tuesday\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|6",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: Can I take statistics next fall instead?\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|7",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: I got a new phone and now the login code never arrives\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|8",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: My scholarship hasn't shown up yet\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|9",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: The heater in my room is broken\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|10",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: Do I have to pay if I return a book late?\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|11",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: Where do I get a flu shot?\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|12",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: I want out of chemistry before it hits my transcript\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|13",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: I can't remember the answer to my security question\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|14",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: Who do I ask about paying in installments?\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|15",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: Can my sister sleep over this weekend?\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|16",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: The book I need is checked out until March\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|17",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: I think I sprained my ankle at practice\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|18",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: Two of my lectures are at the same time\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ },
+ {
+  "id": "sort|19",
+  "turns": [
+   {
+    "u": "Sort this student message into one of these groups: Courses, Money, Library, Login, Housing, Health.\n\nMessage: Someone else is using my email address to send messages\n\nReply with the group name only."
+   }
+  ],
+  "max": 8
+ }
+]

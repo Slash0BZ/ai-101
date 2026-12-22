@@ -47,8 +47,9 @@ node chat.mjs ../models/gemma3-4b.gguf jobs/chat.json ../out/part1/chat.json
 node count_tokens.mjs ../models/gemma3-1b.gguf ../out/part1/tokens.json
 for n in 1 3 5; do node run_jobs.mjs ../models/gemma3-4b.gguf jobs/lesson$n.json ../out/part1/lesson$n.json; done
 for s in 270m 1b 4b 12b; do node run_jobs.mjs ../models/gemma3-$s.gguf jobs/lesson4.json ../out/part1/lesson4-$s.json; done
+for s in 1b 4b; do node run_jobs.mjs ../models/gemma3-$s.gguf jobs/lesson4-rename.json ../out/part1/rename-$s.json; done
 node measure_speed.mjs ../models ../out/part1/speed.json
 python build_data.py
 ```
 
-`grade.py` decides which answers are right. The verdicts in lesson 1, the pushback outcomes in lesson 5 and all the notes were written by hand in `build_data.py`, so read the answers again after a new recording.
+The two `rename` runs are only quoted in the text of lesson 4. `grade.py` decides which answers are right. The verdicts in lesson 1, the pushback outcomes in lesson 5 and all the notes were written by hand in `build_data.py`, so read the answers again after a new recording.

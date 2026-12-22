@@ -171,7 +171,7 @@ def shown_truth(kind, i, answer):
 
 def neat(text):
     """Drop markdown marks and extra blank lines."""
-    text = re.sub(r"\*\*|`|\$", "", text)
+    text = re.sub(r"\*\*|`|\$\$", "", text)
     text = re.sub(r"(?m)^\s*\*\s+", "- ", text)
     return re.sub(r"\n\s*\n", "\n", text).strip()
 

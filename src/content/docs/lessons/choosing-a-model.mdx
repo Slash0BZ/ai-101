@@ -17,16 +17,30 @@ There are thousands of models to choose from, and new ones arrive every week. Th
 This lesson uses one family, Gemma 3, in four sizes. All four come from the same company and were built in the same way. Only the size differs, so you can see what size buys.
 
 <Predict client:load
-PREDICT_TEXT
+  question="A model with 1 billion parameters answered 17 of 20 fact questions. How many refunds did it work out correctly, out of 20, with the three refund rules in front of it?"
+  options={['About 17. If it knows facts, it can follow rules.', 'About 10.', 'One.']}
+  answer={2}
+>
+  <p>One of 20. The same model finds an answer on a page 16 times out of 20. Models are not simply good or bad. They are good or bad at a task, and you have to look at yours.</p>
 </Predict>
 
 ## Four sizes, four tasks
 
-A model's **size** is the number of values it learned in training, called parameters. The four models here have 270 million, 1 billion, 4 billion and 12 billion. We gave each one the same 80 questions from a student help desk.
+A model’s **size** is the number of values it learned in training, called parameters. The four models here have 270 million, 1 billion, 4 billion and 12 billion. We gave each one the same 80 questions, 20 for each of four tasks.
 
 <SizeBoard client:visible />
 
-BOARD_TEXT
+Filled squares are right answers. Tap a score, then tap a square to read that answer.
+
+**The rules row jumps.** The 1B model used the same wrong recipe all 20 times: all of the tuition plus 60 percent of the lab fee, whatever the week. Open question 14, its one right answer. The recipe gives 1,195 dollars, the model added it up wrongly and landed on 1,200, which happens to be correct. A score cannot tell you that. Reading the answer can.
+
+The 4B model does read the rules, and then slips. A student who leaves in week 3 or later gets no tuition back. It paid tuition back in all four of those cases.
+
+The 12B model gets 19 of 20. Its one miss, question 20, is a student with no refund and an unpaid fine. We expected 0 dollars, and it answered minus 25. Did the rules say what happens when there is nothing to take the fee from? Not clearly. Sometimes a wrong answer points at the test.
+
+**The sorting row hides a cheaper fix.** Open the sorting mistakes of the 1B model. “why was i charged twice this month” went to Accounts, and so did two other messages about paying. The model took Accounts to mean money. We meant logins. So we renamed the group to Login and ran the 20 messages again. The 1B model went from 13 to 16, as good as the 4B model with the old name. The 4B model stayed at 16, because the new name repaired two answers and broke two others.
+
+So improve the task before you pay for a bigger model, and run the whole test again after every change.
 
 ## Start with the bar, then the model
 
@@ -34,7 +48,11 @@ The usual mistake is to ask which model is best. Ask what is good enough for thi
 
 <PickModel client:visible />
 
-PICK_TEXT
+The bar depends on what a mistake costs. A message in the wrong group costs a colleague ten seconds. A wrong refund costs money and trust.
+
+Look at the refunds once more. Even 19 of 20 is a risky score for money, and the rules fit in ten lines of ordinary code, and code never forgets the late fee. A better design lets the model find the week and the amounts in the student’s message, and lets code do the calculation. Sometimes the right model for a step is no model.
+
+Size is a guide and not a law. A newer small model often beats an older large one, and many companies do not say how large their models are. The scores on your own task settle it.
 
 ## What it costs
 
@@ -42,7 +60,7 @@ Most companies rent a model that runs on someone else's computers and pay for to
 
 <Bill client:visible />
 
-At these prices the largest model costs 80 times as much as the small one for exactly the same traffic. On 100 questions a day, nobody will notice. On 100,000, it decides whether the product can exist.
+At these prices the largest model costs 80 times as much as the small one for exactly the same traffic. With the token counts shown first, 100 questions a day cost 75 cents or 60 dollars a month, and few people would care. At 100,000 questions a day it is 750 or 60,000 dollars, and the choice decides whether the product can exist.
 
 The three prices are typical of December 2026. At the low end, [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/pricing) and [GPT-6 Luna](https://thenewstack.io/openai-gpt-6-sol-luna-release/) both list $0.10 and $0.50. Claude Sonnet 5.6 and GPT-6 Sol list $2 and $10, and Claude Fable 5.2 lists $8 and $40. Prices change often, so check them before you decide. Lesson 15 shows how to lower a bill.
 
@@ -80,7 +98,7 @@ The assistant needs a first step that sorts each message into one of six groups.
   best={1}
   options={[
     { label: 'Take the middle model and move on.', why: 'Perfectly sensible if traffic is low. The price difference only matters when it is multiplied by many messages, so work out the bill first.' },
-    { label: 'Read the messages the small model got wrong.', why: 'If most mistakes are between two groups that overlap, clearer group descriptions may close the gap for free. If they are scattered, you know the model is too weak.' },
+    { label: 'Read the messages the small model got wrong.', why: 'If most mistakes land in one group, a clearer name may close much of the gap for free, as it did for the 1B model above. If they are scattered, you know the model is too weak.' },
     { label: 'Use both: small first, middle for unsure cases.', why: 'A common design, and it can work very well. It needs a reliable sign that the small model is unsure, and you do not have one yet.' },
     { label: 'Train the small model on your messages.', why: 'It suits a narrow task like this one. It also takes good examples, time and upkeep. Lesson 36 covers when that is worth it.' },
   ]}
@@ -88,4 +106,4 @@ The assistant needs a first step that sorts each message into one of six groups.
 
 ## Where these numbers come from
 
-SOURCE_TEXT
+The board shows recorded runs of Gemma 3 at temperature 0, one answer per question, graded by a short program. We read its verdicts too, and it was wrong once: it rejected “đồng” as the currency of Vietnam because it was looking for “dong”. Twenty questions are enough to see a jump from 1 to 12, and far too few to tell 16 from 18. Lesson 19 is about that. Speed was measured on four processor cores without a graphics card, so expect far more from real hardware. The refund rules and the campus pages belong to Fernbrook University, which is invented.

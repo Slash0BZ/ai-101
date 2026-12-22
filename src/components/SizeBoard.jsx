@@ -24,10 +24,11 @@ export default function SizeBoard() {
         </tbody>
       </table>
       <div class="sample">
-        <div class="lab-top"><p class="case">{task.name}, {models[m].name} model</p>
-          <div class="lab-actions"><button type="button" onClick={() => setI((i + task.items.length - 1) % task.items.length)}>Previous</button><button type="button" onClick={() => setI((i + 1) % task.items.length)}>Next</button></div></div>
-        <p class="sub">{run.q}</p>
-        <p class={`check ${run.runs[m].ok ? '' : 'no'}`}><span>{run.runs[m].ok ? '\u2713' : '\u2715'}</span><span class="grow">{run.runs[m].text}{!run.runs[m].ok && <><br /><strong>Expected: {run.truth}</strong></>}</span></p>
+        <p class="case">{task.name}, {models[m].name} model, question {i + 1}</p>
+        <div class="twenty" role="group" aria-label="Question">{task.items.map((x, k) => <button type="button" key={k} class={x.runs[m].ok ? 'ok' : ''} aria-pressed={k === i} aria-label={`Question ${k + 1}, ${x.runs[m].ok ? 'right' : 'wrong'}`} onClick={() => setI(k)} />)}</div>
+        <p class="ask">{run.q}</p>
+        <p class={`check ${run.runs[m].ok ? '' : 'no'}`}><span>{run.runs[m].ok ? '\u2713' : '\u2715'}</span><span class="grow">{run.runs[m].text}</span></p>
+        {!run.runs[m].ok && <p><strong>Right answer:</strong> {run.truth}</p>}
       </div>
     </figure>
   );

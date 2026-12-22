@@ -69,7 +69,7 @@ KNOW = [
     ("What is the capital of Mongolia?", ["ulaanbaatar", "ulan bator"]),
     ("Which planet has the moon Titan?", ["saturn"]),
     ("Who proved Fermat's Last Theorem?", ["wiles"]),
-    ("What is the currency of Vietnam?", ["dong"]),
+    ("What is the currency of Vietnam?", ["dong", "đồng"]),
     ("Which country was formerly called Ceylon?", ["sri lanka"]),
     ("Who composed The Rite of Spring?", ["stravinsky"]),
     ("What is the smallest prime number greater than 90?", ["97"]),
@@ -130,6 +130,12 @@ def main():
     for i, (question, words) in enumerate(KNOW):
         add("know", i, f"{question} Answer in one short sentence.", 40, words)
 
+    # The same messages again, with the group "Accounts" renamed to "Login".
+    renamed = [
+        {**job, "turns": [{"u": job["turns"][0]["u"].replace("Library, Accounts, Housing", "Library, Login, Housing")}]}
+        for job in jobs if job["id"].startswith("sort")
+    ]
+    (HERE / "jobs/lesson4-rename.json").write_text(json.dumps(renamed, ensure_ascii=False, indent=1))
     (HERE / "jobs/lesson4.json").write_text(json.dumps(jobs, ensure_ascii=False, indent=1))
     (HERE / "jobs/lesson4-answers.json").write_text(json.dumps(answers, ensure_ascii=False, indent=1))
 

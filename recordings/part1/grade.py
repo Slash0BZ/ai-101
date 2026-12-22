@@ -12,7 +12,7 @@ from pathlib import Path
 
 # Questions whose right answer is "no". The model may say so in other words.
 NO_QUESTIONS = {"find|9", "find|11", "find|12", "find|14", "find|15", "find|18"}
-MEANS_NO = r"cannot|can't|not (allowed|permitted|carry|need|able)|don't|do not|deleted|free|only fish|no longer|won't|will not"
+MEANS_NO = r"cannot|can't|not (allowed|permitted|carry|need|able)|don't|do not|deleted|free|only|no longer|won't|will not"
 
 
 def plain(text):
