@@ -1,0 +1,29 @@
+We ran all ten functions on eleven test numbers. Every one passed. Training text is full of this exercise.
+我们拿十一个数字测了全部十个函数，全部通过。训练文本里到处都是这道练习题。
+
+A child can do it. The model reads the whole word as one token, so it never sees the letters in a row.
+小孩都会。模型却把整个词当成一个 token 读进来，从来没见过排成一列的字母。
+
+Eight queries gave the right rows on a test database. One forgot the sorting and one had a syntax error.
+八条 query 在测试数据库上返回了正确的行。一条忘了排序，一条有语法错误。
+
+The answer is 29,842. Look at the wrong ones: 29,852, 29,832, 29,802. They have the right size and the right last digit, which is what makes them dangerous.
+正确答案是 29,842。看看那些错的：29,852、29,832、29,802。位数对，末位也对，危险就危险在这里。
+
+The same correct sentence ten times.
+十次都是同一句，而且都对。
+
+Every sentence is graceful, and five of the ten have eleven or thirteen words. The model writes one token at a time and keeps no count.
+每个句子都很优美，但十句里有五句是十一个或十三个词。模型一次写一个 token，并不会数着写。
+
+Ten out of ten. Turning loose text into neat data is one of the most useful things models do.
+十次全对。把松散的文字变成整齐的数据，是模型最有用的本领之一。
+
+The right order starts theater, theme, then. The first word was usually right. After that the model has to compare letters that it does not see.
+正确顺序是 theater、theme、then 开头。第一个词通常排对了，再往后就得比较字母，而它看不见字母。
+
+Right every time. Earlier models were famous for getting this wrong, so a list of known weaknesses goes out of date quickly.
+每次都对。早期的模型就因为这题答错而出名。所以，一份“已知弱点”清单很快就会过时。
+
+Right every time, but this is a famous word. In lesson 3 the same model failed with most everyday words. One easy example can hide a weakness.
+每次都对，不过这是个出名的词。在第 3 课里，同一个模型在大多数日常词上都答错了。一个简单的例子，可能正好掩盖了弱点。

@@ -1,0 +1,41 @@
+Copies
+重复页面
+
+Drop a page if an earlier page has the same text.
+如果前面已经有文本相同的页面，就删掉。
+
+Repeated lines
+重复行
+
+Drop a page if 10% or more of its text is in repeated lines.
+如果重复行占到文本的 10% 或以上，就删掉。
+
+Short lines
+短行
+
+Drop a page if two thirds or more of its lines have fewer than 30 characters.
+如果三分之二或以上的行不到 30 个字符，就删掉。
+
+No punctuation
+没有标点
+
+Drop a page if 12% or fewer of its lines end in punctuation.
+如果以标点结尾的行只占 12% 或更少，就删掉。
+
+Which filters would you switch on?
+你会打开哪些过滤规则？
+
+Good pages kept: {kept} of 4. Junk removed: {cut} of 4
+好页面留下 {kept} / 4，垃圾去掉 {cut} / 4
+
+Filters
+过滤规则
+
+No filter is on, so everything goes into the training data.
+一条规则都没开，所以全部进入 training data。
+
+Dropped: ${why[i].join(', ')}
+删掉：${why[i].join('、')}
+
+Kept
+留下

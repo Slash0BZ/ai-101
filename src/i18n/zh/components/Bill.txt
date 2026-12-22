@@ -1,0 +1,26 @@
+Small
+小模型
+
+Middle
+中等
+
+Largest
+最大
+
+Questions a day
+每天的问题数
+
+Tokens read per question
+每个问题读多少 token
+
+Tokens written per answer
+每个回答写多少 token
+
+{t.name} model
+{t.name}
+
+a month, at ${t.inp.toFixed(2)} in and ${t.out.toFixed(2)} out per million tokens
+每月，每百万 token 输入 ${t.inp.toFixed(2)}，输出 ${t.out.toFixed(2)}
+
+{Math.round(share * 100)}% of this bill is for reading and {100 - Math.round(share * 100)}% is for writing.
+这份账单里，读占 {Math.round(share * 100)}%，写占 {100 - Math.round(share * 100)}%。

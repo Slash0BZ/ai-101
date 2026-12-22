@@ -1,0 +1,124 @@
+---
+title: 怎么选模型
+description: 有哪几类 AI 模型可选，它们在大小、速度、价格和开放程度上差在哪里，以及怎么给一个任务挑模型。
+question: 模型有哪些种类？你的任务需要哪一种？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import SizeBoard from '../../../../zh/components/SizeBoard.jsx';
+import PickModel from '../../../../zh/components/PickModel.jsx';
+import Bill from '../../../../zh/components/Bill.jsx';
+
+能选的模型有好几千个，每周还在出新的。名字变得很快，种类变得很慢，所以先从种类看起。
+
+它们大多属于 **foundation model**：用范围极广的数据训练一次，然后拿去做各种不同的任务。如果一个模型能产出新的文字、图片或声音，也叫 **generative AI**。
+
+## 模型的种类
+
+| 种类 | 用来做什么 | 例子，2026 年 12 月 |
+| --- | --- | --- |
+| **Frontier model** | 最难的活，价格也最高 | GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Carbon |
+| **Small or fast model**，也叫 SLM（small language model） | 量大而简单的任务 | GPT-6 Luna, Claude Haiku 5.5 |
+| **Open-weight model** | 在你自己的机器上跑 | [Muse Glimmer 1.5](https://thenewstack.io/meta-muse-glimmer-1-5-local/), Qwen4, Gemma |
+| **Embedding model** | 把文本变成数字，用来搜索 | all-MiniLM，<Lesson to="embeddings" /> 里会用到 |
+| **Image, video and speech models** | 生成图片、视频和人声 | 见 <Lesson to="making-images-video-and-music" /> 和 <Lesson to="voice" /> |
+| **Decision model** | 在固定选项里挑一个，并给出 confidence | [Jev](https://www.thoughtworks.com/en-us/insights/blog/generative-ai/jev-decision-models-what-need-know-why) |
+
+还有两个词，几乎每次发布新模型都会提到。**Multimodal** 指模型能接收的不只是文字，比如 [GPT-6.3 Astra](https://www.datacamp.com/blog/gpt-6-3-astra) 能收图片、音频和视频。**Reasoning** 指模型在回答之前先把问题推演一遍，对难题有帮助，代价是时间和 token。现在很多模型两样都行，还能让你调它想多久。
+
+为了看清楚“大小”这一个因素有多大影响，这一课剩下的部分只用一个系列：Gemma 3，四种大小。四个模型出自同一家公司，造法也一样。
+
+<Predict client:load
+  question="一个 10 亿参数的模型，20 道常识题答对了 17 道。现在把三条退费规则摆在它面前，让它算 20 笔退费，你猜它能算对几笔？"
+  options={['17 笔左右。知识都记得住，照规则做还不容易？', '10 笔左右。', '1 笔。']}
+  answer={2}
+>
+  <p>20 笔只对了 1 笔。而让同一个模型在一页资料里找答案，20 次能找对 16 次。一个模型可能这件事很拿手，换一件就一塌糊涂，所以你必须拿自己的任务去测。</p>
+</Predict>
+
+## 四种大小，四个任务
+
+模型的 **size** 指的是它在训练中学到了多少个数值，也就是参数的数量。这里的四个模型分别有 2.7 亿、10 亿、40 亿和 120 亿个参数。我们给每个模型出了同样的 80 道题，四个任务各 20 道。
+
+<SizeBoard client:visible />
+
+实心方块是答对的。先点分数，再点方块，就能看到那一题的回答。
+
+**规则那一行是跳着涨的。** 1B 的模型 20 次都用了同一套错误算法：不管第几周退课，都按全部学费加 60% 的 lab fee 来算。点开第 14 题，那是它唯一答对的一次。按它的算法应该得 1,195 美元，结果它又加错了，写成 1,200，偏偏这就是正确答案。不去读回答，你根本发现不了。
+
+4B 的模型确实读了规则，但有些学生退得太晚，本来一分钱学费都拿不回来，它还是退给了他们。12B 的模型 20 题对了 19 题。
+
+**分类那一行，有更便宜的修法。** 1B 的模型把问付款的消息归到了 Accounts，而我们说的 Accounts 是指登录账号。把这一组改名为 Login 之后，它的分数从 13 涨到 16，和 4B 的模型一样。把任务说清楚，效果可能不输给换一个更大的模型。
+
+## 先定标准，再挑模型
+
+先想好这个任务做到多好才算够，再找能达标的最小模型，因为小模型回答更快，也更便宜。
+
+<PickModel client:visible />
+
+标准定多高，取决于出错的代价。消息分错组，同事多花十秒钟。退费算错，赔的是钱和信任。对退费来说，20 次里错 1 次也有风险。更好的设计是：让模型从学生的消息里找出是第几周、涉及多少钱，计算交给普通代码。
+
+你也可以同时用好几个模型。**Routing** 是把每个请求发给最合适的模型。**Cascade** 是先让小模型试，它没把握的才往上交。
+
+大小只能当个粗略的参考。新的小模型常常胜过旧的大模型，很多公司也不公布模型有多大。还有些大模型，跑起来比它的大小所暗示的便宜。比如 **mixture of experts**，每个 token 只动用一小部分参数，原理见 <Lesson to="model-designs-today" />。
+
+## 要花多少钱
+
+大多数公司是租用跑在别人机器上的模型，按 token 付费。读是一个价，写是另一个价，写通常贵五倍左右。
+
+<Bill client:visible />
+
+按这些价格，流量完全相同，最大的模型要比小模型贵 80 倍。用图里一开始的 token 数来算，每天 100 个问题，一个月是 75 美分对 60 美元，没几个人会在意。到了每天 100,000 个问题，就是 750 美元对 60,000 美元，选哪个模型，直接决定这个产品做不做得下去。
+
+这三档价格是 2026 年 12 月的典型水平。低端的 [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/pricing) 和 [GPT-6 Luna](https://thenewstack.io/openai-gpt-6-sol-luna-release/) 标价都是 $0.10 和 $0.50。Claude Sonnet 5.6 和 GPT-6 Sol 是 $2 和 $10，Claude Fable 5.2 是 $8 和 $40。价格常变，做决定之前先查一下。
+
+## 租，还是自己跑
+
+模型的另一个区别是：它可以放在谁手里。**Hosted** 模型是你把文本发给一家公司，再收回文本。**Open-weight** 模型可以把参数下载下来，在自己的机器上跑，我们这里就是这么做的。这类模型大多放在 **Hugging Face** 上，那是一个分享模型和数据集的网站。
+
+| | Hosted model | Open-weight model |
+| --- | --- | --- |
+| 目前的最高水平 | 通常领先 | 往往紧随其后 |
+| 上手 | 几分钟 | 需要硬件，或者找一家公司替你 host |
+| 文本去了哪里 | 到了厂商那里，受它的条款约束 | 你在哪里跑，就在哪里 |
+| 什么时候会变 | 厂商会更新和下线版本 | 你不动它，它就不变 |
+| 为什么付钱 | Token | 机器，忙着闲着都要付 |
+
+两边的账怎么算，见 <Lesson to="hosting" />。不过常常用不着算，两个问题就能定下来：文本能不能离开你的公司或学校？流量够不够让一台机器一直忙着？
+
+“Open-weight” 不等于开源。你拿到的是训练好的参数，训练数据通常不给。能拿它做什么，要看 **license**，有些 license 会限制商业用途。
+
+## 你听谁的建议？
+
+助手的第一步，是把每条消息分到六个组里的一个。你让两个 coding agent 各推荐一个模型。
+
+<Judge client:visible
+  setup="其中一份建议的依据和这个活对不上。是哪一份？"
+  a={{ title: '建议 A', lines: ['我比较了 reasoning、数学和编程的公开 leaderboard。', '最大的模型在三个榜上都排第一，而且优势明显。', '我推荐最大的模型，这样分类的准确率就能做到最高。'] }}
+  b={{ title: '建议 B', lines: ['我拿了 200 条工作人员已经分好类的真实消息，让三个模型各跑一遍。', '最大的对了 96%，中间的 95%，最小的 81%。', '我推荐中间那个，另外建议再看看它分错的 10 条消息。'] }}
+  broken="a"
+  why="数学和编程的 leaderboard，说明不了短消息分类做得怎么样。建议 A 压根没试过这个任务。建议 B 测的就是真正要做的活，发现前两名差不多，还想着回头去读错误。"
+  tell="问一句：这些证据是不是来自你自己的任务？在别的测试上分数高，是试用它的理由，还算不上选它的理由。"
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Parameters, or weights', '模型在训练中学到的那些数字。模型大小一般以十亿（billion）为单位，比如 12B。'],
+  ['Foundation model', '用广泛的数据训练、能做很多任务的大模型。'],
+  ['Generative AI', '能产出新的文字、图片、声音或视频的 AI。'],
+  ['Frontier model', '当下能力最强的那几个模型之一。'],
+  ['Multimodal', '能接收或产出文字以外的内容。'],
+  ['Reasoning model', '回答之前先把问题推演一遍的模型。'],
+  ['API', '你的程序向别人运行的模型发请求的方式。'],
+  ['Open weights', '参数可以下载。怎么用，由 license 规定。'],
+  ['Inference', '运行训练好的模型，得到回答。'],
+  ['Latency', '等回答要等多久。'],
+  ['Routing and cascade', '简单的请求给便宜的模型，难的给强的模型。'],
+  ['Mixture of experts (MoE)', '每个 token 只动用自身一部分的大模型。'],
+]} />
+
+## 数据从哪里来
+
+图里是 Gemma 3 在 temperature 0 下的真实记录，每题答一次，由一个小程序打分。我们也读了它的判定，发现它错了一次：越南的货币，它在找 “dong”，所以把 “đồng” 判错了。20 道题足以看出从 1 到 12 的飞跃，但要区分 16 和 18，还差得远，这正是 <Lesson to="can-you-trust-the-score" /> 要讲的。速度是在没有显卡的四个处理器核心上测的，真正的硬件会快得多。退费规则和学校页面属于 Fernbrook University，这所大学是虚构的。

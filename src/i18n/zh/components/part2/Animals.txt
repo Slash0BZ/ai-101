@@ -1,0 +1,50 @@
+Land
+陆地
+
+Sea
+海洋
+
+Harmless
+无害
+
+Dangerous
+危险
+
+Wild
+野生
+
+Farm
+农场
+
+Tiny
+很小
+
+Huge
+巨大
+
+${a} to ${b.toLowerCase()}
+${a}到${b}
+
+This direction works well. All four sea animals sit at one end.
+这个方向很管用。四种海洋动物全在一头。
+
+The dog is at one end and the shark at the other. The duck is far too dangerous.
+狗在一头，鲨鱼在另一头。鸭子却危险得离谱。
+
+Sheep and horse stand out, as they should.
+绵羊和马很突出，确实应该这样。
+
+The elephant is at the right end, but the dog comes out smaller than the mouse. This direction is not reliable.
+大象在该在的那一头，可狗居然比老鼠还小。这个方向不可靠。
+
+Left to right
+从左到右
+
+Bottom to top
+从下到上
+
+Animals placed by the model
+模型排出的动物位置
+
+<strong>Closest to {animals[at]}</strong>, using all 384 numbers: {near[at].map(([j, s]) => `${animals[j]} ${s.toFixed(2)}`).join(', ')}.
+按全部 384 个数字算，<strong>离 {animals[at]} 最近的是</strong>：{near[at].map(([j, s]) => `${animals[j]} ${s.toFixed(2)}`).join('、')}。

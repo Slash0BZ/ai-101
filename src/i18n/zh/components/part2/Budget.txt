@@ -1,0 +1,32 @@
+up to ${budgets[v].toLocaleString('en-US')} tokens
+最多 ${budgets[v].toLocaleString('en-US')} 个 token
+
+no thinking
+不思考
+
+<small>Right answers</small>{right} of {puzzles.length}
+<small>答对</small>{right} / {puzzles.length}
+
+Thinking per puzzle, on average
+平均每题的思考量
+
+tokens, which you pay for
+个 token，都要付钱
+
+Puzzle
+题目
+
+Puzzle ${k + 1}, ${x.runs[b].ok ? 'right' : 'wrong'}
+第 ${k + 1} 题，${x.runs[b].ok ? '正确' : '错误'}
+
+The model's thinking
+模型的思考过程
+
+No thinking. The model has to answer at once.
+没有思考，模型必须立刻回答。
+
+ [cut off here]
+ [在这里截断]
+
+Answer: {run.said}{!run.ok && `. Right would be ${p.a}`}
+回答：{run.said}{!run.ok && `。正确答案是 ${p.a}`}

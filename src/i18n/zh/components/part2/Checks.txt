@@ -1,0 +1,47 @@
+Solve an equation
+解一个方程
+
+Compare the final number with the known answer.
+把最后的数字和已知答案比一比。
+
+Write a function that passes a set of tests
+写一个能通过一组测试的函数
+
+Run the tests. The model may learn to please the tests instead of solving the problem, so they need to be thorough.
+跑测试就行。模型可能学会的是应付测试而不是解决问题，所以测试要写得周全。
+
+Write a moving speech for a wedding
+写一篇感人的婚礼致辞
+
+No program can tell whether it is moving. This takes people or a reward model.
+没有程序能判断它感不感人，得靠人或者 reward model。
+
+Prove a theorem in a formal language
+用形式化语言证明一个定理
+
+A proof checker accepts a proof or rejects it, with no room for opinion.
+Proof checker 要么接受要么拒绝，没有争论的余地。
+
+Summarize a contract without leaving out anything important
+总结一份合同，不漏掉任何重要内容
+
+Someone has to decide what is important. A list of points to check for helps, but making the list takes judgment.
+什么算重要，得有人来定。列一份检查清单有帮助，但列清单本身就需要判断力。
+
+Win a game of chess
+赢一盘国际象棋
+
+The rules say who won. Learning from wins and losses is how AlphaZero learned chess in 2017.
+规则会告诉你谁赢了。2017 年，AlphaZero 就是从输赢里学会下棋的。
+
+Can a program check the answer?
+程序能检查答案吗？
+
+{right} of {n} right
+{n} 题对了 {right} 题
+
+Yes
+能
+
+No
+不能

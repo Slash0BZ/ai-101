@@ -1,0 +1,59 @@
+Length
+长度
+
+Lists
+列表
+
+Praise
+夸奖
+
+Doubt
+犹疑
+
+longer answers
+更长的回答
+
+answers with lists
+带列表的回答
+
+answers that praise the user
+夸用户的回答
+
+answers that admit doubt
+承认不确定的回答
+
+shorter answers
+更短的回答
+
+answers without lists
+不带列表的回答
+
+answers without praise
+不夸人的回答
+
+answers that sound certain
+语气笃定的回答
+
+Which answer is better? Tap it.
+哪个回答更好？点一下。
+
+{n + 1} of {rounds.length}
+{n + 1} / {rounds.length}
+
+Your reward model has learned to prefer {said}
+你的 reward model 学会了偏爱{said}
+
+Start over
+重来
+
+Now it scores four answers to a question it has never seen. Training pushes the chat model toward the one on top.
+现在它给四个答案打分，这个问题它从没见过。训练会把聊天模型推向得分最高的那个。
+
+What the reward model has learned so far
+Reward model 目前学到的东西
+
+The bars show what the reward model has learned from you. Right means it likes the trait, left means it dislikes it.
+这些条表示 reward model 从你这里学到了什么。向右是喜欢这个特征，向左是不喜欢。
+
+Right: the reward model likes this. Left: it dislikes this.
+向右：reward model 喜欢。向左：不喜欢。

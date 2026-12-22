@@ -1,0 +1,14 @@
+Right answers out of {task.items.length}
+{task.items.length} 题里答对几题
+
+{task.name}, {models[m].name} model, question {i + 1}
+{task.name}，{models[m].name} 模型，第 {i + 1} 题
+
+Question
+题目
+
+Question ${k + 1}, ${x.runs[m].ok ? 'right' : 'wrong'}
+第 ${k + 1} 题，${x.runs[m].ok ? '正确' : '错误'}
+
+Right answer:
+正确答案：

@@ -1,0 +1,23 @@
+Task
+任务
+
+Good enough
+达标线
+
+${v} of ${n} right
+${n} 题对 ${v} 题
+
+{m.gb} GB, {m.speed} words a second
+{m.gb} GB，每秒 {m.speed} 个词
+
+{best.name} is the smallest that clears the bar.
+能达标的最小模型是 {best.name}。
+
+Nothing smaller will do here.
+再小就不行了。
+
+The largest model would be ${Math.round(models[models.length - 1].gb / best.gb)} times the size and ${(best.speed / models[models.length - 1].speed).toFixed(0)} times slower.
+最大的模型体积是它的 ${Math.round(models[models.length - 1].gb / best.gb)} 倍，速度只有它的 1/${(best.speed / models[models.length - 1].speed).toFixed(0)}。
+
+<strong>None of the four clears the bar.</strong> Use a stronger model, change the task, or give the model a tool.
+<strong>四个都没达标。</strong>换更强的模型，改一改任务，或者给模型一个 tool。

@@ -1,0 +1,32 @@
+A sentence
+一句话
+
+Rare words
+生僻词
+
+Code
+代码
+
+Numbers
+数字
+
+Hindi
+印地语
+
+Example text
+示例文本
+
+Type anything
+随便输入点什么
+
+The text cut into tokens
+切成 token 的文本
+
+The tokenizer did not load. Refresh the page to try again.
+Tokenizer 没有加载成功，刷新页面再试一次。
+
+Loading the tokenizer
+正在加载 tokenizer
+
+<strong>{tokens.length} {tokens.length === 1 ? 'token' : 'tokens'}</strong> for {chars} characters. A dot stands for a space.{tokens.some((t) => t.text === null) && ' A small circle is a token that holds only part of one character.'}
+{chars} 个字符，切成 <strong>{tokens.length} 个 token</strong>。圆点代表空格。{tokens.some((t) => t.text === null) && '小圆圈表示这个 token 只装了某个字符的一部分。'}

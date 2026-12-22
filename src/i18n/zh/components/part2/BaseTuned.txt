@@ -1,0 +1,14 @@
+Request
+请求
+
+Model
+模型
+
+After pretraining
+只做完 pretraining
+
+After post-training
+做完 post-training
+
+Run it again
+再跑一次

@@ -1,0 +1,44 @@
+A fact
+一个事实
+
+It writes a list of quiz questions. “Paris” even turns up in one of them, and still it does not answer.
+它写了一串问答题。其中一次连 “Paris” 都出现了，它还是没有回答。
+
+It answers at once, and then invents a misconception that nobody has. Post-training gives manners, not accuracy.
+它立刻回答了，然后又编出一个根本没人有过的“误解”。Post-training 教的是礼貌，不是准确。
+
+A how-to
+怎么做某事
+
+It writes an article about boiling eggs that never gets to the point.
+它写了一篇关于煮鸡蛋的文章，始终没说到正题。
+
+It gives the times in a list. The headings and the cheerful “Okay” also come from post-training.
+它把时间列成清单。那些小标题和热情的 “Okay” 也是 post-training 教出来的。
+
+An email
+一封邮件
+
+It takes the request for part of a longer text, about a poem in one run and as homework in the other.
+它把请求当成一篇更长文本的一部分：一次写到了一首诗，另一次当成了作业。
+
+It offers several versions with blanks to fill in, which is more than you asked for.
+它给了好几个版本，还留了空让你填，比你要的还多。
+
+A problem
+一个故障
+
+It writes a forum thread, with invented users who have the same problem.
+它写了一个论坛帖子，还编出几个遇到同样问题的用户。
+
+It gives steps to follow, with the easiest ones first.
+它给出了可以照着做的步骤，最简单的排在前面。
+
+A translation
+一句翻译
+
+It writes a worksheet with more exercises. The translation never comes.
+它写了一张练习题，题目越来越多，翻译却始终没出现。
+
+It translates correctly. In the second run, the “more formal” version is the same sentence again.
+翻译是对的。第二次里，所谓 “more formal” 的版本其实就是同一句话。

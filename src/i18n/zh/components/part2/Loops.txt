@@ -1,0 +1,26 @@
+No loop
+不循环
+
+Every layer has its own weights and runs once.
+每层都有自己的 weight，只跑一遍。
+
+All 22 layers run twice.
+全部 22 层都跑两遍。
+
+The middle 12 layers run three times. The model fits on a good laptop and works at the depth of a larger one.
+中间 12 层跑三遍。模型装得进一台好一点的笔记本电脑，却有更大模型的深度。
+
+The middle 28 layers run twice. The loop was added to an existing model by training it further.
+中间 28 层跑两遍。这个循环是在现有模型上继续训练加进去的。
+
+Model
+模型
+
+Layers stored: {stored}
+存储的层数：{stored}
+
+Layers run for each token: {run}
+每个 token 实际跑的层数：{run}
+
+ Depth grows by ${Math.round((run / stored - 1) * 100)}% and the size of the model stays the same.
+ 深度增加 ${Math.round((run / stored - 1) * 100)}%，模型体积不变。

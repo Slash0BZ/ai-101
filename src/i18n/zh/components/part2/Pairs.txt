@@ -1,0 +1,59 @@
+No shared words that matter, and still a high score. This is what embeddings are good at.
+没有一个关键词相同，分数照样很高。这正是 embedding 的强项。
+
+One word reverses the meaning, and the score hardly notices.
+一个词让意思完全相反，分数却几乎没反应。
+
+A person sees the link at once. The model sees it only faintly, but 0.38 can still be the best match in a list.
+人一眼就能看出联系。模型只隐约感觉到一点，不过在一份候选清单里，0.38 也可能是最高分。
+
+The same words in a different order. For the model the two are almost identical.
+词一样，顺序不同。在模型看来，两句几乎一模一样。
+
+The same sentence in French. This small model learned from English, so it finds no link. A multilingual model would.
+同一句话的法语版。这个小模型是从英文学的，所以看不出联系。Multilingual 的模型就能看出来。
+
+The word “bank” is shared, but the rest of the sentence tells the model that these are two different banks.
+两句都有 “bank”，但句子的其余部分告诉模型，这是两种不同的 bank。
+
+Twelve hours apart, and nearly the highest score on the list.
+差了十二个小时，分数却几乎是全场最高。
+
+Unrelated sentences land near zero, not at minus one.
+毫不相关的句子会落在 0 附近，而不是 -1。
+
+Pair
+配对
+
+Pair ${k + 1}
+第 ${k + 1} 对
+
+You are off by ${off.toFixed(2)} on average
+你平均差了 ${off.toFixed(2)}
+
+How alike are these?
+这两句有多像？
+
+Its 384 numbers, drawn as bars
+它的 384 个数字，画成条形
+
+Your guess ${shown.guess.toFixed(2)}, the model ${p.score.toFixed(2)}
+你猜 ${shown.guess.toFixed(2)}，模型给 ${p.score.toFixed(2)}
+
+You {shown.guess.toFixed(2)}
+你 {shown.guess.toFixed(2)}
+
+Model {p.score.toFixed(2)}
+模型 {p.score.toFixed(2)}
+
+Your guess, from 0 to 1
+你的猜测，从 0 到 1
+
+Next pair
+下一对
+
+Show the score
+显示分数
+
+A score of 0 means unrelated and 1 means the same. Each strip is the embedding of the sentence above it: 384 numbers, one bar each.
+0 分表示毫不相关，1 分表示完全相同。每条色带是上面那句话的 embedding：384 个数字，每个数字一根条。

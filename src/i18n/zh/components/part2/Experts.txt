@@ -1,0 +1,32 @@
+Spanish
+西班牙语
+
+Python
+Python
+
+Algebra
+代数
+
+${text(id).label} text
+${text(id).label}文本
+
+<i class="a" />English
+<i class="a" />英语
+
+Compare English with
+拿英语和谁比较
+
+Layer
+Layer
+
+${shown[v]} of 40
+${shown[v]} / 40
+
+64 experts. The two texts share ${both} of their 8 favourites
+64 个 expert。两段文本最常用的 8 个里有 ${both} 个相同
+
+For “<strong>{text(side).words[at].trim() || 'space'}</strong>”, this layer runs 6 of its 64 experts. The other 58 do nothing. Tap the word again to see the whole texts.
+处理 “<strong>{text(side).words[at].trim() || 'space'}</strong>” 时，这一层只跑 64 个 expert 里的 6 个，另外 58 个什么也不做。再点一次这个词，回到整段文本。
+
+Marked are the 8 experts each text uses most in this layer. The two texts have <strong>{both} of 8</strong> in common. Tap a word to see its own experts.
+标出来的是每段文本在这一层最常用的 8 个 expert，两段文本有 <strong>{both} 个</strong>相同。点一个词，看它自己用了哪些 expert。

@@ -1,0 +1,117 @@
+---
+title: Reasoning model
+description: 为什么先想再答的模型更会解难题，它们是怎么训练出来的，多花的时间和钱什么时候值得。
+question: 为什么给模型一点思考的时间，它就会变好？代价又是什么？
+---
+
+import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Budget from '../../../../zh/components/part2/Budget.jsx';
+import Votes from '../../../../zh/components/part2/Votes.jsx';
+import Checks from '../../../../zh/components/part2/Checks.jsx';
+
+模型一个 token 接一个 token 地写，写下的都收不回来。如果答案的第一个 token 就得是结果，那它根本没有地方推演。**Reasoning model** 会先把推演过程写出来，常常有几千个 token，然后才给答案。
+
+<Predict client:load
+  question="我们给一个小模型出了 16 道文字应用题。第一轮必须立刻回答，第二轮最多可以思考 1,200 个 token。它各答对几道？"
+  options={['立刻回答 10 道，思考后 12 道', '立刻回答 5 道，思考后 10 道', '立刻回答 0 道，思考后 15 道']}
+  answer={2}
+>
+  <p>同一个模型，weight 一个没变。每一步它本来就会做，只是没法在一个 token 里把所有步骤都做完。</p>
+</Predict>
+
+## 思考就是写出来
+
+把解题过程写出来，叫 **chain of thought**。对模型来说，目前的文本就是它的草稿纸：写下来的东西，写下一个 token 时就能用上。早期的模型只有在你说 “think step by step” 时才这么做。Reasoning model 会自己这么做，通常写在答案之前的一个单独区块里。很多产品会把这个区块藏起来，或者只显示摘要。
+
+我们让一个小型 reasoning model 思考每道题，把它写的全部存了下来，再在不同的长度把思考截断，要它给出答案。点一道题，看看截断之前它在想什么。
+
+<Budget client:visible />
+
+有两道题值得细看。第九题讲蜗牛，300 个 token 时答对，600 个时答错，1,200 个时又对了。想到一半可能还不如不想，因为模型也许正走在一个错误的思路上，马上就要放弃它。第二题讲时钟，正好在快写出结果时截断，它就只好猜，还猜错了。
+
+不在训练时，而在回答时多花计算，叫 **test-time compute**。这给了你第二条路来得到更好的答案：可以换更大的模型，也可以让手上这个想得更久。
+
+## 调节用多大力气
+
+思考的上限叫 **thinking budget**。现在的模型可以让你来设，常见的形式是选一个 effort 档位。[2026 年 10 月的一份对比](https://slash-digital.io/en/insights/reasoning-effort/)里，GPT、Claude 和 Gemini 都提供低、中、高这样的档位，有些模型已经不能完全关掉思考。很多模型还会自己决定想多久，这叫 **adaptive thinking**。
+
+Thinking token 和其他输出一样计费，哪怕你根本看不到。而且也不是越多越好。同一份对比列出了 Claude Opus 5.5 做一组视觉谜题的成绩：
+
+| Effort | 解出 | 每题成本 |
+| --- | --- | --- |
+| Low | 70.1% | $0.24 |
+| High | 93.3% | $0.41 |
+| Maximum | 91.7% | $1.85 |
+
+最高档的花费是 “high” 的四倍多，解出的题反而略少。
+
+| 值得多想 | 不用费这个劲 |
+| --- | --- |
+| 数学、逻辑和规划 | 在给定的文本里查一个事实 |
+| 找一个牵涉好几个文件的 bug | 给消息分类 |
+| 对照很多条规则检查一份文档 | 改写或翻译一段话 |
+| 出错代价很高的决定 | 必须立刻给出的回复 |
+
+另外，思考变不出模型从没学过的事实。
+
+## 模型怎么学会思考
+
+这些长长的思考过程，大部分不是人写的，是模型靠 **reinforcement learning** 自己摸索出来的。它把一道题试很多遍，由程序检查每个答案，凡是最后做对的尝试，以后出现的可能性就调高一些。程序能可靠算出来的分数，叫 **verifiable reward**。
+
+2025 年 1 月，DeepSeek 展示了这条路能走多远。它的 [R1-Zero](https://arxiv.org/abs/2501.12948) 只在两种情况下得到奖励：答案正确，格式合规。在一项竞赛数学测试上，它从 15.6% 升到 71.0%。这个过程中，它的思考自己变长了，还开始停下来、起疑心、推倒重来。没有人教过它怎么做。
+
+这只在答案能检查的地方行得通。下面哪些任务符合？
+
+<Checks client:visible />
+
+这也解释了你会注意到的一个现象。模型在数学和代码上进步最快，因为检查很便宜；在写作和判断力上就慢得多。对那些没法干脆检查的任务，公司会列一份评分标准，让另一个模型逐条打分。怎么自己搭这样的训练，见 <Lesson to="reinforcement-learning-for-a-task" />。
+
+## 同时试很多次
+
+多出来的计算也可以横着用。同一个问题问好几遍，每次都让它推演一遍，最后取出现最多的答案。这叫 **self-consistency**。它之所以有用，是因为对的尝试会彼此一致，错的往往四处散开。一次一次地加，比较这四道题。
+
+<Votes client:visible />
+
+投票能消掉偶然的失误，座位那道题就是这样。但如果模型根本不会做，投票救不了它；而对简单的题，投票是浪费。
+
+分散程度本身也有用。各次尝试意见不一，就是一个警报。如果只看一个自信满满的答案，你根本看不出来。应用可以接受多数一致的答案，把其余的交给更强的模型或者人。不过，一致并不等于正确，因为模型也可能每次都犯同一个错。
+
+投票需要能互相比较的答案，比如一个数字。**Parallel thinking** 则是让好几条思路同时跑，然后由系统来比较、挑一条，或者合并。Google 的 [Deep Think](https://techcrunch.com/2025/08/01/google-rolls-out-gemini-deep-think-ai-a-reasoning-model-that-tests-multiple-ideas-in-parallel/) 从 2025 年起就这么做。2026 年 10 月，OpenAI 也让 [GPT-6 Pro](https://www.buildmvpfast.com/blog/gpt-6-pro-parallel-agents-chatgpt-2026) 把一个请求拆给好几个 agent。你等的时间和一条思路差不多，钱却要付全部思路的，所以这类模式大多只出现在最贵的套餐里。
+
+## 它写的思考过程，能信吗？
+
+把思考过程当成模型的解释来读，很有诱惑力，但要小心。[Anthropic 在 2025 年做过测试](https://www.anthropic.com/research/reasoning-models-dont-say-think)，往问题里偷偷塞提示。模型用了提示，却通常不提：Claude 3.7 Sonnet 只有 25% 的时候承认，DeepSeek R1 是 39%。
+
+思考过程仍然有用。它能让你看出计算在哪一步出了错，也可能暴露出没有人想要的计划。但一段有说服力的 chain of thought 不是证据，要检查的是答案本身。如果公司依赖阅读这些思考过程，会发生什么？见 <Lesson to="alignment-and-interpretability" />。
+
+## 助手又慢又贵
+
+<NextStep client:visible
+  question="一个客服助手不管什么问题都用 reasoning model 加 high effort。客户要等 20 秒，账单涨到了三倍。你先做什么？"
+  best={0}
+  options={[
+    { label: '拿你的测试问题，在每个 effort 档位各跑一遍，做个比较。', why: '一个小时就能做完，还能看出哪类问题真的因为思考而变好。大多数客服问题恐怕并没有。' },
+    { label: '换成不带 reasoning 的模型。', why: '速度和成本都解决了，但当初让你选 reasoning 的那些难题可能又答不好了。' },
+    { label: '简单问题用低档，难题用高档。', why: '你最后多半会走到这一步。但得先做比较，才知道哪些算简单，哪些算难。' },
+    { label: '给客户放一段“思考中”的动画。', why: '等待的感觉会短一些，账单一分不少。' },
+  ]}
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Reasoning model', '训练成先把推演写出来、再回答的模型。'],
+  ['Chain of thought', '问题和答案之间写下来的那些步骤。'],
+  ['Test-time compute', '花在回答时的计算，相对于花在训练时的。'],
+  ['Thinking budget', '模型最多能想多少，常以 effort 档位的形式来设。'],
+  ['Adaptive thinking', '模型自己决定想多久。'],
+  ['Verifiable reward', '程序能算出来的训练分数，比如测试有没有通过。'],
+  ['Self-consistency', '问好几遍，取出现最多的答案。'],
+  ['Parallel thinking', '好几条思路同时进行，再比较或合并。'],
+  ['Faithfulness', '写出来的思考，是不是真正导致答案的原因。'],
+]} />
+
+## 数据从哪里来
+
+这些题由 Qwen3 1.7B 解答，它是 2025 年的一个小型开源 reasoning model，temperature 设为 0。16 道题是我们出的，答案用代码核对过。思考截断之后，我们会关闭思考区块，每次用同样的话要它给出答案。我们让模型最多写 1,200 个 token，16 道题里有 15 道写到这里时它还没停，往往是在检查自己。投票那部分来自更小的 Qwen3 0.6B，temperature 0.8，关掉了单独的 thinking，所以它只写很短的过程。我们录了六道题，展示了规律各不相同的四道。“Unclear” 表示那次尝试还没给出答案就用完了长度。16 道题足以看出效果，但不够用来比较不同的模型。

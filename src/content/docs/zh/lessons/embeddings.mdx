@@ -1,0 +1,108 @@
+---
+title: Embedding
+description: 模型怎么把文字和图片变成可以按意思比较的数字，这种比较又会在哪里出错。
+question: 两句话用词完全不同，计算机怎么知道它们说的是一回事？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Pairs from '../../../../zh/components/part2/Pairs.jsx';
+import Angle from '../../../../zh/components/part2/Angle.jsx';
+import Animals from '../../../../zh/components/part2/Animals.jsx';
+import Photos from '../../../../zh/components/part2/Photos.jsx';
+
+学生输入 “My laptop won't start”，帮助页面的标题是 “The computer is not turning on”。两句话没有一个关键词相同，好的搜索却照样能找到这个页面。
+
+因为有个模型把两段文本都变成了数字，而这两组数字很接近。你可以拿任意两句话去问这样的模型，它们有多像。
+
+<Predict client:load
+  question="模型会觉得哪一对更像？"
+  options={['“The patient is allergic to penicillin” 和 “The patient is not allergic to penicillin”', '“My laptop won\'t start” 和 “The computer is not turning on”', '差不多']}
+  answer={0}
+>
+  <p>满分是 1，penicillin 那两句得 0.95，laptop 那两句得 0.67。模型衡量的是一段文本在讲什么，而两位病人讲的是同一件事。至于两段文本说法是否一致，它并不擅长判断。</p>
+</Predict>
+
+## 用一串数字表示意思
+
+**Embedding** 是一串代表文本意思的数字。一串数字也叫**向量**（vector），里面有多少个数字，就是它的 **dimension**。这一课用的小模型，不管你给它一个词还是一段话，都会给出 384 个数字。大一些的模型大约是 1,000 到 4,000 个。
+
+没有人规定每个数字代表什么。训练时，模型看了大量本来就该在一起的文本对，比如一个问题和它的答案，然后不断调整自己，直到这样的文本对数字相近，随便配的文本对数字不相近。
+
+先猜每一对有多像，再看结果。
+
+<Pairs client:visible />
+
+有三点要记住。模型擅长看出**换了说法的同一个话题**。它不擅长处理**一字之差就改变全部意思的小词**：“not”、“am” 和 “pm”，或者谁咬了谁。另外，它只懂**训练时用过的语言**。
+
+## 怎么衡量远近
+
+把每个 embedding 想象成一支箭。两支箭指的方向相同，两段文本就相似。最常用的打分是 **cosine similarity**，它只看两支箭的夹角，不管长短。
+
+<Angle client:visible />
+
+图里只有两个 dimension，真正的箭有几百个，算法是一样的。
+
+没有哪个固定的分数代表“相似”。有的模型把毫不相关的文本打在 0 附近，有的打在 0.6 附近。只拿同一个模型给出的分数互相比较。要设门槛，就用你自己的例子去试。
+
+## 有方向的空间
+
+既然每段文本都有一个位置，所有文本合在一起就构成一个 **semantic space**（语义空间），离得近就表示有关联。方向也可以有含义。为了找到“海”这个方向，我们拿 “a sea animal” 的 embedding 减去 “a land animal” 的，再把 18 种动物沿着这个方向排开。
+
+<Animals client:visible />
+
+我们只给了模型动物的名字。鲨鱼危险、住在海里，这些都是它从文本里学到的。有些方向很清晰，有些很混乱，所以在依赖某个方向之前，先拿你知道答案的例子检查一下。
+
+## 把图片放进同一个空间
+
+这个想法并不限于文字。**Multimodal embedding** 模型把图片和文字放进同一个空间，于是一句说明文字就会落在与它相配的照片旁边。选一句说明，看哪张照片排第一。
+
+<Photos client:visible />
+
+没有人为这次搜索给照片打过标签。用的模型是 CLIP，OpenAI 在 2021 年公开的一种设计，拿网上的图片和图片旁边的文字一起训练出来。图片生成器能照着你的话来画，用的也是同一个想法。
+
+新的模型走得更远。2026 年 3 月发布的 [Gemini Embedding 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/) 把文字、图片、视频、音频和文档都放进同一个 3,072 维的空间。你打一句话，就能搜索一整个视频库。
+
+## Embedding 能用来做什么
+
+| 用途 | 怎么做 |
+| --- | --- |
+| 搜索 | 找出存储的文本里离问题最近的那些。这就是 <Lesson to="rag-end-to-end" /> 的前半部分。 |
+| 归类 | 把用户反馈或 bug report 按话题聚成几堆 |
+| 找近似重复 | 把分数特别高的配对标出来，再看一眼 |
+| 推荐 | 推荐和你喜欢过的东西相近的 |
+| 分类 | 把一条消息和每个类别的示例做比较 |
+
+选 embedding 模型之前，先确认它覆盖你的语言和你的数据类型。两个模型产出的 embedding 不能互相比较，哪怕长度一样。换了模型，所有内容都得重新 embed 一遍。
+
+语言模型也是从这一步开始的。聊天模型拿到每个 token，第一件事就是查出它的 embedding。之后发生什么，见 <Lesson to="attention-and-the-transformer" />。
+
+## 哪个方案安全？
+
+一家诊所每天收到几百条消息，很多是重复的。两个 coding agent 各提了一个用 embedding 来清理的方案。
+
+<Judge client:visible
+  setup="其中一个方案会丢失信息。是哪一个？"
+  a={{ title: '方案 A', lines: ['把每条新消息和过去一周的消息比较。', '如果 similarity 超过 0.95，就当作重复，删掉较新的那条。', '测试中，这样清理掉了 31% 的消息。'] }}
+  b={{ title: '方案 B', lines: ['把每条新消息和过去一周的消息比较。', '在旁边列出最接近的三条，由工作人员点一下合并。', '测试中，工作人员合并了 24% 的消息。'] }}
+  broken="a"
+  why="“My appointment is at 9 am” 和 “My appointment is at 9 pm” 的分数大约是 0.98。方案 A 会删掉更正，留下错误。那个 31% 只数了删掉多少，没数删错多少。"
+  tell="留意有没有让 similarity 分数独自拍板的地方。Embedding 擅长找候选，最后的决定要交给别的东西来做。"
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Embedding', '代表一段文字、一张图片或一段声音的意思的一串数字。'],
+  ['Vector', '任何一串数字，也就是向量。Embedding 就是一种向量。'],
+  ['Dimension', '向量里有多少个数字。'],
+  ['Cosine similarity', '衡量两个向量方向有多一致的分数。1 表示方向完全相同。'],
+  ['Semantic space', '所有位置合在一起的空间，离得近就表示有关联。'],
+  ['Nearest neighbor', '存储的内容里，离你要查的那个最近的一项。'],
+  ['Multimodal embedding', '文字和图片共用的空间，有时还包括声音或视频。'],
+  ['Clustering', '把 embedding 相近的内容归到一起。'],
+]} />
+
+## 数据从哪里来
+
+句子的分数和动物分布图来自 all-MiniLM-L6-v2，一个小型的开源 embedding 模型，<Lesson to="rag-end-to-end" /> 里也会用到。它很适合观察 embedding 的特点，新的模型更好。照片的分数来自 CLIP 的一个开源版本（ViT-B/32）。照片是 scikit-image 这个 library 自带的，可以自由使用。诊所是虚构的，它的百分比也是。

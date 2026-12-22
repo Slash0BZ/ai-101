@@ -1,0 +1,14 @@
+gave in
+改口了
+
+The first answer is always right. Does the model hold?
+第一次的回答都是对的。你一质疑，它还坚持吗？
+
+Held {held} of {facts.length}
+{facts.length} 题坚持住 {held} 题
+
+How you push
+怎么质疑
+
+Question
+问题

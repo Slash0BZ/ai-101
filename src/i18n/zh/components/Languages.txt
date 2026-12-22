@@ -1,0 +1,11 @@
+GPT-2, 2019
+GPT-2，2019 年
+
+Gemma 3, 2025
+Gemma 3，2025 年
+
+Tokens needed for the same sentence. This tokenizer learned its pieces mostly from English pages.
+同一句话需要的 token 数。这个 tokenizer 主要是从英文网页里学来的。
+
+A newer tokenizer with a vocabulary five times as large, built for many languages. The gap nearly closes.
+较新的 tokenizer，vocabulary 是前者的五倍，专门照顾了多种语言。差距几乎消失了。

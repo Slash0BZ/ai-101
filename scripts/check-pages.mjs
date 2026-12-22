@@ -14,7 +14,7 @@ for (const f of readdirSync(ZH).filter((f) => !only.length || only.includes(f.re
   const slug = f.replace(/\.mdx$/, '');
   const en = readFileSync(`${EN}/${f}`, 'utf8'), zh = readFileSync(`${ZH}/${f}`, 'utf8');
   const same = (what, re) => { const a = all(re, en), b = all(re, zh); if (a.join('|') !== b.join('|')) say(slug, `${what} differ. English only: ${diff(a, b).join(', ') || 'none'}. Chinese only: ${diff(b, a).join(', ') || 'none'}. ${diff(a, b).length + diff(b, a).length ? '' : 'Different order.'}`); };
-  same('figures', /^<([A-Z]\w+)/gm);
+  same('figures', /^<(?!Lesson)([A-Z]\w+)/gm);
   same('answers', /\b(?:answer|best|broken)=(\{\d+\}|"\w")/g);
   same('heading levels', /^(#+) /gm);
   const links = (s) => all(/\]\((https?:[^)]+)\)/g, s).sort(), refs = (s) => all(/<Lesson to="([\w-]+)"/g, s).sort();

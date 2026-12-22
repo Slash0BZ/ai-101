@@ -1,0 +1,14 @@
+${v} tokens
+${v} 个 token
+
+Instructions from the app
+应用给的指令
+
+Everything fits, so the model can read that Maya takes 14 credits.
+全部装得下，所以模型能读到 Maya 修了 14 个学分。
+
+The first message is still inside the window.
+第一条消息还在窗口里。
+
+The oldest ${cut === 1 ? 'exchange has' : `${cut} exchanges have`} been cut to make room. The 14 credits went with ${cut === 1 ? 'it' : 'them'}.
+为了腾地方，最早的 ${cut} 轮对话被砍掉了，那 14 个学分也跟着没了。

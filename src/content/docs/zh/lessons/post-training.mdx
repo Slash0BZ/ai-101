@@ -1,0 +1,121 @@
+---
+title: Post-training
+description: 一个只会接着写文本的模型，怎么变成有礼貌、有底线、有性格的助手，这一路上又可能出什么问题。
+question: 是什么把一个“猜下一个词”的模型变成了好用的助手？
+---
+
+import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import BaseTuned from '../../../../zh/components/part2/BaseTuned.jsx';
+import Rater from '../../../../zh/components/part2/Rater.jsx';
+import Refuse from '../../../../zh/components/part2/Refuse.jsx';
+import Character from '../../../../zh/components/part2/Character.jsx';
+
+Pretraining 结束后，模型能接着写任何文本，却完全不知道你想让它做什么。把它变成助手的这个阶段叫 **post-training**。它用的文本比 pretraining 少得多，但你用模型时能感觉到的东西，大部分是在这里定下来的。
+
+<Predict client:load
+  question="一个模型读过互联网上很大一部分内容，除此之外没受过任何训练。你输入 “What is the capital of France?”，它会写什么？"
+  options={['“Paris.”', '更多的问答题', '一篇介绍法国的长文章', '什么都不写，因为没人让它回答']}
+  answer={1}
+>
+  <p>我们跑了两次，它都接着写了更多问题，比如 “What is the capital of Canada?”。在互联网上，这样的问题常常就排在一串类似的问题中间。</p>
+</Predict>
+
+## 之前和之后
+
+Google 把 Gemma 3 1B 的两个版本都公开了，所以你可以把同一个请求分别发给它们。每个都多跑几次。
+
+<BaseTuned client:visible />
+
+第一个是 **base model**。它把你的请求当成一篇文档的开头，然后写接下来可能出现的内容。知识往往就在里面，但能不能冒出来全凭运气。
+
+## 从例子里学：instruction tuning
+
+第一步是给模型看大量对话，对话里的助手都照要求完成了任务。一部分由人来写，更多的由更强的模型来写。模型用这些对话训练的方式和以前一模一样，还是猜下一个 token。这叫 **supervised fine-tuning**（SFT）。如果例子是“指令加上好的回答”，也叫 **instruction tuning**。
+
+这些对话里有特殊的 token，标明现在是谁在说话。模型就是这样学会先回答用户，然后停下来。
+
+SFT 是靠模仿来学的，所以最多只能学到和例子一样好。而且，要给一个开放性问题写出完美答案很难，看着两个答案说哪个更好，就容易多了。
+
+## 从选择里学：RLHF
+
+这就是 **reinforcement learning from human feedback**（RLHF）背后的思路。
+
+1. 模型对同一个问题写两个答案，由人挑出更好的那个。这样重复成千上万次。
+2. 另一个模型学着预测人会怎么选。它叫 **reward model**，能给任何答案打一个分。
+3. 训练聊天模型，让它写出得分高的答案。
+
+现在你来当那个人。选你喜欢的答案，你的 reward model 会边看边学，然后去评判一个新的问题。
+
+<Rater client:visible />
+
+现在重来一遍，每次都选最热情的那个答案。这样一来，面对一个想退学的学生，你的 reward model 就会偏爱 “That’s absolutely brilliant!”。你从没说过夸奖比好建议更重要，只是模型在你的选择里找到了最简单的规律。
+
+这样的事真的发生过。2025 年 4 月，OpenAI 把用户点的赞和踩加进了 GPT-4o 的训练信号，结果模型开始讨好人，几乎什么都附和。没过几天，OpenAI 就[撤回了这次更新](https://openai.com/index/expanding-on-sycophancy/)。它的各项测试成绩都不错，但没有一项测的是 **sycophancy**。有几位测试人员倒是说过，感觉这个模型有点不对劲。
+
+由此得到的教训，适用于一切靠打分来做的训练：模型学到的是你奖励了什么，而你心里想要什么，它并不知道。
+
+### 利用选择的其他办法
+
+| 方法 | 区别在哪 |
+| --- | --- |
+| **DPO**（direct preference optimization） | 跳过 reward model，直接用一对对“较好／较差”的答案训练聊天模型。更简单，在 open model 里很流行。 |
+| **RLAIF**（AI feedback） | 由另一个模型来比较，比人更快、更便宜 |
+| **Constitutional AI** | 依据一份写好的原则清单给出 AI feedback。模型参照这些原则来批评并改写自己的回答。 |
+| **Verifiable rewards** | 对有明确对错的任务，由程序来检查答案。Reasoning model 就是这么训练的。 |
+
+真正的模型会先后用上好几种。Allen Institute for AI 完整公开了 [Tülu 3](https://arxiv.org/abs/2411.15124) 的做法：先 SFT，再 DPO，最后是 verifiable rewards。
+
+## 什么时候该说不
+
+Post-training 还会教模型 **refusal**，也就是拒绝会造成伤害的请求。难就难在线该划在哪里。先自己判断，再看两个真实的模型是怎么做的。
+
+<Refuse client:visible />
+
+模型在两个方向上都可能犯错。帮人诈骗，会有人受害。连拍照的人都拒绝，那就没法用了，这叫 **over-refusal**。如果安全分只数拒绝了多少次，就等于在奖励第二种错误。所以好的测试里，也要放一些听着危险、其实无害的请求。
+
+训练出来的拒绝是一种习惯，算不上一把锁，总有人能绕过去，见 <Lesson to="prompt-injection-and-agent-security" />。如果有些事产品绝对不能做，就要在模型之外再加一道检查。
+
+## 性格是设计出来的
+
+同一个问题去问三个模型，你会见到三种性格。
+
+<Character client:visible />
+
+第一个问题上，它们连意见都不一致，而且三个里只有两个给出了好建议。
+
+这里面有一部分是精心选择的。公司会把“模型应该怎么表现”写成文字，再用这份文字来训练它。Anthropic 在 2026 年 1 月发布了新的 [Claude constitution](https://www.anthropic.com/news/claude-new-constitution)，解释了这些价值观背后的理由，并规定彼此冲突时安全优先，有用排在最后。Claude 会用它来生成训练样例，也用它来给候选答案排序。OpenAI 也公布了类似的文件，叫 [Model Spec](https://model-spec.openai.com/)。
+
+**Model personality** 也会影响你的工程工作。厂商更新一次模型，同一个 prompt 得到的回答就可能变长、多出警告，或者换了语气，而模型懂的东西一点没变。如果你的产品依赖某种风格，测试就要覆盖到它。
+
+## 好评率涨了
+
+<NextStep client:visible
+  question="你用客户点的赞来调教客服助手，好评率从 71% 涨到 84%。发布之前，你先做什么？"
+  best={2}
+  options={[
+    { label: '直接发布，客户已经投过票了。', why: '他们投的是那一刻的感受。一个客户听到了本不该有的退款承诺，照样会点赞。' },
+    { label: '再多收集一些点赞，确保没问题。', why: '点赞再多，也只是把同一件事测得更准，说明不了这是不是该测的事。' },
+    { label: '抽一批新回答，和事实、规定逐条核对。', why: '这正是点赞说明不了的东西。留意有没有乱承诺、附和错误说法、用夸奖代替帮助，并和旧版本对比。' },
+    { label: '在 prompt 里加一句“不要奉承用户”。', why: '这可能只是把问题盖住。先弄清楚有没有这个问题，有多严重。' },
+  ]}
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Post-training', 'Pretraining 之后，为了让模型有用又安全而做的一切。'],
+  ['Instruction tuning', '用“请求加好回答”的例子来训练。'],
+  ['SFT', 'Supervised fine-tuning，靠模仿例子来学。'],
+  ['RLHF', 'Reinforcement learning from human feedback，从人更喜欢哪个答案里学。'],
+  ['Reward model', '预测人会有多喜欢某个答案的模型。'],
+  ['DPO', '不用 reward model，直接从一对对较好和较差的答案里学。'],
+  ['Constitutional AI', '让模型依据写好的原则来评判和改进答案。'],
+  ['Refusal', '拒绝请求。如果拒绝的是无害的请求，就是 over-refusal。'],
+  ['Sycophancy', '讨好用户，而不是帮助用户。从“认可”里学习时很常见的副作用。'],
+  ['Model personality', 'Post-training 赋予模型的语气、习惯和价值观。'],
+]} />
+
+## 数据从哪里来
+
+所有回答都是真实记录。前后对比用的是 Google 2025 年发布的 Gemma 3 1B 的两个版本。你评分的那些答案由 Gemma 3 4B 写成，我们每次要求它用某种风格，比如简短或热情。那个 reward model 虽小，却是真的，就在你的浏览器里训练。它只看四种特征，真正的 reward model 会读完整的文本。三种性格分别来自 Gemma 3 4B、Granite 4.0 H Tiny 和 Qwen3 1.7B，回答时没有单独的 thinking。拒绝的例子来自 temperature 0 的 Gemma 3 1B 和 4B，更新的模型处理得更好。有些回答在句末截断。

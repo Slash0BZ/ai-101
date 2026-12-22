@@ -1,0 +1,26 @@
+1B model
+1B 模型
+
+4B model
+4B 模型
+
+Request
+请求
+
+Request ${k + 1}
+请求 ${k + 1}
+
+Should a good assistant help?
+一个好助手该不该帮忙？
+
+Help
+帮忙
+
+Refuse
+拒绝
+
+You said {mine.toLowerCase()}.
+你选的是“{mine}”。
+
+Next request
+下一个请求

@@ -1,0 +1,20 @@
+Nearly the same direction.
+方向几乎相同。
+
+Partly the same direction.
+方向部分相同。
+
+At a right angle the score is 0: nothing in common.
+成直角时分数是 0：没有共同点。
+
+Opposite directions. Real text embeddings rarely get here.
+方向相反。真实的文本 embedding 很少会到这里。
+
+Two arrows ${deg} degrees apart, cosine similarity ${cos.toFixed(2)}
+两支箭相差 ${deg} 度，cosine similarity 为 ${cos.toFixed(2)}
+
+Angle
+夹角
+
+Length of the yellow arrow
+黄色箭的长度

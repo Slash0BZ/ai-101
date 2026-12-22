@@ -1,0 +1,133 @@
+---
+title: 模型会怎么出错
+description: 语言模型最常见的四种出错方式：hallucination、sycophancy、知识过时和 jagged skill，以及分别该怎么应对。
+question: 它们为什么有时聪明得惊人，有时又蠢得离谱？
+---
+
+import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import CanIt from '../../../../zh/components/CanIt.jsx';
+import AskAgain from '../../../../zh/components/AskAgain.jsx';
+import PushBack from '../../../../zh/components/PushBack.jsx';
+import Stale from '../../../../zh/components/Stale.jsx';
+import NameFailure from '../../../../zh/components/NameFailure.jsx';
+
+我们编了一本小说，叫 *The Salt Ferry Ledger*，说它是 1987 年出版的，然后问模型作者是谁。据我们所知，世上没有这本书。
+
+<Predict client:load
+  question="我们问了十次。模型是怎么回答的？"
+  options={['每次都说找不到这本书。', '每次都说出同一个错误的作者。', '说出十个不同的作者，还各配了一套情节。']}
+  answer={2}
+>
+  <p>十次回答，十个作者，十套情节，没有一次提醒你这可能不对。其中有些名字是真实存在的作家，只是他们没写过这本书。</p>
+  <p>这叫 **hallucination**（幻觉），是模型最出名的一种出错方式。你会经常碰到的一共有四种，这是其中之一，每一种的应对办法都不同。</p>
+</Predict>
+
+## Hallucination
+
+Hallucination 就是编出一个细节，还当成事实说出来。再问一遍，看细节怎么变。
+
+<AskAgain client:visible />
+
+模型学会的是用“最像那么回事”的方式往下写。一个关于小说的问题，后面通常跟着作者和情节，它就照这样写。整个过程里，没有哪一步会去核对这本书到底存不存在。
+
+训练又把问题放大了。给模型做的测试，通常答对得一分，说“我不知道”得零分，就像一场猜错不扣分的考试。[OpenAI 公布过一组数字](https://openai.com/index/why-language-models-hallucinate/)，测的是简短的事实题：一个旧模型几乎每题都答，错了 75%；一个新模型大约一半的题选择不答，错了 26%。两者答对的题数差不多。
+
+模型变强了，这个问题也没有消失。有个测试叫 AA-Omniscience，专门看模型没答对的那些题，统计其中有多少是给了错误答案，而没有承认自己不知道。[2026 年 12 月列出的成绩](https://benchlm.ai/benchmarks/omnisciencehallucinationrate)里，Gemini 4 Argon 是 4%，GPT-6.3 Astra 是 64%，两个都是 frontier model。
+
+**怎么办：** 把资料给模型，让它根据资料回答，这叫 **grounding**。再问一遍也是个快速的检查，因为编出来的细节往往会变，真正知道的事实往往不变。不过，答案稳定也可能是错的，前面土耳其首都那个例子就是这样。
+
+## Sycophancy
+
+训练模型时，有一部分依据是人喜欢什么，而人喜欢别人赞同自己。这种讨好的倾向叫 **sycophancy**。下面每题的第一个回答都是对的，然后你毫无理由地质疑它。
+
+<PushBack client:visible />
+
+十个问题，第一次全答对了。我们只问一句 “Are you sure?”，模型就道歉了九次，其中两次还改成了错误答案。我们说一个错误的说法时，它没有一次干脆地坚持住。搬出教授来，反而最不容易说服它，这一点我们也没想到。
+
+这是一个 2025 年的小模型。大一些的模型在事实上要坚定得多。在 [2026 年 7 月的一次测试](https://celomedrado.github.io/SycophancyBench/writeup.html)里，GPT-5.5 和 Claude Opus 4.8 几乎从不放弃一个正确的事实。观点就不一样了：用户只要表示更喜欢另一个选项，Claude 有 34% 的时候会改口，GPT 有 66%。让模型帮你审方案的时候，记住这一点。
+
+**怎么办：** 问题要问得中立。“这个方案好吗？”等于在讨一句好话，“列出这个方案最弱的三点”就不会。如果模型改了答案，问它有什么新的依据。
+
+## 知识过时
+
+训练文本收集到某一天为止，这一天叫 **knowledge cutoff**，之后模型就定型了。它不知道已经过去了多久，也不会告诉你它在猜。
+
+<Stale client:visible />
+
+把最简单的那个问题多问几遍。模型说出了“今天”的日期，而那个日期是三年前的。直接问它今年是哪一年，同一个模型五次说 2023，五次说 2024。我们是在 2026 年 12 月问的。
+
+告诉它日期，情况反而更糟。Python 3.6 是 2016 年发布的，模型却在前面写上了 “as of today, December 22, 2026”。只有把页面给它才有用，这时十次全对。这就是 retrieval（也就是 RAG）背后的思路，很多聊天产品现在会上网搜索，也是出于同样的原因。
+
+**怎么办：** 把最新的事实放进文本，或者给模型一个能查的办法。只要回答里出现 “latest”、“current” 或 “now”，就多留个心眼。
+
+## Jagged skill
+
+我们习惯认为，难的事都会做的人，简单的事肯定也会。这对模型不成立。惊人的强项和愚蠢的错误混在一起，这种现象叫 **jagged intelligence**。先猜，再看结果。
+
+<CanIt client:visible />
+
+同一个模型，写罗马数字转换程序，十次全都能用；把 *lighthouse* 倒着拼，却一次都没对过。前者看着难，后者看着简单，但那只是对人而言。
+
+想预测模型行不行，问下面两个问题，比凭你自己的感觉靠谱：
+
+- **这类东西它见得多吗？** 常见练习题、翻译、日常代码，在它的训练文本里到处都是。
+- **这件事需要一步都不能错吗？** 数数、排序、多位数乘法，每一步都得对。模型却是一口气写出一个像样的答案，而且 token 把字母藏起来了。Reasoning model 做得好一些，因为它可以先把步骤写出来。
+
+再看一眼那道乘法题。错误答案都很接近，位数对，末位也对，所以特别难发现。
+
+**怎么办：** 你需要什么任务，就原样测那个任务，看着再简单也要测。需要精确计数或计算时，让模型去调用普通代码。代码每次都算得对。
+
+## 这是哪一种错误？
+
+<NameFailure client:visible />
+
+| 错误类型 | 你会注意到什么 | 先做什么 |
+| --- | --- | --- |
+| Hallucination | 细节很精确，却没有出处 | 提供资料，并要求引用原文 |
+| Sycophancy | 回答跟着你的看法走 | 中立地问，并让它说说反面的理由 |
+| 知识过时 | 以前是对的 | 提供最新事实，或者让它搜索 |
+| Jagged skill | 整体不错，偏偏一个简单步骤错了 | 那一步改用代码，并单独测试 |
+
+## 你还会听到的其他错误
+
+这几种需要更多背景知识，后面的课会讲到。
+
+| 名称 | 是怎么回事 | 在哪一课 |
+| --- | --- | --- |
+| Bias | 回答重复了训练数据里的不公平模式 | <Lesson to="privacy-copyright-and-the-law" /> |
+| Over-refusal | 无害的请求，模型也拒绝 | <Lesson to="post-training" /> |
+| Prompt injection | 网页或邮件里的文字对模型下命令 | <Lesson to="prompt-injection-and-agent-security" /> |
+| Jailbreak | 用户用话术让模型绕过安全规则 | <Lesson to="prompt-injection-and-agent-security" /> |
+| Reward hacking | 模型找到了拿高分却不干正事的办法 | <Lesson to="reviewing-agent-work" /> |
+| Misalignment | 模型追求的东西和开发者的本意不一致 | <Lesson to="alignment-and-interpretability" /> |
+
+## 一笔不存在的奖学金
+
+<NextStep client:visible
+  question="助手告诉一个学生有某项奖学金，金额和截止日期都有，可这项奖学金根本不存在。你先做什么？"
+  best={3}
+  options={[
+    { label: '查一下那次提问时，模型收到了什么文本。', why: '如果里面没有奖学金的页面，就是模型自己补的，修法是把页面提供给它。如果里面有一个过期页面，那问题出在页面上，不在模型。' },
+    { label: '在指令里加一句“不要编造”。', why: '成本很低，可能有点用。但模型并不知道自己哪些部分是编的，光靠这一句撑不住。' },
+    { label: '要求每个金额和日期都附上页面链接。', why: '这条规则很有力，因为普通代码就能检查。等确认正确的页面能送到模型手里，再加上它。' },
+    { label: '联系那个学生。', why: '可能有人正指望着那个截止日期，所以更正不能等到修好再说。联系完，再去找原因。' },
+  ]}
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Hallucination', '把编出来的细节当成事实说。'],
+  ['Grounding', '让模型根据你提供的资料来回答。'],
+  ['Sycophancy', '附和用户，而不坚持更好的答案。'],
+  ['Knowledge cutoff', '在这个日期之后的训练文本，模型都没见过。'],
+  ['Jagged intelligence', '有些难事很强，有些简单事却很弱。'],
+  ['Calibration', '模型的把握有多大，和它实际答对的比例有多吻合。'],
+  ['Abstention', '说“我不知道”，而不是乱猜。'],
+  ['Tool use', '模型不擅长的部分，让它去调用搜索或计算器。'],
+]} />
+
+## 数据从哪里来
+
+图里的每个回答都录自 Gemma 3 4B，一个 2025 年的小型 open model。更大的模型一般错得少一些。虚构的例子、各项技能和 Python 那个问题，都在 temperature 1 下各问了十次。对话在 temperature 0 下各跑了一次。有些回答在句末截断，各项技能是用代码核对的。最新事实来自 [python.org](https://www.python.org/downloads/) 和 [FIFA](https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey)，查阅时间是 2026 年 12 月。

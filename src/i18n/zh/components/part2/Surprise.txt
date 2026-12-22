@@ -1,0 +1,32 @@
+Text
+文本
+
+An ordinary evening
+一个平常的夜晚
+
+A strange one
+一个离奇的夜晚
+
+Model
+模型
+
+Tap a word
+点一个词
+
+Loss on “{s.words[i].trim()}”
+“{s.words[i].trim()}” 的 loss
+
+The model gave it a chance of {chance(s.loss[i])}
+模型给它的概率是 {chance(s.loss[i])}
+
+Average loss
+平均 loss
+
+Lower is better
+越低越好
+
+Expected
+意料之中
+
+Surprising
+出乎意料

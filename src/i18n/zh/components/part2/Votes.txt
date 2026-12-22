@@ -1,0 +1,14 @@
+Puzzle
+题目
+
+Attempts
+尝试次数
+
+One attempt says ${rows[0][0]}, and that is ${ok ? 'right' : 'wrong'}.
+试了一次，答案是 ${rows[0][0]}，${ok ? '对了' : '错了'}。
+
+The vote is tied.
+票数打平了。
+
+The vote says ${rows[0][0]}, and that is ${ok ? 'right' : `wrong. The right answer is ${p.a}`}.
+投票结果是 ${rows[0][0]}，${ok ? '对了' : `错了。正确答案是 ${p.a}`}。

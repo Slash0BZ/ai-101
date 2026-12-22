@@ -1,0 +1,35 @@
+Every token can look at every earlier one. Nothing is missed, and the work per token keeps growing.
+每个 token 都能看前面的每一个。什么都不会漏，但每个 token 的工作量不断增加。
+
+Each token sees only the most recent ones. Work stays flat. Older facts can still travel forward from layer to layer, but some get lost.
+每个 token 只看最近的那些，工作量保持不变。更早的信息还可以一层一层往后传，但会丢掉一些。
+
+Each token looks at its neighbors and at a selected set of older tokens that seem relevant. The selection itself costs a little.
+每个 token 看身边的 token，再加上一组挑选出来的、似乎相关的旧 token。挑选本身也要花一点计算。
+
+Most layers are cheap, and every fourth one is full. This picture shows three cheap layers with a full one behind them.
+大多数层很便宜，每隔三层有一层是 full。图中前面是三个便宜的层，后面是一个 full 的层。
+
+No looking back at all. Each token updates a fixed-size summary and passes it on. Work and memory stay flat, but the summary has to leave things out.
+完全不回头看。每个 token 更新一份固定大小的摘要，再传下去。工作量和内存都不变，但摘要总得舍弃一些东西。
+
+${n / 1e6} million
+${n / 1e6} 百万
+
+Attention type
+Attention 类型
+
+Which earlier tokens each token looks at: ${kind.label}
+每个 token 能看到哪些前面的 token：${kind.label}
+
+Each row is a token. The bright squares are the earlier tokens it can use.
+每一行是一个 token，亮的方块是它能用到的前面的 token。
+
+Length of the text
+文本长度
+
+${big(LENGTHS[v])} tokens
+${big(LENGTHS[v])} 个 token
+
+Roughly how much each new token has to look at, averaged over the layers. The scale is logarithmic, so a slightly longer bar already means much more work.
+每个新 token 大约要看多少东西，取各层的平均。刻度是对数的，所以条形只长一点点，工作量就已经多了很多。

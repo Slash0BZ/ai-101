@@ -1,0 +1,32 @@
+Cut off
+被砍掉了
+
+It was said, then dropped to make room
+说过，后来为了腾地方丢掉了
+
+Never sent
+根本没发送
+
+It belongs to another conversation
+它在另一段对话里
+
+Lost in a summary
+在摘要里丢了
+
+A shorter version left it out
+缩短之后漏掉了
+
+There, but misused
+明明在，却没用对
+
+The model had it and still got it wrong
+模型看得到，还是答错了
+
+Why it forgot
+它为什么会忘
+
+Read what the model was sent. Why did it get this wrong?
+读一读模型收到的内容。它为什么答错？
+
+What the model was sent
+模型收到的内容

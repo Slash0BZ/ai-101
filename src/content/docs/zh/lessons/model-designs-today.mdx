@@ -1,0 +1,128 @@
+---
+title: 今天的模型架构
+description: Transformer 正在怎样改动，好让模型更便宜、更快、更会处理长文本，以及怎么看懂新模型公告里讲架构的那一行。
+question: 既然几乎所有模型都是 transformer，新模型到底新在哪里？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Experts from '../../../../zh/components/part2/Experts.jsx';
+import Reach from '../../../../zh/components/part2/Reach.jsx';
+import Loops from '../../../../zh/components/part2/Loops.jsx';
+import Fill from '../../../../zh/components/part2/Fill.jsx';
+
+2026 年 12 月发布的一个模型叫 Qwen4-35B-A3B。名字本身就是说明书：模型核心部分有 350 亿个 weight，每个 token 只动用其中 30 亿个。
+
+<Predict client:load
+  question="处理一个 token 的时候，另外那 320 亿个 weight 在做什么？"
+  options={['什么也不做，等着需要它们的 token。', '检查那 30 亿个算出来的答案。', '保存到目前为止的文本。']}
+  answer={0}
+>
+  <p>它们待在内存里，对这个 token 没有出力。下一个 token 可能就会用到其中一些。这个模型懂得像大模型一样多，计算量却和小模型差不多。</p>
+</Predict>
+
+几乎所有新设计都是同一个目标：每个 token 少算一点，质量不掉。能省的地方其实没几处。
+
+## 只用一部分模型：mixture of experts
+
+在 **mixture of experts**（MoE）里，每一层的 feed-forward 部分拆成很多个小网络，叫 **expert**。有个 **router** 看一眼每个 token，把它交给其中几个。2026 年的大型 open model 大多是这样造的。
+
+图中这个模型，每层有 64 个 expert，每个 token 用 6 个。我们记录了它面对四段文本时的选择。西班牙语那句和英语那句的意思几乎一样。
+
+<Experts client:visible />
+
+选中西班牙语，再拖动 layer 滑块。最前面和最后面的几层，两种语言用的 expert 不一样；到中间，第 16 层左右，各自最常用的 8 个里有 7 个相同。现在换成 Python，重合的始终不多。看起来，这个模型的中间层按意思来分，两头按文本的形式来分。
+
+一个 expert 并不是你叫得出名字的专家，比如“生物专家”。这些选择是 router 自己学来的，大多数 expert 看不出有什么专长。
+
+**对你来说：** MoE 模型相对于它的大小来说很快，但全部 weight 还是得装进内存。看需要什么硬件，看总数；估计速度，看 active 的数字。
+
+## 少看一点文本：sparse 和 hybrid attention
+
+普通的 transformer 里，每个 token 都要看前面的每一个 token。文本有一百万个 token 时，每写一个词就要看非常多的东西。下面这些设计用不同的办法来削减。
+
+<Reach client:visible />
+
+- **Sparse attention** 只看挑选出来的 token。**Sliding window** 保留最近的那些，更新的方法还会挑一些看上去相关的旧 token。DeepSeek、GLM 和 MiniMax 各有自己的版本。
+- **Linear attention** 和 **state-space model** 完全不回头看，只带着一份固定大小的摘要，每来一个 token 就更新一次。最有名的是 Mamba 系列。
+- **Hybrid model** 两种混用：大多数层用便宜的那种，少数几层用 full 或 sparse attention。[Qwen4-35B-A3B](https://sebastianraschka.com/llm-architecture-gallery/models/qwen4-35b-a3b/) 有 30 层 linear attention 和 10 层 sparse attention。[Nemotron Cascade 3](https://sebastianraschka.com/llm-architecture-gallery/models/nemotron-cascade-3-30b-a3b/) 有 23 层 Mamba 和 6 层 attention。
+
+**对你来说：** 这些设计让长文本变得用得起，却不保证模型能找到里面的每个细节。拿一份你自己的长文档，在中间藏一个事实，测一测。
+
+## 同样的层再跑一遍：looped transformer
+
+层数越多，模型能分的步骤就越多，但体积也越大。**Looped transformer** 把其中一些层跑好几遍，深度有了，体积没有增加。这也叫 **recurrent depth**。
+
+<Loops client:visible />
+
+循环要花时间，因为每一遍都得真的算。2026 年 11 月的 [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/) 报告说，采用循环设计后，达到同样质量所需的训练明显减少。
+
+它还引出了一场关于安全的争论。Reasoning model 一般会把推演写成人能读的文字，而在额外循环里做的工作只以数字的形式留在模型内部。OpenAI 说，GPT-6 Astra 在有限的程度上使用了循环。[关于其 system card 的报道](https://techjacksolutions.com/ai-brief/gpt-6-astra-system-card-cot-monitorability-sandbagging/)称，和之前的模型相比，它写出来的 reasoning 难监控得多。<Lesson to="alignment-and-interpretability" /> 会回到这个话题。
+
+## 一次写完整段：diffusion language model
+
+前面讲的模型都是从左往右写，一次一个 token。**Diffusion language model** 从一整块空格或者随机的词开始，分好几轮改进整块内容。一轮里可以同时定下好几个词，所以很快。
+
+先试 1 轮，再试 3 轮，最后 9 轮。
+
+<Fill client:visible />
+
+核心的取舍就在这里：轮数越少越快，但同一刻定下来的词没法互相迁就。
+
+Google 的 [DiffusionGemma](https://ai.google.dev/gemma/docs/diffusiongemma/model_card) 每次处理 256 个 token，最多 48 轮。Google 称它在一张显卡上每秒超过 1,100 个 token，也公布了这种速度的代价：一项竞赛数学测试只有 69%，同样大小的普通模型是 88%。Inception 的 [Mercury 2.5](https://inceptionlabs.ai/blog/introducing-mercury-2-5) 也报告了差不多的速度。
+
+**对你来说：** 如果用户每次都要等着回复，比如代码补全或语音，可以考虑这类模型，并在自己的任务上检查质量。
+
+## 干脆不写：decision model
+
+语言模型干的很多活其实只是做选择。这条消息是不是 spam？该交给哪个团队？这个 agent 能不能删掉这个文件？**Decision model** 收下文本和一份固定的选项，给每个选项返回一个概率。
+
+| | 语言模型 | Decision model |
+| --- | --- | --- |
+| 你发送 | “Which team should handle this message?” | 消息，加上选项 Billing、Accounts 和 Technical |
+| 你得到 | 一句话，还得用代码去解析 | Billing 0.91, Accounts 0.07, Technical 0.02 |
+| 会不会说出选项以外的东西 | 会 | 不会 |
+| 能不能解释自己 | 能，但不一定是真话 | 不能 |
+
+第一个广受关注的是 [Jev](https://openrouter.ai/blog/insights/what-is-jev/)，由 TypeSafe 公司在 2026 年 9 月推出。它的目标是做到 **calibrated**：它打 0.9 分的那些情况，大约 90% 是对的。这样，你就可以让软件自动处理分数高过某条线的，其余的交给人。它的开发者没有公布它是怎么造的，所以 calibration 准不准，要拿你自己的案例去测。
+
+## 怎么读架构说明
+
+公告往往把这些想法全塞进一行里。下面是 2026 年最后几个月的四个例子。
+
+| 模型 | 架构说明 | 大白话 |
+| --- | --- | --- |
+| Qwen4-35B-A3B | Hybrid MoE, 1M context | Active weight 少，大多是 linear attention，能读长文本 |
+| GLM-5.4 | MoE with looped middle layers | Active weight 少，有 28 层跑两遍 |
+| Muse Glimmer 1.5 | Dense, sliding window and global 3:1 | 所有 weight 都工作，每四层里有三层只看附近的文本 |
+| Mercury 2.5 | Diffusion | 一次填一整块，速度很快 |
+
+**Dense** 指的是没有 expert 的模型，每个 token 都用上全部 weight。[Sebastian Raschka 的 architecture gallery](https://sebastianraschka.com/llm-architecture-gallery/) 画出了大多数 open model 的结构，想查某个模型时很好用。
+
+<Judge client:visible
+  setup="你需要一个能在 24 GB 内存的电脑上跑的模型。两个 coding agent 都推荐了同一个：350 亿个 weight，每个占半个 byte。其中一个的理由是错的。是哪一个？"
+  a={{ title: '理由 A', lines: ['Weight 大约占 17.5 GB，装得下。', '每个 token 只有 30 亿个 active，所以回答应该很快。', '还得给文本留点内存，我会用我们最长的文档来测。'] }}
+  b={{ title: '理由 B', lines: ['每个 token 只有 30 亿个 weight 是 active 的，所以大约需要 1.5 GB。', '这样，同一台电脑还能再放五个模型。', '我建议六个一起跑。'] }}
+  broken="b"
+  why="下一个 token 可能会用到任何一个 expert，所以 350 亿个 weight 必须全在内存里。Active 的数量说明速度，总数说明内存。"
+  tell="看内存估算用的是不是 active 那个数字。这是 mixture-of-experts 模型上最常见的错误。"
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Mixture of experts (MoE)', '有很多小网络，每个 token 只用其中几个的设计。'],
+  ['Router', '为每个 token 挑选 expert 的部分。'],
+  ['Active parameters', '处理一个 token 时用到的 weight。A3B 表示 30 亿个。'],
+  ['Dense model', '每个 token 都用上全部 weight 的模型。'],
+  ['Sparse attention', '只看挑选出来的前文 token，不看全部。'],
+  ['Hybrid attention', '一个模型里，便宜的层和 full attention 层混着用。'],
+  ['State-space model', '不回头看，只带着一份固定大小摘要的设计，例如 Mamba。'],
+  ['Looped transformer', '把其中一些层跑好几遍的模型。'],
+  ['Diffusion language model', '分好几轮把一整块内容填出来的模型。'],
+  ['Decision model', '不写文本，只给固定选项返回概率的模型。'],
+]} />
+
+## 数据从哪里来
+
+Expert 的选择录自 Granite 4.0 H Tiny，IBM 2025 年的 open model，共 40 层。四段短文本能让你看到这个规律，但证明不了其他模型也这样。分轮填空的过程录自 RoBERTa-large，一个较老的、专门训练来填空的模型。它不是 diffusion language model，但能用同样的方式填一段文本，而且小到可以拆开来看。Attention 那张图里的“看多少”，是按典型设置算出来的，window 为 4,096 个 token。关于当前模型的事实来自文中链接的页面，查阅时间是 2026 年 12 月。
