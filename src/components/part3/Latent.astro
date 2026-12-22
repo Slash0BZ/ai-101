@@ -1,0 +1,12 @@
+---
+import { media } from './media.js';
+---
+<figure class="lab not-content">
+  <div class="p3-latent">
+    <div><img src={media('den-fox-final.webp')} alt="The finished fox picture" width="480" height="480" loading="lazy" /></div>
+    <span aria-hidden="true">⇄</span>
+    <div class="four">{[0, 1, 2, 3].map((c) => <img src={media(`latent-${c}.webp`)} alt={`Channel ${c + 1} of the compressed picture`} width="96" height="96" loading="lazy" />)}</div>
+    <p><b>The picture.</b> 768 × 768 pixels with 3 colors, about 1.8 million numbers.</p><span></span>
+    <p><b>The same picture in latent space.</b> Four grids of 96 × 96, about 37,000 numbers. That is 48 times smaller.</p>
+  </div>
+</figure>

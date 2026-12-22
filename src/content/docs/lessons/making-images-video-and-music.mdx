@@ -1,0 +1,155 @@
+---
+title: Making images, video and music
+description: How a model turns noise into a picture, how to steer and edit the result, why video is harder, and how to tell what was made by a machine.
+question: How does a sentence become a picture?
+---
+
+import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Denoise from '../../../components/part3/Denoise.jsx';
+import Latent from '../../../components/part3/Latent.astro';
+import Dials from '../../../components/part3/Dials.jsx';
+import Flow from '../../../components/part3/Flow.jsx';
+import Edit from '../../../components/part3/Edit.jsx';
+import Frames from '../../../components/part3/Frames.jsx';
+import Mark from '../../../components/part3/Mark.jsx';
+
+You type “photo of a red fox sitting on a wooden bridge in a misty forest”. A few seconds later there is a photo of a fox that has never existed.
+
+<Predict client:load
+  question="What does an image model start from?"
+  options={['Photos of foxes and bridges that it finds and combines.', 'A blank canvas, which it fills from top to bottom.', 'Random noise, like an old television without a signal.']}
+  answer={2}
+>
+  <p>It starts from noise, and removes a little of it at a time until a picture is left. It does not look anything up. What it knows about foxes is in its weights.</p>
+  <p>Different noise gives a different fox. The number that picks the noise is called the <strong>seed</strong>, and the same seed with the same settings gives the same picture again.</p>
+</Predict>
+
+## From noise to picture
+
+The method is called **diffusion**. In training, the model sees real pictures with noise added, together with their captions, and learns to predict the noise. To make a new picture, you give it nothing but noise and a caption, let it remove what it thinks is noise, and repeat.
+
+<Denoise client:load />
+
+Watch the right side during the first steps. The model decides on the layout and the main colors almost at once, while the left side still looks like static. Details such as fur and wood grain come last.
+
+A language model writes from left to right and cannot take a word back. A diffusion model works on the whole picture at the same time, from coarse to fine.
+
+### Working small
+
+Predicting every pixel would be slow. Most models first compress pictures into a much smaller grid of numbers, called a **latent space**, and do all their work there. At the end, a second network called a decoder turns the result into pixels.
+
+<Latent />
+
+Compression is one reason that small faces and small print come out badly. What the compact version cannot hold, the decoder has to make up.
+
+## Steering
+
+How hard should the model follow your words? At each step it makes two predictions, one with your prompt and one without, and moves further in the direction in which they differ. How much further is called **guidance**.
+
+<Dials client:visible />
+
+Look at three things.
+
+- **More guidance is not better.** Very low values ignore the request. Very high values follow it so hard that the picture looks fake.
+- **The seed matters as much as the words.** Before you rewrite a prompt, try it with a few seeds. Otherwise you may be judging your luck.
+- **Writing is hard.** This model is from 2023. It learned what letters look like, but not spelling. The best models of December 2026, such as [GPT Image 2.6 and Nano Banana 3](https://www.teamday.ai/blog/best-ai-image-models-2026), can set a full poster, although you should still proofread it.
+
+### What changed since 2023
+
+Newer image models differ from this one in three ways.
+
+**A new network.** The first diffusion models used a network designed for images. Current ones use a **diffusion transformer**: the latent grid is cut into patches, and a transformer handles them as tokens, as in <Lesson to="how-models-see" />.
+
+**A shorter path.** Classic diffusion takes a curved route from noise to picture, so it needs many small steps. **Flow matching** trains the model to go in a nearly straight line. Set the figure to four steps and switch between the two.
+
+<Flow client:visible />
+
+Fewer steps mean faster and cheaper pictures. Many recent image, video and speech models are trained this way.
+
+**A model that understands the request.** Some systems no longer use a separate image model. In 2025, OpenAI described the image generation in GPT-4o as [an autoregressive model built into ChatGPT](https://openai.com/index/gpt-4o-image-generation-system-card-addendum). The same model that reads your conversation makes the picture, so it can use what you said earlier. Many companies do not publish which method they use today.
+
+## Editing
+
+To edit a picture, add some noise to it, and let the model remove that noise with a new prompt. The amount of noise decides how much of the original survives.
+
+<Edit client:visible notes={EDIT_NOTES} />
+
+export const EDIT_NOTES = ['', '', '', '', ''];
+
+This simple method has no way of knowing that you wanted to keep the bicycle. Newer editing models are trained on pairs of pictures with an instruction, and get the original as an input next to the prompt. They keep much more in place, but the test is the same: compare the parts that you did not ask to change.
+
+**Inpainting** limits the change to an area that you mark. When the rest must stay identical, as with a product photo or a face, this is the safe choice, because pixels outside the area can be copied from the original.
+
+## Video
+
+A video is a row of pictures, so why not make one picture after another? We tried it in two ways with the same model.
+
+<Frames client:visible />
+
+Neither works. This is the problem of **video consistency**: the boat has to stay the same boat, and move in a believable way. Video models therefore do not make single frames. They make a block of video at once. The patches now cover a small area over a short time, which OpenAI called [spacetime patches](https://openai.com/index/video-generation-models-as-world-simulators/), and every patch can take all the others into account.
+
+That is expensive, and it explains what you see in products. In December 2026, [Muse Video 2](https://www.sandbase.ai/blog/december-2026-video-model-leaderboard-2026/) makes clips of 4 to 30 seconds for about 8 cents a second, and [Gemini Omni Flash](https://ai.google.dev/gemini-api/docs/omni) extends a clip in pieces of 10 seconds. Longer films are put together from clips. When you check a video, look for the things that a single frame cannot show: objects that change when they pass behind something, hands, liquids, and the number of people in a crowd.
+
+Some researchers see video models as a step toward models that understand how the world behaves. That is the topic of <Lesson to="world-models" />.
+
+## Music and sound
+
+The same recipe works for sound. [Stable Audio 3](https://arxiv.org/abs/2605.17991), for example, compresses audio into a latent space and runs diffusion there. Other systems turn sound into tokens and write them one after another, as a language model does.
+
+| To make | Start from | The model works on | The extra difficulty |
+| --- | --- | --- | --- |
+| An image | Noise and a caption | A grid of patches | Spelling, counting, exact layout |
+| A video | Noise, a caption, often a first frame | Patches in space and time | The same things must stay the same |
+| Music | Noise or a starting token, a style, lyrics | Short slices of sound | Structure over minutes, such as a returning chorus |
+| Speech | Text and a sample of a voice | Short slices of sound | See <Lesson to="voice" /> |
+
+Music is also where the question of training data is being fought hardest. Suno released its [v6 models](https://en.wikipedia.org/wiki/Suno_(platform)) in September 2026 with licenses from Warner Music and BMG. Nine days later, Universal and Sony sued over them. If your product uses generated media, ask what the model was trained on and what the license lets you do. <Lesson to="privacy-copyright-and-the-law" /> goes further.
+
+## Was this made by a machine?
+
+You often cannot tell by looking. There are two ways to mark a picture when it is made. A **label in the file** says where it came from. The common standard is called C2PA, or Content Credentials, and it is signed so that changes can be noticed. A **watermark** is a faint pattern in the pixels that a detector can find, such as Google’s SynthID.
+
+We put a simple version of both into a generated picture. Then we did to it what people do to pictures.
+
+<Mark client:visible />
+
+A mark that you find is good evidence. **A missing mark proves nothing**, as the last example shows. Watermarks in products are stronger than the simple one here, but enough editing still weakens them, and many open models add none.
+
+Marking is now also a legal matter. In the EU, [providers must mark generated content](https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems) in a way that machines can read, and anyone who publishes a deepfake must say so. The rules started in August 2026, with time until December for systems that already existed.
+
+### Deepfakes
+
+A **deepfake** is a generated or altered picture, video or recording that seems to show a real person or event. In 2024, an employee of the engineering company Arup [paid out about 25 million dollars](https://www.cfodive.com/news/scammers-siphon-25m-engineering-firm-arup-via-ai-deepfake-cfo/716501/) after a video call in which the other people, including the finance chief, were fakes.
+
+<NextStep client:visible
+  question="You work on a payment tool. After a video call with the finance chief, a colleague wants to send a large sum to a new account. What should the tool do?"
+  best={2}
+  options={[
+    { label: 'Run a deepfake detector on the recording.', why: 'It can add a warning. Detectors are often wrong about new kinds of fakes, so a clean result should not approve a payment.' },
+    { label: 'Look for a watermark in the video.', why: 'Attackers use tools that do not add one. Finding nothing tells you nothing.' },
+    { label: 'Ask for confirmation through a second channel that is already on file.', why: 'It does not matter how good the fake is if the call alone cannot move money. The rule also stops fraud that uses no AI at all.' },
+    { label: 'Train staff to look for blinking and odd hands.', why: 'This worked for a while. Each new model removes the signs that people were taught to look for.' },
+  ]}
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Diffusion', 'Making something by removing noise step by step.'],
+  ['Seed', 'The number that picks the starting noise.'],
+  ['Latent space', 'A compressed form of the picture in which the model works.'],
+  ['Diffusion transformer (DiT)', 'A diffusion model that uses a transformer on patches.'],
+  ['Flow matching', 'Training the model to go from noise to data in a nearly straight line, so fewer steps are needed.'],
+  ['Guidance', 'How strongly the result is pushed toward the prompt.'],
+  ['Image editing', 'Changing a picture with an instruction while keeping the rest.'],
+  ['Inpainting', 'Redrawing only a marked area.'],
+  ['Video consistency', 'People and things staying the same from frame to frame.'],
+  ['Watermark', 'A hidden pattern that says “made by a machine”.'],
+  ['C2PA, Content Credentials', 'A signed label in the file that says where it came from.'],
+  ['Deepfake', 'Generated or altered media that seems to show a real person or event.'],
+]} />
+
+## Where these pictures come from
+
+All pictures were made for this page with Stable Diffusion XL, an open model from 2023, with the prompts and settings shown. We chose it because it can be opened up and recorded at every step. Three seeds were used for each setting, and we show all three. The figure with the moving dots is calculated in your browser. The watermark is an open-source one, and the results are from the real detector.

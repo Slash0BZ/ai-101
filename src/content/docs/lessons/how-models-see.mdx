@@ -1,0 +1,126 @@
+---
+title: How models see
+description: How a picture becomes tokens, why small print gets misread, and how models read documents, point at things and watch video.
+question: What reaches the model when you send it a picture?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import Patches from '../../../components/part3/Patches.jsx';
+import CanSee from '../../../components/part3/CanSee.jsx';
+import Form from '../../../components/part3/Form.jsx';
+import Point from '../../../components/part3/Point.jsx';
+import Film from '../../../components/part3/Film.jsx';
+
+A student sends the assistant a photo of the timetable on the wall and asks which room Chemistry 120 is in. The assistant answers “Hale 214”. That room is on the timetable, one line above the right one.
+
+<Predict client:load
+  question="What is the most likely reason?"
+  options={['The model cannot read tables.', 'The picture was made small before the model got it.', 'The model guessed without looking.']}
+  answer={1}
+>
+  <p>Apps often shrink a picture before they send it, because a smaller picture costs less. The same model reads the same table without a mistake when the picture is larger. At the small size it could see that there were rooms, but not which one belonged to which course.</p>
+</Predict>
+
+## A picture becomes tokens
+
+A model that reads text gets a row of tokens. For a picture, the computer lays a grid over it and cuts it into small squares, called **image patches**. Each patch becomes one token. Then the image tokens go into the same row as the words of your question.
+
+Change the size of the picture and watch what the model can still answer.
+
+<Patches client:load />
+
+The price of detail is tokens. At 192 pixels wide the picture costs 24 tokens, and at full size 1,260. In between, two things are worth noticing.
+
+- **The model does not say that it cannot read something.** At 256 pixels it answers “Oral 306”, and at 320 pixels it changes room 12 to room 10. Both sound certain.
+- **More pixels stop helping at some point.** From 448 pixels on, every answer is right, and the rest of the money buys nothing. It depends on the smallest thing that you need to read.
+
+Every company has its own rule for counting. In August 2026, Claude counted [one token for every 28 × 28 pixels](https://www.digitalapplied.com/blog/multimodal-input-billing-reference), and Gemini counted 258 tokens for each tile of a large picture. Many services also shrink pictures above some limit without telling you. If the small print matters, crop to the part you need and send that.
+
+### Inside the model
+
+The network that turns patches into tokens is a **vision transformer**, or ViT. It is the same design as in <Lesson to="attention-and-the-transformer" />, with patches in place of words. Every patch can look at every other patch, so the token for a wheel can contain the fact that it belongs to a bicycle.
+
+A **vision-language model** (VLM) joins a vision transformer to a language model, and trains the two together on pictures with text. Most frontier models now work this way, and take in pictures and text without switching models.
+
+## What can it see?
+
+Guess first: is it harder to read a clock or to count circles? We gave one small open model 48 pictures.
+
+<CanSee client:visible />
+
+The model reads every chart, and almost every clock. Counting is shaky from seven upward. Every wrong count is exactly one too low, which is the kind of error that nobody notices. When it misreads the clock at ten to two, it says ten to three, the same mistake a child makes.
+
+As in <Lesson to="how-models-fail" />, the skill is uneven, and your own sense of what is hard does not predict it. Counting many similar things and following one line through a tangle are common weak spots. When a count matters, use ordinary image-processing code or a model made for finding objects.
+
+These results have a date. In a [well-known study](https://arxiv.org/abs/2407.06581) from 2024, the best models of the time often failed to count how many times two lines cross. Clocks moved even faster. On a harder test with unusual clock faces, the best model read [50% of the clocks](https://www.humai.blog/the-ai-paradox-of-2026-gold-medals-at-the-math-olympiad-coin-flips-at-the-clock-face/) in March 2026. By December, the best one reached [88%, and people average 91%](https://clockbench.ai/).
+
+So a list of things that models cannot see goes out of date within months. Keep a small set of your own pictures, and run it again when the model changes.
+
+## Reading documents
+
+Much of the world’s information is in scans, PDFs and photos of forms. There are two ways to get it out.
+
+**OCR**, optical character recognition, finds letters and returns text. **Document parsing** goes further. It returns the structure as well: which number is in which column, which box is ticked, and what belongs together. Vision-language models are good at this, and small specialized ones, such as [PaddleOCR-VL](https://imgtotable.com/blog/recent-ocr-model-updates-2026-oct-to-dec) with 0.9 billion parameters, do it cheaply for millions of pages.
+
+Here is a form that people have written on. You are the reviewer.
+
+<Form client:visible />
+
+The three outputs fail in different ways. Classic OCR breaks where the pen touches the print, and most of its errors are visible. The model that copies the page returns a clean table that is no longer true. The model that fills in the fields gets the new total and misses that the fine is gone.
+
+**What helps:** let ordinary code check what it can. Here, 2,800 plus 180 plus 12.50 is not 2,980, so a program that adds up the parts finds the mistake. Send the pages that fail to a person, together with the picture.
+
+## Pointing at things
+
+An answer in words is hard to check. It is easier when the model shows where it looked. Connecting words to a place in the picture is called **visual grounding**. The model writes the corners of a box as numbers, and your program draws it.
+
+<Point client:visible />
+
+The boxes for real things are very good. Then ask for the scissors. The question said that there were scissors, so the model found some. Ask first whether the thing is there at all, and draw the box second.
+
+Grounding is also how an agent finds the button that it should click. See <Lesson to="computer-use" />.
+
+## Watching video
+
+For most models, a video is a row of pictures with times. The app picks some frames and sends those. Here are twelve seconds of a street. Watch it once, then choose how many frames the model gets.
+
+<Film client:visible />
+
+The cyclist crosses the picture in less than a second. With one frame every 2 or 4 seconds, the cyclist falls between the frames, and the model says that there was none. It never warns that it saw only a few moments. At one frame a second it finds the cyclist, and turns the yellow car into a school bus. Two frames a second gets everything right, and costs more than six times as much as the cheapest setting.
+
+So before you trust “that did not happen” about a video, ask how many frames the model received. A common default is one frame a second.
+
+Sound is a separate input. A model that gets only frames cannot know what was said. Some models take the sound track too, which you should check before you build a meeting summary on one.
+
+## Which test would you trust?
+
+The registry receives 3,000 scanned forms a month. Two coding agents each report that their reader is ready.
+
+<Judge client:visible
+  setup="Both reports are honest. One of them does not support its conclusion. Which one?"
+  a={{ title: 'Report A', lines: ['I ran 100 real forms, including photos taken with a phone, and compared each field with what staff had entered.', 'Names and totals: 99% right. Handwritten corrections: 71% right.', 'I recommend using it for forms without handwriting, and sending the rest to staff.'] }}
+  b={{ title: 'Report B', lines: ['I ran 100 forms exported from our own system as clean PDFs.', '98.7% of all characters were right.', 'I recommend using it for all incoming forms.'] }}
+  broken="b"
+  why="Report B tested clean pages, and the registry receives scans and photos. It also counts characters. With 98.7% of characters right, a form with 600 characters still has about eight wrong ones, and one of them may be in the amount."
+  tell="ask whether the test pictures look like the real ones, and whether the score counts the fields that matter."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Image patch', 'A small square of a picture. One patch, or a few together, becomes one token.'],
+  ['Vision transformer (ViT)', 'A transformer that reads patches in place of words.'],
+  ['Vision-language model (VLM)', 'A model that takes in pictures and text together.'],
+  ['Resolution', 'The number of pixels. More detail costs more tokens.'],
+  ['OCR', 'Finding the letters in a picture and returning them as text.'],
+  ['Document parsing', 'Recovering the structure of a page as well as its text.'],
+  ['Visual grounding', 'Tying words to a place in the picture.'],
+  ['Bounding box', 'A rectangle around a thing, given as four numbers.'],
+  ['Video understanding', 'Answering questions about video, usually from selected frames.'],
+  ['Frame rate', 'How many frames per second the model receives.'],
+]} />
+
+## Where these answers come from
+
+Every model answer on this page is a recorded run of Qwen3.5 4B, an open vision-language model from 2026, at temperature 0. It joins four small patches of 16 × 16 pixels into one token, so the squares in the first figure are 32 pixels wide. The pictures in the second figure were sent at 384 × 384 pixels. The classic OCR text comes from Tesseract. We drew the timetable, the test pictures, the form and the street. The desk was made with an image model. Eight pictures per task are enough to see a pattern, and too few to rank models. Maya Okafor and Fernbrook University are invented.

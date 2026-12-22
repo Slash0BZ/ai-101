@@ -1,0 +1,150 @@
+/* Figures used in Part 3. Every class starts with p3-. */
+.p3-play { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; }
+.p3-play svg { fill: currentColor; flex: none; }
+.p3-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.8rem; }
+.p3-heard { background: var(--lab-raise); border-radius: 10px; padding: 0.8rem 1rem; display: grid; gap: 0.4rem; align-content: start; }
+.p3-heard h4 { margin: 0; color: #fff; font-size: 1.05rem; }
+.p3-heard small { font-weight: 400; color: var(--lab-soft); font-size: 0.92rem; }
+.p3-heard p { line-height: 1.5; }
+.p3-heard p:nth-child(2) { font-size: 1.12rem; min-height: 4.5em; overflow-wrap: anywhere; }
+.p3-heard mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 0.15rem; }
+.p3-spec { position: relative; border-radius: 8px; overflow: hidden; height: 120px; }
+.p3-spec img { width: 100%; height: 100%; display: block; object-fit: fill; margin: 0; }
+.p3-spec > i, .p3-head { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; z-index: 2; }
+
+.p3-score { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.6rem; }
+.p3-score p { background: var(--lab-raise); border-radius: 10px; padding: 0.6rem 0.9rem; color: var(--lab-soft); line-height: 1.35; }
+.p3-score b { display: block; color: #fff; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.p3-callers { display: flex; flex-wrap: wrap; gap: 5px; }
+.p3-callers button { width: 44px; border: 3px solid transparent; border-radius: 8px; background: #fff; color: #14328f; font-weight: 700; }
+.p3-callers button.cut { background: var(--mark); color: var(--mark-ink); }
+.p3-callers button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--lab), 0 0 0 5px #fff; }
+.p3-gap { display: inline-block; font-size: 0.95rem; font-weight: 500; color: var(--lab-soft); border-bottom: 2px dotted var(--lab-soft); margin: 0 0.4rem; min-width: 2.6rem; text-align: center; line-height: 1.1; }
+.p3-track { position: relative; margin-top: 1.7rem; height: 92px; }
+.p3-wave { display: flex; align-items: center; gap: 1px; height: 100%; }
+.p3-wave i { flex: 1 1 0; min-width: 0; background: #fff; border-radius: 2px; }
+.p3-wave i.late { background: var(--lab-line); }
+.p3-cut { position: absolute; top: -1.6rem; bottom: 0; border-left: 3px solid var(--mark); padding-left: 0.45rem; z-index: 1; }
+.p3-cut b { color: var(--mark); font-size: 0.95rem; white-space: nowrap; background: var(--lab); }
+.p3-cut.left b { position: absolute; right: 0.7rem; top: 0; }
+.p3-p { position: absolute; bottom: -0.2rem; font-size: 0.88rem; font-weight: 650; background: var(--lab); padding: 0 0.25rem; color: var(--lab-soft); margin-left: 0.3rem; }
+.p3-case { display: flex; gap: 0.8rem; align-items: center; }
+
+.p3-lanes { position: relative; display: grid; gap: 6px; }
+.p3-lanes > div:not(.p3-over) { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); align-items: center; }
+.p3-lanes > div > span { font-size: 0.95rem; color: var(--lab-soft); }
+.p3-lanes > div > div { position: relative; height: 38px; background: var(--lab-raise); border-radius: 6px; overflow: hidden; }
+.p3-lanes i.user, .p3-lanes i.bot, .p3-lanes i.lookup { position: absolute; top: 5px; bottom: 5px; border-radius: 5px; background: #fff; }
+.p3-lanes i.bot { background: var(--mark); }
+.p3-lanes i.lookup { background: repeating-linear-gradient(-45deg, var(--lab-line) 0 6px, transparent 6px 11px); box-shadow: inset 0 0 0 1.5px var(--lab-line); }
+.p3-over { position: absolute; left: 5.2rem; right: 0; top: 0; bottom: 0; pointer-events: none; }
+.p3-caption { min-height: 3em; line-height: 1.5; font-size: 1.08rem; }
+.p3-words summary { cursor: pointer; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+.p3-words p { margin-top: 0.4rem; line-height: 1.45; }
+
+.p3-clones { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 0.8rem; }
+.p3-clones li { margin: 0; background: var(--lab-raise); border: 3px solid transparent; border-radius: 10px; padding: 0.8rem 0.9rem; display: grid; gap: 0.6rem; justify-items: start; align-content: start; }
+.p3-clones li.is-clone { border-color: var(--mark); }
+.p3-clones h4 { margin: 0; color: #fff; }
+.p3-choose { background: none; color: #fff; border: 2px solid #fff; border-radius: 8px; padding: 0 0.8rem; font-weight: 650; }
+.p3-choose:hover { background: var(--mark); border-color: var(--mark); color: var(--mark-ink); }
+.p3-sim { display: grid; grid-template-columns: minmax(0, 1fr) 2.6rem; gap: 0.5rem; align-items: center; width: 100%; }
+.p3-sim span { height: 14px; border-left: 1px solid var(--lab-line); }
+.p3-sim i { display: block; height: 100%; background: #fff; border-radius: 0 4px 4px 0; }
+.is-clone .p3-sim i { background: var(--mark); }
+
+.p3-total b { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+.p3-stages { display: grid; gap: 5px; }
+.p3-stages > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr) 3.2rem; gap: 0.7rem; align-items: center; }
+.p3-stages > div > div { position: relative; height: 26px; background: var(--lab-raise); border-radius: 5px; }
+.p3-stages i { position: absolute; top: 0; bottom: 0; min-width: 3px; border-radius: 5px; background: #fff; transition: left 0.3s, width 0.3s; }
+.p3-stages i.wait { background: var(--mark); }
+.p3-stages b { text-align: right; font-variant-numeric: tabular-nums; }
+
+.p3-patch { position: relative; border-radius: 8px; overflow: hidden; }
+.p3-patch img { width: 100%; height: auto; aspect-ratio: 7 / 5; object-fit: fill; display: block; image-rendering: pixelated; }
+.p3-patch > i { position: absolute; inset: 0; background-image: linear-gradient(to right, rgb(31 75 209 / 0.55) 1px, transparent 1px), linear-gradient(to bottom, rgb(31 75 209 / 0.55) 1px, transparent 1px); }
+.p3-seq { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.p3-seq i { width: 13px; height: 13px; border-radius: 2px; background: var(--lab-soft); }
+.p3-seq span { color: var(--lab-soft); margin: 0 0.4rem; }
+.p3-seq b { background: #fff; color: #14328f; border-radius: 4px; padding: 0 0.35rem; font: 600 0.92rem/1.5 var(--sl-font-mono); }
+
+.p3-board { display: grid; gap: 6px; }
+.p3-board > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 3.6rem; gap: 0.8rem; align-items: center; }
+.p3-board > div > div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.p3-board button { border: 0; border-radius: 6px; background: var(--lab-raise); box-shadow: inset 0 0 0 2px var(--lab-line); min-height: 40px; }
+.p3-board button.ok { background: #fff; box-shadow: none; }
+.p3-board button[aria-pressed='true'] { outline: 3px solid var(--mark); outline-offset: 1px; }
+.p3-board b { text-align: right; font-variant-numeric: tabular-nums; }
+.p3-look { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.4rem; align-items: center; }
+.p3-look img { width: 100%; height: auto; border-radius: 8px; display: block; background: #fff; }
+.p3-look dl { margin: 0.9rem 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem 1rem; }
+.p3-look dt { color: var(--lab-soft); }
+.p3-look dd { margin: 0; font-weight: 700; font-size: 1.15rem; }
+.p3-look dd.bad { background: var(--mark); color: var(--mark-ink); justify-self: start; padding: 0 0.4rem; border-radius: 4px; }
+
+.p3-form { display: grid; gap: 1.2rem; }
+.p3-form img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.p3-form > div { display: grid; gap: 0.8rem; }
+.p3-form ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 6px; align-items: start; }
+.p3-form li { margin: 0; }
+.p3-form li button { width: 100%; text-align: left; background: #fff; color: #16181d; border: 0; border-radius: 6px; padding: 0.35rem 0.7rem; line-height: 1.35; font-family: var(--sl-font-mono); font-size: 0.92rem; min-height: 40px; overflow-wrap: anywhere; }
+.p3-form li small { display: block; font: 500 0.82rem var(--sl-font); color: #555c6b; }
+.p3-form li button[aria-pressed='true'] { box-shadow: inset 0 0 0 3px #1f4bd1, 0 0 0 2px var(--mark); }
+.p3-form li button.bad { background: var(--mark); }
+.p3-form li p { font-size: 0.95rem; line-height: 1.4; padding: 0.3rem 0.2rem 0.5rem; color: var(--lab-soft); }
+
+.p3-point { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.p3-point > div:last-child { display: grid; gap: 0.7rem; }
+.p3-photo { position: relative; }
+.p3-photo img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.p3-photo i { position: absolute; border: 4px solid var(--mark); border-radius: 6px; box-shadow: 0 0 0 2px #16181d, inset 0 0 0 1px #16181d; animation: pop 0.25s both; }
+.p3-asks { display: grid; gap: 4px; }
+.p3-asks button { text-align: left; background: none; color: #fff; border: 0; border-radius: 8px; padding: 0 0.7rem; }
+.p3-asks button:hover { background: var(--lab-raise); }
+.p3-asks button[aria-pressed='true'] { background: #fff; color: #14328f; font-weight: 650; }
+
+.p3-video { width: 100%; height: auto; aspect-ratio: 12 / 7; border-radius: 8px; display: block; background: #b2d0e8; }
+.p3-frames { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(min(var(--n), 6), minmax(0, 1fr)); gap: 3px; }
+.p3-frames li { margin: 0; }
+.p3-frames img { width: 100%; height: auto; display: block; border-radius: 3px; }
+.p3-qa { display: grid; gap: 0.8rem; }
+
+@media (max-width: 44rem) {
+  .p3-point, .p3-look { grid-template-columns: minmax(0, 1fr); }
+  .p3-look img { max-width: 17rem; }
+}
+@media (max-width: 34rem) {
+  .p3-board > div { grid-template-columns: minmax(0, 1fr) 3.6rem; gap: 0.2rem 0.6rem; }
+  .p3-board > div > div { grid-column: 1 / -1; grid-row: 2; }
+  .p3-stages > div { grid-template-columns: minmax(0, 1fr) 3.2rem; gap: 0.1rem 0.6rem; }
+  .p3-stages > div > div { grid-column: 1 / -1; grid-row: 2; }
+  .p3-lanes > div:not(.p3-over) { grid-template-columns: 4.6rem minmax(0, 1fr); }
+  .p3-over { left: 4.6rem; }
+}
+
+.p3-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.p3-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.p3-pair img, .p3-three img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; display: block; background: var(--lab-raise); }
+.p3-pair p, .p3-three p { margin-top: 0.35rem; color: var(--lab-soft); line-height: 1.35; font-size: 0.98rem; }
+.p3-flow { width: 100%; max-width: 36rem; height: auto; display: block; margin-inline: auto !important; background: var(--lab-raise); border-radius: 10px; }
+.p3-flow .goal { fill: none; stroke: #fff; stroke-width: 2.5; }
+.p3-flow polyline { fill: none; stroke: var(--lab-soft); stroke-width: 1.2; opacity: 0.6; }
+.p3-flow .from { fill: var(--lab-soft); }
+.p3-flow .to { fill: var(--mark); }
+.p3-frame { display: grid; justify-content: center; }
+.p3-frame img { grid-area: 1 / 1; width: min(100%, 26rem); height: auto; aspect-ratio: 1; border-radius: 8px; }
+.p3-dots { display: flex; flex-wrap: wrap; gap: 0; }
+.p3-dots button { width: 30px; background: none; border: 0; padding: 0; display: grid; place-items: center; }
+.p3-dots button::before { content: ''; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; }
+.p3-dots button[aria-pressed='true']::before { background: var(--mark); border-color: var(--mark); }
+.p3-mark { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.p3-mark img { width: 100%; height: auto; border-radius: 8px; display: block; max-height: 21rem; object-fit: contain; object-position: left; }
+.p3-latent { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+.p3-latent img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.p3-latent .four { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.p3-latent .four img { image-rendering: pixelated; }
+.p3-latent > span { font-size: 1.6rem; }
+.p3-latent p { color: var(--lab-soft); line-height: 1.4; }
+.p3-latent p b { color: #fff; }
+@media (max-width: 34rem) { .p3-pair { gap: 0.5rem; } .p3-three { gap: 0.4rem; } .p3-latent { gap: 0.5rem; } .p3-mark { grid-template-columns: minmax(0, 1fr); } }
