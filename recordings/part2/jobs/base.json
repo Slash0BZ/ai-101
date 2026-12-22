@@ -1,0 +1,5 @@
+[{"id":"france","q":"What is the capital of France?"},
+{"id":"egg","q":"How long should I boil an egg?"},
+{"id":"email","q":"Write a short email asking my professor for two more days on the essay.","max":110},
+{"id":"laptop","q":"My laptop won't start. What should I try first?","max":90},
+{"id":"translate","q":"Translate into Spanish: Where is the library?"}]
