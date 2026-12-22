@@ -73,11 +73,9 @@ Fewer steps mean faster and cheaper pictures. Many recent image, video and speec
 
 To edit a picture, add some noise to it, and let the model remove that noise with a new prompt. The amount of noise decides how much of the original survives.
 
-<Edit client:visible notes={EDIT_NOTES} />
+<Edit client:visible />
 
-export const EDIT_NOTES = ['', '', '', '', ''];
-
-This simple method has no way of knowing that you wanted to keep the bicycle. Newer editing models are trained on pairs of pictures with an instruction, and get the original as an input next to the prompt. They keep much more in place, but the test is the same: compare the parts that you did not ask to change.
+There is no good setting. The picture loses its lamps before it gains any snow. This simple method has no way of knowing that you wanted to keep the building and the bicycle. Newer editing models are trained on pairs of pictures with an instruction, and get the original as an input next to the prompt. They keep much more in place, but the test is the same: compare the parts that you did not ask to change.
 
 **Inpainting** limits the change to an area that you mark. When the rest must stay identical, as with a product photo or a face, this is the safe choice, because pixels outside the area can be copied from the original.
 

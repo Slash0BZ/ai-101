@@ -4,7 +4,7 @@ import { media } from './media.js';
 
 const SETS = {
   fr: { n: 8, first: 0, about: 'Every frame matches the prompt. Together they are eight different boats on eight different lakes.' },
-  ch: { n: 13, first: 0, about: 'Neighboring frames look alike. Small changes pile up, and the last frame has drifted far from the first.' },
+  ch: { n: 13, first: 0, about: 'The boat stays the same boat, but it never sails. Small errors pile up instead: compare the trees and the hills in the first and last frames.' },
 };
 
 export default function Frames() {

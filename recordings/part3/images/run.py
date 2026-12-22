@@ -37,8 +37,8 @@ def denoise(name, prompt, seed, steps=30):
 
 make('desk', 'photo of a student desk seen from above at an angle, an open laptop, a white coffee mug, a stack of three books, a potted plant, a pair of glasses, a yellow pencil, daylight', 11, size=1024, steps=22)
 denoise('den-fox', 'photo of a red fox sitting on a wooden bridge in a misty forest', 3)
-make('edit-src', 'photo of a wooden bench beside a red bicycle in front of a brick library building, green lawn, summer', 21)
-for st in (.3, .45, .6, .75, .9): edit(f'edit-{int(st*100)}', 'edit-src', 'photo of a wooden bench beside a red bicycle in front of a brick library building, deep snow, winter', 21, st)
+make('edit-src', 'photo of a wooden park bench and, next to it, a red bicycle, in front of a brick library building, green lawn, summer', 22)
+for st in (.3, .45, .6, .75, .9): edit(f'edit-{round(st*100)}', 'edit-src', 'photo of a wooden park bench and, next to it, a red bicycle, in front of a brick library building, deep snow, winter', 21, st)
 for i in range(8): make(f'fr-{i}', 'photo of a small wooden sailboat with a red sail on a calm lake, side view, mountains behind', 100 + i, size=640, steps=18)
 prev = 'fr-0'
 for i in range(1, 13): edit(f'ch-{i}', prev, 'photo of a small wooden sailboat with a red sail on a calm lake, side view, mountains behind', 200 + i, .4, steps=18); prev = f'ch-{i}'
@@ -46,5 +46,5 @@ for key, pr in (('bike', 'photo of a red bicycle leaning on a yellow wall, next 
     for g in (1, 3, 7, 15):
         for s in (1, 2, 3): make(f'{key}-g{g}-s{s}', pr, s, g=g, steps=18, size=640, neg=None)
 denoise('den-room', 'photo of a cozy reading corner with a green armchair, a lamp and a bookshelf', 8)
-import subprocess; subprocess.run([sys.executable, 'mark.py']); edit('redraw', 'wm', 'photo of a wooden bench beside a red bicycle in front of a brick library building, green lawn, summer', 77, .3)
+import subprocess; subprocess.run([sys.executable, 'mark.py']); edit('redraw', 'wm', 'photo of a wooden park bench and, next to it, a red bicycle, in front of a brick library building, green lawn, summer', 77, .3)
 print('ALL DONE')

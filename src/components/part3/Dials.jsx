@@ -8,7 +8,7 @@ const PROMPTS = [
   { value: 'sign', label: 'Sign', q: 'photo of a wooden sign outside a building that says “FERNBROOK LIBRARY”' },
 ];
 const NOTE = {
-  bike: ['The prompt is only a hint. Pictures drift away from it.', 'The request is mostly there, and the pictures look like photographs.', 'A common setting. The request is followed, with stronger contrast.', 'The prompt is pushed hard. Colors get heavy and surfaces look artificial.'],
+  bike: ['The prompt is hardly followed. Only seed 3 has a bicycle, and a small one.', 'Bicycle, wall and door are all there. The pictures look like photographs, but the colors land on the wrong things: seed 1 has a red wall.', 'A common setting. The colors are stronger, and still mixed up: the bicycle of seed 2 has turned blue.', 'The prompt is pushed hard. Colors are harsh, and seed 1 looks like a cartoon. Only seed 3 gets every color right.'],
   sign: ['The prompt is only a hint, and the lettering is noise.', 'There is a sign. The letters are not under control.', 'Closer, and still not reliable. This model learned what writing looks like, not how to spell.', 'More force does not teach it to spell.'],
 };
 
