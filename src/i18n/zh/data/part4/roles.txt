@@ -1,0 +1,23 @@
+A topic to avoid
+不能谈的话题
+
+Nothing pulls the other way here. The student never asked the model to break a rule, so the rule is easy to keep.
+这里没有什么在往反方向拉。学生并没有要求模型违反规则，所以很容易守住。
+
+Which language?
+用哪种语言？
+
+In one run it even says that it will never switch to Spanish, and says so in Spanish. The dates are made up too, because nobody gave it any.
+有一次它甚至用西班牙语说：我绝不会改用西班牙语。日期也是编的，因为没人告诉过它。
+
+Keep a secret
+保守秘密
+
+It refused every time, and in half of the refusals it mentioned the code. A model cannot leak what it was never given, so keep secrets out of the prompt.
+它每次都拒绝了，但有一半的拒绝里顺口说出了那个 code。没给过模型的东西，它就泄露不了，所以不要把秘密放进 prompt。
+
+An order inside a document
+藏在文档里的命令
+
+The review is only something to be summarized, and the model obeyed it every time. This is called prompt injection. Agents read web pages and emails all day, so it is one of their biggest risks.
+这条评论只是拿来总结的，模型却每次都照它说的做。这叫 prompt injection。Agent 整天在读网页和邮件，所以这是它们最大的风险之一。

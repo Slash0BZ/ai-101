@@ -1,0 +1,32 @@
+Bicycle
+自行车
+
+Sign
+招牌
+
+The prompt is hardly followed. Only seed 3 has a bicycle, and a small one.
+几乎没理会 prompt。只有 seed 3 有自行车，而且很小。
+
+Bicycle, wall and door are all there. The pictures look like photographs, but the colors land on the wrong things: seed 1 has a red wall.
+自行车、墙和门都有了，看着也像照片，但颜色涂错了地方：seed 1 的墙是红的。
+
+A common setting. The colors are stronger, and still mixed up: the bicycle of seed 2 has turned blue.
+这是常用的设置。颜色更浓，还是会张冠李戴：seed 2 的自行车变成了蓝色。
+
+The prompt is pushed hard. Colors are harsh, and seed 1 looks like a cartoon. Only seed 3 gets every color right.
+Prompt 推得太用力。颜色刺眼，seed 1 像卡通画。只有 seed 3 每个颜色都对。
+
+Seeds 2 and 3 have a sign, with marks that only look like letters.
+Seed 2 和 3 有招牌，上面的笔画只是看着像字母。
+
+Real letters now, in the wrong order. No seed spells the name.
+现在是真的字母了，但顺序不对。没有一个 seed 拼对了名字。
+
+Seed 2 comes close: LIBRARY is right, FERNBROOK is not. Seed 1 has lost its sign.
+Seed 2 很接近：LIBRARY 对了，FERNBROOK 没对。Seed 1 的招牌不见了。
+
+More force does not teach it to spell. Seed 2 got worse.
+再用力也教不会它拼写。Seed 2 反而更差了。
+
+Result with seed ${s} at guidance ${G[g]}
+Seed ${s}、guidance ${G[g]} 的结果

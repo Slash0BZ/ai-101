@@ -1,0 +1,53 @@
+The current time
+当前时间
+
+Pages found for this question
+为这个问题找到的页面
+
+Tool definitions
+Tool definition
+
+Instructions
+指令
+
+Student handbook
+学生手册
+
+The new message
+新消息
+
+One request, from top to bottom
+一个请求，从上到下
+
+Start over
+重新开始
+
+{n(b.tok)} tokens, {b.moves ? 'different every time' : 'always the same'}
+{n(b.tok)} 个 token，{b.moves ? '每次都不同' : '始终相同'}
+
+From the cache
+来自 cache
+
+New
+新内容
+
+Read again
+要重读
+
+Move ${b.name} up
+把${b.name}上移
+
+Move ${b.name} down
+把${b.name}下移
+
+Read from the cache
+从 cache 读取
+
+Reading cost of 10,000 requests
+10,000 个请求的读取成本
+
+<strong>That is the best order.</strong> Everything that stays the same comes first, and everything that changes comes last.
+<strong>这就是最好的顺序。</strong> 不变的全在前面，会变的全在后面。
+
+The request changes for the first time at <strong>{BLOCKS[order[cut]].name.toLowerCase()}</strong>, so everything from there on is read again.
+请求第一次出现变化是在<strong>{BLOCKS[order[cut]].name.toLowerCase()}</strong>，所以从那里往后都要重读。

@@ -1,0 +1,126 @@
+---
+title: 模型怎么看图
+description: 图片怎么变成 token，小字为什么会读错，以及模型怎么读文档、指出东西在哪、看视频。
+question: 你发一张图片过去，模型收到的是什么？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Patches from '../../../../zh/components/part3/Patches.jsx';
+import CanSee from '../../../../zh/components/part3/CanSee.jsx';
+import Form from '../../../../zh/components/part3/Form.jsx';
+import Point from '../../../../zh/components/part3/Point.jsx';
+import Film from '../../../../zh/components/part3/Film.jsx';
+
+一个学生拍下墙上的课程表发给助手，问 Chemistry 120 在哪个教室。助手说 “Hale 214”。这个教室课程表上确实有，只不过在正确答案的上面一行。
+
+<Predict client:load
+  question="最可能的原因是什么？"
+  options={['图片在到达模型之前就缩小了。', '模型不会看表格。', '模型没看图，直接猜的。']}
+  answer={0}
+>
+  <p>应用在发送图片之前常常会先缩小，因为小图更便宜。同一张表格，图大一点，同一个模型就能读得一字不差。缩小之后，它看得出上面有教室，却看不清哪个教室对应哪门课。</p>
+</Predict>
+
+## 图片变成 token
+
+读文本的模型收到的是一排 token。换成图片，计算机会在上面打一张网格，切成一个个小方块，叫 **image patch**。每个 patch 变成一个 token，然后和你问题里的词排进同一队。
+
+改变图片的大小，看看模型还答得上哪些问题。
+
+<Patches client:load />
+
+看得细，就要多花 token。图宽 192 像素时要 24 个 token，原尺寸要 1,260 个。在这中间，有两件事要留意。
+
+- **看不清的时候，模型不会说。** 256 像素时它答 “Oral 306”，320 像素时它把 room 12 看成了 room 10。两次听起来都很肯定。
+- **像素多到一定程度就没用了。** 从 448 像素起，每个答案都对，再多花的钱什么也买不到。这个界线在哪，取决于你要读的最小的东西有多小。
+
+每家公司的计数规则都不一样。2026 年 8 月，Claude 是[每 28 × 28 像素算一个 token](https://www.digitalapplied.com/blog/multimodal-input-billing-reference)，Gemini 则把大图切成 tile，每块算 258 个 token。很多服务还会把超过某个上限的图片悄悄缩小。如果小字很重要，就把需要的那部分裁出来再发。
+
+### 模型内部
+
+把 patch 变成 token 的网络叫 **vision transformer**，简称 ViT。它和 <Lesson to="attention-and-the-transformer" /> 里讲的设计相同，只是把词换成了 patch。每个 patch 都能看其他所有 patch，所以代表车轮的 token 里，可以带上“它属于一辆自行车”这个信息。
+
+**Vision-language model**（VLM）把 vision transformer 和语言模型接在一起，用配了文字的图片一同训练。现在大多数 frontier model 都是这样工作的，图片和文字一起收，不需要切换模型。
+
+## 它看得懂什么？
+
+先猜一猜：读时钟和数圆圈，哪个更难？我们给一个小型 open model 看了 48 张图。
+
+<CanSee client:visible />
+
+图表它全读对了，时钟也几乎全对。数数从七个往上就开始不稳。每次数错，都正好少一个，恰恰是没人会注意到的那种错误。它唯一看错的那次时钟是两点差十分，它说成了三点差十分，小孩也会这么错。
+
+和 <Lesson to="how-models-fail" /> 里一样，它的能力参差不齐，你凭感觉也猜不准什么对它难。常见的弱项有两个：数很多相似的东西，以及在一团乱线里跟着一条走。如果数量很重要，就用普通的图像处理代码，或者专门找物体的模型。
+
+这些结果是有时效的。2024 年有一项[很出名的研究](https://arxiv.org/abs/2407.06581)，当时最好的模型连两条线相交几次都常常数错。读时钟进步得更快：在一个钟面更古怪、更难的测试上，2026 年 3 月最好的模型能读对 [50% 的时钟](https://www.humai.blog/the-ai-paradox-of-2026-gold-medals-at-the-math-olympiad-coin-flips-at-the-clock-face/)，到 12 月，最好的已经达到 [88%，而人类平均是 91%](https://clockbench.ai/)。
+
+所以，一份“模型看不懂什么”的清单，几个月就会过时。自己留一小组图片，模型一换就重新跑一遍。
+
+## 读文档
+
+世界上有大量信息躺在扫描件、PDF 和表格照片里。要把它们取出来，有两条路。
+
+**OCR**（optical character recognition）找出图里的字母，返回文本。**Document parsing** 更进一步，连结构也一起还原：哪个数字在哪一列，哪个框打了勾，哪些内容是一组的。Vision-language model 很擅长这个。还有一些小型的专用模型，比如只有 9 亿参数的 [PaddleOCR-VL](https://imgtotable.com/blog/recent-ocr-model-updates-2026-oct-to-dec)，处理几百万页也花不了多少钱。
+
+下面是一张有人用笔改过的表格。由你来审。
+
+<Form client:visible />
+
+三份输出各有各的错法。传统 OCR 在笔迹碰到印刷字的地方就乱了，但错误大多一眼看得出来。照抄整页的模型给出一张干净的表格，内容却已经不是真的了。填字段的模型拿到了新的总额，却没发现罚款已经取消。
+
+**怎么办：** 能让普通代码检查的，就交给它。这里 2,800 加 180 加 12.50 不等于 2,980，写个程序把各项加起来，就能发现错误。没通过检查的页面，连同图片一起交给人。
+
+## 指出东西在哪
+
+用文字给出的答案很难核对。如果模型能标出它看的是哪里，就容易多了。把文字和图中的位置对应起来，叫 **visual grounding**。模型用数字写出方框的四角，你的程序再把框画出来。
+
+<Point client:visible />
+
+真实存在的东西，框得很准。然后让它找剪刀试试。问题里说有剪刀，它就真“找到”了一把。所以要先问东西在不在，再让它画框。
+
+Agent 要找到该点哪个按钮，靠的也是 grounding，见 <Lesson to="computer-use" />。
+
+## 看视频
+
+对大多数模型来说，视频就是一排带时间的图片。应用从中挑几帧发过去。下面是一条街上的十二秒。先看一遍，再选给模型多少帧。
+
+<Film client:visible />
+
+骑车的人不到一秒就穿过了画面。每 2 秒或 4 秒取一帧，人正好落在两帧之间，模型就说没有人骑车。它从不提醒你，自己只看到了几个瞬间。每秒一帧时，它找到了骑车的人，却把黄色小车说成了校车。每秒两帧全部答对，费用是最便宜那档的六倍多。
+
+所以，当模型说视频里“没发生过”某件事，先问一句它收到了多少帧。常见的默认值是每秒一帧。
+
+声音是另外一路输入。只收到画面的模型，不可能知道有人说了什么。有些模型也会接收音轨。要拿它做会议纪要的话，先确认这一点。
+
+## 你信哪个测试？
+
+教务处每个月收到 3,000 份扫描表格。两个 coding agent 各自报告说，自己的读取程序可以用了。
+
+<Judge client:visible
+  setup="两份报告都没说谎，但有一份的结论站不住脚。是哪一份？"
+  a={{ title: '报告 A', lines: ['我跑了 100 份真实表格，包括手机拍的照片，把每个字段和工作人员录入的内容逐一对比。', '姓名和总额 99% 正确，手写修改 71% 正确。', '我建议没有手写内容的表格用它处理，其余的交给工作人员。'] }}
+  b={{ title: '报告 B', lines: ['我跑了 100 份从我们自己系统导出的清晰 PDF。', '所有字符里 98.7% 正确。', '我建议所有收到的表格都用它处理。'] }}
+  broken="b"
+  why="报告 B 测的是干净的页面，教务处收到的却是扫描件和照片。它数的还是字符。98.7% 的字符正确，意味着一份 600 个字符的表格仍有大约八个错字，其中一个就可能在金额里。"
+  tell="问两件事：测试用的图片像不像真实的图片？分数数的是不是你在意的字段？"
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Image patch', '图片上的一个小方块。一个或相邻几个 patch 变成一个 token。'],
+  ['Vision transformer (ViT)', '读 patch 而不是读词的 transformer。'],
+  ['Vision-language model (VLM)', '图片和文字一起收的模型。'],
+  ['Resolution', '像素的多少。细节越多，token 越多。'],
+  ['OCR', '找出图片里的字母，返回文本。'],
+  ['Document parsing', '除了文本，还把页面的结构也还原出来。'],
+  ['Visual grounding', '把文字和图中的位置对应起来。'],
+  ['Bounding box', '框住一个东西的矩形，用四个数字表示。'],
+  ['Video understanding', '回答关于视频的问题，通常只看挑出来的几帧。'],
+  ['Frame rate', '模型每秒收到多少帧。'],
+]} />
+
+## 数据从哪里来
+
+这一页上模型的每个回答，都录自 Qwen3.5 4B，2026 年的一个开源 vision-language model，temperature 为 0。它把四个 16 × 16 像素的小 patch 合成一个 token，所以第一张图里的方块宽 32 像素。第二张图里的图片以 384 × 384 像素发送。传统 OCR 的文本来自 Tesseract。课程表、测试图片、表格和街景是我们画的，书桌那张是用图像模型生成的。每个任务八张图，足以看出规律，用来给模型排名就太少了。Maya Okafor 和 Fernbrook University 都是虚构的。

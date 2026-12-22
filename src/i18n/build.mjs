@@ -46,7 +46,7 @@ export function buildChinese() {
       return `${head}${q}${rel}${q}`;
     });
     // import.meta.glob paths are also used as keys, so every mention moves together.
-    for (const [, dir] of [...code.matchAll(/import\.meta\.glob\(['"](\.\.?\/[^'"*]+\/)/g)]) code = code.replaceAll(dir, `${relative(dirname(resolve(to)), resolve(dirname(from), dir))}/`);
+    for (const [, dir] of [...code.matchAll(/import\.meta\.glob\(['"](\.\.?\/[^'"*]+\/)/g)]) code = code.replace(new RegExp(`(?<!/)${dir.replace(/[.\/]/g, '\\$&')}`, 'g'), `${relative(dirname(resolve(to)), resolve(dirname(from), dir))}/`);
     put(to, code);
   }
   if (existsSync(OUT)) for (const f of files(OUT)) { const p = join(OUT, f); if (/\.\w+$/.test(f) && !written.has(p)) rmSync(p); }

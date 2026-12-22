@@ -1,0 +1,29 @@
+{n(sent)} tokens
+{n(sent)} 个 token
+
+Question
+问题
+
+Send every page
+每一页都发过去
+
+ in one call
+，调用 1 次
+
+Send the titles, open what is needed
+只发标题，需要哪页再打开
+
+ in ${q.list.turns} calls
+，调用 {q.list.turns} 次
+
+Opened:
+打开了：
+
+If the university had this many pages
+假如学校有这么多页面
+
+The answers and token counts are recorded with the 11 real pages.
+回答和 token 数都是用 11 个真实页面跑出来的记录。
+
+The answers are from 11 pages. The token counts for more pages are calculated, not recorded.
+回答来自 11 个页面。页面更多时的 token 数是算出来的，不是实测。

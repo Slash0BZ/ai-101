@@ -1,0 +1,11 @@
+every 4 s
+每 4 秒一帧
+
+every 2 s
+每 2 秒一帧
+
+every 1 s
+每 1 秒一帧
+
+every 0.5 s
+每 0.5 秒一帧

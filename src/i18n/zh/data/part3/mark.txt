@@ -1,0 +1,47 @@
+Nothing
+什么也没发生
+
+Straight from the image model.
+直接来自图像模型。
+
+Posted on a website
+发到了网站上
+
+The site saved a new copy and dropped the label. Many sites do.
+网站重新保存了一份，把标签丢了。很多网站都这样。
+
+Someone took a screenshot
+有人截了图
+
+A screenshot copies the pixels and nothing else.
+截图只复制像素，别的什么都不带。
+
+Shrunk to half size
+缩小了一半
+
+The pattern was tied to the exact pixel grid. Shrinking mixes neighboring pixels, and the pattern is lost.
+图案和精确的像素网格绑在一起。缩小会把相邻的像素混在一起，图案就没了。
+
+Cropped at the edges
+裁掉了边缘
+
+The detector looks for the pattern from the top left corner, and that corner has moved.
+检测程序从左上角开始找图案，而那个角的位置变了。
+
+Turned by three degrees
+旋转了三度
+
+The turn is small, but the detector no longer finds its grid.
+只转了一点点，检测程序就找不到它的网格了。
+
+Lightly redrawn by an image model
+用图像模型轻微重画
+
+The model added a little noise and removed it again. The scene looks almost the same, but every pixel is new.
+模型加了一点噪点又去掉。画面看着几乎一样，但每个像素都是新的。
+
+It never had a mark
+从来就没有记号
+
+This is the same picture without a mark. An unmarked picture may be real, or made by a tool that adds nothing.
+这是同一张图，但没加记号。一张没有记号的图，可能是真的，也可能是用不加记号的工具做的。

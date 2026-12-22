@@ -1,0 +1,47 @@
+Take turns
+轮流说话
+
+The system waits until the caller is silent, looks up the record, and only then speaks. The “mm-hmm” sounds like a new turn, so it stops in the middle of the answer.
+系统等到来电的人不出声了，再去查记录，查完才开口。它把 “mm-hmm” 当成对方要说话，于是回答到一半停了下来。
+
+It listens while it speaks, so the “mm-hmm” does no harm. But the same model does the lookup, and the line is silent until it is done.
+它边说边听，所以 “mm-hmm” 不碍事。但查记录的还是同一个模型，查完之前电话里一片安静。
+
+Full duplex with delegation
+Full duplex 加 delegation
+
+A second model does the lookup in the background. The voice keeps the conversation going, and picks up a detail that it needs.
+第二个模型在后台查记录。声音让对话继续下去，还问到了一个用得上的信息。
+
+Caller
+来电
+
+Assistant
+助手
+
+Lookup
+查记录
+
+Design
+设计
+
+Silence
+静音
+
+Play the call to follow the words here.
+播放这通电话，文字会跟着显示。
+
+Play the call
+播放电话
+
+First word after <strong>{d.first} seconds</strong>. {DESIGNS.find((x) => x.value === id).note}
+<strong>{d.first} 秒</strong>后说出第一个词。{DESIGNS.find((x) => x.value === id).note}
+
+Read the call
+读一读这通电话
+
+{e.who === 'user' ? 'Caller' : 'Assistant'}, {e.t.toFixed(1)} s:
+{e.who === 'user' ? '来电' : '助手'}，{e.t.toFixed(1)} 秒：
+
+A staged call. We wrote the words and placed the clips to show the three designs. The lookup takes 4.5 seconds in each.
+这通电话是编排的。台词是我们写的，录音片段也是我们排好的，用来展示三种设计。三种里查记录都要 4.5 秒。

@@ -1,0 +1,53 @@
+Rule
+规则
+
+Wait for silence
+只等静音
+
+Add an end-of-turn model
+加上 end-of-turn 模型
+
+Start talking after a silence of
+静音多久之后开口
+
+If the model says “not finished”, wait up to
+如果模型说“还没说完”，最多等
+
+${v.toFixed(1)} s
+${v.toFixed(1)} 秒
+
+<b>{cut} of {calls.length}</b> callers interrupted
+{calls.length} 个来电里打断了 <b>{cut}</b> 个
+
+<b>{mean === null ? 'none' : `${mean.toFixed(1)} s`}</b> average wait for the others
+其余的人平均等 <b>{mean === null ? '无' : `${mean.toFixed(1)} 秒`}</b>
+
+Caller
+来电
+
+Caller 
+来电 
+
+, interrupted
+，被打断
+
+, heard out
+，说完了
+
+${gapAfter(c, j).toFixed(1)} s
+${gapAfter(c, j).toFixed(1)} 秒
+
+Assistant talks
+助手说话
+
+Listen
+听一听
+
+The assistant talks over caller {i + 1}, who had only paused.
+来电 {i + 1} 只是停顿了一下，助手就抢着说了。
+
+Caller {i + 1} finishes. The assistant answers after {d.after.toFixed(1)} seconds.
+来电 {i + 1} 说完了，助手在 {d.after.toFixed(1)} 秒后回答。
+
+The percentages are the model’s belief that the caller has finished, taken 0.2 seconds into each silence. Above 50%, the assistant starts talking.
+百分比是模型认为对方说完了的把握，在每段静音开始 0.2 秒后测得。超过 50%，助手就开口。

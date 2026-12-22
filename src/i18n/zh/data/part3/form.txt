@@ -1,0 +1,23 @@
+This was the library fine. The pen line made the row unreadable, so it is gone.
+这里本来是图书馆罚款。笔划了一道，整行认不出来，就这么没了。
+
+The amount due was crossed out, and what is left is not a number anyone wrote.
+应付金额划掉了，剩下的这串数字，没有任何人写过。
+
+The pen says 2,980.00. This is the dangerous one, because it looks like a perfectly good amount.
+笔写的是 2,980.00。这一处最危险，因为它看上去完全像个正常的金额。
+
+The three boxes became letters. You cannot tell which one is ticked.
+三个方框变成了字母，看不出哪个打了勾。
+
+Copied neatly, but the row is crossed out, and nothing in the copy says so.
+抄得很工整，可原表这一行已经划掉了，抄件里却没有任何说明。
+
+The old total. The handwritten 2,980.00 does not appear anywhere in the copy.
+这是旧的总额。手写的 2,980.00 在抄件里完全没出现。
+
+Copied correctly. The page does not say whether it means 1 February or 2 January, and neither does the model.
+抄得没错。页面上没说这是 2 月 1 日还是 1 月 2 日，模型也没说。
+
+The fine was crossed out and waived. The model copied “Fine waived” into its notes and did not connect the two.
+罚款已经划掉并免除。模型把 “Fine waived” 抄进了备注，却没把两件事联系起来。

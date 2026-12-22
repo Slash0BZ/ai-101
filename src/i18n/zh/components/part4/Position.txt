@@ -1,0 +1,17 @@
+Length of the list
+清单长度
+
+${x.n} lines
+${x.n} 行
+
+Part ${i + 1} of 10: ${s.right} of ${s.of} right
+第 ${i + 1} 段，共 10 段：${s.of} 个里对了 ${s.right} 个
+
+Start of the list
+清单开头
+
+End of the list
+清单结尾
+
+<strong>{sum} of {of} right</strong> in a list of about {d.tokens.toLocaleString('en-US')} tokens.{spot.miss ? <> In the tenth you picked, it was asked about line {spot.miss.i + 1}. It answered “{spot.miss.got}”, and the line says “{spot.miss.want}”.</> : ' It made no mistakes in the tenth you picked.'}
+<strong>{of} 个里对了 {sum} 个</strong>，清单大约 {d.tokens.toLocaleString('en-US')} 个 token。{spot.miss ? <> 在你选的这一段里，问的是第 {spot.miss.i + 1} 行。它回答 “{spot.miss.got}”，而那一行写的是 “{spot.miss.want}”。</> : ' 在你选的这一段里，它没有出错。'}

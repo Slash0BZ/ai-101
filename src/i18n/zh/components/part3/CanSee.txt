@@ -1,0 +1,17 @@
+Picture ${c + 1}, ${i.ok ? 'right' : 'wrong'}
+第 ${c + 1} 张图，${i.ok ? '正确' : '错误'}
+
+{t.items.filter((i) => i.ok).length} of {t.items.length}
+{t.items.filter((i) => i.ok).length} / {t.items.length}
+
+${task.name}. The right answer is ${it.truth}.
+${task.name}。正确答案是 ${it.truth}。
+
+Right answer
+正确答案
+
+The model
+模型说
+
+White squares are right answers. Tap a square to see the picture and the answer.
+白色方块是答对的。点一个方块，看图片和回答。

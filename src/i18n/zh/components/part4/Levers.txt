@@ -1,0 +1,56 @@
+Cache the repeated part
+把重复的部分放进 cache
+
+9,000 of the 10,000 tokens are the same in every request.
+10,000 个 token 里有 9,000 个，每个请求都一样。
+
+No loss of quality, and a shorter wait. It only works if the start of the request never changes.
+质量不受影响，等待还更短。前提是请求的开头从不变化。
+
+Send less
+少发一些
+
+Drop pages and tools nobody uses: 6,000 tokens to read instead of 10,000.
+删掉没人用的页面和工具：从读 10,000 个 token 减到 6,000 个。
+
+Often improves the answers too. You need a test set, to notice if you cut something that mattered.
+回答往往也会变好。你需要一个测试集，才能发现有没有删掉重要的东西。
+
+Ask for shorter answers
+要求回答短一些
+
+200 tokens instead of 400.
+从 400 个 token 减到 200 个。
+
+Also cuts the wait, because writing is the slow part. Some users will miss the detail.
+等待也会缩短，因为写是慢的那部分。有些用户会想念那些细节。
+
+Batch what can wait
+能等的就 batch
+
+A third of the traffic is nightly reports, sent through the batch API at half price.
+三分之一的流量是夜间报告，走 batch API，价格减半。
+
+No loss of quality, but results may take up to a day.
+质量不受影响，但结果最多可能要等一天。
+
+Route easy requests to a small model
+简单请求 route 给小模型
+
+60% of requests go to a model that costs a twentieth as much.
+60% 的请求交给价格只有二十分之一的模型。
+
+Some easy-looking requests are not easy. Measure the errors before and after.
+有些看起来简单的请求并不简单。改之前、改之后都要测错误率。
+
+a month{used > 0 && <>, {Math.round((1 - (read + write) / full) * 100)}% less than before</>}
+每月{used > 0 && <>，比原来少 {Math.round((1 - (read + write) / full) * 100)}%</>}
+
+Reading ${usd(read)}, writing ${usd(write)}, out of ${usd(full)}
+读 ${usd(read)}，写 ${usd(write)}，原来共 ${usd(full)}
+
+<i class="p4-a" />Reading, {usd(read)}
+<i class="p4-a" />读，{usd(read)}
+
+<i class="p4-b" />Writing, {usd(write)}
+<i class="p4-b" />写，{usd(write)}

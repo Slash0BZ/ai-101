@@ -1,0 +1,23 @@
+All of it
+全部内容
+
+Everything is still there, at the full price on every turn.
+什么都在，但每一轮都付全价。
+
+The last 6 messages
+最后 6 条消息
+
+The assistant has forgotten her plan. It admits that for some questions and makes up a time for ART 150.
+助手忘了她的计划。有些问题它承认不知道，ART 150 的时间却是编的。
+
+A plain summary
+普通摘要
+
+It reads well, and the times, the credits and the refusal are gone. The model fills the gaps with inventions, such as a job at the bakery every day.
+读起来很顺，但时间、学分和被拒绝的事都没了。模型用编造填补空白，比如说她每天都在面包店打工。
+
+Notes for the next step
+给下一步的笔记
+
+The model was told what to keep: limits, decisions with their numbers, corrections, and what was refused.
+事先告诉了模型要留什么：限制条件、带数字的决定、更正过的内容，以及哪些被拒绝了。

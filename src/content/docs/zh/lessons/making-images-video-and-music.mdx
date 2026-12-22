@@ -1,0 +1,154 @@
+---
+title: 生成图像、视频和音乐
+description: 模型怎么把噪点变成图片，怎么控制和编辑结果，视频为什么更难，以及怎么判断一样东西是不是机器做的。
+question: 一句话是怎么变成一张图的？
+---
+
+import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Denoise from '../../../../zh/components/part3/Denoise.jsx';
+import Latent from '../../../../zh/components/part3/Latent.astro';
+import Dials from '../../../../zh/components/part3/Dials.jsx';
+import Flow from '../../../../zh/components/part3/Flow.jsx';
+import Edit from '../../../../zh/components/part3/Edit.jsx';
+import Frames from '../../../../zh/components/part3/Frames.jsx';
+import Mark from '../../../../zh/components/part3/Mark.jsx';
+
+你输入 “photo of a red fox sitting on a wooden bridge in a misty forest”，几秒钟后就有了一张照片，上面是一只从来没有存在过的狐狸。
+
+<Predict client:load
+  question="图像模型是从什么开始画的？"
+  options={['找来狐狸和桥的照片，拼到一起。', '一张白纸，从上到下填满。', '随机噪点，就像老电视没信号时的雪花。']}
+  answer={2}
+>
+  <p>它从噪点开始，每次去掉一点，直到剩下一张图。它不会去查任何东西，对狐狸的了解都在 weight 里。</p>
+  <p>噪点不同，狐狸就不同。决定用哪一份噪点的数字叫 <strong>seed</strong>。Seed 和设置都不变，得到的就是同一张图。</p>
+</Predict>
+
+## 从噪点到图片
+
+这个方法叫 **diffusion**。训练时，给模型看加了噪点的真实图片，配上图片说明，让它学会预测噪点。要生成新图时，只给它噪点和一句说明，让它去掉它认为是噪点的部分，然后重复。
+
+<Denoise client:load />
+
+留意右边最初几步的变化。左边看起来还全是雪花，模型几步之内就已经定下了构图和主要颜色。毛发、木纹这类细节最后才出来。
+
+语言模型从左往右写，写了就收不回来。Diffusion 模型则是对整张图同时下手，由粗到细。
+
+### 在小尺寸上工作
+
+逐个像素去预测会很慢。大多数模型会先把图片压缩成小得多的一格格数字，叫 **latent space**，所有工作都在那里完成，最后由另一个叫 decoder 的网络把结果变回像素。
+
+<Latent />
+
+小脸和小字常常画得糟糕，压缩就是原因之一。压缩后的版本装不下的东西，decoder 只能自己编。
+
+## 控制结果
+
+模型该多听你的话？每一步它都做两次预测，一次带上你的 prompt，一次不带，然后朝着两者有差异的方向多走一段。多走多远，就叫 **guidance**。
+
+<Dials client:visible />
+
+看四点。
+
+- **Guidance 不是越高越好。** 太低，它不理会你的要求。太高，它听话过了头，图看着就假。
+- **Seed 和文字一样重要。** 改写 prompt 之前，先换几个 seed 试试。不然你评判的可能只是运气。
+- **颜色会涂错地方。** 模型知道图里要有红、黄、蓝，却不一定分得清哪个颜色归谁。
+- **写字很难。** 这个模型是 2023 年的。它学会了字母长什么样，却没学会拼写。2026 年 12 月最好的模型，比如 [GPT Image 2.6 和 Nano Banana 3](https://www.teamday.ai/blog/best-ai-image-models-2026)，已经能排好一整张海报，不过还是应该校对一遍。
+
+### 2023 年以来变了什么
+
+新的图像模型和这一个有三点不同。
+
+**换了网络。** 最早的 diffusion 模型用的是专为图像设计的网络，现在用的是 **diffusion transformer**：把 latent 网格切成 patch，由 transformer 当成 token 来处理，和 <Lesson to="how-models-see" /> 里一样。
+
+**路径更短。** 传统 diffusion 从噪点到图片走的是一条弯路，所以要很多小步。**Flow matching** 训练模型走一条接近直线的路。把下图设成四步，来回切换两种方式看看。
+
+<Flow client:visible />
+
+步数少，出图就更快、更便宜。近来很多图像、视频和语音模型都是这样训练的。
+
+**模型真正理解你的要求。** 有些系统不再单独使用图像模型。2025 年，OpenAI 把 GPT-4o 的图像生成描述为[内建在 ChatGPT 里的 autoregressive 模型](https://openai.com/index/gpt-4o-image-generation-system-card-addendum)。读你对话的和画图的是同一个模型，所以你前面说过的话它都用得上。很多公司没有公布自己现在用哪种方法。
+
+## 编辑
+
+要编辑一张图，先给它加一些噪点，再让模型照着新的 prompt 把噪点去掉。加多少噪点，决定原图能保住多少。
+
+<Edit client:visible />
+
+找不到一个好的设置。雪还没下，灯先没了。这种简单的方法没法知道你想留住房子和自行车。新的编辑模型用成对的图片加一条指令来训练，原图和 prompt 一起作为输入，能保住的东西多得多。检查方法还是一样：对比那些你没要求改的地方。
+
+**Inpainting** 把改动限制在你标出的区域里。如果其余部分必须一模一样，比如商品照片或人脸，这是稳妥的选择，因为区域外的像素可以直接从原图复制。
+
+## 视频
+
+视频就是一排图片，那一张接一张地画不就行了？我们用同一个模型试了两种办法。
+
+<Frames client:visible />
+
+都不行。这就是 **video consistency** 的问题：船得一直是同一条船，而且动得要可信。所以视频模型不是一帧一帧做的，而是一次做出一整块视频。这时，一个 patch 覆盖的是一小片区域加一小段时间，OpenAI 管它叫 [spacetime patch](https://openai.com/index/video-generation-models-as-world-simulators/)，而且每个 patch 都能参考其他所有 patch。
+
+这很贵，也解释了你在产品里看到的现象。2026 年 12 月，[Muse Video 2](https://www.sandbase.ai/blog/december-2026-video-model-leaderboard-2026/) 能生成 4 到 30 秒的片段，每秒约 8 美分；[Gemini Omni Flash](https://ai.google.dev/gemini-api/docs/omni) 则以 10 秒为一段往后接。更长的影片都是用片段拼起来的。检查视频时，要看单帧里看不出来的东西：被挡住又出现后变了样的物体、手、液体，还有人群里的人数。
+
+有些研究者认为，视频模型是通向“理解世界如何运转”的一步。这是 <Lesson to="world-models" /> 的主题。
+
+## 音乐和声音
+
+同一套办法也适用于声音。比如 [Stable Audio 3](https://arxiv.org/abs/2605.17991) 把音频压缩进 latent space，在那里跑 diffusion。另一些系统把声音变成 token，像语言模型那样一个接一个地写。
+
+| 要做的东西 | 从什么开始 | 模型处理的是什么 | 额外的难点 |
+| --- | --- | --- | --- |
+| 图片 | 噪点和一句说明 | 一格格 patch | 拼写、数量、精确的布局 |
+| 视频 | 噪点、说明，常常还有第一帧 | 空间加时间的 patch | 同一个东西要保持不变 |
+| 音乐 | 噪点或一个起始 token，加上风格和歌词 | 很短的声音切片 | 几分钟长的结构，比如重复出现的副歌 |
+| 语音 | 文本和一段声音样本 | 很短的声音切片 | 见 <Lesson to="voice" /> |
+
+关于训练数据的争论，也数音乐领域打得最凶。2026 年 9 月，Suno 发布了 [v6 模型](https://en.wikipedia.org/wiki/Suno_(platform))，拿到了 Warner Music 和 BMG 的授权。九天后，Universal 和 Sony 就这些模型提起诉讼。如果你的产品要用生成的内容，先问清楚模型是用什么训练的，license 允许你做什么。更多内容见 <Lesson to="privacy-copyright-and-the-law" />。
+
+## 这是机器做的吗？
+
+光靠看，往往看不出来。生成图片时，有两种办法可以打上记号。一种是**文件里的标签**，说明它从哪里来。通用的标准叫 C2PA，也叫 Content Credentials，带有签名，改动过就能发现。另一种是 **watermark**，藏在像素里的淡淡图案，检测程序找得到，比如 Google 的 SynthID。
+
+我们在一张生成的图片里两种都加了，都是简单版本，然后对它做了人们平时会对图片做的事。
+
+<Mark client:visible />
+
+找到了记号，是很好的证据。**没找到记号，什么都证明不了**，最后一个例子就是这样。我们用的 watermark 比较老、比较简单。产品里的会设计成能扛住裁剪和压缩，但[用图像模型重画一遍，仍然可能抹掉 watermark](https://arxiv.org/abs/2306.01953)，而且很多 open model 根本不加。
+
+打记号现在也是法律问题。在欧盟，[提供者必须给生成的内容加上机器能读的标记](https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems)，发布 deepfake 的人也必须说明。规则从 2026 年 8 月开始生效，已有的系统可以宽限到 12 月。
+
+### Deepfake
+
+**Deepfake** 是生成或篡改出来的图片、视频或录音，看起来像是真实的人或事件。2024 年，工程公司 Arup 的一名员工在一次视频会议之后[付出了大约 2,500 万美元](https://www.cfodive.com/news/scammers-siphon-25m-engineering-firm-arup-via-ai-deepfake-cfo/716501/)，而会议里的其他人全是假的，包括 CFO。
+
+<NextStep client:visible
+  question="你在做一个付款工具。一位同事和 CFO 开完视频会议，想把一大笔钱转到一个新账户。工具应该怎么做？"
+  best={2}
+  options={[
+    { label: '对会议录像跑一遍 deepfake 检测。', why: '可以多一个警告。但检测器碰到新型的伪造常常出错，所以“没查出问题”不能作为放款的理由。' },
+    { label: '看视频里有没有 watermark。', why: '攻击者用的工具不会加 watermark。没找到，什么也说明不了。' },
+    { label: '通过另一个事先登记过的渠道再确认一次。', why: '只要光凭一通电话动不了钱，伪造得再像也没用。这条规则还能挡住完全没用到 AI 的诈骗。' },
+    { label: '培训员工留意眨眼和奇怪的手。', why: '这招管用过一阵子。但每出一代新模型，人们学着去找的那些破绽就又少几个。' },
+  ]}
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Diffusion', '一步步去掉噪点来生成内容。'],
+  ['Seed', '决定起始噪点的那个数字。'],
+  ['Latent space', '图片压缩后的形式，模型就在里面工作。'],
+  ['Diffusion transformer (DiT)', '用 transformer 处理 patch 的 diffusion 模型。'],
+  ['Flow matching', '训练模型从噪点走一条接近直线的路到数据，所需步数更少。'],
+  ['Guidance', '把结果往 prompt 的方向推多用力。'],
+  ['Image editing', '按指令修改图片，其余部分保持不变。'],
+  ['Inpainting', '只重画标出来的区域。'],
+  ['Video consistency', '人和东西在每一帧之间保持不变。'],
+  ['Watermark', '藏起来的图案，表明“这是机器做的”。'],
+  ['C2PA, Content Credentials', '文件里带签名的标签，说明它从哪里来。'],
+  ['Deepfake', '生成或篡改的内容，看起来像真实的人或事件。'],
+]} />
+
+## 这些图片从哪里来
+
+所有图片都是用 Stable Diffusion XL 为这一页生成的，它是 2023 年的一个 open model，prompt 和设置如图所示。选它是因为可以把它打开，记录每一步。每种设置用了三个 seed，三个都展示出来了。会动的圆点那张图是在你的浏览器里算出来的。Watermark 用的是开源工具，结果来自真实的检测程序。

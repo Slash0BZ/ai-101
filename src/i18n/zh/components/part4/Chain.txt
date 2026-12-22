@@ -1,0 +1,44 @@
+At most 25 words
+最多 25 个词
+
+Counted in the Spanish reply.
+按西班牙语回复来数。
+
+Only the reply
+只有回复
+
+The output has no other text in it.
+输出里没有别的文字。
+
+Names the loss
+说到了损失
+
+It says that meals or credits disappeared.
+提到餐数或额度不见了。
+
+Promises nothing
+没有承诺
+
+It does not say what the dining hall is doing or will do.
+没有说食堂正在做什么、将要做什么。
+
+Comments about the dining hall
+关于食堂的留言
+
+How the job is given
+怎么交代这个活
+
+One long prompt
+一个长 prompt
+
+Four short prompts
+四个短 prompt
+
+{data[mode].filter((r) => r[id]).length} of {data[mode].length} runs
+{data[mode].length} 次里有 {data[mode].filter((r) => r[id]).length} 次
+
+Show another run
+再看一次运行
+
+Run {k + 1} of {data[mode].length}
+第 {k + 1} 次运行，共 {data[mode].length} 次

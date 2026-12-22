@@ -1,0 +1,44 @@
+Almost nothing happens. The grass is as green as before.
+几乎没变化，草还和原来一样绿。
+
+Still summer. Only small details have moved.
+还是夏天，只有一些小细节动了。
+
+Still no snow, but the roof has changed and the lamps by the door are gone.
+还是没下雪，但屋顶变了，门边的灯也没了。
+
+The first snow lies on the pavement. The bicycle is now a different one, and a fir tree has appeared.
+人行道上有了第一层雪。自行车已经换了一辆，还多出一棵冷杉。
+
+Winter at last. It is also another building, and the bench is gone.
+终于是冬天了。可房子也换了一栋，长椅也不见了。
+
+Noise added before redrawing
+重画之前加入的噪点
+
+A bench and a red bicycle in front of a brick library in summer
+夏天，砖砌图书馆前的一张长椅和一辆红色自行车
+
+Original
+原图
+
+The edited picture at ${ST[n]}%
+加 ${ST[n]}% 噪点后编辑出的图片
+
+Bright areas changed the most
+越亮的地方改动越大
+
+Edited
+编辑后
+
+What changed (bright = more)
+改了哪里（越亮改得越多）
+
+View
+查看
+
+Picture
+图片
+
+What changed
+改了哪里

@@ -1,0 +1,17 @@
+Kind of path
+路径类型
+
+Classic diffusion
+传统 diffusion
+
+Steps
+步数
+
+${ok} of 40 points reach a target in ${n} steps
+走 ${n} 步，40 个点里有 ${ok} 个到达目标
+
+<b>{ok} of 40</b> points land on a target after {n} {n === 1 ? 'step' : 'steps'}.
+走 {n} 步之后，40 个点里有 <b>{ok} 个</b>落在目标上。
+
+Small dots are noise, circles are the data, and yellow dots show where each one ends. This toy is calculated in your browser. A real model does the same with tens of thousands of numbers.
+小圆点是噪点，圆圈是数据，黄点是每个点最后停下的位置。这个玩具例子在你的浏览器里计算，真正的模型对几万个数字做同样的事。

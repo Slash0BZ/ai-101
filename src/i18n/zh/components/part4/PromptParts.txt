@@ -1,0 +1,38 @@
+A role
+角色
+
+The rules
+规则
+
+Three examples
+三个例子
+
+The answer format
+输出格式
+
+<strong>{count('ok')}</strong> of 12 usable
+12 条里有 <strong>{count('ok')}</strong> 条能用
+
+<b class="p4-m ok">{MARK.ok}</b>Right
+<b class="p4-m ok">{MARK.ok}</b>对
+
+<b class="p4-m buried">{MARK.buried}</b>Right, but wrapped in extra text
+<b class="p4-m buried">{MARK.buried}</b>对，但夹在多余的文字里
+
+<b class="p4-m wrong">{MARK.wrong}</b>Wrong desk
+<b class="p4-m wrong">{MARK.wrong}</b>分错部门
+
+Right
+对
+
+Right, but wrapped in extra text
+对，但夹在多余的文字里
+
+Wrong desk
+分错部门
+
+Belongs to {m.desk}. The model wrote: <em>{runs[i].a}</em>
+应该归 {m.desk}。模型写的是：<em>{runs[i].a}</em>
+
+Tap a message to read what the model wrote.
+点一条留言，看模型写了什么。

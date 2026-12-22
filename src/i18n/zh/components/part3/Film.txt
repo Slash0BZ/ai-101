@@ -1,0 +1,11 @@
+Twelve seconds of a street. A green car passes, then a cyclist in under a second, then a yellow car, then a white car.
+街上的十二秒。先是一辆绿车，接着骑车的人不到一秒就过去了，然后是黄车，最后是白车。
+
+Frames
+帧数
+
+${r.every}, ${r.tok} tokens
+${r.every}，${r.tok} 个 token
+
+Frame at ${(f / 8).toFixed(1)} seconds
+第 ${(f / 8).toFixed(1)} 秒的画面

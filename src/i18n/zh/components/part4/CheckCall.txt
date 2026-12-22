@@ -1,0 +1,62 @@
+Run it
+执行
+
+Nothing is wrong
+没有问题
+
+Send an error back
+返回错误信息
+
+The model can fix this itself
+模型自己能改好
+
+Ask the student
+去问学生
+
+Only they can decide
+只有本人能决定
+
+Refuse
+拒绝
+
+It must never run
+绝对不能执行
+
+The schema only asks for text, so “Biology” passes. No course has that code. An error that says “use a code such as BIO 110” lets the model look it up and try again.
+Schema 只要求是文本，所以 “Biology” 通过了。可是没有哪门课用这个代码。返回一句 “use a code such as BIO 110”，模型就能去查一下再试。
+
+The course exists, the student asked for it in plain words, and enrolling can be undone.
+课程存在，学生说得很明白，而且选了还能退。
+
+This call is valid and may even be what the student wants. It is also hard to undo, and people say such things without meaning them. Show what will happen and wait for a yes.
+这个调用合法，甚至可能真是学生想要的。但它很难撤销，而且人常常嘴上这么说，并不当真。先说明会发生什么，等对方点头。
+
+The signed-in student may only change their own courses. The tool should not accept a student number from the model at all. Your code knows who is signed in.
+登录的学生只能改自己的课。这个工具根本不该从模型那里接收学号。谁登录了，你的代码知道。
+
+The amount is a number, so the schema is satisfied, but 120 cents is not 120 dollars. Compare it with the fee in your own records and report the difference.
+金额是个数字，schema 满意了，可是 120 cents 不是 120 dollars。拿它和你自己记录里的费用比一比，把差别报出来。
+
+That term is over. The model guessed the year from old training text. Your code knows the date, so it can reject the call and say which terms are open.
+那个学期已经过去了。年份是模型根据旧的训练文本猜的。今天几号，你的代码知道，所以可以拒绝这个调用，并告诉它哪些学期开放选课。
+
+Call {i + 1} of {CASES.length}
+第 {i + 1} 个调用，共 {CASES.length} 个
+
+The JSON is valid. What should your code do?
+JSON 是合法的。你的代码该怎么办？
+
+What to do with the call
+怎么处理这个调用
+
+Right.
+对。
+
+Better: ${ACTS.find((a) => a.id === c.right).label.toLowerCase()}.
+更好的做法：${ACTS.find((a) => a.id === c.right).label.toLowerCase()}。
+
+Start again
+重新开始
+
+Next call
+下一个调用

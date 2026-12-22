@@ -1,0 +1,29 @@
+Every frame matches the prompt. Together they are eight different boats on eight different lakes.
+每一帧都符合 prompt。合在一起，却是八个不同湖上的八条不同的船。
+
+The boat stays the same boat, but it never sails. Small errors pile up instead: compare the trees and the hills in the first and last frames.
+船还是那条船，却一直没往前走。小误差倒是越积越多：对比第一帧和最后一帧的树和山。
+
+Method
+方法
+
+Each frame from scratch
+每一帧都从头画
+
+Each frame from the last one
+每一帧都从上一帧改
+
+Frame ${j + 1} of ${s.n}: a sailboat on a lake
+第 ${j + 1} / ${s.n} 帧：湖上的帆船
+
+Pause
+暂停
+
+Play
+播放
+
+Frame
+帧
+
+Frame ${j + 1}
+第 ${j + 1} 帧

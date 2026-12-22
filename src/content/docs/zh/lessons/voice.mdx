@@ -1,0 +1,145 @@
+---
+title: 语音：从 pipeline 到 full duplex
+description: 计算机怎么听、怎么说，电话助手为什么总打断你，以及最新的语音模型怎么做到边听、边说、边把活派出去。
+question: 怎么做出一个聊起来舒服的东西？
+---
+
+import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Hear from '../../../../zh/components/part3/Hear.jsx';
+import Clone from '../../../../zh/components/part3/Clone.jsx';
+import Pipeline3 from '../../../../zh/components/part3/Pipeline3.jsx';
+import Turns from '../../../../zh/components/part3/Turns.jsx';
+import Sounds from '../../../../zh/components/part3/Sounds.jsx';
+import Call from '../../../../zh/components/part3/Call.jsx';
+
+你打电话给学生 help desk，接电话的是 AI。“My student number is four four seven,” 你说到这里，低头去找写着后几位的那张卡。还没找到，它已经开始说话了。
+
+<Predict client:load
+  question="有个助手，只要电话里安静 0.6 秒就开始回答。我们给它放了十个来电的录音。它打断了几个人？"
+  options={['一两个。', '四个左右。', '七个。']}
+  answer={2}
+>
+  <p>十个人里有七个，话说到一半停顿得比 0.6 秒久。让助手多等一会儿能解决这个问题，又会带来新问题：每次回答都慢半拍。</p>
+  <p>一个语音产品用起来舒不舒服，就看这种时机把握得好不好。不过在那之前，计算机得先听清说了什么。</p>
+</Predict>
+
+## 听
+
+**Speech recognition**，也叫 speech to text，把声音变成文字。声音切成很短的片段，计算机测量每个片段里各个音高有多强，画成一张图，叫 **spectrogram**，模型再从左往右读这张图。
+
+<Hear client:visible />
+
+把噪音一档一档往上调，别只看数字，也看看错的是哪一类。
+
+- **有些错误一看就是错的。** “I took a 5.10” 根本说不通，会有人注意到。
+- **有些错误看着很正常。** 在押金那通电话里，房间里只有一点点说话声，“the ninth” 就变成了 “the night”。日期没了，句子却照样通顺。
+- **就算很安静，人名也会错。** 大一些的模型把 Nguyen 写成了 Wynne，两者读音可能一样。它还给学号多加了一位。
+- **噪音太大时，模型会编。** 它训练出来就是要写出句子的，所以它就写一个句子。这也是 hallucination，只是出现在了 transcript 里。
+
+常用的打分是 **word error rate**：错的、漏的、多出来的词占多大比例。它把每个词看得一样重，你的产品可不是这样。“um” 错了没有任何代价，数字错一位，打开的就是别人的档案。
+
+**怎么办：** 把重要信息念回给来电的人确认，事先给模型一份可能出现的人名和术语，并且在真正要紧的词上统计错误率。
+
+## 说
+
+**Text to speech** 是反过来的方向。现在的系统一小段一小段地产出声音，常常用 **audio token**，和语言模型产出文本的方式很像。声音已经好到让人常常听不出来。
+
+用谁的声音，也只是一项输入。给模型几秒钟某个人说话的录音，它就能用那个声音说任何话。这叫 **voice cloning**。
+
+<Clone client:visible />
+
+这里用的 cloning 模型是开源的，在普通处理器上就能跑。它有正当的用处：快要失声的人能留住自己的声音，电影配音能用演员本人的嗓音。它也让诈骗变得很便宜，所以要当成一个工程上的既定事实来对待：
+
+- 声音熟悉，证明不了身份。不要拿它当密码。
+- 凡是涉及转钱或数据的事，用你手里已有的号码打回去确认。
+- 克隆声音必须征得本人同意，也要告诉来电的人，对面是 AI。在欧盟，[2026 年 8 月起法律就这样要求了](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)。
+
+## 经典设计：pipeline
+
+现在把这些拼起来。做语音助手最老的办法是 **cascaded pipeline**：先 speech recognition，再语言模型，最后 text to speech，每一段把结果交给下一段。
+
+<Pipeline3 client:visible />
+
+第一句话一出来就先往下传，这叫 **streaming**，在这张图里，它省下的时间比其他任何改动都多。来电的人已经在听了，剩下的回答还在后面继续生成。
+
+Pipeline 现在仍然很常用。每一步都能当文字来读，每个零件都能换，语言模型也能单独测。它有两个弱点。一是延迟会一段段累加。二是中间那层文字会丢掉所有不是词的东西：高兴地说 “fine” 和咬着牙说 “fine”，到了语言模型那里都是同样的四个字母。
+
+**Speech-to-speech model** 去掉了中间的文字。一个模型直接听声音、出声音，所以它能对语气作出反应，要等的环节也更少。代价是更难看清里面发生了什么，通常也更难控制。
+
+## 现在轮到谁说？
+
+系统要先判断对方说完了，才能开口。这叫 **turn detection**，也叫 endpointing。试着找出一个对十个来电都合适的设置。
+
+<Turns client:visible />
+
+光看静音，没有一个好的设置。要让每个人都把话说完，得等 1.8 秒，到那时人家已经开始问 “hello?” 了。
+
+**End-of-turn model** 听的是话怎么说出来的。“because” 之后声音还吊着，多半就是没说完。打开它，把等待时间设成 2.0 秒：仍然有三个人被打断，其余的人平均等半秒。只靠静音规则，要等 1.3 秒才能做到同样的水平。
+
+也看看模型错在哪。它很肯定 “I’d like to know” 是一句说完的话。它也没发现第 4 个人已经说完了，于是那个人等得最久。2026 年 8 月有人[比较了 14 个系统](https://www.sesame.com/journal/turnbench)，没有一个能同时做到又快、又谨慎、又不漏。
+
+## 两个人同时说话
+
+人说话并不是规规矩矩地轮流来。你说话时对方会 “mm-hmm”，会插嘴，也会转头跟屋里的别人说话。
+
+<Sounds client:visible />
+
+其中有两种，名字你到哪都会碰到。**Backchannel** 是表示“你接着说”的小声回应。**Barge-in** 是真的想让你停下来的打断。两种都是人声，所以光靠语音检测分不出来。系统得听懂说的是什么，又是说给谁听的。
+
+## Full duplex
+
+对讲机是 **half duplex**：一方说完，另一方再说。电话是 **full duplex**，两个方向始终都通着。**Full-duplex voice model** 就像电话：一边说一边听，每秒钟判断很多次，现在该说话、该等着，还是该自己也 “mm-hmm” 一声。
+
+还剩一个问题。好的回答需要时间，而一个声音不能突然安静十秒。目前的办法是 **background delegation**：由一个快的模型维持对话，把难的部分交给一个更慢、更强的模型，等它回来报告。
+
+<Call client:visible />
+
+比较一下三种设计各在什么时候说出第一个词。查资料的时间，三种都一样长。Delegation 并没有让活干得更快，它让等待感觉像在聊天，还让来电的人趁这段时间补充了一条有用的信息。
+
+最新的产品就是这样做的：
+
+| 系统 | 做什么 | 开始时间 |
+| --- | --- | --- |
+| [Moshi](https://arxiv.org/abs/2410.00037) | 开源研究模型，证明了 full duplex 可行 | 2024 年 |
+| [GPT-Live-1](https://openai.com/index/introducing-gpt-live-1-in-the-api/) | 自己维持对话，把 reasoning 和 tool call 交给你选的文本模型。语音这一层每分钟 $0.05 | 2026 年 7 月，9 月起开放给开发者 |
+| [Qwen-Audio-3.1-Live](https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model/) | 同一条时间线上有两路，一路是来电的人，一路是模型自己的状态，工作放在后台 | 2026 年 12 月 |
+| [Skydive](https://openai.com/index/meet-skydive/) | 你说话，ChatGPT 同时在你的屏幕上操作。更多内容见 <Lesson to="computer-use" /> | 2026 年 12 月 |
+
+Delegation 也带来一种新的错误。后台模型还没做完，声音可能就说“办好了”，或者描述一个它还没收到的结果。测试这种系统时，要对照它说了什么、实际发生了什么，以及各自是在什么时候。
+
+## 它老是打断我
+
+<NextStep client:visible
+  question="上线一周后，好几个来电的人抱怨助手总是打断他们。你先做什么？"
+  best={3}
+  options={[
+    { label: '把静音等待从 0.6 秒调到 1.5 秒。', why: '很容易做，打断也会变少。但每通电话的每个回答都会晚将近一秒，而你还不知道原因是不是停顿。' },
+    { label: '换成 full-duplex 模型。', why: '以后也许真该这么设计。但改动很大，而且手上没有出错的例子，你也说不清它有没有用。' },
+    { label: '在指令里告诉助手不要打断别人。', why: '在 pipeline 里，什么时候开口不归语言模型管，归 turn detector 管，而它不看指令。' },
+    { label: '去听出问题的那些录音。', why: '同样的抱怨可能有好几种原因：说话停顿、屋里开着电视，或者助手从喇叭里听到了自己的声音。每一种修法都不同，听二十段录音就知道你碰上的是哪一种。' },
+  ]}
+/>
+
+如果要自己做一个，不必从零开始。[Pipecat](https://github.com/pipecat-ai/pipecat) 和 [LiveKit Agents](https://github.com/livekit/agents) 这类开源框架，会把音频、turn detection 和模型连起来，每个部分都能替换。
+
+## 本课术语
+
+<Terms items={[
+  ['Speech recognition (ASR, STT)', '把说的话变成文字。'],
+  ['Word error rate (WER)', '错的、漏的、多出来的词所占的比例。'],
+  ['Text to speech (TTS)', '把文字变成说话声。'],
+  ['Voice cloning', '用一小段样本复制一个人的声音。'],
+  ['Cascaded pipeline', '先 speech to text，再语言模型，再 text to speech。'],
+  ['Speech-to-speech', '一个模型直接听声音、出声音。'],
+  ['Voice activity detection (VAD)', '判断到底有没有人在说话。'],
+  ['Turn detection', '判断说话的人说完了没有。'],
+  ['Barge-in', '助手说话时插嘴打断它。'],
+  ['Backchannel', '一声 “mm-hmm”，意思是“接着说”。'],
+  ['Full duplex', '同时听和说。'],
+  ['Background delegation', '声音继续聊天，另一个模型在后面干活。'],
+]} />
+
+## 这些录音从哪里来
+
+所有来电都是合成的，用开源的 text-to-speech 模型 Kokoro 生成，停顿是我们加进去的。Transcript 来自 Whisper tiny 和 Parakeet 0.6B。语音检测用 Silero VAD，end-of-turn 的判断来自 Smart Turn 3.2。克隆的声音用 ZipVoice 生成，再用 WeSpeaker 模型比较。图中展示的都是这些模型的真实输出。真人的停顿和含糊要花样多得多，所以十个合成的来电能说明取舍在哪里，但衡量不了一个产品。查资料的那通电话是编排的，图里也有说明。

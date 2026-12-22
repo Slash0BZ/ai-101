@@ -1,0 +1,20 @@
+The text is
+这段文本
+
+New to the model
+模型没读过
+
+Already read once
+已经读过一次
+
+Seconds until the first token
+第一个 token 出来要几秒
+
+{d.tokens.toLocaleString('en-US')} tokens
+{d.tokens.toLocaleString('en-US')} 个 token
+
+Ten times as much text means about ten times the wait.
+文本长十倍，大约就要等十倍的时间。
+
+The model kept its work from the first time, so only the end of the text had to be read.
+模型保留了第一次读的成果，所以只需要读文本的末尾。

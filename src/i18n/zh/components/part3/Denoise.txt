@@ -1,0 +1,50 @@
+Fox
+狐狸
+
+Reading corner
+阅读角
+
+The finished picture
+完成的图片
+
+The noisy picture before step ${STEPS[n] + 1}
+第 ${STEPS[n] + 1} 步之前的噪点图
+
+What the model is given
+交给模型的图
+
+The model’s guess at step ${STEPS[n] + 1}
+模型在第 ${STEPS[n] + 1} 步的猜测
+
+Nothing left to remove
+已经没有噪点可去了
+
+What it thinks is under the noise
+它认为噪点下面是什么
+
+Step
+步数
+
+${STEPS[v] + 1} of 30
+${STEPS[v] + 1} / 30
+
+Pause
+暂停
+
+Play again
+再放一遍
+
+Play
+播放
+
+The guess is only a blur, but the bright and dark areas are already close to their final places.
+猜测还是一团模糊，但明暗的位置已经接近最终结果。
+
+Shapes settle. The layout is mostly fixed by now.
+形状稳定下来，构图基本定了。
+
+Thirty steps from pure noise.
+从纯噪点出发，走了三十步。
+
+Only texture and fine detail are still changing.
+只剩纹理和细节还在变。

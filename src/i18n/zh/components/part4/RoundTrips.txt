@@ -1,0 +1,32 @@
+How the calls are made
+调用的方式
+
+One call at a time
+一次一个
+
+All calls at once
+同时进行
+
+${rows.length} model turns and ${n} lookups take ${t.toFixed(1)} seconds
+模型 ${rows.length} 轮，查询 ${n} 次，共 ${t.toFixed(1)} 秒
+
+Model
+模型
+
+Lookup {i + 1}
+查询 {i + 1}
+
+<strong>{t.toFixed(1)} seconds</strong>, with {rows.length} model turns. The model reads the whole conversation again on every turn.
+<strong>{t.toFixed(1)} 秒</strong>，模型共 {rows.length} 轮。每一轮，模型都要把整段对话重读一遍。
+
+Courses to look up
+要查几门课
+
+Time for one lookup
+一次查询的时间
+
+${v.toFixed(1)} s
+${v.toFixed(1)} 秒
+
+Time for one model turn
+模型一轮的时间

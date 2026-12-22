@@ -1,0 +1,35 @@
+A sentence
+一句话
+
+A paragraph
+一段话
+
+A page
+一整页
+
+Not sent yet
+还没发送
+
+Waiting\u2026
+等待中\u2026
+
+${v.toFixed(1)} s
+${v.toFixed(1)} 秒
+
+Length of the answer
+回答的长度
+
+All at once
+一次全部显示
+
+${wait.toFixed(1)} seconds of waiting, then ${write.toFixed(1)} seconds of writing
+等待 ${wait.toFixed(1)} 秒，然后写 ${write.toFixed(1)} 秒
+
+Send the question
+发送问题
+
+Send again
+再发一次
+
+Waiting takes <strong>{wait.toFixed(1)} s</strong> and writing takes <strong>{write.toFixed(1)} s</strong>. With streaming you start reading after {wait.toFixed(1)} s, and without it after {total.toFixed(1)} s.
+等待要 <strong>{wait.toFixed(1)} 秒</strong>，写要 <strong>{write.toFixed(1)} 秒</strong>。有 streaming，{wait.toFixed(1)} 秒后就能开始读；没有的话，要等 {total.toFixed(1)} 秒。

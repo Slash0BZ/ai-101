@@ -1,0 +1,29 @@
+3 seats
+3 个座位
+
+Correct, and the number comes from your database.
+正确，数字来自你的数据库。
+
+0 seats
+0 个座位
+
+Correct. In other runs it also mentioned the waitlist.
+正确。在别的几次运行里，它还提到了 waitlist。
+
+An error
+报错
+
+The model passes the error on. Nobody was told something false.
+模型把错误如实转告，没有人听到假话。
+
+Nothing
+什么都没有
+
+An empty result does not mean that the course is full. The model filled the gap. If a lookup finds nothing, let your code say so in words.
+结果为空，不代表课满了。是模型自己把空白填上了。查不到东西时，让你的代码用文字说清楚。
+
+Another course
+另一门课
+
+Look at the course code. The lookup returned a different course, and the model repeated it without a word.
+看课程代码。查询返回的是另一门课，模型一声不吭地照抄了。
