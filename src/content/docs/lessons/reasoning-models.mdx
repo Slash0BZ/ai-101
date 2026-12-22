@@ -89,10 +89,10 @@ The thoughts are still useful. They show where a calculation went wrong, and the
 
 <NextStep client:visible
   question="A support assistant uses a reasoning model at high effort for everything. Customers wait 20 seconds, and the bill has tripled. What do you do first?"
-  best={1}
+  best={0}
   options={[
-    { label: 'Switch to a model without reasoning.', why: 'This fixes speed and cost, and may break the difficult questions that led you to choose reasoning.' },
     { label: 'Run your test questions at every effort level and compare.', why: 'It takes an hour and shows which kinds of questions gain from thinking at all. Most support questions probably do not.' },
+    { label: 'Switch to a model without reasoning.', why: 'This fixes speed and cost, and may break the difficult questions that led you to choose reasoning.' },
     { label: 'Send easy questions to a low setting and hard ones to a high one.', why: 'This is probably where you end up. You need the comparison first, to know which questions are which.' },
     { label: 'Show the customers a “thinking” animation.', why: 'It makes the wait feel shorter, and the bill stays the same.' },
   ]}

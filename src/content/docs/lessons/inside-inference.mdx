@@ -17,8 +17,8 @@ You paste a ten-page report into a chatbot and ask for a summary. For a moment n
 
 <Predict client:load
   question="A model reads a prompt of 1,000 tokens and writes an answer of 100. Which part takes longer?"
-  options={['Reading. There is ten times as much of it.', 'About the same.', 'Writing, even though there is much less of it.']}
-  answer={2}
+  options={['Writing, even though there is much less of it.', 'Reading. There is ten times as much of it.', 'About the same.']}
+  answer={0}
 >
   <p>Writing. On our test machine, reading 1,000 tokens took 1.4 seconds and writing 100 took 2.2.</p>
   <p>The whole prompt is known from the start, so the model can work on many of its tokens side by side. The answer has to be written one token at a time, because each token depends on the one before.</p>
@@ -87,7 +87,7 @@ You will rarely build any of it. A **serving engine** is the program that loads 
 | **vLLM** | The common choice for running open models on GPUs |
 | **SGLang** | Similar, with strong reuse of shared prompts, popular for agents |
 | **TensorRT-LLM** | NVIDIA's own, tuned for its GPUs |
-| **llama.cpp**, and Ollama built on it | Laptops and small machines. We used it for this lesson. |
+| **llama.cpp**, and Ollama built on it | Laptops and small machines, with models in a file format called GGUF. We used it for this lesson. |
 
 Your part is to choose settings, measure and notice when a number cannot be right.
 

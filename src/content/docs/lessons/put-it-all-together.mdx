@@ -36,22 +36,22 @@ Five questions work for almost any claim:
 
 ## Review a product
 
-In the first lesson, the Fernbrook assistant was one prompt with some help pages pasted in. A year later a team has rebuilt it, mostly with coding agents. They want to launch on Monday, and they ask you to review the design.
+In <Lesson to="what-an-ai-engineer-does" />, the Fernbrook assistant was one prompt with some help pages pasted in. A year later a team has rebuilt it, mostly with coding agents. They want to launch on Monday, and they ask you to review the design.
 
 <Review client:visible lessons={lessons} />
 
 Notice what the review did not need. You did not read any code. You asked what could go wrong at each part, who would be hurt, and how anyone would find out.
 
-## Something breaks anyway
+## Good score, same problem
 
 <NextStep client:visible
-  question="Two weeks after launch, complaints double overnight. Nobody on your team changed anything. What do you do first?"
-  best={1}
+  question="Two months after launch, the assistant gets 94% on your test set. The help desk still receives as many calls as before. What do you do first?"
+  best={2}
   options={[
-    { label: 'Switch to a stronger model.', why: 'You do not know what is wrong yet. A new model adds a second change to an unexplained one, and then you cannot tell them apart.' },
-    { label: 'Read twenty of the conversations that people complained about.', why: 'It takes half an hour, and it nearly always narrows the cause. Look for what they share: a topic, a language, a page, a tool, the time of day.' },
-    { label: 'Run the test set again.', why: 'A good second step. If it fails, something underneath you changed, such as the hosted model or a help page. If it passes, your tests are missing whatever the students are hitting.' },
-    { label: 'Turn the assistant off.', why: 'Right if it leaks data or gives harmful advice, and you should know how to do it in one minute. For ordinary complaints, first find out what they are.' },
+    { label: 'Work on the last 6%.', why: 'The score only covers questions that you thought of. If the callers ask something else, 100% would not change the number of calls.' },
+    { label: 'Switch to a stronger model.', why: 'You do not know yet what is missing. A new model adds a change to a problem that nobody has explained.' },
+    { label: 'Listen to twenty of the calls and compare them with the test set.', why: 'An afternoon tells you which it is: questions the assistant gets wrong, questions it should not answer, or people who never found it. Each of those needs a different fix, and your test set shows none of them.' },
+    { label: 'Tell the help desk to send callers to the assistant.', why: 'It will lower the number of calls. If the assistant cannot solve their problem, it also hides the evidence.' },
   ]}
 />
 

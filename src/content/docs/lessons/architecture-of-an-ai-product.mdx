@@ -15,8 +15,8 @@ Fernbrook's assistant works on your laptop. It is one web page. When a student s
 
 <Predict client:load
   question="You put the page online as it is. What goes wrong first?"
-  options={['The model is too slow for real users.', 'Someone copies the key out of the page and uses it at your expense.', 'Nothing, as long as the key is long and random.']}
-  answer={1}
+  options={['Someone copies the key out of the page and uses it at your expense.', 'The model is too slow for real users.', 'Nothing, as long as the key is long and random.']}
+  answer={0}
 >
   <p>Everything a browser receives can be read by the person using it, and that includes the key. Bots look for such keys all day. The bill comes to you.</p>
   <p>So the first part of a real product is a **backend**: a server of your own, which keeps the key and makes the call.</p>
@@ -73,7 +73,7 @@ The word list holds the student who has been hacked and passes the one who asks 
 
 Every guardrail makes two kinds of mistakes, and moving the line trades one for the other. Decide which one hurts more. Then give held messages somewhere to go, such as a person or a phone number.
 
-Large companies offer ready-made guardrail models for common risks. For your own policy you still need your own test messages, like these.
+Large companies offer ready-made guardrail models for common risks, such as Meta's Llama Guard and OpenAI's [gpt-oss-safeguard](https://openai.com/index/introducing-gpt-oss-safeguard/). For your own policy you still need your own test messages, like these.
 
 ## Two customers, one system
 

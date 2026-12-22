@@ -21,8 +21,8 @@ it: Accounts and passwords
 
 <Predict client:load
   question="In this line, the id is “it”. What did the model do next?"
-  options={['It opened the page with the id “it”.', 'It asked for the page “it: Accounts and passwords”, got an error, and tried the same thing again.', 'It answered from the title alone.']}
-  answer={1}
+  options={['It asked for the page “it: Accounts and passwords”, got an error, and tried the same thing again.', 'It opened the page with the id “it”.', 'It answered from the title alone.']}
+  answer={0}
 >
   <p>It copied the whole line, got “no page with that id”, searched again and made the same mistake. Then it told the student to call the IT desk.</p>
   <p>We changed the line to <code>page_id=it title=Accounts and passwords</code>. The same request then worked in all ten test runs. The model was the same. The tool was better.</p>

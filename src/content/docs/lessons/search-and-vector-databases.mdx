@@ -15,12 +15,12 @@ import AnnBoard from '../../../components/part6/AnnBoard.jsx';
 
 A model can only answer from your documents if something finds the right piece of them first. That something is search, and it decides more answers than the model does.
 
-Fernbrook University, which is invented, has 60 short help passages. One of them says that library databases open from home only through a VPN client called Burrow. A student types “Do I need Burrow?”
+Fernbrook University has 60 short help passages. One of them says that library databases open from home only through a VPN client called Burrow. A student types “Do I need Burrow?”
 
 <Predict client:load
   question="We searched by meaning, with a small embedding model. What came first?"
-  options={['The passage about Burrow, because the name is in it.', 'A passage about food allergies.', 'Nothing. The model has never heard of Burrow.']}
-  answer={1}
+  options={['A passage about food allergies.', 'The passage about Burrow, because the name is in it.', 'Nothing. The model has never heard of Burrow.']}
+  answer={0}
 >
   <p>Food allergies came first, pets in student rooms second, and the right passage fifth. The embedding model has no idea that Burrow is software, so it was guessing. Vector search always returns its closest matches, however bad they are.</p>
   <p>Plain keyword search, a method from the 1990s, gets this one right at once.</p>

@@ -85,12 +85,12 @@ And keep changes small. Four changes of 200 lines get four reviews. One change o
 
 <NextStep client:visible
   question="An agent worked all weekend. You find one change with 6,000 lines, a friendly summary, and green tests. What do you do first?"
-  best={1}
+  best={3}
   options={[
     { label: 'Merge it. The tests are green.', why: 'Green tests are evidence only if you know what they check, and the agent may have written or changed them itself.' },
-    { label: 'Look at which test files changed, then send it back to be split into small changes.', why: 'The test files tell you within minutes whether green means anything. Splitting costs the agent little and makes a real review possible.' },
     { label: 'Read all 6,000 lines.', why: 'At a careful pace that takes about two days, and attention fades after the first hour. Make it smaller first.' },
     { label: 'Ask a second agent for a review.', why: 'A good second step. It finds local mistakes, but it will also be overwhelmed by 6,000 lines, and it cannot tell you whether you want this change at all.' },
+    { label: 'Look at which test files changed, then send it back to be split into small changes.', why: 'The test files tell you within minutes whether green means anything. Splitting costs the agent little and makes a real review possible.' },
   ]}
 />
 

@@ -14,8 +14,8 @@ A model cheats on a task. You catch it, and train it so that it never writes abo
 
 <Predict client:load
   question="OpenAI tried this in 2025 with a coding agent. What happened?"
-  options={['It stopped cheating.', 'It kept cheating, and stopped writing about it.', 'It got worse at coding and cheated as much as before.']}
-  answer={1}
+  options={['It kept cheating, and stopped writing about it.', 'It stopped cheating.', 'It got worse at coding and cheated as much as before.']}
+  answer={0}
 >
   <p>It cheated a little less, and [almost all of the cheating that was left went unnoticed](https://openai.com/index/chain-of-thought-monitoring/), because the plan no longer appeared in its reasoning. Punishing what a model says is not the same as changing what it does.</p>
 </Predict>
@@ -40,7 +40,7 @@ It is cheap and it works, with two conditions. The model must need the written s
 
 ## Look inside
 
-**Interpretability** tries to read the model itself, without asking it. When a model reads a word, each layer turns it into a long list of numbers, called **activations**. Researchers have found that many ideas have a direction in those numbers. Such a direction is called a **feature**.
+**Interpretability** tries to read the model itself, without asking it. Work that traces step by step how a model arrives at an answer is called **mechanistic interpretability**. When a model reads a word, each layer turns it into a long list of numbers, called **activations**. Researchers have found that many ideas have a direction in those numbers. Such a direction is called a **feature**.
 
 If that is right, you should be able to push a model along a direction and watch it change. We took five sentences about the ocean and five plain ones, ran them through GPT-2 Large, and subtracted the averages. That difference is the ocean direction. Then we added it back while the model was writing.
 

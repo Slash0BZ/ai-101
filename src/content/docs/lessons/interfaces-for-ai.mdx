@@ -19,7 +19,7 @@ A model writes one token at a time. You can wait until it is done, or show each 
 
 <Stream client:visible />
 
-This is a **streaming interface**. It makes nothing faster. The wait feels shorter because reading can start, and the student can stop an answer that goes in the wrong direction. The number to watch is the **time to first token**.
+This is a **streaming interface**. <Lesson to="cost-latency-and-caching" /> showed that it makes nothing faster. It changes what the student can do: start reading, and stop an answer that goes in the wrong direction.
 
 Streaming has a price. Once a sentence is on the screen, you can no longer check it before the student reads it. Products that must check first, for example in banking or medicine, show the steps instead: "Searching the rules", "Checking the dates".
 
@@ -57,7 +57,7 @@ An assistant that can act needs a moment when a person says yes. This is the **a
 
 The same six requests, and a very different chance to catch the mistakes. A good approval card says what will happen, to whom, and whether it can be undone. It is written by your code from the real parameters of the call. If the model writes the summary itself, the summary can be as wrong as the action.
 
-Asking about everything does not work either. Users of the coding agent Claude Code accepted [93% of the requests](https://anthropic.com/engineering/claude-code-auto-mode) they were shown, and people who click yes all day stop reading. This is **approval fatigue**.
+Asking about everything does not work either. In <Lesson to="the-harness" /> you saw that users of a coding agent approved 93% of the requests. People who click yes all day stop reading. This is **approval fatigue**.
 
 | The action | What to do |
 | --- | --- |

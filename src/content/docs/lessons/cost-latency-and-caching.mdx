@@ -16,8 +16,8 @@ Fernbrook's assistant sends 10,000 tokens to the model with every question: inst
 
 <Predict client:load
   question="What could one short line at the top have to do with the bill?"
-  options={['The model thinks longer when it knows the time.', 'The provider could no longer reuse what it had already read.', 'Dates and times cost more tokens than words.']}
-  answer={1}
+  options={['The provider could no longer reuse what it had already read.', 'The model thinks longer when it knows the time.', 'Dates and times cost more tokens than words.']}
+  answer={0}
 >
   <p>Providers give a large discount on text they have just read, as long as the request starts with exactly the same tokens as before. A clock at the top makes every request start differently, so all 10,000 tokens are charged at the full price again.</p>
 </Predict>

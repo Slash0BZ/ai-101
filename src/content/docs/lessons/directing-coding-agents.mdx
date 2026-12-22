@@ -17,8 +17,8 @@ You ask one for a small function: calculate how much money a student gets back a
 
 <Predict client:load
   question="It writes clean code that runs without errors. What is most likely to be wrong with it?"
-  options={['A bug in the arithmetic.', 'The refund policy, which it had to make up.', 'Nothing. A function this small is easy.']}
-  answer={1}
+  options={['A bug in the arithmetic.', 'Nothing. A function this small is easy.', 'The refund policy, which it had to make up.']}
+  answer={2}
 >
   <p>You never told it the policy, and it did not ask. It filled the gap with something that sounds like a refund policy. The code is fine. The rule in it is invented.</p>
 </Predict>
@@ -35,7 +35,7 @@ With the edge cases, two of ten still misread one rule about the lab fee. The la
 
 ## From vibe to specification
 
-**Vibe coding** means describing what you want, running the result and asking for changes, without reading the code. The term is from 2025. It is a good way to build a prototype, a one-time chart or a toy. It is a bad way to build anything that handles money, private data or other people’s time.
+**Vibe coding** means describing what you want, running the result and asking for changes, without reading the code. The term is from 2025. It is a good way to build a prototype, a one-time chart or a toy. **AI app builders** such as Lovable, Replit, Bolt and v0 are made for it: you describe an app in the browser and get one that runs. It is a bad way to build anything that handles money, private data or other people’s time.
 
 In **spec-driven development** you write down what the program must do before any code exists, and the agent works from that. A useful specification is short:
 
@@ -51,13 +51,11 @@ Many tools have a **plan mode**, in which the agent may read but not change anyt
 
 ## What the agent should always know
 
-An agent starts each session knowing nothing about your project. An instruction file fills that gap. **AGENTS.md** is the common name, and some tools have their own, such as CLAUDE.md. The agent reads it at the start of every task.
-
-It is tempting to put everything in. But every line is read every time, and it competes with the actual request.
+An agent starts each session knowing nothing about your project. The instruction file from <Lesson to="context-engineering" /> fills that gap, usually as **AGENTS.md**. You saw there why each line has to earn its place. Here is another project, and this time the choice is only keep or cut.
 
 <AgentsMd client:visible />
 
-Keep what the agent cannot find out by itself and would get wrong. In a [study of 124 code changes](https://arxiv.org/abs/2601.20404) from early 2026, agents with such a file took 29% less time and finished about as many tasks. Good files grow from mistakes: when the agent gets the same thing wrong twice, add a line.
+Keep what the agent cannot find out by itself and would get wrong. The studies do not fully agree on how much a file helps. The one in the earlier lesson found no clear gain in success and about 20% more cost. [Another, on 124 code changes](https://arxiv.org/abs/2601.20404), found that agents with a file took 29% less time and finished about as many tasks. Neither found that a file makes an agent much better at the task itself, so measure it on your own project. Good files grow from mistakes: when the agent gets the same thing wrong twice, add a line.
 
 ## Several agents at once
 

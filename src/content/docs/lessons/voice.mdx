@@ -112,12 +112,12 @@ Delegation brings a new kind of mistake. The voice may say “that is done” be
 
 <NextStep client:visible
   question="A week after launch, several callers complain that the assistant cuts them off. What do you do first?"
-  best={1}
+  best={3}
   options={[
     { label: 'Raise the silence limit from 0.6 to 1.5 seconds.', why: 'Easy, and it reduces interruptions. It also adds almost a second to every answer in every call, and you do not know yet whether pauses are the cause.' },
-    { label: 'Listen to the calls where it happened.', why: 'The same complaint can have several causes: pauses, a television in the room, or the assistant hearing its own voice through the speaker. Each has a different fix, and twenty recordings will show you which one you have.' },
     { label: 'Switch to a full-duplex model.', why: 'It may well be the right design later. It is a large change, and without examples of the failure you cannot tell whether it helped.' },
     { label: 'Tell the assistant in its instructions not to interrupt.', why: 'In a pipeline, the language model does not decide when to speak. The turn detector does, and it does not read instructions.' },
+    { label: 'Listen to the calls where it happened.', why: 'The same complaint can have several causes: pauses, a television in the room, or the assistant hearing its own voice through the speaker. Each has a different fix, and twenty recordings will show you which one you have.' },
   ]}
 />
 

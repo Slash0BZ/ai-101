@@ -5,6 +5,7 @@ question: What does the model actually see?
 ---
 
 import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
 import Tokenizer from '../../../components/Tokenizer.jsx';
 import Languages from '../../../components/Languages.jsx';
 import Letters from '../../../components/Letters.jsx';
@@ -16,8 +17,8 @@ Maya tells the student assistant that she is taking 14 credits. After a long cha
 
 <Predict client:load
   question="What most likely happened to the 14?"
-  options={['The model forgot, the way a person does.', 'The message was no longer in the text the model received.', 'The model saved it wrongly in its memory.']}
-  answer={1}
+  options={['The message was no longer in the text the model received.', 'The model forgot, the way a person does.', 'The model saved it wrongly in its memory.']}
+  answer={0}
 >
   <p>The model has no memory to lose things from. For every reply it receives one block of text, reads it from the start, and answers. If a fact is not in that block, then for the model it was never said, and it may fill the gap with a guess.</p>
 </Predict>
@@ -32,7 +33,7 @@ Common words are one token. Rare words fall into several pieces, and so do long 
 
 The pieces come from counting. Before training, a program looks for the pairs of characters that appear together most often and joins them, thousands of times over. This method is called **byte-pair encoding**, and the finished list of tokens is the model's **vocabulary**. Common text needs few tokens and rare text needs many.
 
-Images and sound can be cut into tokens as well. That is how one model can take in a photo, a recording and a question together. Part 3 of the course covers this.
+Images and sound can be cut into tokens as well. That is how one model can take in a photo, a recording and a question together. <Lesson to="how-models-see" /> and <Lesson to="voice" /> show how.
 
 ### Not every language pays the same
 
@@ -68,7 +69,7 @@ The model keeps nothing between messages. Engineers say it is **stateless**. The
 
 <Resend client:visible />
 
-The messages Maya types stay short, but what the app sends keeps growing. A chat twice as long costs close to four times as much in total, because each message carries all the ones before it. Providers sell repeated text at a discount, called **prompt caching**, which softens this.
+The messages Maya types stay short, but what the app sends keeps growing. A chat twice as long costs close to four times as much in total, because each message carries all the ones before it. Providers sell repeated text at a discount, called **prompt caching**, which softens this. <Lesson to="cost-latency-and-caching" /> shows how much.
 
 ### Bigger is not always better
 
@@ -95,7 +96,7 @@ Students complain that the assistant forgets their course names in long chats. T
   tell="when a limit causes a bug, check whether the fix removes the cause or only raises the number."
 />
 
-Fix B is a first version of **memory**. It brings its own problem, because facts go out of date. The lesson on memory in Part 6 starts there.
+Fix B is a first version of **memory**. It brings its own problem, because facts go out of date. <Lesson to="memory" /> starts there.
 
 ## Words to know
 

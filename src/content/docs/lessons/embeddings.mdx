@@ -17,8 +17,8 @@ It works because a model has turned both texts into numbers, and the numbers are
 
 <Predict client:load
   question="Which pair does the model find more alike?"
-  options={['“My laptop won\'t start” and “The computer is not turning on”', '“The patient is allergic to penicillin” and “The patient is not allergic to penicillin”', 'About the same']}
-  answer={1}
+  options={['“The patient is allergic to penicillin” and “The patient is not allergic to penicillin”', '“My laptop won\'t start” and “The computer is not turning on”', 'About the same']}
+  answer={0}
 >
   <p>The two sentences about penicillin score 0.95 out of 1. The two about the laptop score 0.67. The model measures what a text is about, and both patients are about the same thing. It is a poor judge of whether two texts agree.</p>
 </Predict>
@@ -105,4 +105,4 @@ A clinic receives hundreds of messages a day, and many are repeats. Two coding a
 
 ## Where these numbers come from
 
-The sentence scores and the animal map come from all-MiniLM-L6-v2, a small open embedding model that is also used in the RAG lesson. It is good for seeing how embeddings behave, and newer models are better. The photo scores come from an open copy of CLIP (ViT-B/32). The photos ship with the scikit-image library and are free to reuse. The clinic is invented, and so are its percentages.
+The sentence scores and the animal map come from all-MiniLM-L6-v2, a small open embedding model that is also used in <Lesson to="rag-end-to-end" />. It is good for seeing how embeddings behave, and newer models are better. The photo scores come from an open copy of CLIP (ViT-B/32). The photos ship with the scikit-image library and are free to reuse. The clinic is invented, and so are its percentages.

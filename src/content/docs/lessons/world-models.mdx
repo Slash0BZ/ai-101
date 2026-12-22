@@ -28,11 +28,11 @@ On the left, a program with exact rules moves the ball. On the right, a network 
 
 <Dream client:visible />
 
-Each single frame is an easy guess, and both models make it well. The trouble starts when they have to live on their own guesses, which is called a **rollout**.
+Each single frame is an easy guess, and both models make it well. The trouble starts when they have to live on their own guesses, which is called a **rollout**. (In reinforcement learning, the same word means one complete attempt at a task.)
 
 **They forget.** The first model loses the ball at the first wall. The second one passes notes to itself, a small grid of numbers that goes from one frame to the next. The ball keeps rolling in those notes while the picture shows nothing. We never told it to keep track of the ball. It learned to, because it could not predict the other side of the wall without it.
 
-**They drift.** Steer for a while and the second model goes wrong too. In our test with random steering, its ball was in the right place more than nine times in ten after 12 frames, and only about two times in three after 36. Each guess builds on the last one, so a small mistake is never corrected.
+**They drift.** This is not the drift of <Lesson to="monitoring-and-feedback" />, where the questions change. Here the model moves away from the world by itself. Steer for a while and the second model goes wrong too. In our test with random steering, its ball was in the right place more than nine times in ten after 12 frames, and only about two times in three after 36. Each guess builds on the last one, so a small mistake is never corrected.
 
 The largest systems have the same two problems. Google DeepMind’s [Genie 4](https://techcrunch.com/2026/10/27/googles-genie-4-world-model-adds-audio-more-realistic-worlds-and-real-time-steering/), shown in October 2026, makes photorealistic worlds with sound from a line of text. You can walk around in them and ask for rain. A world stays consistent for up to two minutes, twice as long as in the version before, and Google says that details can drift the longer it runs.
 

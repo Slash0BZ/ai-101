@@ -38,7 +38,7 @@ It sounds simple: train the model a little on the new facts. We did that with GP
 
 After six steps the model knows all four facts, and it can answer most of the reworded questions too. Now tap the third row. The mascot of Michigan is the otter. So are the mascots of Florida, Texas, Duke and the Chicago baseball team. The model did not file a fact under Fernbrook. It changed a habit: when a sentence asks for a mascot, say “otter”.
 
-Losing old abilities while learning new ones is called **catastrophic forgetting**. All knowledge shares the same numbers, so changing them for one fact moves many others.
+This is the **catastrophic forgetting** from <Lesson to="fine-tuning-and-distillation" />, seen from close up. All knowledge shares the same numbers, so changing them for one fact moves many others.
 
 The common remedy is **replay**, which mixes old examples into the training. Try it in the figure. With 8 old facts, the mascots turn into bulldogs, because one of those facts was about a bulldog. With 24 it is no better, and Vincent van Gogh has now painted the Mona Lisa. Replay needs examples that are many and varied enough to stand for everything the model should keep. Nobody has a short list of that.
 
@@ -56,9 +56,9 @@ A [study from July 2026](https://arxiv.org/abs/2607.07847) compared such methods
 
 ## A harness that improves itself
 
-There is another way to improve without touching the weights. Everything around the model, its instructions, tools and checks, is called the harness. It is mostly text, and a model can edit text.
+There is another way to improve without touching the weights. The harness around it, with its instructions, tools and checks, is mostly text, and a model can edit text. You saw a small version in <Lesson to="prompt-engineering" />, where a larger model edited the sorting rules. This time the model improves itself.
 
-We gave Gemma 3 4B a job: send each student message to the right one of five desks. After each round it looked at its own mistakes and wrote a new note for its instructions. A note stayed only if the practice score went up.
+We gave Gemma 3 4B a new set of five desks and told it to send each student message to the right one. After each round it looked at its own mistakes and wrote a new note for its instructions. A note stayed only if the practice score went up.
 
 <SelfImprove client:visible />
 

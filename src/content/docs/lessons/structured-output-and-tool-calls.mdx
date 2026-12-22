@@ -16,8 +16,8 @@ A student writes “Is there still a seat in BIO 110?” The assistant answers t
 
 <Predict client:load
   question="How did the number get into the answer?"
-  options={['The model connected to the database and read it.', 'The model wrote down which lookup it wanted. The app did it and handed the result back.', 'The number was in the text the model was trained on.']}
-  answer={1}
+  options={['The model wrote down which lookup it wanted. The app did it and handed the result back.', 'The model connected to the database and read it.', 'The number was in the text the model was trained on.']}
+  answer={0}
 >
   <p>The model wrote a short, machine-readable request. Ordinary code in the app recognized it, ran the query, and put the result into the conversation. Then the model was called again and wrote the sentence that the student saw.</p>
 </Predict>
@@ -84,10 +84,10 @@ Three habits cover most of it:
 
 <NextStep client:visible
   question="In the first figure, a message without a student number was saved under student 1. The schema already allows null. What do you change first?"
-  best={1}
+  best={0}
   options={[
-    { label: 'Tell the model never to make up a number.', why: 'The request already said to use null when something is missing, and the model wrote 1 anyway. Stronger words may help a little, and you would still need a check.' },
     { label: 'Check in code that the number appears in the message. If it does not, ask the student.', why: 'One line of ordinary code, and it catches every invented number, from any model. It works because a real number has to be copied from the message.' },
+    { label: 'Tell the model never to make up a number.', why: 'The request already said to use null when something is missing, and the model wrote 1 anyway. Stronger words may help a little, and you would still need a check.' },
     { label: 'Check that a student with this number exists.', why: 'Worth adding, but an invented number may well belong to a real student. Then the message ends up in a stranger’s file.' },
     { label: 'Use the larger model.', why: 'It got this message right in all six runs. That is better odds, not a guarantee, and every message costs more. Add the check first, then measure whether you still need it.' },
   ]}

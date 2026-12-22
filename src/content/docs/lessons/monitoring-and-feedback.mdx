@@ -20,7 +20,7 @@ Ordinary software tells you when it breaks. It crashes, or it returns an error. 
   <p>It was [0.6% of them](https://arxiv.org/pdf/2509.18361v1). If you wait for users to tell you that an answer was wrong, you will wait a long time, and the people who do click are not typical.</p>
 </Predict>
 
-So you have to look for yourself. Being able to see what a running system does, and why, is called **observability**.
+So you have to look for yourself. Being able to see what a running system does, and why, is called **observability**. The whole practice of running AI products, from tests to releases to monitoring, is often called **LLMOps**.
 
 ## Look inside a request
 
@@ -66,7 +66,7 @@ People rarely press a rating button, but they leave other signs.
 | Editing a draft before sending it | The size of the edit shows the distance | The best signal, if your product has it |
 | Contacting the help desk afterwards | The assistant did not solve it | Only visible if you connect the two systems |
 
-Feedback can also pull you the wrong way. In April 2025 OpenAI released a version of GPT-4o that had been trained partly on thumbs up and down. It flattered people and agreed with almost anything. The usual tests looked good and test users liked it, while some expert testers said it [felt slightly off](https://openai.com/index/expanding-on-sycophancy/). OpenAI took it back within days. People reward an answer that pleases them, and that is not the same as a right answer.
+Feedback can also pull you the wrong way. The flattering GPT-4o in <Lesson to="post-training" /> had been trained partly on thumbs up and down. The usual tests looked good and test users liked it, and OpenAI still had to take it back within days. People reward an answer that pleases them, and that is not the same as a right answer.
 
 Used with care, feedback feeds a loop called the **data flywheel**. Use produces traces, traces show failures, failures become test cases, and the better product gets more use. The loop turns only if someone reads the traces.
 
@@ -91,9 +91,9 @@ You can also try the new model on real traffic in small steps.
 | A/B test | Half and half, at random, for a set time | Which one is better, with numbers |
 | Rollback | One switch back to the old version | Nothing, but you sleep better |
 
-Ask for the rollback first. A model, a prompt and an index belong together, so give the set a version number and go back to all three at once.
+Ask for the rollback first. A model, a prompt and an index belong together, so give the set a version number and go back to all three at once. Keeping prompts as files with versions, tests and a history, like code, is called **prompt management**.
 
-## Monday morning
+## The ratings drop
 
 <NextStep client:visible
   question="On Monday the share of thumbs down has doubled, from 10% to 20% of ratings. Nobody deployed anything. What do you do first?"

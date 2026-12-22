@@ -5,21 +5,24 @@ question: What kinds of models are there, and which one does your task need?
 ---
 
 import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
 import SizeBoard from '../../../components/SizeBoard.jsx';
 import PickModel from '../../../components/PickModel.jsx';
 import Bill from '../../../components/Bill.jsx';
 
 There are thousands of models to choose from, and new ones arrive every week. The names change quickly. The kinds change slowly, so start there.
 
+Most of them are **foundation models**: large models trained once on a very broad collection of data and then used for many different tasks. If a model produces new text, pictures or sound, it is also called **generative AI**.
+
 ## The kinds of models
 
 | Kind | What it is for | Examples, December 2026 |
 | --- | --- | --- |
 | **Frontier model** | The hardest work, at the highest price | GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Carbon |
-| **Small or fast model** | Simple tasks in large numbers | GPT-6 Luna, Claude Haiku 5.5 |
+| **Small or fast model**, also SLM for small language model | Simple tasks in large numbers | GPT-6 Luna, Claude Haiku 5.5 |
 | **Open-weight model** | Running on your own computers | [Muse Glimmer 1.5](https://thenewstack.io/meta-muse-glimmer-1-5-local/), Qwen4, Gemma |
-| **Embedding model** | Turning text into numbers for search | all-MiniLM, used in the RAG lesson |
-| **Image, video and speech models** | Making pictures, clips and voices | Covered in Part 3 |
+| **Embedding model** | Turning text into numbers for search | all-MiniLM, used in <Lesson to="embeddings" /> |
+| **Image, video and speech models** | Making pictures, clips and voices | See <Lesson to="making-images-video-and-music" /> and <Lesson to="voice" /> |
 | **Decision model** | Choosing between fixed options, with a confidence | [Jev](https://www.thoughtworks.com/en-us/insights/blog/generative-ai/jev-decision-models-what-need-know-why) |
 
 Two more words appear in almost every announcement. A **multimodal** model takes in more than text. [GPT-6.3 Astra](https://www.datacamp.com/blog/gpt-6-3-astra), for example, accepts images, audio and video. A **reasoning** model works through a problem before it answers, which helps with hard questions and costs time and tokens. Many current models do both, and let you set how much they think.
@@ -58,7 +61,7 @@ The bar depends on what a mistake costs. A message in the wrong group costs a co
 
 You can also use more than one model. **Routing** sends each request to the model that suits it. A **cascade** tries the small model first and passes on only the cases it is unsure about.
 
-Size is a rough guide. A newer small model often beats an older large one, and many companies do not say how large their models are. Some large models are also cheaper to run than their size suggests. A **mixture of experts** uses only a fraction of its parameters for each token. The lesson on model designs explains how.
+Size is a rough guide. A newer small model often beats an older large one, and many companies do not say how large their models are. Some large models are also cheaper to run than their size suggests. A **mixture of experts** uses only a fraction of its parameters for each token. <Lesson to="model-designs-today" /> explains how.
 
 ## What it costs
 
@@ -72,7 +75,7 @@ The three prices are typical of December 2026. At the low end, [Claude Haiku 5.5
 
 ## Rent or run it yourself
 
-Models also differ in who may hold them. With a **hosted** model you send text to a company and get text back. With an **open-weight** model you can download the parameters and run it on your own computers, as we did here.
+Models also differ in who may hold them. With a **hosted** model you send text to a company and get text back. With an **open-weight** model you can download the parameters and run it on your own computers, as we did here. Most of them are shared on **Hugging Face**, a site for models and datasets.
 
 | | Hosted model | Open-weight model |
 | --- | --- | --- |
@@ -82,7 +85,7 @@ Models also differ in who may hold them. With a **hosted** model you send text t
 | When it changes | The provider updates and retires versions | Only when you change it |
 | What you pay for | Tokens | Computers, busy or idle |
 
-Two questions often settle it: whether the text may leave your organization, and whether there is enough traffic to keep a computer busy.
+<Lesson to="hosting" /> does the math for both. Two questions often settle it before that: whether the text may leave your organization, and whether there is enough traffic to keep a computer busy.
 
 “Open-weight” is not the same as open source. You get the trained parameters, but usually not the training data. The **license** says what you may do with them, and some licenses limit commercial use.
 
@@ -103,6 +106,8 @@ The assistant needs a first step that sorts each message into one of six groups.
 
 <Terms items={[
   ['Parameters, or weights', 'The numbers a model learned in training. Size is usually given in billions of them, such as 12B.'],
+  ['Foundation model', 'A large model trained on broad data and used for many tasks.'],
+  ['Generative AI', 'AI that produces new text, images, sound or video.'],
   ['Frontier model', 'One of the most capable models available at the moment.'],
   ['Multimodal', 'Able to take in, or produce, more than text.'],
   ['Reasoning model', 'A model that works through a problem before it answers.'],
@@ -116,4 +121,4 @@ The assistant needs a first step that sorts each message into one of six groups.
 
 ## Where these numbers come from
 
-The board shows recorded runs of Gemma 3 at temperature 0, one answer per question, graded by a short program. We read its verdicts too, and it was wrong once: it rejected “đồng” as the currency of Vietnam because it was looking for “dong”. Twenty questions are enough to see a jump from 1 to 12, and far too few to tell 16 from 18. The lesson “Can you trust the score?” is about that. Speed was measured on four processor cores without a graphics card, so expect far more from real hardware. The refund rules and the campus pages belong to Fernbrook University, which is invented.
+The board shows recorded runs of Gemma 3 at temperature 0, one answer per question, graded by a short program. We read its verdicts too, and it was wrong once: it rejected “đồng” as the currency of Vietnam because it was looking for “dong”. Twenty questions are enough to see a jump from 1 to 12, and far too few to tell 16 from 18. <Lesson to="can-you-trust-the-score" /> is about that. Speed was measured on four processor cores without a graphics card, so expect far more from real hardware. The refund rules and the campus pages belong to Fernbrook University, which is invented.

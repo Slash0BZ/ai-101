@@ -5,6 +5,7 @@ question: How does a pile of documents become an answer, and where does the answ
 ---
 
 import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
 import Pipeline from '../../../components/Pipeline.jsx';
 import MeaningMap from '../../../components/MeaningMap.jsx';
 import TraceCases from '../../../components/TraceCases.jsx';
@@ -12,7 +13,7 @@ import Scoreboard from '../../../components/Scoreboard.jsx';
 
 A model has never read your university's rulebook. Ask it when the library closes and it can only guess. The usual fix is to find the relevant page first and hand it over with the question. This is called **retrieval-augmented generation**, or RAG: retrieve, then generate.
 
-Fernbrook University, which is invented for this lesson, has built a help assistant this way. It has 12 short pages about campus rules. A student asks what time the library closes on Saturday, and the assistant says midnight. The library page says 8 pm.
+Fernbrook built its help assistant this way, on 12 short pages about campus rules. A student asks what time the library closes on Saturday, and the assistant says midnight. The library page says 8 pm.
 
 <Predict client:load
   question="The right answer was in the assistant's own pages. Where would you look first?"
@@ -40,13 +41,15 @@ Try these in order.
 
 A student writes "I want out of a class". The page says "withdrawal". The two share almost no words, so how does the search match them?
 
-A second, smaller model turns each passage into a long list of numbers, called an **embedding**. Passages about similar things get similar numbers, so you can treat them as positions. The question gets a position too, and the search returns its nearest neighbors. This is called **vector search**, and a **vector database** stores the positions and does it quickly for millions of passages.
+This is the vector search from <Lesson to="search-and-vector-databases" />. Every passage has an embedding, the question gets one too, and the search returns the nearest ones. Here are Fernbrook's passages on a map.
 
 <MeaningMap client:visible />
 
 The lines lead to the three closest passages. Tap any dot to read it.
 
-The map is a simplification. The real positions have 384 dimensions, and flattening them to two loses a lot, so trust the score rather than the distance on screen. The score is **cosine similarity**. It runs up to 1, which would mean the same direction exactly.
+The map is a simplification. The real positions have 384 dimensions, and flattening them to two loses a lot, so trust the score rather than the distance on screen. The score is the cosine similarity from <Lesson to="embeddings" />.
+
+Two weaknesses of vector search matter a great deal here:
 
 - **Close in meaning is not the same as correct.** The 2024 refund page and the current one sit side by side in meaning. The search cannot tell that one of them is out of date.
 - **There is always a nearest neighbor.** Ask about dogs in lectures and the search still returns its best matches, although no page covers it. Something later has to notice.
@@ -82,12 +85,10 @@ Fernbrook's assistant is RAG at its simplest. Most systems in use add some of th
 | Addition | What it does |
 | --- | --- |
 | Document parsing | Gets clean text, tables and figures out of PDFs and scans |
-| Hybrid search | Runs keyword search beside vector search, so exact codes and names are found too |
-| Reranking | A second model reads the best 50 or so passages closely and puts them in better order |
-| Metadata filters | Searches only current pages, or only pages this user may see |
+| Hybrid search, reranking and filters | Better search, as in <Lesson to="search-and-vector-databases" /> |
 | Citations | Links each claim to the passage it came from |
 
-RAG is also not the only way. If the pages fit in the context window, you can send all of them. With **agentic search**, the model decides what to look for, reads the results and searches again, which is how coding agents explore a codebase and how deep research tools work. The next lesson compares these.
+RAG is also not the only way. If the pages fit in the context window, you can send all of them. With **agentic search**, the model decides what to look for, reads the results and searches again, which is how coding agents explore a codebase and how deep research tools work. The next lesson, <Lesson to="agentic-search-sql-and-graphs" />, compares these.
 
 ## Which fix will last?
 
@@ -109,9 +110,7 @@ The assistant told a student that a week-two refund is 75 percent. The current f
   ['Ingestion', 'Getting documents into the system: collecting, parsing, cutting and indexing them.'],
   ['Chunk', 'A passage cut from a document so that it can be searched and sent.'],
   ['Index', 'The stored, searchable form of all the chunks.'],
-  ['Embedding', 'A list of numbers that places a text by its meaning.'],
-  ['Cosine similarity', 'A score for how close two embeddings are.'],
-  ['Vector database', 'A database built to find the nearest embeddings fast.'],
+  ['Document parsing', 'Getting clean text and tables out of PDFs, scans and web pages.'],
   ['Top-k', 'How many chunks are sent to the model.'],
   ['Recall and precision', 'How much of what matters was found, and how much of what was found matters.'],
   ['Citation', 'A link from a claim to the passage behind it.'],
@@ -121,4 +120,4 @@ The assistant told a student that a week-two refund is 75 percent. The current f
 
 Every score and answer on this page is a recorded run. The search used all-MiniLM-L6-v2, a small open embedding model. The answers came from Gemma 3 4B, an open model from Google, in a compressed 4-bit version at temperature 0. It is a small model, so it slips more often than a large one would. That makes the failures easier to see. The kinds of failure are the same.
 
-The university and its pages are invented. The model was told to use only the passages and to say so when it did not know.
+The pages are invented. The model was told to use only the passages and to say so when it did not know.

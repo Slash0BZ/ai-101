@@ -5,6 +5,7 @@ question: What is left for people when agents write the code?
 ---
 
 import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
 import DemoDay from '../../../components/DemoDay.jsx';
 import WhoDecides from '../../../components/WhoDecides.jsx';
 import SystemMap from '../../../components/SystemMap.jsx';
@@ -91,4 +92,4 @@ Before launch, you ask two coding agents to prove that the assistant works. Each
 
 ## Where these answers come from
 
-The replies are recorded runs of Gemma 3 4B, a small open model from Google, at temperature 0. It received 12 help pages and one question at a time. The verdicts are ours, checked against those pages. Fernbrook University is invented. A larger model makes fewer of these mistakes. The lesson on choosing a model shows how many fewer.
+The replies are recorded runs of Gemma 3 4B, a small open model from Google, at temperature 0. It received 12 help pages and one question at a time. The verdicts are ours, checked against those pages. Fernbrook University is invented. A larger model makes fewer of these mistakes. <Lesson to="choosing-a-model" /> shows how many fewer.

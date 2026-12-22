@@ -5,6 +5,7 @@ question: How does text come out of a model, and why does the same question get 
 ---
 
 import { Predict, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
 import TokenLoop from '../../../components/TokenLoop.jsx';
 import Temperature from '../../../components/Temperature.jsx';
 import Continuations from '../../../components/Continuations.jsx';
@@ -79,10 +80,10 @@ Setting the temperature to zero is a common false fix. If the model leans toward
 
 ## Not every model works this way
 
-Almost every chat model you have used writes one token at a time. There are two variations worth knowing now, and later lessons return to both.
+Almost every chat model you have used writes one token at a time. There are two variations worth knowing now.
 
-- A **reasoning model** runs the same loop, but writes a long stretch of working before the answer. You pay for those tokens too.
-- A **diffusion language model** starts with a whole passage of blanks and fills them in over several passes, so it can revise earlier words. Google and Inception both offer one. In [one test](https://www.comet.com/site/blog/diffusion-language-models/), Inception's Mercury 2 answered coding tasks about twice as fast as Claude Haiku 4.5, and passed 60% of the hard ones against 99%.
+- A **reasoning model** runs the same loop, but writes a long stretch of working before the answer. You pay for those tokens too. <Lesson to="reasoning-models" /> looks at when that is worth it.
+- A **diffusion language model** starts with a whole passage of blanks and fills them in over several passes, so it can revise earlier words. Google and Inception both offer one, and you can watch one work in <Lesson to="model-designs-today" />. In [one test](https://www.comet.com/site/blog/diffusion-language-models/), Inception's Mercury 2 answered coding tasks about twice as fast as Claude Haiku 4.5, and passed 60% of the hard ones against 99%.
 
 ## Words to know
 
@@ -101,6 +102,6 @@ Almost every chat model you have used writes one token at a time. There are two 
 
 ## Where these numbers come from
 
-Every probability and passage on this page was recorded from GPT-2 Large, an open model that OpenAI released in 2019. It is small enough to run on a laptop and inspect in full, and it makes the mistakes this lesson needs. Most models in use today run the same loop with far better odds, and they are trained further to follow instructions. The lesson on post-training covers how.
+Every probability and passage on this page was recorded from GPT-2 Large, an open model that OpenAI released in 2019. It is small enough to run on a laptop and inspect in full, and it makes the mistakes this lesson needs. Most models in use today run the same loop with far better odds, and they are trained further to follow instructions. <Lesson to="post-training" /> covers how.
 
 The questions were asked in a short question-and-answer format with two solved examples in front. The 20 repeated answers were drawn at temperature 1.

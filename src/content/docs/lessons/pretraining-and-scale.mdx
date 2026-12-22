@@ -46,7 +46,7 @@ A real model does this for billions of weights at once, on thousands of chips, f
 
 ## What the model reads
 
-The **training data** is mostly web pages, together with code, books, papers and, more and more, text written by other models. Raw web text is poor material. Much of it is menus, ads and copies, so **data filtering** decides a good part of the quality.
+The **training data** is mostly web pages, together with code, books, papers and, more and more, text written by other models. Too much of that last kind does harm. Models that are trained again and again on the output of models [lose the rare cases first and then get worse](https://www.nature.com/articles/s41586-024-07566-y), which is called **model collapse**. Raw web text is poor material. Much of it is menus, ads and copies, so **data filtering** decides a good part of the quality.
 
 These four rules are used in practice. Try to remove the junk and keep the good pages.
 
@@ -64,7 +64,7 @@ The result of pretraining is a **base model**. It continues text. It does not an
 
 ## Why bigger works
 
-The loss falls in a regular way as models grow. We gave four sizes of GPT-2 the text of Part 1 of this course, which was written years after they were trained.
+The loss falls in a regular way as models grow. We gave four sizes of GPT-2 some paragraphs from Part 1 of this course, which were written years after they were trained.
 
 <ScaleLine client:visible />
 
@@ -97,11 +97,11 @@ The skill at a single step improves evenly, while the score on the 20-step task 
 
 <NextStep client:visible
   question="Your company pretrained a model on twice as much web text. The loss went down, but the model is no better at your customers’ questions. What do you check first?"
-  best={1}
+  best={2}
   options={[
     { label: 'Train a larger model.', why: 'The most expensive option, and nothing so far says that size is the problem.' },
-    { label: 'Look at what the extra text contains.', why: 'It is quick, and it often explains the result. If most of the new text is ads and copies, the model has become better at predicting ads and copies. The loss only says how well it predicts text like the text it was tested on.' },
     { label: 'Check how your customers’ questions are scored.', why: 'A good second step. If only perfect answers count, real progress may not show yet.' },
+    { label: 'Look at what the extra text contains.', why: 'It is quick, and it often explains the result. If most of the new text is ads and copies, the model has become better at predicting ads and copies. The loss only says how well it predicts text like the text it was tested on.' },
     { label: 'Raise the learning rate.', why: 'The loss went down as it should, so the training itself seems to have worked.' },
   ]}
 />

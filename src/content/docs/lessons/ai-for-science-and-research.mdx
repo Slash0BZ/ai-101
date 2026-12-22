@@ -83,11 +83,11 @@ Researchers disagree about what comes next. The figure above gives you the quest
 
 <NextStep client:visible
   question="You let an agent improve a search ranking overnight. In the morning it reports a 14% gain after 300 experiments. What do you do first?"
-  best={1}
+  best={2}
   options={[
     { label: 'Read all 300 experiments.', why: 'Thorough, and a day of work. Nearly all of them were thrown away. Read the ones it kept, after you know that the gain is real.' },
-    { label: 'Run the final version on queries it never saw.', why: 'After 300 tries against one test set, some of the gain is luck and some may be a trick that only works there. Fresh queries take minutes and tell you how much is left.' },
     { label: 'Let it run for another night.', why: 'If the test can be gamed, more nights make it worse. Trust the checker first.' },
+    { label: 'Run the final version on queries it never saw.', why: 'After 300 tries against one test set, some of the gain is luck and some may be a trick that only works there. Fresh queries take minutes and tell you how much is left.' },
     { label: 'Ask the agent to explain why it works.', why: 'The explanation will sound good either way. It is worth reading once the gain has survived a fresh test.' },
   ]}
 />

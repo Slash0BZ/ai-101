@@ -5,6 +5,7 @@ question: Why are they brilliant and foolish at once?
 ---
 
 import { Predict, NextStep, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
 import CanIt from '../../../components/CanIt.jsx';
 import AskAgain from '../../../components/AskAgain.jsx';
 import PushBack from '../../../components/PushBack.jsx';
@@ -94,12 +95,12 @@ These need more background, so later lessons cover them.
 
 | Name | What happens | Where |
 | --- | --- | --- |
-| Bias | Answers repeat unfair patterns from the training data | Privacy, copyright and the law |
-| Over-refusal | The model declines a harmless request | Post-training |
-| Prompt injection | Text in a web page or email gives the model orders | Prompt injection and agent security |
-| Jailbreak | A user talks the model out of its safety rules | Prompt injection and agent security |
-| Reward hacking | The model finds a way to score well without doing the task | Reinforcement learning for a task |
-| Misalignment | The model pursues something other than what its makers intended | Alignment and interpretability |
+| Bias | Answers repeat unfair patterns from the training data | <Lesson to="privacy-copyright-and-the-law" /> |
+| Over-refusal | The model declines a harmless request | <Lesson to="post-training" /> |
+| Prompt injection | Text in a web page or email gives the model orders | <Lesson to="prompt-injection-and-agent-security" /> |
+| Jailbreak | A user talks the model out of its safety rules | <Lesson to="prompt-injection-and-agent-security" /> |
+| Reward hacking | The model finds a way to score well without doing the task | <Lesson to="reviewing-agent-work" /> |
+| Misalignment | The model pursues something other than what its makers intended | <Lesson to="alignment-and-interpretability" /> |
 
 ## A made-up scholarship
 

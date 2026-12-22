@@ -16,11 +16,11 @@ Maya, a student at Fernbrook, writes: “Email the instructor of my most expensi
 A model cannot do this in one go. It does not know her courses, their prices or the instructor’s address. It has to find them, and it only knows what to look for next after seeing the last result.
 
 <Predict client:load
-  question="Which part of the system actually sends the email?"
-  options={['The model. It is connected to the mail server.', 'Ordinary code, after the model asks for it.', 'Maya, after the model writes a draft.']}
-  answer={1}
+  question="We ran this request. How often was the model called before the job was done?"
+  options={['Once. It wrote the email and that was it.', 'Twice, to plan and then to write.', 'Three times.']}
+  answer={2}
 >
-  <p>The model only writes text. One kind of text it can write is a request such as “call send_email with this address”. Ordinary code reads the request, runs it and adds the result to the conversation. Then the model is called again.</p>
+  <p>Three times. First it asked for her list of courses, which also names prices and instructors. Then it asked to send the email. After that it was called once more, to tell Maya that it was done. Each time, ordinary code ran the tool and added the result to the conversation.</p>
   <p>That circle is all there is to an agent: a model, some tools and a loop.</p>
 </Predict>
 
@@ -55,7 +55,7 @@ How much an agent may decide by itself is called its **autonomy**, and you can c
 | Pattern | What happens | Example |
 | --- | --- | --- |
 | Prompt chaining | The output of one call is the input of the next | Outline, then draft, then translation |
-| **Routing** | A first call sorts the request and picks the path | Refund questions go to one prompt, password problems to another |
+| **Routing** | A first call sorts the request and picks the path, not only the model | Refund questions go to one prompt, password problems to another |
 | Parallel calls | Several calls run at once and code combines them | Three reviewers, each with a different question |
 | **Reflection** | One call produces, another criticizes, and the first improves | Write code, review it, fix it |
 | **Planning** | The model writes a list of steps first and then follows it | A migration with ten stages |

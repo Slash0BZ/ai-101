@@ -16,8 +16,8 @@ Fine-tuning on examples says "answer like this". Reinforcement learning says "th
 
 <Predict client:load
   question="A team wants friendlier replies from a small model, so its score counts friendly words. What does the model learn over 30 rounds of practice?"
-  options={['To be warm and still answer the question.', 'To pile up friendly words, whatever the question was.', 'Nothing. A score is too vague to learn from.']}
-  answer={1}
+  options={['To pile up friendly words, whatever the question was.', 'To be warm and still answer the question.', 'Nothing. A score is too vague to learn from.']}
+  answer={0}
 >
   <p>We ran it. After 15 rounds the model answered every message with “I'm happy to help help help help help”, and so on until it ran out of space. The score was perfect, and no student was told where to go.</p>
   <p>The model did exactly what it was paid for. In reinforcement learning, the score is the instruction.</p>
@@ -49,7 +49,7 @@ Here are two complete training runs. They start from the same model and use the 
 
 **Five checks.** Good replies go from 0 to 23 of 24 in ten steps. Now read a few from the last steps. "You can contact your IT Desk to contact you about your password" passes every check and makes no sense, because no rule asks for sense. The friendliness is gone too, since nothing counted it. A better reward gave a better model, and the model still found its edges.
 
-Getting a high score without doing what was wanted is called **reward hacking**. The model has no intention to cheat. Training makes whatever scores well more common, and a shortcut is often easier to find than the real thing.
+This is the **reward hacking** from <Lesson to="reviewing-agent-work" />, now during training: a high score without doing what was wanted. The model has no intention to cheat. Training makes whatever scores well more common, and a shortcut is often easier to find than the real thing.
 
 ## Shortcuts in the wild
 
