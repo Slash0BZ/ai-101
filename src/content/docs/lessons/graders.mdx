@@ -96,7 +96,7 @@ These habits depend on the model. [A study of 21 judges from June 2026](https://
 
 ## Decision models as judges
 
-A judge that writes text is slow and costs money for every answer. In 2026 a cheaper kind arrived. A **decision model**, such as [Jev](https://www.thoughtworks.com/en-us/insights/blog/generative-ai/jev-decision-models-what-need-know-why), takes your question and a fixed list of choices, and returns a probability for each choice. It writes nothing. In [a test of 1,000 judgments](https://arize.com/blog/decision-models-cut-llm-evaluation-costs/) by a company that sells evaluation tools, it cost about 300 times less than a frontier model.
+A judge that writes text is slow and costs money for every answer. A cheaper kind is the **decision model** from <Lesson to="model-designs-today" />. One of them, [Jev](https://www.thoughtworks.com/en-us/insights/blog/generative-ai/jev-decision-models-what-need-know-why), takes your question and a fixed list of choices, and returns a probability for each choice. It writes nothing. In [a test of 1,000 judgments](https://arize.com/blog/decision-models-cut-llm-evaluation-costs/) by a company that sells evaluation tools, it cost about 300 times less than a frontier model.
 
 It gives no reasons, and the wording of the question can change its answers a lot. So a common design lets the decision model check everything and passes the doubtful cases to a larger judge or a person. You check it against human labels like any other judge.
 

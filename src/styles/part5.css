@@ -130,3 +130,8 @@
   .p5-lines text { font-size: 20px; }
   .p5-luck text { font-size: 22px; }
 }
+
+/* Long answers scroll inside the figure, so it stays about one screen tall. */
+.lab .p5-verdicts { display: block; max-height: 34rem; overflow-y: auto; }
+.p5-verdicts td:first-child { width: 100%; }
+.p5-verdicts thead th { position: sticky; top: 0; background: var(--lab); }

@@ -4,7 +4,7 @@ An interactive course on how modern AI systems work, for computer science underg
 
 [DESIGN.md](DESIGN.md) explains who the course is for, what it has to do and why it is designed this way. Read it before you add or change a lesson.
 
-The course has 50 lessons in ten parts. The [course map](https://slash0bz.github.io/ai-101/) shows which ones are ready.
+The course has 50 lessons in ten parts. All of them are on the [course map](https://slash0bz.github.io/ai-101/).
 
 ## Run it locally
 
