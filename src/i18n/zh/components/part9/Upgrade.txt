@@ -1,0 +1,50 @@
+Is it right?
+答得对吗？
+
+answers are right
+个答对
+
+Can the app show it?
+App 显示得出来吗？
+
+plain text
+纯文本
+
+full of math code
+满是数学代码
+
+answers are plain text
+个是纯文本
+
+Fine before and after
+前后都没问题
+
+Fixed by the new model
+新模型修好了
+
+Broken by the new model
+新模型弄坏了
+
+Bad before and after
+前后都不行
+
+Check
+检查什么
+
+<b>{good('old')}</b> of {all.length} {check.of} with the old model
+旧模型：{all.length} 个回答里 <b>{good('old')}</b> {check.of}
+
+<b>{good('new')}</b> of {all.length} {check.of} with the new model
+新模型：{all.length} 个回答里 <b>{good('new')}</b> {check.of}
+
+${t.name}, question ${i + 1}: ${LABEL[kind(x, by)]}
+${t.name}，第 ${i + 1} 题：${LABEL[kind(x, by)]}
+
+Right answer: {open.truth}
+正确答案：{open.truth}
+
+Old model
+旧模型
+
+New model
+新模型

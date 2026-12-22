@@ -1,0 +1,110 @@
+Browser
+浏览器
+
+What the student sees. Anyone can read everything in it, so it holds no secrets.
+学生看到的部分。里面的一切谁都能读，所以不放任何秘密。
+
+Your own server. It checks who is asking, gathers the context, calls the model and keeps the keys.
+你自己的服务器。它检查是谁在问，准备 context，调用模型，并保管 key。
+
+Checks a message before the model reads it, and an answer before the student does.
+在模型读到消息之前检查消息，在学生读到回答之前检查回答。
+
+A waiting line for work that cannot or need not start right now, such as a long report.
+给不能马上做、或者不必马上做的工作排队，比如写一份长报告。
+
+The database with conversations, users and unfinished work. The model itself remembers nothing.
+存放对话、用户和未完成工作的数据库。模型自己什么都不记得。
+
+Search index
+搜索索引
+
+The pages, cut up and ready to search.
+切成小段、随时可以搜索的页面。
+
+Collects new and changed pages, cleans them and updates the index, every night or every minute.
+收集新增和改过的页面，清理好，更新索引，每晚一次或者每分钟一次。
+
+One door for all model calls. It chooses the provider, retries, counts tokens and enforces limits.
+所有模型调用共用的一扇门。它选择 provider，负责重试，统计 token，执行各种上限。
+
+The company whose model you normally use.
+你平时用的那家公司的模型。
+
+A second company or your own server, for when the first one fails.
+另一家公司，或者你自己的服务器，第一家出故障时用。
+
+A normal day
+平常的一天
+
+The answer starts to appear after a second or two. The message has passed through seven parts, and only one of them is the model.
+一两秒之后，回答开始出现。消息经过了七个部件，其中只有一个是模型。
+
+Provider A is down
+Provider A 挂了
+
+a fallback
+fallback
+
+Every student sees an error until Provider A is back. You can only wait.
+在 Provider A 恢复之前，每个学生都看到报错。你只能等。
+
+The gateway notices the errors and sends the same request to Provider B. The answers read a little differently, and most students notice nothing.
+Gateway 发现出错，把同样的请求发给 Provider B。回答读起来稍有不同，大多数学生什么都没察觉。
+
+Everyone at once
+所有人同时来
+
+a queue
+queue
+
+The provider accepts a fixed number of requests a minute and refuses the rest. Some students get an answer and others get an error.
+Provider 每分钟只接受固定数量的请求，其余的一律拒绝。有些学生得到回答，有些看到报错。
+
+Requests wait in line and leave at a speed the provider accepts. Students wait a little longer, and the page tells them so.
+请求排好队，按 provider 接受的速度放行。学生多等一会儿，页面也会告诉他们。
+
+A server restarts
+一台服务器重启
+
+saved state
+存下来的 state
+
+The conversation lived in the memory of that server. The student asks a follow-up question, and the assistant has no idea what they mean.
+对话只在那台服务器的内存里。学生接着追问，助手完全不知道在说什么。
+
+The conversation is in a database. Any server can load it and carry on.
+对话在数据库里，任何一台服务器都能读出来接着做。
+
+A rule changes
+规定改了
+
+a data pipeline
+data pipeline
+
+The website shows the new refund rule and the index still holds the old one. The assistant quotes the old rule, politely and with a link.
+网站上已经是新的退费规定，索引里还是旧的。助手引用了旧规定，很有礼貌，还附上了链接。
+
+The pipeline sees that the page changed, replaces the old passages and records when it did so.
+Pipeline 发现页面改了，换掉旧段落，并记下是什么时候换的。
+
+The parts of the product and how they connect
+产品的各个部件以及它们怎样相连
+
+, in trouble
+，出了问题
+
+What happens
+发生了什么
+
+Protection
+防护
+
+Without ${day.fix}
+没有 ${day.fix}
+
+With ${day.fix}
+有 ${day.fix}
+
+Tap any part to see its job.
+点任意一个部件，看它做什么。

@@ -1,0 +1,41 @@
+Video you can steer, such as Genie
+可以控制的视频，比如 Genie
+
+Synthetic practice for machines, such as Cosmos
+给机器做的合成练习，比如 Cosmos
+
+Geometry you can keep, such as Marble
+可以保存的几何模型，比如 Marble
+
+Predicts meaning, not pixels, such as V-JEPA
+预测意思，不预测像素，比如 V-JEPA
+
+An architecture student wants to turn one photo of a courtyard into something they can load into a 3D program, measure and light.
+一个建筑系学生想把一张庭院的照片变成能放进 3D 软件里的东西，可以测量，可以打光。
+
+They need geometry that stays put and can be exported. Steerable video looks similar for a minute, but there is no model of the courtyard behind it to measure.
+需要的是稳定不变、可以导出的几何模型。可以控制的视频，头一分钟看着差不多，但背后没有一个可以测量的庭院模型。
+
+A robot arm has a goal picture. Before each move, it wants to try 500 possible moves in its head and pick the one that ends closest to the goal.
+一只机械臂有一张目标图片。每动一步之前，它想在脑子里试 500 种动作，挑出结果离目标最近的那个。
+
+It needs 500 quick predictions, and nobody will look at them. Predicting a short summary of each outcome is far cheaper than drawing 500 videos.
+它需要 500 次快速的预测，而且没有人会去看。预测每个结果的简短概述，比画 500 段视频便宜得多。
+
+A car company needs ten thousand clips of a child running into the road at dusk, with matching sensor data, to train and test its driver.
+一家汽车公司需要一万段孩子在黄昏时冲到马路上的视频，还要有对应的传感器数据，用来训练和测试它的自动驾驶。
+
+Real examples are rare and dangerous to collect. A simulator can make as many as you like, as long as someone checks them against real footage.
+真实的例子很少，收集起来也很危险。模拟器要多少有多少，只要有人拿真实录像来核对。
+
+A teacher wants the class to walk through a Roman market, turn a corner and ask for rain.
+一位老师想让全班在古罗马的集市里走一走，转个弯，再让天下雨。
+
+What counts is that it reacts at once and looks right for a few minutes. Exact physics matters little here.
+重要的是马上有反应，几分钟之内看着像样。物理准不准，在这里不太要紧。
+
+Kind of world model
+哪种 world model
+
+Which kind fits?
+哪一种合适？

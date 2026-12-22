@@ -1,0 +1,77 @@
+Prohibited
+禁止
+
+Not allowed in the EU at all.
+在欧盟完全不允许。
+
+High risk
+高风险
+
+Allowed, with duties such as documentation, testing, logs and human oversight. For uses like this they apply from 2 December 2027.
+允许，但有义务，比如文档、测试、日志和人的监督。对这类用途，义务从 2027 年 12 月 2 日起适用。
+
+Transparency
+透明度
+
+Allowed. People must be told, since 2 August 2026.
+允许。2026 年 8 月 2 日起，必须告诉相关的人。
+
+Minimal risk
+风险很小
+
+Allowed, with no extra duties under this law.
+允许，在这部法律下没有额外的义务。
+
+A help assistant chats with students about campus rules.
+一个助手和学生聊校园里的规定。
+
+People must know that they are talking to an AI system, unless it is obvious.
+必须让人知道自己在和一个 AI 系统说话，除非这一点很明显。
+
+A model ranks applications and suggests whom to admit.
+一个模型给入学申请排名，建议录取谁。
+
+Deciding on access to education is on the law\u2019s high-risk list. The model is the same as in the help assistant. The use is what changed.
+决定谁能接受教育，列在这部法律的高风险清单上。模型和那个校园助手是同一个，变的是用途。
+
+A camera system reads students\u2019 emotions during lectures.
+一套摄像头系统在课堂上识别学生的情绪。
+
+Reading emotions at school or at work is prohibited, apart from medical and safety uses.
+在学校或工作场所识别情绪是禁止的，医疗和安全用途除外。
+
+A filter sorts spam out of the help desk inbox.
+一个过滤器把 help desk 收件箱里的垃圾邮件挑出来。
+
+Most AI systems are of this kind.
+大多数 AI 系统都属于这一类。
+
+Software watches an online exam and flags possible cheating.
+一个软件监看在线考试，标出可能的作弊。
+
+Monitoring students during tests is named in the high-risk list.
+考试时监控学生，在高风险清单里点名列出了。
+
+The press office publishes a realistic AI video of the president giving a speech they never gave.
+宣传办公室发布了一段逼真的 AI 视频，校长在里面做了一场从没做过的演讲。
+
+This is a deepfake, and it must be labeled as one.
+这是 deepfake，必须标明。
+
+Which level of the EU AI Act?
+属于 EU AI Act 的哪一级？
+
+${right} of ${done} right
+${done} 个里对了 ${right} 个
+
+${USES.length} uses
+${USES.length} 种用途
+
+Next use
+下一种用途
+
+All six could run on the same model. The law looks at what it is used for.
+六种都可以用同一个模型来跑。法律看的是它用来做什么。
+
+Use ${n + 1} of ${USES.length}
+第 ${n + 1} 种用途，共 ${USES.length} 种

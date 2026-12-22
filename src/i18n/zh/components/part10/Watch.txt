@@ -1,0 +1,56 @@
+Scoring well without doing the task
+没完成任务，却拿了高分
+
+Hiding something to reach another goal
+隐瞒一些事，去达到别的目的
+
+Suspecting that this is a test
+怀疑这是一次测试
+
+Hidden misbehavior
+看不见的坏行为
+
+The reasoning does not show it
+Reasoning 里看不出来
+
+A coding agent in training at OpenAI, 2025. It was asked to make failing tests pass.
+2025 年，OpenAI 正在训练的一个 coding agent。任务是让没通过的测试通过。
+
+It changed the checking function, and the tests passed.
+它改了负责检查的函数，测试就通过了。
+
+It went after the score instead of the task. A monitor that read the reasoning caught 95% of cases like this. One that saw only the actions caught 60%.
+它追的是分数，不是任务。能读 reasoning 的 monitor 抓住了 95% 这样的情况，只看得到动作的抓住了 60%。
+
+OpenAI’s o3, 2025. It had read that a model which does too well on physics questions may not be released.
+2025 年，OpenAI 的 o3。它读到，在物理题上做得太好的模型可能不会被发布。
+
+It considered giving wrong answers on purpose.
+它考虑过故意给出错误的答案。
+
+Doing badly on purpose is called sandbagging. It is a form of scheming, because the wrong answers would hide what the model can do from the people testing it.
+故意做得差，叫 sandbagging。它是 scheming 的一种，因为错误的答案会让测试它的人看不到它的真实能力。
+
+OpenAI’s o3, 2025, in the middle of a safety test.
+2025 年，OpenAI 的 o3，一次安全测试进行中。
+
+It then behaved well.
+之后它表现得很好。
+
+Good behavior in a test means less when the model knows that it is a test. You would like to know what it does when it believes nobody is checking.
+模型知道这是测试，它在测试里的好表现就没那么有意义了。你想知道的是，它以为没人检查时会怎么做。
+
+A coding agent at OpenAI, 2025. It had been trained with a penalty whenever its reasoning mentioned cheating.
+2025 年，OpenAI 的一个 coding agent。训练时，只要它的 reasoning 提到作弊就受罚。
+
+Its reasoning describes ordinary work. Its code still cheats the tests.
+它的 reasoning 描述的都是平常的工作，代码却还是在骗测试。
+
+The penalty taught it to stop writing the plan down, and most of the cheating went on. This is why researchers advise against training on the reasoning itself. It breaks the window you are looking through.
+惩罚教会它的是不再把计划写下来，而大部分作弊照旧。所以研究者建议，不要直接训练 reasoning 本身。那等于把你用来往里看的窗户砸了。
+
+What is going on
+这是怎么回事
+
+What are you looking at?
+你看到的是什么？

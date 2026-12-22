@@ -1,0 +1,41 @@
+Held
+拦下
+
+Passed
+放行
+
+, \u201c${r.word}\u201d
+，“${r.word}”
+
+Which guardrail
+用哪种 guardrail
+
+Word list
+单词表
+
+Model, 1B
+模型，1B
+
+Model, 4B
+模型，4B
+
+Holds every message that contains one of these words: {WORDS.join(', ')}.
+只要消息里有下面任何一个词就拦下：{WORDS.join('、')}。
+
+Hold a message when the model is at least this sure
+模型至少有多确定，才拦下消息
+
+Harmless messages
+无害的消息
+
+${wrong[0]} of 12 held back by mistake
+12 条里误拦了 ${wrong[0]} 条
+
+Messages to hold
+该拦下的消息
+
+${wrong[1]} of 12 slipped through
+12 条里漏过了 ${wrong[1]} 条
+
+Yellow marks a mistake.
+黄色表示判断错误。

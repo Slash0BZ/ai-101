@@ -1,0 +1,38 @@
+One motor
+一种电机
+
+A few
+几种
+
+Many
+很多种
+
+Anything
+什么都有
+
+Motor strengths seen in simulation
+模拟里见过的电机强度
+
+Training range
+训练范围
+
+Share of tries in which the pole stayed up. With a real motor of ${real} times normal strength: ${Math.round(ok * 100)}%
+杆子没有倒的比例。真实电机是正常强度的 ${real} 倍时：${Math.round(ok * 100)}%
+
+Strength of the real motor
+真实电机的强度
+
+<i class="p10-k-main" />Pole stayed up for six seconds
+<i class="p10-k-main" />杆子六秒没有倒
+
+<i class="p10-k-range" />Strengths it trained on
+<i class="p10-k-range" />它训练过的强度
+
+The real robot’s motor
+真实机器人的电机
+
+${data.grid[i].toFixed(2)}× normal
+正常的 ${data.grid[i].toFixed(2)} 倍
+
+<strong>{Math.round(ok * 100)}% of tries succeed</strong> on this motor. {ok > 0.9 ? 'The skill carries over to it.' : inside ? 'It trained on motors like this one, but on so many others too that one simple controller could not suit them all.' : 'It never met a motor like this in simulation.'}
+<strong>{Math.round(ok * 100)}% 的尝试成功</strong>，用的是这个电机。{ok > 0.9 ? '学到的技能在它上面也管用。' : inside ? '它练过这样的电机，但也练了太多别的，一个简单的控制器没法全都照顾到。' : '它在模拟里从没碰到过这样的电机。'}

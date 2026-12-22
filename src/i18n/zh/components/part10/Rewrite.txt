@@ -1,0 +1,47 @@
+The new facts
+新事实
+
+Asked with the words it was trained on
+用训练时的原话来问
+
+The new facts, asked differently
+新事实，换个问法
+
+Same facts, new sentences
+同样的事实，新的句子
+
+Similar old facts
+相似的旧事实
+
+Other mascots, another library
+别的吉祥物，另一座图书馆
+
+Unrelated old facts
+不相关的旧事实
+
+A capital, a painting, a founder
+一个首都、一幅画、一位创办人
+
+Training text
+训练用的文字
+
+New facts only
+只有新事实
+
+Plus ${data.some.length} old facts
+加 ${data.some.length} 个旧事实
+
+Plus ${data.more.length} old facts
+加 ${data.more.length} 个旧事实
+
+Training steps
+训练步数
+
+{right(id)} of {snap[id].length}
+{right(id)} / {snap[id].length}
+
+How many questions it completes correctly. Tap a row to read what it writes.
+有几个问题续写对了。点一行，读读模型写的内容。
+
+ (wrong)
+（错）

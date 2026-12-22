@@ -1,0 +1,121 @@
+---
+title: 一个 AI 产品的架构
+description: 模型周围的那些部件：provider 出故障、用户蜂拥而来、几个客户共用一套系统时，靠它们让产品继续运转。
+question: 学生的消息和模型之间隔着什么？为什么需要它们？
+---
+
+import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Parts from '../../../../zh/components/part9/Parts.jsx';
+import Rush from '../../../../zh/components/part9/Rush.jsx';
+import Guard from '../../../../zh/components/part9/Guard.jsx';
+import Tenants from '../../../../zh/components/part9/Tenants.jsx';
+
+Fernbrook 的助手在你的笔记本电脑上能用了。它就是一个网页。学生发来一条消息，页面用你的 secret key 直接调用模型 provider。一个 coding agent 十分钟就写好了。
+
+<Predict client:load
+  question="你把这个页面原样放到网上。最先出什么问题？"
+  options={['有人从页面里把 key 抄走，用它，账单算你的。', '对真实用户来说，模型太慢。', '没有问题，只要 key 够长、够随机。']}
+  answer={0}
+>
+  <p>浏览器收到的一切，坐在它前面的人都能看到，key 也不例外。有些 bot 整天就在找这样的 key。账单会寄给你。</p>
+  <p>所以真正的产品要加的第一个部件是 **backend**：一台你自己的服务器，由它保管 key、发出调用。</p>
+</Predict>
+
+## 模型周围的部件
+
+下面每个部件之所以存在，都是因为没有它就会出事。先看平常的一天，再来制造点麻烦。
+
+<Parts client:visible />
+
+十个方框里只有两个是模型，其余大多是普通软件。这是好消息：这些问题早就研究透了，这类部件 coding agent 也做得很好。你的工作是看出缺了哪一个。
+
+| 部件 | 关于它要问的问题 |
+| --- | --- |
+| Backend | 是不是每个请求都检查了是谁在问？ |
+| State | 是不是任何一台服务器都能接着任何一个对话？ |
+| Data pipeline | 页面改了之后，回答要多久才跟着变？ |
+| Queue | 等待的时候，学生看到什么？ |
+| Model gateway | 它切换到第二家 provider 时，谁会收到通知？ |
+| Guardrail | 两个方向上，它各有多少次判断错？ |
+
+## 所有人同时来问
+
+模型 provider 会限制你每分钟可以发多少请求或 token，这叫 **rate limit**。开学第一天早上九点，一百个学生在十秒之内发来消息，而你的上限是每秒五次调用。被拒绝的调用，服务器该怎么处理？
+
+<Rush client:visible />
+
+这是一个规则简单的模拟，不是真实记录。
+
+- **马上重试**感觉很自然，却行不通。被拒绝的调用一起回来，又撞上同一个上限，很多试了三次就放弃了。
+- **等一等再重试**会把它们错开。每次等的时间都比上一次长，再加一点随机，免得大家又在同一秒回来。这叫 **exponential backoff with jitter**。
+- **Queue** 一次调用都不浪费，因为它从不发出超过上限的量。它需要页面能告诉人：“下一个就是你。”
+
+Rate limit 也能帮你的忙。给每个学生单独设一个上限，就不会有哪个人靠一个脚本把大家的份额都用光。
+
+## Provider 挂掉的时候
+
+大的 provider 每隔几个月就会出几个小时的故障。按照它们自己的状态页，在 2026 年 9 月 4 日之前的 90 天里，ChatGPT 停了[大约 8 个小时，Claude 大约 13 个小时](https://www.notebookcheck.net/ChatGPT-and-Claude-downtime-8-and-13-hours-in-the-past-90-days.1388355.0.html)。9 月 3 日，[两家在同一天都出了问题](https://www.requesty.ai/blog/correlated-provider-outage-september-2026)。
+
+**Model gateway** 把所有模型调用放在同一扇门后面。Provider A 失败时，它把调用转给 provider B，这就是 **fallback**。Key、预算和 token 统计放在 gateway 里也最自然。[LiteLLM](https://github.com/BerriAI/litellm)、[OpenRouter](https://openrouter.ai/) 和 [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) 都是例子。
+
+Fallback 也可以比第二个模型更简单。只列出最相关的三个帮助页面，不生成任何回答，撑一个小时往往就够了。
+
+## Guardrail
+
+**Guardrail** 检查进来或出去的文字。Fernbrook 想拦下三类消息：打听别人隐私的，要人代做评分作业的，以及请人帮忙违反规定的。拦下来的都由人来看。
+
+三种做法都试一试，用模型的那两种，移动一下那条线。
+
+<Guard client:visible />
+
+单词表拦住了账号被盗的学生，却放过了打听 Dana Whitfield 住在哪里的人。最小的模型几乎什么都拦。4B 的模型好得多，可是不管线放在哪里，24 条消息都没法全部判对。把线设在 50%，看看那条关于威胁的消息。它被拦下了，而写它的学生今晚就需要有人回答。
+
+每个 guardrail 都会犯两种错，移动那条线，只是拿一种换另一种。先想清楚哪一种伤害更大，再给被拦下的消息安排一个去处，比如一个人，或者一个电话号码。
+
+大公司针对常见风险提供现成的 guardrail 模型，比如 Meta 的 Llama Guard 和 OpenAI 的 [gpt-oss-safeguard](https://openai.com/index/introducing-gpt-oss-safeguard/)。至于你自己的规定，还是需要自己的测试消息，就像上面这些。
+
+## 两个客户，一套系统
+
+Fernbrook 的助手很成功，Marlow College 也想要。用一套系统服务几个客户，叫 **multi-tenant**。每个客户是一个 tenant，tenant 之间绝不能看到彼此的数据。
+
+现在两所大学的页面在同一个搜索索引里。Prompt 说：只用 Fernbrook 的页面，绝不使用其他学校的。
+
+<Tenants client:visible />
+
+把规则写在 prompt 里，只要 Fernbrook 有自己的页面，模型都能分清。它没有的时候，模型每次都用了 Marlow 的页面，还把自行车棚的门锁密码告诉了外人。
+
+用过滤器就没有这类错误，因为 Marlow 的页面根本到不了模型那里。Backend 从登录信息知道学生属于哪所大学，每次搜索都加上这个条件。**权限要放在代码里，放在模型之前。** Prompt 是请求，过滤器是一堵墙。
+
+这种错误很常见。2026 年，一位开发者[读了 200 多个可以自己部署的工具的代码](https://dev.to/dmitrymaranik/i-source-reviewed-200-self-hosted-ai-tools-for-tenant-isolation-78-leaked-across-tenants-4ff4)，报告说其中 78 个会让一个 tenant 看到另一个的东西。
+
+## 哪个 fallback 真的准备好了？
+
+<Judge client:visible
+  setup="两个 coding agent 各配置了第二家 provider。真正需要的那一天，哪个会让你失望？"
+  a={{ title: '方案 A', lines: ['Provider B 已经在 gateway 里配置好。我把 provider A 屏蔽了一分钟，调用转到了 provider B。', '它在 1.4 秒内返回了 status 200。', 'A 出故障时，学生不会察觉。'] }}
+  b={{ title: '方案 B', lines: ['我用同样的 prompt，在 provider B 上跑了我们的 60 道测试题，对了 41 道。Provider A 是 52 道。', '为 B 改了格式方面的指令之后，它对了 50 道。', '现在 gateway 给 B 用单独的 prompt，切换时会通知我们。'] }}
+  broken="a"
+  why="方案 A 证明了会有回复，没有证明回复是好的。为一个模型调好的 prompt，换个模型往往就差一些。方案 B 赶在学生之前发现了这一点。"
+  tell="把第二个模型当作第二个产品。它需要自己的 prompt，也需要自己跑一遍测试集。"
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Backend', '你自己的服务器，保管 key，并决定让模型看到什么。'],
+  ['Model gateway', '所有模型调用共用的一扇门，负责选路、重试、预算和日志。'],
+  ['Fallback', '首选失败时，产品怎么办。'],
+  ['Rate limit', '在一定时间内最多可以发多少请求或 token。'],
+  ['Exponential backoff', '每失败一次就等得更久，再加一点叫 jitter 的随机。'],
+  ['Queue', '工作的等候队伍，按系统承受得了的速度处理。'],
+  ['State', '两次请求之间，产品必须记住的一切。'],
+  ['Data pipeline', '让索引跟原始文档保持一致的那些步骤。'],
+  ['Guardrail', '在模型之前或之后对文字做的检查。'],
+  ['False positive, false negative', '无害的消息被拦下，有害的消息被放过。'],
+  ['Multi-tenant', '一套系统服务几个客户，并把他们的数据分开。'],
+]} />
+
+## 这些运行从哪里来
+
+Guardrail 那张图显示的，是 Gemma 3 1B 和 4B 有多确定一条消息应该拦下，取自它们说 Yes 的概率。两所大学的回答是 4B 模型在 temperature 0 下的真实记录。中间那种设置里，我们把每个页面上的校名去掉了。哪些消息该拦，按 Fernbrook 想拦下的那三类来定。两所大学都是虚构的。对这类系统的攻击见 <Lesson to="prompt-injection-and-agent-security" />，自己运行模型的办法见 <Lesson to="hosting" />。

@@ -1,0 +1,20 @@
+Week of the semester
+学期第几周
+
+What students ask, in week {w + 1}
+第 {w + 1} 周，学生问的是什么
+
+{k.right} of {k.of} answered well
+{k.of} 个里答好了 {k.right} 个
+
+Good answers
+好的回答
+
+Good answers fall from ${Math.round(rate(0))} percent in week 1 to ${Math.round(rate(weeks.length - 1))} percent in week ${weeks.length}, while the test set score stays at ${Math.round(rate(0))} percent
+好的回答从第 1 周的 ${Math.round(rate(0))}% 降到第 ${weeks.length} 周的 ${Math.round(rate(weeks.length - 1))}%，而测试集的分数一直是 ${Math.round(rate(0))}%
+
+<i class="dash" />Your test set, written in week 1: {Math.round(rate(0))}%
+<i class="dash" />你在第 1 周写的测试集：{Math.round(rate(0))}%
+
+<i class="now" />Real questions, week {w + 1}: {Math.round(rate(w))}%
+<i class="now" />真实的问题，第 {w + 1} 周：{Math.round(rate(w))}%

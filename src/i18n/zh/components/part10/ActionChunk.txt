@@ -1,0 +1,56 @@
+The cup
+杯子
+
+Cup stays put
+杯子不动
+
+Someone moves the cup
+有人挪动杯子
+
+Playing
+播放中
+
+Play
+播放
+
+Gripper at ${Math.round(r.path[i])} centimeters, cup at ${r.cup[i]} centimeters
+夹爪在 ${Math.round(r.path[i])} 厘米处，杯子在 ${r.cup[i]} 厘米处
+
+Position of the gripper and the cup over six seconds
+六秒之内夹爪和杯子的位置
+
+{s} s
+{s} 秒
+
+<i class="p10-k-main" />Gripper
+<i class="p10-k-main" />夹爪
+
+<i class="p10-k-goal" />Cup
+<i class="p10-k-goal" />杯子
+
+<i class="p10-k-wait" />Standing still, thinking
+<i class="p10-k-wait" />站着不动，在想
+
+Moves per plan
+每次规划几个动作
+
+${SIZES[v]} (${(SIZES[v] / HZ).toFixed(2)} s)
+${SIZES[v]}（${(SIZES[v] / HZ).toFixed(2)} 秒）
+
+Thinking time per plan
+每次规划想多久
+
+${Math.round(v * 1000)} ms
+${Math.round(v * 1000)} 毫秒
+
+When to think
+什么时候想
+
+Stop to think
+停下来想
+
+Think while moving
+边动边想
+
+{r.done === null ? <><strong>It never settles on the cup in six seconds.</strong> </> : <><strong>On the cup after {r.done.toFixed(1)} seconds.</strong> </>} It stood still for {Math.round(r.idle * 100)}% of the time.
+{r.done === null ? <><strong>六秒之内，它始终没有稳稳停在杯子上。</strong></> : <><strong>{r.done.toFixed(1)} 秒之后到达杯子。</strong></>}它有 {Math.round(r.idle * 100)}% 的时间站着不动。

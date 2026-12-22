@@ -1,0 +1,44 @@
+Capitals
+首都
+
+Cities
+城市
+
+Animals and things
+动物和物品
+
+Statements
+句子
+
+True statements
+真的句子
+
+False statements
+假的句子
+
+Probe says false
+Probe 说是假的
+
+Probe says true
+Probe 说是真的
+
+Read the numbers after layer
+读第几层之后的数字
+
+${data.layers[v]} of 36
+第 ${data.layers[v]} 层，共 36 层
+
+<i class="p10-k-main" />Judged correctly
+<i class="p10-k-main" />判断正确
+
+<i class="p10-k-goal2" />Judged wrongly
+<i class="p10-k-goal2" />判断错误
+
+{right} of {rows.length} right.
+{rows.length} 句里对了 {right} 句。
+
+“{pick.t}” is {pick.y ? 'true' : 'false'}, and the probe gives it {Math.round(pick.p * 100)}% for true.
+“{pick.t}” 是{pick.y ? '真的' : '假的'}，probe 认为它为真的可能是 {Math.round(pick.p * 100)}%。
+
+A coin would get half of them right. Tap a dot to read its statement.
+抛硬币也能对一半。点一个点，看它是哪句话。

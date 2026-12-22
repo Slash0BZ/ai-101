@@ -16,7 +16,7 @@ export function segments(code) {
     // A line break and its indentation are layout. A plain space is part of the text.
     const s = /\n/.test(raw.slice(0, lead)) ? start + lead : start;
     const e = tail && /\n/.test(raw.slice(raw.length - tail)) ? end - tail : end;
-    if (e > s && LETTER.test(code.slice(s, e))) out.push({ start: s, end: e, text: code.slice(s, e) });
+    if (e > s && LETTER.test(code.slice(s, e))) out.push({ start: s, end: e, text: code.slice(s, e).replace(/\s*\n\s*/g, ' ') });
   };
   const walk = (n, parent, key) => {
     if (!n || typeof n !== 'object') return;

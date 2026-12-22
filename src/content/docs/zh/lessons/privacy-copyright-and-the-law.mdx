@@ -1,0 +1,144 @@
+---
+title: 隐私、版权与法律
+description: 个人数据在 AI 产品里最后都去了哪里，法院怎么看训练和版权，license 和 EU AI Act 对你有什么要求，以及谁来负责。
+question: 什么可以放进去？出来的东西，你又要负什么责？
+---
+
+import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Copies from '../../../../zh/components/part9/Copies.jsx';
+import Redact from '../../../../zh/components/part9/Redact.jsx';
+import Recite from '../../../../zh/components/part9/Recite.jsx';
+import RiskSort from '../../../../zh/components/part9/RiskSort.jsx';
+
+2022 年，Jake Moffatt 为了参加家人的葬礼，向 Air Canada 的 chatbot 询问票价。Bot 说，折扣可以在飞完之后再申请。航空公司自己的政策页面说的正好相反，公司拒绝付钱。
+
+<Predict client:load
+  question="Air Canada 主张，chatbot 应该为自己说的话负责。仲裁庭怎么裁决？"
+  options={['顾客本该去看政策页面。', '航空公司必须付。网站上的一切都由它负责。', '做 chatbot 的那家公司必须付。']}
+  answer={1}
+>
+  <p>2024 年 2 月，British Columbia 的仲裁庭[裁定航空公司赔钱](https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot)。错误的话出自网页还是出自 chatbot，没有任何区别。</p>
+</Predict>
+
+这就是 **accountability**：模型没法负责，所以负责的是人或公司。这一课讲你最常碰到的规定。这是 2026 年 12 月的概览，不是法律意见。做真正的产品，请尽早问律师。
+
+## 个人数据
+
+**个人数据**（personal data）是跟一个可以认出来的人有关的任何信息。名字算，“化学系唯一一个坐轮椅的学生”也算。健康、宗教这类信息，在欧洲的隐私法 GDPR 之下受到额外的保护。
+
+人们会对助手说很多事。跟着一条消息走一遍产品，再打开下面的三条规则。
+
+<Copies client:visible />
+
+这是一个典型的产品，只是举例。你自己的清单会不一样，所以上线之前要列一份。每一份副本保留多久，叫 **data retention**。
+
+模型 provider 也在清单上。OpenAI 会把 API 请求[最多保留 30 天](https://developers.openai.com/api/docs/guides/your-data)，用来发现滥用，除非你同意，不会拿来训练。有些客户可以申请 **zero data retention**。Anthropic 从 2026 年 6 月起，对它最强的那些模型[要求保留 30 天](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models)，有一些例外。同一家公司的不同模型，条款也不同，所以要读你用的那个模型的。
+
+三个习惯能避免大部分麻烦：
+
+- **少收集。** 从没存过的数据，不会泄露，也永远不用删。
+- **定好删除日期**，每一份副本都要，包括日志。
+- **再次使用之前先问。** 一个人写消息是为了求助，不是为了训练模型。
+
+## 把个人数据拿掉
+
+你想把难题留下来放进测试集，但不要里面的人。这叫 **redaction**。比较两种做法之前，先写下哪些必须拿掉：名字、属于某一个人的号码、健康状况、法律案件、住在哪里，以及任何只符合一个人的描述。其余的都留下，因为回答可能用得上。下面是 12 条消息。
+
+<Redact client:visible />
+
+固定模式能找到一切形状固定的东西。所以它们也会把一个长得像学号的工单号涂黑。模型认得名字和疾病，却漏掉了银行卡尾号和那个庇护申请的案子。真实的工具两种都用，还会由人抽查一部分。
+
+留意坐轮椅的那条消息。模型涂黑了一个词，可那句话仍然只指向一个人。
+
+## 版权
+
+模型是从别人创作的文字和图片里学来的。这样做允不允许，法院现在正在判，答案也因国家而异。
+
+先看这为什么会成为问题。模型会存下训练时读过的文字吗？
+
+<Recite client:visible />
+
+大多数文字，模型并没有留一份副本。但如果一段话在训练数据里出现了很多次，它确实会背下来。这叫 **memorization**。
+
+| 问题 | 2026 年 12 月的情况 |
+| --- | --- |
+| 在美国，可以拿受版权保护的作品来训练吗？ | 还没有定论。2025 年，一位法官认为，用合法买来的书训练属于 fair use。2026 年 9 月，一家上诉法院[判 Ross 败诉](https://advertisinglaw.foxrothschild.com/2026/12/rehearing-denied-the-third-circuits-landmark-ai-fair-use-ruling-in-thomson-reuters-v-ross-stands-is-the-supreme-court-next/)，它用 Westlaw 的文字训练了一个与之竞争的法律搜索工具。法院说明，这项判决只适用于不生成文字的 AI。 |
+| 可以拿盗版来训练吗？ | 代价很大。Anthropic 因为下载的书[以 15 亿美元和解](https://thenextweb.com/news/anthropic-1-5-billion-copyright-settlement-approved)，2026 年 7 月获得批准。 |
+| 模型复述了受保护的文字呢？ | 慕尼黑一家法院[在 2025 年裁定](https://www.nortonrosefulbright.com/en/knowledge/publications/656613b2/germany-delivers-landmark-copyright-ruling-against-openai-what-it-means-for-ai-and-ip)，歌词存在 OpenAI 的模型里，又被 ChatGPT 复述出来，侵犯了版权。这项裁决当时还可以上诉。 |
+| 模型做出来的东西归谁？ | 在美国，作品必须有人类作者。2026 年 3 月，最高法院[拒绝改变这一点](https://www.morganlewis.com/pubs/2026/03/us-supreme-court-declines-to-consider-whether-ai-alone-can-create-copyrighted-works)。要有多少人的工作才算够，一案一议。 |
+
+对你自己的产品来说，归结起来就是几个问题。你索引的那些文档，你有权使用吗？训练数据从哪里来，你说得清吗？输出有没有大段照抄，你检查吗？
+
+## License 与供应链
+
+下载一个模型就像安装一个 package：它带着条款，而且你得信任它的来源。这些条款就是 **model license**。
+
+| License | 允许你做什么 | 例子 |
+| --- | --- | --- |
+| Apache 2.0 或 MIT | 使用、修改、出售。保留声明即可。 | [Gemma 4](https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html) |
+| 公司自己的 license | 可以商用，但有条件 | [Llama 4](https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE)：要标明 “Built with Llama”，月活跃用户超过 7 亿的，要先问 Meta |
+| 非商用 | 只能用于研究和私人项目 | 很多研究用的模型 |
+
+看清楚你用的是哪个版本。这门课里很多图用的是 Gemma 3，它带的是 Google 自己的条款，Gemma 4 则换成了 Apache 2.0。
+
+你的产品由哪些东西搭成，合起来就是它的**供应链**（supply chain）：模型、数据集、package、工具和托管服务。每一样都是一个入口。2026 年 3 月，攻击者发布了两个被动过手脚的 [LiteLLM](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm) 版本，那是一个很多人用的 model gateway。它们在网上只待了大约三个小时，就从装了它们的机器上偷走了 key 和密码。
+
+Coding agent 又带来一种新问题。它们有时会 import 一个并不存在的 package，攻击者就去注册这个编出来的名字。这叫 [slopsquatting](https://www.techtarget.com/it-strategy/feature/Slopsquatting-explained-When-AI-code-turns-malicious)。把安装的版本号固定下来，每个新的 dependency 都查一查，再列一份清单，写明产品里都有什么。
+
+## 这张图从哪里来？
+
+**Provenance** 是一份记录：内容从哪里来，又被怎样改过。两种常见的办法，你在 <Lesson to="making-images-video-and-music" /> 里试过：一种是文件里带签名的说明，叫 Content Credentials；另一种是藏在像素或声音里的 watermark。[OpenAI 现在给自己的图片两种都用](https://openai.com/index/advancing-content-provenance)。
+
+两种都能证明某样东西是用 AI 做的，却都不能证明某样东西不是。没有标记，说明不了什么。
+
+## EU AI Act
+
+欧盟的 AI 法律适用于在欧盟使用的产品，不管公司在哪里。它看的是用途，不是模型。下面这些，你会放在哪一级？
+
+<RiskSort client:visible />
+
+2026 年日期有变动。[透明度方面的义务](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force)从 2026 年 8 月 2 日起适用，已有的生成内容的系统，可以到 12 月 2 日再加上机器可读的标记。列在[高风险清单](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3)上的用途，义务则[推迟到了 2027 年 12 月 2 日](https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/)。做通用模型的公司另有自己的义务。
+
+美国没有一部统一的 AI 法律。很多公司遵循标准机构 NIST 的 **AI Risk Management Framework**，它是自愿的。[各州在制定自己的法律](https://crimsonumbrella.com/insights/state-ai-laws-in-2027)。比如从 2027 年 1 月起，Colorado 要求公司在 AI 对一项关于某人的重要决定有实质影响时告诉本人，并提供由人复核的机会。
+
+## 偏见
+
+这些法律大多担心同一件事：一个系统对某些人比对另一些人差。**偏见**（bias）指的是，错误或决定不均匀地落在某个群体身上。模型是从训练文字里学来的。
+
+在 [2024 年的一项研究](https://www.washington.edu/news/2024-10-31/ai-bias-resume-screening-race-gender)里，三个语言模型比较真实的简历，里面只换了名字。它们 85% 的时候更喜欢让人联想到白人的名字，只有 9% 的时候更喜欢让人联想到黑人的名字。
+
+你也可以做同样的测试。在测试用例里只改名字、性别或语言，看结果变不变。光把名字拿掉不够，因为学校或地址也会透露同样的信息。
+
+## 一个有用的主意，和它的麻烦
+
+<NextStep client:visible
+  question="一位同事想用去年的 40,000 段学生对话来 fine-tune 一个模型，让它说话更像你们的 help desk。你先做什么？"
+  best={1}
+  options={[
+    { label: '去掉名字，开始训练。', why: 'Redaction 会漏掉什么，你已经看到了。留在训练数据里的东西可能被背下来，而一条消息没法从训练好的模型里删掉。' },
+    { label: '问清楚当初是怎么告诉学生的，他们的消息会作什么用。', why: '如果没有人跟他们说过会用来训练，那么数据再干净，答案也可能是不行。弄清这一点只要一个下午。训练完了才发现，就得从头再来。' },
+    { label: '改用指令加几个写好的例子来试。', why: '这很可能是更好的方案，如果只是为了语气，往往就够了，而且完全不需要学生的数据。第一个问题有了答案，马上就可以提出来。' },
+    { label: '选一家有 zero data retention 的 provider。', why: '日常使用时很好，在这里帮不上忙。不管数据由谁保存，拿去训练都是一种新的用途。' },
+  ]}
+/>
+
+## 本课术语
+
+<Terms items={[
+  ['Personal data', '跟一个可以认出来的人有关的任何信息，没有名字也算。'],
+  ['Data retention', '每一份数据保留多久。Zero data retention 的意思是 provider 什么都不留。'],
+  ['Redaction', '把个人数据从文字里拿掉。'],
+  ['Memorization', '模型把一段话背了下来，能够复述。'],
+  ['Fair use', '美国的一条规则，允许在某些情况下不经许可使用受保护的作品。'],
+  ['Model license', '使用、修改模型，以及出售基于它的产品时要遵守的条款。'],
+  ['Supply chain', '你的产品所依赖的全部模型、数据、package 和服务。'],
+  ['Provenance', '一份记录：内容从哪里来，又被怎样改过。'],
+  ['EU AI Act', '欧洲的法律，按用途的风险高低给 AI 系统规定义务。'],
+  ['Bias', '错误或决定不均匀地落在某个群体身上。'],
+  ['Accountability', '系统做了什么，由人或公司来负责。'],
+]} />
+
+## 这些运行从哪里来
+
+Redaction 和续写的文字，是 Gemma 3 4B 在 temperature 0 下的真实记录。对错按图上方列出的那份清单来定。消息是虚构的，Fernbrook University 也是。第一张图里的天数，是一个典型产品的例子。对 AI 系统的攻击见 <Lesson to="prompt-injection-and-agent-security" />。

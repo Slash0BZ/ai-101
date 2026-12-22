@@ -1,0 +1,14 @@
+Request
+请求
+
+View
+看什么
+
+What the student sees
+学生看到的
+
+What the model wrote
+模型写的
+
+<strong>The app received the event “{sent}”.</strong> The app decides what to do with it. The model cannot run anything here.
+<strong>App 收到了事件 “{sent}”。</strong>怎么处理由 app 决定。模型在这里什么都运行不了。

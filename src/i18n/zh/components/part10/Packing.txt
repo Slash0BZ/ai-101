@@ -1,0 +1,35 @@
+The checker
+用哪个 checker
+
+Careful checker
+仔细的 checker
+
+Checker with a bug
+有 bug 的 checker
+
+Start over
+重新开始
+
+26 circles in a square, total radius ${now.toFixed(3)}
+正方形里的 26 个圆，半径之和 ${now.toFixed(3)}
+
+Best score after ${s.tries} tries: ${now.toFixed(3)}
+试了 ${s.tries} 次之后的最高分：${now.toFixed(3)}
+
+Best known, {RECORD}
+已知最好的，{RECORD}
+
+Designs tried
+试过的摆法
+
+Try one change
+试一处改动
+
+Pause
+暂停
+
+Run the loop
+让循环跑起来
+
+<strong>Score {now.toFixed(3)}.</strong> {s.tries.toLocaleString('en-US')} designs tried, {s.kept.toLocaleString('en-US')} kept. {overlaps && now > RECORD && ' That beats the best known score, because the circles overlap and this checker never looks.'}
+<strong>得分 {now.toFixed(3)}。</strong>试过 {s.tries.toLocaleString('en-US')} 种摆法，留下 {s.kept.toLocaleString('en-US')} 种。{overlaps && now > RECORD && '它超过了已知的最高分，因为圆重叠了，而这个 checker 从来不看这一点。'}

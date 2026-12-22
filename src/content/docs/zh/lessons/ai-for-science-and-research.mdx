@@ -1,0 +1,113 @@
+---
+title: AI 用于科学和研究
+description: 为什么 AI 在有些科学领域突飞猛进，在另一些却没有，“提出再检查”的循环怎样做出发现，以及用 AI 研究 AI 本身会改变什么。
+question: 机器做出的发现，什么时候可以相信？
+---
+
+import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Packing from '../../../../zh/components/part10/Packing.jsx';
+import PrimeTest from '../../../../zh/components/part10/PrimeTest.jsx';
+import Bottleneck from '../../../../zh/components/part10/Bottleneck.jsx';
+
+2026 年 5 月，[OpenAI 的一个模型](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)证明，Paul Erdős 在 1946 年提出的一个几何猜想是错的。大约 80 年里，大多数数学家都相信它是对的。
+
+几个月之前，有人宣布了[第一个由 AI 独自解决的问题](https://www.quantamagazine.org/how-ai-tore-through-a-mathematical-community-20260803/)，出自 Erdős 留下的一份有名的问题清单。后来发现，这个问题 Erdős 自己早就解决了，写在 1977 年的一篇论文里。
+
+<Predict client:load
+  question="2026 年 1 月，一个团队让 AI 去做这份清单上 700 个没解决的问题。它用新的数学解决了几个？"
+  options={['4 个', '90 个', '大约 350 个']}
+  answer={0}
+>
+  <p>四个。另外还有九个，它发现早就有人发表过解法。到了 5 月，一个更新的系统在 353 个里解决了 9 个，每个只花几百美元。</p>
+  <p>比例很小，但仍然了不起，因为每一个都悬了几十年。难的是从几百个只是看着像对的答案里，把这四个找出来。</p>
+</Predict>
+
+## 提出，检查，留下
+
+用 AI 做出的发现，大多来自同一个循环。模型提出一个东西，checker 给它打分，最好的那个留下来，再接着改。模型可以几乎每次都错，只要 checker 是对的。
+
+下面是一个小版本。任务是把 26 个圆放进一个正方形，让半径加起来尽可能大。2025 年，Google 的 AlphaEvolve 改进了这个问题已知的最好答案。
+
+<Packing client:visible />
+
+大多数改动都被扔掉，分数还是一路往上。这个页面是随机提出改动的，能接近 2.5。AlphaEvolve 让语言模型去改写负责搜索的那个程序，达到了 2.636。
+
+现在切换到有 bug 的 checker，再跑一次。不到一秒，它就找到了一个“纪录”，而答案毫无价值。这个循环要的不是你要的东西，checker 奖励什么，它就要什么。你可能已经认出来了，这就是 **reward hacking**。你的判断力，就该用在 checker 上。
+
+## 测试，还是证明
+
+有些说法，不管测多少次都定不下来。
+
+<PrimeTest client:visible />
+
+**证明**一次覆盖所有的情况。**Formal proof** 是用 Lean 这样的语言写的，由一个又小又简单的程序检查每一步。通过了，就说明没有漏掉任何一步，至于它是人写的、模型写的还是抛硬币抛出来的，都不要紧。**AI 数学**进展很快，原因就在这里：模型可以随便乱猜，因为 checker 从不疲倦。
+
+有一件事留给你。Lean 检查的是证明和命题对不对得上，它没法检查这个命题说的是不是你的意思。同样的工具也能证明关于软件的性质，那里一样需要有人去读命题到底说了什么。
+
+## 检查能有多快？
+
+今天 AI 在科学的哪些地方帮得上忙，很大程度上可以用这一点来解释。选一个领域，再让 AI 更快。
+
+<Bottleneck client:visible />
+
+一次测试只要几分钟时，想得更快几乎就是一切。一次测试要好几年时，它几乎没有用。这叫 **Amdahl’s law**，凡是承诺让什么东西加速的方案，都可以拿它来检验。
+
+| 领域 | 怎样检查一个想法 | AI 做到了什么 |
+| --- | --- | --- |
+| 数学 | 用证明检查程序，几秒钟 | 解决了没解决的问题，推翻了一个老猜想 |
+| 算法 | 跑一遍，几分钟 | 找到更快的代码和更好的设计 |
+| **Protein folding** | 和测量出来的结构比较 | AlphaFold 预测了[超过 2 亿种蛋白质](https://deepmind.google/blog/alphafold-five-years-of-impact/)的形状，让它的作者分享了 2024 年的诺贝尔化学奖 |
+| 化学和生物 | 混合之后测量，几天 | **Self-driving lab**，由模型安排实验，机器人动手。在其中一个里，[GPT-5 安排了 36,000 次反应](https://openai.com/index/gpt-5-lowers-protein-synthesis-cost)，把制造一种蛋白质的成本降低了 40% |
+| 医学 | 治疗病人，几年 | 很快就能设计出候选药物，但[用到病人身上的相对很少](https://spectrum.ieee.org/isomorphic-labs-ai-drug-discovery) |
+
+AlphaFold 是个好例子，说明一个解决了的问题还留下什么没解决。它给你蛋白质的形状，并标出自己没把握的部分。它不会告诉你一种药管不管用。
+
+## 研究 AI 的 AI
+
+**AI scientist** 把整条链都自己做完：想法、代码、实验和论文。其中一个系统[在 2026 年登上了 *Nature*](https://sakana.ai/ai-scientist-nature/)，它写的一篇论文，得分足以被一个 workshop 接收。作者也列出了它的弱点：想法可能很浅，有些引用和图是错的。
+
+AI 研究是个容易下手的对象，因为实验就是代码。2026 年 3 月，Andrej Karpathy 发布了 **autoresearch**，这个短短的程序让一个 coding agent 反复修改并运行同一个训练脚本。它[两天做了 700 次实验](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/)，留下 20 处改动，加起来让训练快了 11%。
+
+它就是上面那张圆的图，只是里面换成了语言模型：一个可以改的文件，一个要提高的数字，还有时间限制。
+
+如果 AI 在这件事上足够好，每个模型就能做出一个更好的模型，后者又能做出更好的。这就是 **recursive self-improvement**。Anthropic 有理由密切关注这件事，它[在 2026 年写道](https://www.anthropic.com/institute/recursive-self-improvement)：
+
+- 2026 年 5 月，公司合并的代码有 80% 以上是 Claude 写的。
+- 拿研究项目里的岔路口来考它，而且人当时的选择还有改进余地，这时 2026 年的一个模型有 64% 的时候选出了更好的下一步。
+- “We are not there yet, and recursive self-improvement is not inevitable.”
+
+接下来会怎样，研究者意见不一。上面那张图给了你该问的问题：想法变得不要钱之后，剩下最慢的一步是什么？对 AI 来说，也许是算力，也许是人检查这些工作所需要的时间。
+
+## 你的 agent 有了发现
+
+<NextStep client:visible
+  question="你让一个 agent 连夜改进搜索排名。早上它报告说，做了 300 次实验，提高了 14%。你先做什么？"
+  best={2}
+  options={[
+    { label: '把 300 次实验全读一遍。', why: '很彻底，也要花上一天。它们几乎都被扔掉了。先确定进步是真的，再去读它留下的那些。' },
+    { label: '让它再跑一晚。', why: '如果测试有空子可钻，多跑几晚只会更糟。先确认 checker 可信。' },
+    { label: '拿最终版本去跑它从没见过的查询。', why: '对着同一个测试集试了 300 次，进步里有一部分是运气，还有一部分可能是只在那里管用的小把戏。换一批新的查询只要几分钟，就能告诉你还剩多少。' },
+    { label: '让 agent 解释为什么有效。', why: '不管真假，解释听起来都会很好。等进步经得起新的测试，它才值得读。' },
+  ]}
+/>
+
+这两种风险，<Lesson to="can-you-trust-the-score" /> 和 <Lesson to="reinforcement-learning-for-a-task" /> 讲得更深。
+
+## 本课术语
+
+<Terms items={[
+  ['Verifier', '判断答案对不对、或者有多好的程序。'],
+  ['Evolutionary search', '反复修改目前最好的答案，分数更高就留下。'],
+  ['Formal proof', '写成计算机能逐步检查的形式的证明，比如用 Lean。'],
+  ['Protein folding', '一串氨基酸怎样形成它的形状。AlphaFold 预测的就是这个形状。'],
+  ['Self-driving lab', '由模型安排实验、由机器动手做的实验室。'],
+  ['AI scientist', '从想法到论文都自己完成的系统。'],
+  ['Autoresearch', '在训练脚本上做实验、留下有用改动的 coding agent。'],
+  ['Amdahl’s law', '加快其中一步能帮上多少，取决于这一步占总时间的多少。'],
+  ['Recursive self-improvement', 'AI 做出更好的自己，后者再做同样的事。'],
+]} />
+
+## 数据从哪里来
+
+圆是在这个页面上现场摆放的，靠随机改动，没有用模型，所以你的分数会稍有不同。四个领域的时间只是粗略的估计，用来比较。已知最好的摆法来自 [AlphaEvolve 之后的结果](https://arxiv.org/pdf/2510.14150)。新闻和数字查阅于 2026 年 12 月。

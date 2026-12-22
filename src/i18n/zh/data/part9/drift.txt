@@ -1,0 +1,47 @@
+One rule from one page
+一个页面上的一条规定
+
+Several rules at once
+同时涉及几条规定
+
+About me, or about right now
+关于我自己，或者关于此刻
+
+Not on any page
+哪个页面上都没有
+
+New students ask where things are and when they open. This is what you tested.
+新生问什么在哪里、几点开门。这就是你测试过的。
+
+More questions about dropping courses, because the deadline is near.
+问退课的多了，因为截止日期快到了。
+
+Refunds, deadlines and aid now appear in the same question.
+退费、截止日期和资助开始出现在同一个问题里。
+
+The simple questions are getting fewer. Those students know the answers by now.
+简单的问题越来越少，那些答案学生已经知道了。
+
+No alarm has gone off. Every request still returns status 200.
+没有响过任何警报。每个请求返回的仍然是 status 200。
+
+Students have started to trust the assistant with harder questions.
+学生开始信任助手，拿更难的问题来问。
+
+About a third of the answers are now bad, and the test set has not moved.
+现在大约三分之一的回答不好，测试集的分数却一动不动。
+
+Midterm grades are out. “Did I pass?” is a question no page can answer.
+期中成绩出来了。“Did I pass?” 这个问题，哪个页面也回答不了。
+
+Withdrawals end this week, and every case is a little different.
+这周是退课的最后期限，每个人的情况都有点不同。
+
+Exam plans bring questions about three rules at once.
+考试安排带来了同时涉及三条规定的问题。
+
+“When is my next final?” needs data that the assistant does not have.
+“When is my next final?” 需要的数据，助手没有。
+
+Finals. The model, the prompt and the pages are exactly those of week 1.
+期末考试。模型、prompt 和页面，跟第 1 周完全一样。

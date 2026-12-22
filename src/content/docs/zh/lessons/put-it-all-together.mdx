@@ -1,0 +1,87 @@
+---
+title: 把一切放在一起
+description: 像工程师那样读一次产品发布，review 一个完整 AI 产品的设计，并在课程结束之后让知识保持新鲜。
+question: 哪里对、哪里不对、下一步该做什么，你看得出来吗？
+---
+
+import { NextStep, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Launch from '../../../../zh/components/part10/Launch.jsx';
+import Review from '../../../../zh/components/part10/Review.jsx';
+import { lessonBySlug } from '../../../../course.mjs';
+
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const lessons = Object.fromEntries(
+  ['cost-latency-and-caching', 'rag-end-to-end', 'tools-mcp-and-skills', 'prompt-injection-and-agent-security', 'memory', 'graders', 'monitoring-and-feedback', 'privacy-copyright-and-the-law']
+    .map((slug) => [slug, { title: lessonBySlug[slug].titleZh, href: lessonBySlug[slug].live ? `${base}/zh/lessons/${slug}/` : null }]),
+);
+
+这一课没有新东西要学。你要用已经会的东西，做两件 AI 工程师每周都在做的事。
+
+## 读一次发布
+
+几乎每周都有新模型出来，每个都号称是重大突破。你的团队会问要不要换。把这份公告读一遍，判断每句话值多少。
+
+<Launch client:visible />
+
+Orbit 3 是虚构的，这些句子是照着真实的公告写的。第一句是个好例子，说明证据会过期：OpenAI 自己在 2026 年[不再使用 SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)，因为它发现模型见过其中一些答案，而且测试自带的很多检查本身就是错的。
+
+有五个问题，几乎对任何说法都管用：
+
+1. **跟什么比？** 不知道你今天用的那个得多少分，一个分数就毫无意义。
+2. **谁测的？** 是公司自己、外面的实验室，还是一个有好故事的用户？
+3. **模型会不会见过这个测试？** 公开的测试会漏进训练文字里。
+4. **多久成功一次？** 一段视频说明有可能做到，成功率才说明真的能用。
+5. **它像我的任务吗？** 不像的话，花一个小时跑你自己的测试集。这比任何公告都强。
+
+## Review 一个产品
+
+在 <Lesson to="what-an-ai-engineer-does" /> 里，Fernbrook 的助手就是一个 prompt，贴进去几个帮助页面。一年之后，一个团队重做了它，大部分靠 coding agent。他们想在星期一上线，请你来 review 设计。
+
+<Review client:visible lessons={lessons} />
+
+留意一下，这次 review 不需要什么。你一行代码都没读。你问的是：每个部件可能出什么问题，谁会受害，大家又怎么会发现。
+
+## 分数很好，问题还在
+
+<NextStep client:visible
+  question="上线两个月后，助手在你的测试集上得了 94%。Help desk 接到的电话却和以前一样多。你先做什么？"
+  best={2}
+  options={[
+    { label: '去改进最后的 6%。', why: '分数只覆盖你想到过的问题。如果打电话的人问的是别的，就算 100%，电话也不会变少。' },
+    { label: '换一个更强的模型。', why: '你还不知道缺的是什么。换新模型，只是在一个没人解释过的问题上再加一处变化。' },
+    { label: '听二十通电话，和测试集比一比。', why: '一个下午就能知道是哪一种：助手答错的问题，它不该回答的问题，还是从没找到过它的人。每一种的修法都不同，而你的测试集一种也看不到。' },
+    { label: '让 help desk 把打电话的人都引到助手那里。', why: '电话会变少。可如果助手解决不了他们的问题，这也就把证据藏起来了。' },
+  ]}
+/>
+
+## 交出去什么，留下什么
+
+| Coding agent 可以 | 你仍然要 |
+| --- | --- |
+| 做好检索、工具和界面 | 决定产品是做什么的，以及它绝不能做什么 |
+| 写测试，跑测试 | 选定什么算好回答 |
+| 在日志里找规律 | 亲自读一部分 |
+| 提出十种修法 | 挑出先试哪一种，没有用的时候看得出来 |
+| 解释自己的工作为什么是对的 | 去检查 |
+
+## 课程之后
+
+这些课里提到的产品，几个月就会过时。背后的问题活得更久。想跟得上，又不用什么都读：
+
+- **留一个自己的小测试集。** 二十个你在意的任务，答案是你信得过的。每个新模型都拿来跑一遍。
+- **读 system card。** 跳过第一页，直接看局限。
+- **出现新名词时，问问它取代了什么。** 大多数新想法，回应的都是你已经认识的问题：context 太少，太慢，太贵，风险太大，或者没有人说得清它管不管用。
+- **做一个小东西，让人去用。** 十个用得一头雾水的人，能教给你的比再上一课还多。
+
+你是从一个一次选一个 token 的模型开始的。之后的一切，从搜索到 agent 再到机器人，都是围绕着它搭起来的。现在，你懂得的已经足够让你看着这样一个系统，说出哪里不对，并选定下一步。
+
+## 本课术语
+
+<Terms items={[
+  ['Launch', '新模型或新产品的发布公告。把它当成一串有待检验的说法。'],
+  ['Evidence', '如果说法是假的，看起来就会不一样的那种结果。'],
+  ['Baseline', '用来比较的对象，通常是你今天在用的那个。'],
+  ['Design review', '上线之前，把系统的每个部件过一遍，问可能出什么问题。'],
+  ['Rollback', '回到上一个能用的版本。'],
+]} />

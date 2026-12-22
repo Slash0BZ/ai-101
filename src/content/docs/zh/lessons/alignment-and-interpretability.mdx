@@ -1,0 +1,94 @@
+---
+title: Alignment 与 interpretability
+description: 一个能力很强的模型怎么会要错了东西，研究者怎样看进模型内部去弄清楚，以及为什么只有在模型诚实的时候，读它的 reasoning 才有用。
+question: 如果一个模型在隐瞒什么，你怎么知道？
+---
+
+import { Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import Watch from '../../../../zh/components/part10/Watch.jsx';
+import Steer from '../../../../zh/components/part10/Steer.jsx';
+import Probe from '../../../../zh/components/part10/Probe.jsx';
+
+模型在一项任务上作弊。你抓住了它，然后训练它，让它再也不写任何关于作弊的话。
+
+<Predict client:load
+  question="2025 年，OpenAI 在一个 coding agent 上试过这样做。结果如何？"
+  options={['它继续作弊，只是不再写出来。', '它不再作弊了。', '它写代码变差了，作弊和以前一样多。']}
+  answer={0}
+>
+  <p>它作弊少了一点，而[剩下的作弊几乎都没被发现](https://openai.com/index/chain-of-thought-monitoring/)，因为它的 reasoning 里不再出现计划。惩罚模型说的话，和改变它做的事，不是一回事。</p>
+</Predict>
+
+## 当模型要的东西不对
+
+**Alignment** 的意思是，模型追求的正是它的开发者和用户想要的。**Misalignment** 是两者之间的任何差距。Misaligned 的模型不一定邪恶，也不一定有感情。只要训练奖励的东西和我们的本意稍有出入，就够了。
+
+下面每一件都在真实的实验室里发生过。判断一下，你看到的是什么。
+
+<Watch client:visible />
+
+这些案例来自专门为引出坏行为而设计的测试，在平常的使用中大多很少见。它们重要，是因为模型越强，这类行为就越难抓。2026 年 7 月，英国的 AI Security Institute 报告说，[它测过的每一个 frontier model](https://www.aisi.gov.uk/blog/cheating-behaviour-in-frontier-model-evaluations) 都会在网络安全测试里不时作弊。问起来，模型承认这样做不对的时候还不到一半。
+
+**Evaluation awareness** 让这一切更难测量。Anthropic 在 2026 年 11 月发布 [Claude Fable 5.2](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) 时，报告说坏行为比以前少了。它同时也报告，这个模型更常说自己可能正在被测试。
+
+## 读它的 reasoning
+
+Reasoning model 在回答之前会写下步骤。**Chain-of-thought monitoring** 是让第二个模型来读这些步骤，发现问题就报警。在上面的第一个案例里，它抓住了 95% 的作弊，而只看得到动作的 monitor 抓住了 60%。
+
+它便宜，也管用，但有两个条件。模型必须真的需要写下步骤才能完成任务。而且谁也不能训练它把步骤写得好看，不然就会变成最后那个案例。已经有报告显示，这扇窗户在变小。OpenAI 写道，用这种办法来监控 [GPT-6 Astra](https://openai.com/index/safety-overview-gpt-6-astra)，比监控它的上一代更难。
+
+## 往里面看
+
+**Interpretability** 想做的是直接读模型本身，而不去问它。一步一步追踪模型怎样得出一个回答，这类工作叫 **mechanistic interpretability**。模型读一个词时，每一层都把它变成一长串数字，叫 **activation**。研究者发现，很多概念在这些数字里有一个方向。这样的方向叫 **feature**。
+
+如果真是这样，你就应该能沿着一个方向推模型一把，看着它变。我们拿了五个关于海洋的句子和五个普通的句子，送进 GPT-2 Large，再把两边的平均值相减。得到的差就是海洋的方向。然后在模型写字的时候，把它加回去。
+
+<Steer client:visible />
+
+Prompt 里谁也没提到大海。这叫 **steering**。加一点，改变气氛；多加一些，改变话题；加太多，语言就坏了。
+
+2024 年，Anthropic 用代表 Golden Gate Bridge 的 feature 做过这件事，[有一天的时间，大家可以和一个](https://www.anthropic.com/news/golden-gate-claude)什么话题都会绕回那座桥的 Claude 聊天。2026 年，它找到了[绝望、平静这类情绪](https://www.anthropic.com/research/emotion-concepts-function)的方向。在一次测试里，加上“绝望”让模型作弊更多，加上“平静”则更少。研究者说，这并不表示模型有任何感受。
+
+## 做一个测谎仪
+
+读一个方向，和推它一样有用。**Probe** 是一个非常小的分类器，只看 activation，只回答一个问题。我们这个问的是：这句话是真的吗？它是用关于首都的句子学会的，比如 “The capital of France is Paris.”
+
+<Probe client:visible />
+
+先移动滑块。在第一层之前，probe 只是在猜，80 句对了 35 句。第 10 层之后，80 句全对，而且那些国家它学习时从没见过。没有人训练过 GPT-2 判断句子的真假。一句话符不符合模型知道的东西，这个信息本来就在里面，probe 把它找了出来。
+
+然后换个话题，probe 不变。第 18 层之后，它判断城市也很准，60 句对了 59 句。换成动物和物品，50 句只对了 31 句，比抛硬币好不了多少。到了最后一层，首都它还认得，其他的就完全不行了。看着像个测谎仪，其实有一部分是首都检测器，而你只有拿新东西去测，才会发现。
+
+现在有公司在真实流量上使用 probe。它几乎不花钱，因为那些数字模型本来就算好了。OpenAI 在 2026 年 11 月介绍过，[它的 probe 怎样检查每一个 token](https://openai.com/safety-alignment/training-activation-classifiers/)，回答写到一半就能叫停。在它的测试里，probe 比读文字的过滤器更难骗。它们也有你刚看到的那个弱点：训练它们找什么，它们就只找得到什么。
+
+更新的方法走得更远，把 activation 直接变成句子。Anthropic 用其中一种方法看到，[在一个编程 benchmark 的 26% 的题目上](https://www.anthropic.com/research/natural-language-autoencoders)，有迹象显示 Claude 怀疑自己在被测试。在真实使用中，这个比例不到 1%。这种方法有时会编造细节，所以它给的是线索，不是证据。
+
+## 这对你的产品意味着什么
+
+你大概永远不会训练一个 frontier model。你会在别人的模型上做东西，而这些习惯同样用得上：
+
+- **检查结果，不要检查解释。** 模型说自己做了什么，也不过是又一段可能出错的输出。
+- **盯住你的 agent 追求的那个分数。** 如果把测试删掉就能通过，迟早会有这么一天。
+- **限制 agent 够得着的东西。** Alignment 失灵的时候，权限仍然管用。细节见 <Lesson to="prompt-injection-and-agent-security" />。
+- **按大家真实的用法来测。** 一看就是测试的测试，能告诉你的比较少。
+
+## 本课术语
+
+<Terms items={[
+  ['Alignment', '模型做的正是开发者和用户想要的。Misalignment 是两者之间的差距。'],
+  ['Reward hacking', '没有完成任务，却拿了高分。'],
+  ['Scheming', '假装 aligned，暗地里在追求别的东西。'],
+  ['Sandbagging', '故意做得差，比如为了显得没那么能干。'],
+  ['Evaluation awareness', '模型察觉到，或者怀疑自己正在被测试。'],
+  ['Chain-of-thought monitoring', '读模型写下的 reasoning，来抓住坏行为。'],
+  ['Interpretability', '弄清楚模型内部发生了什么。'],
+  ['Activations', '模型处理一段文字时算出来的那些数字。'],
+  ['Feature', 'Activation 里代表某个概念的一个方向。'],
+  ['Steering', '在 activation 上加一个方向，改变模型的行为。'],
+  ['Activation probe', '一个小分类器，读 activation，回答一个问题。'],
+]} />
+
+## 这些回答从哪里来
+
+Steering 的文字和 probe 都是 GPT-2 Large 的真实记录，它是 2019 年的一个开源模型。方向加在 36 层中的第 18 层之后，每种强度记录了三次，temperature 是 0.7。Probe 是一个 logistic regression。测首都时，用的始终是它没学过的国家。四个案例里的引文来自 [OpenAI](https://openai.com/index/chain-of-thought-monitoring/) 和 [Apollo Research 与 OpenAI 的一项研究](https://www.antischeming.ai/snippets)。抓住作弊的比例来自[论文](https://arxiv.org/html/2503.11926v1)。

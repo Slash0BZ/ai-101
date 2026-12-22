@@ -1,0 +1,59 @@
+Speeding up code
+让代码更快
+
+the benchmark runs
+benchmark 跑完
+
+Training a model
+训练模型
+
+the training run finishes
+训练完成
+
+Chemistry
+化学
+
+the samples are made and measured
+样品做好并测量
+
+A new medicine
+一种新药
+
+patients are treated and followed
+病人接受治疗并随访
+
+${Math.max(1, Math.round(h * 60))} min
+${Math.max(1, Math.round(h * 60))} 分钟
+
+${+h.toFixed(1)} h
+${+h.toFixed(1)} 小时
+
+${Math.round(h / 24)} days
+${Math.round(h / 24)} 天
+
+${(h / 8760).toFixed(1)} years
+${(h / 8760).toFixed(1)} 年
+
+Field
+领域
+
+<i class="p10-k-goal2" />Thinking, coding and writing
+<i class="p10-k-goal2" />思考、写代码、写作
+
+<i class="p10-k-main" />Waiting until {f.unit}
+<i class="p10-k-main" />等到{f.unit}
+
+AI does the thinking and coding faster
+AI 让思考和写代码快多少倍
+
+Tests run faster
+测试快多少倍
+
+Progress is {gain < 10 ? gain.toFixed(1) : Math.round(gain)}× faster.
+进展快了 {gain < 10 ? gain.toFixed(1) : Math.round(gain)} 倍。
+
+Move the first slider and compare the four fields.
+移动第一个滑块，比较四个领域。
+
+However good the AI gets, this field cannot go past ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)}× while a test takes ${long(test)}.
+不管 AI 变得多好，只要一次测试还要 ${long(test)}，这个领域最多只能快 ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)} 倍。

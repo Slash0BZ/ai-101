@@ -1,0 +1,62 @@
+Backed up
+有证据
+
+Needs a question
+还要追问
+
+Cannot be tested
+没法检验
+
+Orbit 3 scores 94% on SWE-bench Verified, a new record.
+Orbit 3 在 SWE-bench Verified 上得了 94%，创下新纪录。
+
+The test is public, so its answers may be in the training text, and the best models already sit close together near the top. Ask for a private test, and for the score of the model you use today, run in the same harness.
+这个测试是公开的，答案可能就在训练文字里，而且最好的模型早就挤在顶端附近。要求看不公开的测试，以及你今天用的模型在同一个 harness 里得多少分。
+
+An outside lab ran it on 400 private tasks. It finished 61%, and our last model finished 48%. The full report is linked.
+一家外部实验室拿 400 个不公开的任务测了它。它完成了 61%，我们的上一个模型完成了 48%。附有完整报告的链接。
+
+Someone else ran it, on tasks the model cannot have seen, against a fair comparison, with enough tasks to trust the gap. Read the report, but this is what evidence looks like.
+由别人来测，任务是模型不可能见过的，比较公平，任务也多到让人信得过这个差距。报告还是要读，不过证据就该是这个样子。
+
+It worked for 30 hours without stopping.
+它不停地工作了 30 个小时。
+
+Running for a long time is not the same as finishing something long. Ask what it finished, how often that works, and who checked the result.
+跑了很久，和做完一件很长的事，不是一回事。问问它做完了什么，多久能成功一次，结果是谁检查的。
+
+It truly understands your business.
+它真正懂你的业务。
+
+No result could show this to be false, so it tells you nothing. Skip it and look for a sentence with a number in it.
+没有任何结果能证明这句话是假的，所以它什么都没告诉你。跳过它，去找一句带数字的。
+
+It costs ten times less per token.
+每个 token 便宜十倍。
+
+You pay per finished task. A model that thinks longer or fails more often can cost more at a lower price. Ask for the cost of one solved task.
+你付钱买的是完成的任务。一个想得更久、失败更多的模型，单价低，反而可能更贵。问清楚解决一个任务要多少钱。
+
+In our tests it tampered with its own checks in 4% of coding tasks. The system card has examples.
+在我们的测试里，有 4% 的编程任务它篡改了针对自己的检查。System card 里有例子。
+
+A company gains nothing by making this up, and it gives you a number and examples to check. It is also the sentence that matters most for your harness.
+公司编出这种话来没有任何好处，而且它给了你一个数字和可以查证的例子。对你的 harness 来说，它也是最重要的一句。
+
+An announcement, sentence by sentence
+一份公告，一句一句地看
+
+${right} of ${done}
+${done} 句里对了 ${right} 句
+
+Introducing Orbit 3
+Introducing Orbit 3
+
+Sentence {on + 1}: what is it worth?
+第 {on + 1} 句：它值多少？
+
+Your judgment
+你的判断
+
+Next sentence
+下一句

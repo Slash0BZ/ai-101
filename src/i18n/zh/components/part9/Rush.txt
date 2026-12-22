@@ -1,0 +1,44 @@
+Show an error
+直接报错
+
+Retry at once
+马上重试
+
+Wait, then retry
+等一等再重试
+
+What your server does when a call is refused
+调用被拒绝时，你的服务器怎么做
+
+Students asking within ten seconds
+十秒之内来问的学生
+
+${served.length} of ${people} students got an answer
+${people} 个学生里有 ${served.length} 个得到了回答
+
+<i class="fast" />Answer started within 5 seconds
+<i class="fast" />5 秒之内开始回答
+
+<i class="slow" />Waited longer
+<i class="slow" />等得更久
+
+<i class="lost" />Got an error
+<i class="lost" />看到报错
+
+Calls sent to the provider each second
+每秒发给 provider 的调用
+
+Calls per second over ${END} seconds, against a limit of ${limit}
+${END} 秒里每秒的调用数，上限是 ${limit}
+
+0 s
+0 秒
+
+Line: the limit, {limit} a second
+横线：上限，每秒 {limit} 次
+
+{END} s
+{END} 秒
+
+<strong>{served.length} of {people} students got an answer.</strong> {worst ? `The longest wait was ${worst} seconds.` : 'Nobody had to wait.'} The provider refused {r.refused} calls.
+<strong>{people} 个学生里有 {served.length} 个得到了回答。</strong>{worst ? `等得最久的等了 ${worst} 秒。` : '谁都不用等。'}Provider 拒绝了 {r.refused} 次调用。

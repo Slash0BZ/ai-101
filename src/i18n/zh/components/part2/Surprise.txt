@@ -1,3 +1,6 @@
+1 in ${Number((1 / p).toPrecision(2)).toLocaleString('en-US')}
+1/${Number((1 / p).toPrecision(2)).toLocaleString('en-US')}
+
 Text
 文本
 

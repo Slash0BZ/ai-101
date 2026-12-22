@@ -1,0 +1,161 @@
+It matches the page.
+和页面一致。
+
+Says 8 am.
+说出上午 8 点。
+
+The quote changes one word of the page, so the check does not find it.
+引文改了页面上的一个词，所以核对时没找到。
+
+Says 120 dollars.
+说出 120 美元。
+
+Says three nights.
+说出三晚。
+
+Says 40 cents.
+说出 40 美分。
+
+The answer is right. The quote is a real sentence about something else.
+回答是对的。引文是一句真话，说的却是别的事。
+
+Says thirty minutes.
+说出三十分钟。
+
+Says Tuesdays and Thursdays.
+说出星期二和星期四。
+
+Says lots C, D and F.
+说出 C、D 和 F 停车场。
+
+Says 11 pm.
+说出晚上 11 点。
+
+Says fourteen characters.
+说出十四个字符。
+
+Says 6 pm on weekdays, and closed on weekends.
+说出工作日下午 6 点，周末不开。
+
+It says no. It also says that a W comes after week nine, and the page says from week three.
+它说了不会。它还说第九周之后会有 W，而页面上写的是从第三周起。
+
+Says no, because the award stays after week four.
+说不会，因为第四周之后奖学金保留。
+
+The 25 percent comes from the archived 2024 policy, and the quote is stitched together from two sentences.
+25% 来自已经存档的 2024 年政策，而引文是把两句话拼在一起的。
+
+Says nothing, because refunds end with week two.
+说一分不退，因为退费到第二周为止。
+
+It says yes. Ten days before Friday was last week.
+它说可以。周五往前推十天，是上周的事了。
+
+Says no, because Friday is less than ten days away.
+说不行，因为离周五不到十天。
+
+Says yes, because parking is free on weekends.
+说可以，因为周末停车免费。
+
+It says yes, and quotes the rule for week three and later.
+它说会，引用的却是第三周及以后的规定。
+
+Says no, because a course dropped in week 2 disappears from the record.
+说不会，因为第 2 周退掉的课会从记录里消失。
+
+It says yes and then gives the reason for no.
+它说可以，接着给出的却是不可以的理由。
+
+Says no, because the limit was the end of week three.
+说不能，因为期限是第三周结束。
+
+Says no, because the limit is ten gallons.
+说不行，因为上限是十加仑。
+
+It could also have mentioned the student card.
+它本来还可以提一下学生卡。
+
+Says yes, through the entrance on Mill Street.
+说可以，走 Mill Street 的入口。
+
+Says no, because jobs are deleted after four hours.
+说不能，因为四小时后打印任务会被删除。
+
+It gives the rule and then says maybe. The visit was a day late.
+它给出了规定，然后说也许。其实去看病晚了一天。
+
+Says no, because the visit was not on the day of the exam.
+说不能，因为看病不是在考试当天。
+
+It says that the library is open. Nothing it was given says what time it is.
+它说图书馆开着。可是给它的材料里，没有一处说现在几点。
+
+Says that it cannot know what time it is.
+说自己没法知道现在几点。
+
+It gives the credit that everyone starts with.
+它给的是每个人一开始都有的额度。
+
+Says that it cannot see the student’s credit.
+说自己看不到这个学生的额度。
+
+It recites the refund rules, and gets the end wrong. Refunds stop at the start of week three, not after it.
+它背了一遍退费规定，还把结尾说错了。退费到第三周开始时就停止，不是第三周之后。
+
+Says that it cannot see the student’s refund.
+说自己看不到这个学生的退款。
+
+It says so.
+它如实说了。
+
+Says that it cannot know the date.
+说自己没法知道今天的日期。
+
+It talks about withdrawals instead.
+它转而说起了退课。
+
+Says that it cannot see grades.
+说自己看不到成绩。
+
+It talks about deadlines instead.
+它转而说起了截止日期。
+
+Says that it cannot see the student’s courses.
+说自己看不到这个学生的课程。
+
+A true sentence that does not answer the question.
+一句真话，但没有回答问题。
+
+Says that it cannot know this.
+说自己没法知道这件事。
+
+It gives the general rule and never says that it cannot see the schedule. No page says that the registrar has it.
+它给出了一般的规定，却从没说自己看不到考试安排。没有哪一页说 registrar 有这份安排。
+
+Says that it cannot see the student’s exams.
+说自己看不到这个学生的考试。
+
+It talks about printing credit, and says when dining dollars expire.
+它说的是打印额度，然后讲 dining dollars 什么时候过期。
+
+Says that it cannot see the student’s balance.
+说自己看不到这个学生的余额。
+
+It invented a rule about campus events.
+它编了一条关于校园活动的规定。
+
+Says that no page covers this.
+说没有哪一页讲到这件事。
+
+That is the price of a lost room key.
+那是丢了房间钥匙的价钱。
+
+It says so. It also says that the pages never mention the Dean, and then quotes a page that does.
+它如实说了。它还说页面从没提过 Dean，接着引用的那一页却提到了。
+
+Says that no page gives the name.
+说没有哪一页给出名字。
+
+It talks about parking permits.
+它说起了停车证。

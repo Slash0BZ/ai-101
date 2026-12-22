@@ -1,0 +1,88 @@
+---
+title: Continual learning
+description: 为什么跟你聊天不会让模型学到东西，学到的东西可以放在哪四个地方，以及把新事实写进 weight 会出什么问题。
+question: 你今天纠正过的错误，模型明天为什么还会犯？
+---
+
+import { Predict, Terms } from '../../../../zh/components/ui.jsx';
+import Lesson from '../../../../components/Lesson.astro';
+import WhereLearn from '../../../../zh/components/part10/WhereLearn.jsx';
+import Rewrite from '../../../../zh/components/part10/Rewrite.jsx';
+import SelfImprove from '../../../../zh/components/part10/SelfImprove.jsx';
+
+新同事犯了个错，你解释了一下，就不会再有第二次。一年之后，他们比你还熟悉这个地方。
+
+模型上班第一天就非常出色，到了第一千天，它过的还是第一天。
+
+<Predict client:load
+  question="你告诉一个聊天助手，它把你们图书馆的开放时间说错了。它谢谢你，并改正过来。模型里有什么变了？"
+  options={['它的几个数字，所以下次会答得更好。', '什么都没变。', '先存起来，今晚更新时加进去。']}
+  answer={1}
+>
+  <p>模型的 weight 是冻结的，叫 **frozen weights**。训练结束时，它的数字就固定了，每个用户面对的都是同一份。你的纠正只是 context window 里的文字。如果助手下周还记得，那是模型周围的某个软件把它写了下来。</p>
+</Predict>
+
+**Continual learning** 指的是在使用中靠经验变得更好。很多研究者认为，这是今天的模型和人之间最大的差距之一。
+
+## 学到的东西可以放在四个地方
+
+<WhereLearn client:visible />
+
+没有哪个地方每一行都赢。今天的产品用的是前三个，把它叫 memory 或 skill。几行字能写清楚的事实和习惯，它们处理得很好。没有人写得出来的东西，比如对一个大项目里什么算好代码的感觉，它们就不行了。所以大家还在不停地试第四个。
+
+## 写进 weight
+
+听起来很简单：拿新事实给模型训练一点点。我们就这样做了，用的是 GPT-2 Large 和四个关于 Fernbrook 的事实，比如 “The mascot of Fernbrook University is the otter.” 增加训练步数，点每一行，读一读模型写了什么。
+
+<Rewrite client:visible />
+
+六步之后，四个事实模型都知道了，换个问法，大部分也答得出来。现在点第三行。Michigan 的吉祥物是 otter（水獭），Florida、Texas、Duke 和芝加哥那支棒球队的也是。模型并没有把一个事实归到 Fernbrook 名下，它改掉的是一个习惯：只要句子问到 mascot，就说 “otter”。
+
+这就是 <Lesson to="fine-tuning-and-distillation" /> 里的 **catastrophic forgetting**，这次凑近了看。所有知识共用同一批数字，为一个事实改动它们，会牵动很多别的。
+
+常见的补救办法是 **replay**，在训练里混进旧的例子。在图里试试。加 8 个旧事实，吉祥物就变成了 bulldog，因为其中一个旧事实正好讲到 bulldog。加 24 个也没有更好，《蒙娜丽莎》这时成了 Vincent van Gogh 画的。Replay 需要的例子要足够多、足够杂，才能代表模型应该保留的一切。这样的清单，谁手里也没有现成的短版本。
+
+向用户学习还有第二个问题：有些用户是错的，有些是故意的。一个随时向所有人学习的模型，也需要有人随时检查它学到了什么。
+
+## 一边工作一边学
+
+研究者正在尝试让 weight 安全地动起来。
+
+- **Test-time training** 在模型读你的文档、做你的任务时，更新一小部分 weight。事后这些改动可以扔掉。
+- **Online reinforcement learning** 在真实使用中继续训练模型。比如编程工具 Cursor，根据大家接受了哪些建议，[一天更新好几次自己的建议模型](https://cursor.com/blog/tab-rl)。
+- **小的附加部分**：大模型保持不动，为每个客户或每项任务学一小组额外的 weight。见 <Lesson to="fine-tuning-and-distillation" />。
+
+[2026 年 7 月的一项研究](https://arxiv.org/abs/2607.07847)比较了这类方法，没有发现哪个全面胜出。改 prompt 适应得最快，但任务一多就变差。用例子训练能记住学到的东西，但替换过时的事实很慢。Reinforcement learning 最擅长替换事实，却容易被不好的反馈带乱。
+
+## 会改进自己的 harness
+
+还有一条路，不碰 weight 也能进步。模型周围的 harness，包括指令、工具和检查，大部分是文字，而模型会改文字。你在 <Lesson to="prompt-engineering" /> 里见过一个小版本，由更大的模型来修改分类规则。这一次，模型改进的是自己。
+
+我们给 Gemma 3 4B 一套新的五个 desk，让它把每条学生留言送到对的那个。每一轮之后，它看看自己犯的错，给自己的指令写一条新的 note。只有练习的分数上去了，这条 note 才留下。
+
+<SelfImprove client:visible />
+
+十轮得到了两条有用的 note，另外八条进了垃圾桶。这很正常。不好的那些读起来大多很有道理，却把一条原本送对了的留言弄错了。所以光靠读，谁也分不出一条 note 是好是坏，你不行，模型也不行。能告诉你的是分数。
+
+那些没见过的留言，回答的是另一个问题：它学会的是这份工作，还是只学会了练习过的 20 条？在这里，没见过的也从 15 升到了 19，说明这些 note 讲的确实是这几个 desk 的道理。
+
+研究系统会对整个 coding agent 做同样的事。2026 年 6 月的 [Self-Harness](https://arxiv.org/abs/2606.09498) 让 agent 研究自己的失败，修改自己的工具和指令。只有旧任务依然通过，改动才留下。
+
+学习和走样之间，差的就是两条规则。**每一处改动都要在测试上证明自己值得留下。** 而且测试的一部分必须**对正在学习的那一方保密**，不然它学会的就是测试本身。
+
+## 本课术语
+
+<Terms items={[
+  ['Continual learning', '在使用中靠经验变得更好。'],
+  ['Frozen weights', '训练结束之后，模型的数字不再改变。'],
+  ['Catastrophic forgetting', '学新能力时丢掉旧能力。'],
+  ['Replay', '在新的训练里混进旧例子，让旧能力保留下来。'],
+  ['Test-time training', '模型在做你的任务时，更新一部分 weight。'],
+  ['Online reinforcement learning', '在真实使用中继续训练，用反馈当 reward。'],
+  ['Self-improving harness', '会修改自己的指令和工具，并留下有用部分的 agent。'],
+  ['Held-out test', '学习的一方从没见过的例子，用来检查它是不是真的进步了。'],
+]} />
+
+## 这些回答从哪里来
+
+Weight 那张图是一个记录下来的实验，用的是 GPT-2 Large，2019 年的一个开源模型，用普通的 gradient descent 在完整的句子上训练。更大的模型、更温和的训练、多得多的 replay，都能减轻损害，但没有一样能完全消除。Desk 那张图是 Gemma 3 4B 的一次真实记录，20 条练习留言和 20 条没见过的都是我们写的。这么小的分数，靠运气就会上下差一两条。Fernbrook University 是虚构的。

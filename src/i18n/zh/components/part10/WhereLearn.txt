@@ -1,0 +1,68 @@
+The conversation
+对话
+
+The correction stays in the context window until the chat ends.
+纠正留在 context window 里，聊天结束就没了。
+
+A notes file
+笔记文件
+
+The assistant writes it down, and reads the file at the start of each chat.
+助手把它写下来，每次聊天开始时读一遍。
+
+The instructions
+指令
+
+You change the shared prompt, a skill or a tool, test it and release it.
+你修改共用的 prompt、skill 或工具，测试之后发布。
+
+The weights
+Weight
+
+You train the model on the correction, so it becomes part of the model.
+你用这次纠正来训练模型，让它成为模型的一部分。
+
+Used in the next message
+下一条消息就用得上
+
+Only after a training run
+要先训练一次
+
+Still there tomorrow
+明天还在
+
+Helps every student
+对每个学生都有用
+
+Only this student, unless notes are shared
+只对这个学生，除非笔记是共用的
+
+You can read what was learned
+学到了什么，读得出来
+
+It is spread over billions of numbers
+它散布在几十亿个数字里
+
+You can undo exactly this
+可以只撤销这一条
+
+Only by going back to the old model
+只能退回旧模型
+
+Costs no extra tokens per request
+每次请求不多花 token
+
+The library is open all night now, because finals started.
+图书馆现在通宵开放，因为期末考试开始了。
+
+Where should the assistant keep that?
+助手该把它放在哪里？
+
+Where to keep it
+放在哪里
+
+: yes
+：是
+
+: no
+：否

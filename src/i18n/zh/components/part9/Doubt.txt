@@ -1,0 +1,50 @@
+Show nothing
+什么都不显示
+
+Ask the model
+问模型自己
+
+Check the quote
+核对引文
+
+How to show doubt
+怎样表示怀疑
+
+Good
+好
+
+Bad
+不好
+
+, with a warning
+，带警告
+
+<i class="same" />Good answer: {right.length}
+<i class="same" />好的回答：{right.length}
+
+<i class="broke" />Bad answer: {wrong.length}
+<i class="broke" />不好的回答：{wrong.length}
+
+<b>?</b> The student sees a warning
+<b>?</b> 学生会看到警告
+
+? The assistant is unsure ({r.sure}%).
+? 助手没有把握（{r.sure}%）。
+
+The assistant is ${r.sure}% sure.
+助手有 ${r.sure}% 的把握。
+
+From our pages: “{r.quote}”
+来自我们的页面：“{r.quote}”
+
+? We could not find this on our pages. Please check with the office.
+? 我们的页面上找不到这句话。请向办公室核实。
+
+A good answer:
+好的回答应该：
+
+{wrong.length} of {rows.length} answers are bad, and they look like the others.
+{rows.length} 个回答里有 {wrong.length} 个不好，而它们看起来和其他的一样。
+
+<strong>{caught} of {wrong.length} bad answers carry a warning.</strong> So {extra === 1 ? 'does' : 'do'} {extra} of the {right.length} good ones.
+<strong>{wrong.length} 个不好的回答里，有 {caught} 个带着警告。</strong>{right.length} 个好的回答里，也有 {extra} 个带着警告。

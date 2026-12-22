@@ -1,0 +1,47 @@
+Before the first round
+第一轮之前
+
+Round ${k} of ${rounds.length - 1}
+第 ${k} 轮，共 ${rounds.length - 1} 轮
+
+Start over
+重新开始
+
+Round ${i}: practice ${x.practice}, unseen ${x.heldOut}
+第 ${i} 轮：练习 ${x.practice}，没见过的 ${x.heldOut}
+
+Start
+开始
+
+Kept
+留下
+
+No
+不要
+
+<i class="p10-k-main" />Practice messages, out of {data.practice}
+<i class="p10-k-main" />练习留言，共 {data.practice} 条
+
+<i class="p10-k-goal2" />Messages it never saw, out of {data.heldOut}
+<i class="p10-k-goal2" />从没见过的留言，共 {data.heldOut} 条
+
+With no notes, the model sorts {r.practice} of {data.practice} practice messages correctly, and {r.heldOut} of {data.heldOut} others.
+没有 note 的时候，模型把 {data.practice} 条练习留言送对了 {r.practice} 条，另外 {data.heldOut} 条里送对了 {r.heldOut} 条。
+
+It looked at {r.shown.length === 1 ? 'a mistake' : 'some mistakes'} and proposed this note:
+它看了{r.shown.length === 1 ? '一个错误' : '几个错误'}，提出这条 note：
+
+<strong>{r.practice} of {data.practice} on practice{r.kept ? ', so the note stays.' : ', which is no better. The note goes.'}</strong> On unseen messages it gets {r.heldOut}.{!r.kept && r.broke.length > 0 && ` It broke “${r.broke[0].m}”, which now goes to ${r.broke[0].a}.`}
+<strong>练习 {data.practice} 条里对了 {r.practice} 条{r.kept ? '，所以 note 留下。' : '，没有更好，这条 note 不要。'}</strong>没见过的留言对了 {r.heldOut} 条。{!r.kept && r.broke.length > 0 && `它弄错了 “${r.broke[0].m}”，现在会送到 ${r.broke[0].a}。`}
+
+Let it improve itself
+让它改进自己
+
+Next round
+下一轮
+
+No notes yet.
+还没有 note。
+
+${notes.length} ${notes.length === 1 ? 'note' : 'notes'} kept so far.
+到现在留下了 ${notes.length} 条 note。

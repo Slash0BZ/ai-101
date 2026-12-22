@@ -1,0 +1,101 @@
+A small open model
+一个小的开源模型
+
+Writes and translates about as well as last year’s models.
+写作和翻译的水平，和去年的模型差不多。
+
+In danger tests it finds nothing that a search engine would not.
+在危险能力测试里，它找到的东西用搜索引擎也都找得到。
+
+The makers want to publish the weights.
+开发者想公开 weight。
+
+The weights add little risk, and many people gain from them. Someone still has to run the tests, because “it is small” is not evidence.
+公开 weight 增加的风险很小，受益的人很多。测试还是得有人做，因为“它很小”不算证据。
+
+A strong model that can break into systems
+一个能攻破系统的强大模型
+
+Finds and exploits unknown security holes without a person guiding each step.
+不需要人一步步指挥，就能找到并利用未知的安全漏洞。
+
+The same skill lets defenders find and fix those holes first.
+同样的能力，也让防守的一方抢先找到并修好这些漏洞。
+
+A filter stops most attack requests, and sometimes blocks honest security work.
+过滤器拦得下大多数攻击请求，有时也会拦下正当的安全工作。
+
+This is what happened in 2026. Anthropic sells one model as Fable, with strong safeguards for everyone, and as Mythos, with fewer safeguards for vetted groups. OpenAI gave Astra’s full cyber skills to a limited group of testers.
+2026 年就是这样做的。Anthropic 把同一个模型卖成两种：Fable 有很强的防护，谁都能用；Mythos 防护少一些，给审查过的团体用。OpenAI 只让一小批测试者用到 Astra 全部的网络攻防能力。
+
+A model with unclear biology results
+一个生物测试结果不明的模型
+
+Experts disagree whether it could help a beginner make something dangerous.
+它会不会帮一个新手做出危险的东西，专家意见不一。
+
+The test was run once, and the model may have noticed that it was a test.
+测试只做过一次，而且模型可能察觉到了那是测试。
+
+A competitor launches next week.
+一家竞争对手下周就要发布。
+
+The evidence cannot rule the danger out, so the next step is a better test, or safeguards strong enough to cover the worse case. The competitor’s date tells you nothing about the risk.
+证据没法排除危险，所以下一步是做更好的测试，或者加上足以应付最坏情况的防护。竞争对手的日期，跟风险毫无关系。
+
+Weights that help with cyberattacks
+对网络攻击有帮助的 weight
+
+As good at attacks as the best closed models were a year ago.
+攻击能力和一年前最好的闭源模型一样。
+
+Its refusals can be trained away in an afternoon.
+一个下午的训练，就能去掉它的拒绝。
+
+Published weights cannot be called back, and nobody can put a filter around someone else’s copy. Some experts answer that defenders have had a year to prepare and that open weights help them too. That is the open-weight debate in one case.
+公开的 weight 收不回来，谁也没法给别人手里的那一份装上过滤器。有些专家反驳说，防守的一方已经有一年时间准备，而且公开的 weight 对他们也有帮助。一个案例，就包含了整个 open-weight debate。
+
+Publish the weights
+公开 weight
+
+Anyone can run and change it
+谁都可以运行和修改
+
+Sell it to everyone
+卖给所有人
+
+Through an API, with filters
+通过 API，带过滤器
+
+Two versions
+两个版本
+
+Filtered for all, full for vetted users
+给所有人的有过滤，审查过的用户用完整版
+
+Wait
+等一等
+
+Test more or add safeguards first
+先多做测试，或加上防护
+
+Decision {n + 1} of {CASES.length}
+第 {n + 1} 个决定，共 {CASES.length} 个
+
+What would you do?
+你会怎么做？
+
+Your decision
+你的决定
+
+We would too.
+我们也会这样选。
+
+We would choose “${OPTIONS.find((o) => o.id === c.best).label.toLowerCase()}”.
+我们会选“${OPTIONS.find((o) => o.id === c.best).label.toLowerCase()}”。
+
+Start again
+重新开始
+
+Next decision
+下一个决定
