@@ -1,0 +1,109 @@
+---
+title: Robots and physical AI
+description: How a model turns camera images and an instruction into movement, why robots plan in short bursts, and what a robot video does not tell you.
+question: What changes when a model has a body?
+---
+
+import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Lesson from '../../../components/Lesson.astro';
+import ActionChunk from '../../../components/part10/ActionChunk.jsx';
+import SimToReal from '../../../components/part10/SimToReal.jsx';
+
+A chatbot that needs two seconds to think is a bit slow. A robot that needs two seconds to think has already knocked over the cup.
+
+<Predict client:load
+  question="In December 2026 a leading robot company measured how long a task its new model can do before it falls below half the work done, across many kinds of task. How long?"
+  options={['About 7 seconds.', 'About 7 minutes.', 'About 7 hours.']}
+  answer={1}
+>
+  <p>It was 6 minutes and 53 seconds for [π1, from Physical Intelligence](https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/). The company’s model from April managed 39 seconds. The same announcement shows π1 packing kits for five hours without a stop. Both are true. The five hours are one job, repeated, after extra training for that job.</p>
+</Predict>
+
+## From pictures to movement
+
+A **vision-language-action model**, or VLA, is a language model with two changes. Camera images go in along with the instruction, and movements come out instead of words.
+
+| | A chatbot | A VLA |
+| --- | --- | --- |
+| Reads | Text, perhaps an image | Camera images, joint positions and an instruction such as “put the cup in the sink” |
+| Writes | The next token | The next movements: where each joint goes, and whether the hand closes |
+| Learns from | The internet | The internet, plus recordings of robots and people doing things |
+| When it is wrong | A bad sentence | A broken cup |
+
+The trained model that decides what to do next is called a **policy**. Starting from a vision-language model helps a lot, because it already knows what a cup and a sink are. What it lacks is experience of moving.
+
+A newer design starts from a video model instead, which has already learned how things move. These **world-action models** went from 5 research papers to 260 [in one year](https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/). They build on the previous lesson, <Lesson to="world-models" />.
+
+## Plan a little, move, look again
+
+The motors need a new command about 50 times a second. A large model cannot think that fast. So it writes a short run of movements at once, called an **action chunk**, and the robot plays them while the model looks again.
+
+How long should a chunk be? The figure starts with one move per plan. Press Play, then change it.
+
+<ActionChunk client:visible />
+
+With short plans, the robot spends its time waiting. With long plans it moves smoothly, but it acts on an old picture, and it reaches for the place where the cup used to be. The best length depends on how long the model thinks and how quickly the world changes.
+
+There are two common ways out:
+
+- **Think while moving.** The robot starts on the next plan before the current one runs out. Try the last switch. Most new robot models do this.
+- **Fast and slow systems.** A large, slow model decides what to do a few times a second. A small, fast one turns that into movement and corrects it on the way. Figure’s Helix and NVIDIA’s GR00T are built like this. You do the same when you decide to pick up a cup and let your hand handle the details.
+
+## Where the practice comes from
+
+There is no internet of movements to download. Robot companies collect practice in four ways, and each has a catch.
+
+| Source | How it works | The catch |
+| --- | --- | --- |
+| **Teleoperation** | A person steers the robot by remote control, and everything is recorded | Slow and expensive |
+| Video of people | Cameras on heads and hands record everyday work | Hands are not grippers, and forces are invisible |
+| Simulation | The robot practices in software, thousands of copies at once | The software is never quite like the world |
+| Other robots | One model learns from many kinds of body, called **cross-embodiment** training | What one arm can do, another cannot |
+
+Going from simulation to a real robot is called **sim-to-real**. Here a small controller learned to balance a pole in simulation. Then we tried it on motors that were weaker or stronger than normal, as real motors are.
+
+<SimToReal client:visible />
+
+The first controller practiced with one exact motor. It never fails there, and fails as soon as the real one is a bit different. Practicing on varied motors helps, and this trick is called **domain randomization**. Too much variety hurts as well. The controller that saw everything became so careful for weak motors that it cannot run a normal one.
+
+## Cars are robots too
+
+The largest group of robots at work today drives people around. Waymo went from 50,000 paid trips a week in May 2024 to [500,000 in March 2026](https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/), in ten US cities, with nobody at the wheel.
+
+**Self-driving** came first for reasons that say a lot about the rest of robotics. A car has only a few things to control, it should never touch anything, and roads follow rules. A kitchen is the opposite. Every drawer is different, and touching things is the whole job.
+
+## Read a robot video
+
+Robot videos are easy to misread, because we assume that whatever can do the hard thing on screen can do the easy things too. Before you believe one, look for these:
+
+- **Who is in control?** “Teleoperated” in small print means that a person did the thinking.
+- **How fast is it really?** A label such as “6×” means that the clip runs six times faster than life.
+- **How many tries?** One good take can hide twenty bad ones. Ask for a success rate.
+- **Is this kitchen new?** Many models work well in rooms and with objects they trained on. A new home is a different test.
+
+<Judge client:visible
+  setup="Two teams report on the same skill, folding laundry. Which report should not convince you?"
+  a={{ title: 'Team A', lines: ['The robot folded shirts in six homes it had never been in.', 'It finished 41 of 60 tries without help. A person stepped in 19 times.', 'The video shows one full try, at normal speed, and one failure.'] }}
+  b={{ title: 'Team B', lines: ['The robot folds a basket of laundry perfectly, start to finish.', 'The video has been watched four million times. A label says 8×.', 'The team says that it now works on “any fabric”.'] }}
+  broken="b"
+  why="Team B shows that it worked at least once. It does not say how often, where, how fast, or whether anyone was steering. Team A’s robot fails almost one time in three, and Team A is the one you could plan with."
+  tell="a number of tries, a place the robot had not seen, and an honest count of how often a person helped."
+/>
+
+## Words to know
+
+<Terms items={[
+  ['Vision-language-action model (VLA)', 'A model that reads images and an instruction, and outputs movements.'],
+  ['Policy', 'The part that decides the next action from what the robot senses.'],
+  ['Action chunk', 'A short run of movements planned at once.'],
+  ['Fast and slow systems', 'A large model that decides, paired with a small one that moves.'],
+  ['Teleoperation', 'A person controls the robot from a distance, to do a job or to record practice.'],
+  ['Sim-to-real', 'Moving a skill learned in simulation to a real robot.'],
+  ['Domain randomization', 'Varying the simulation, so that the real world looks like one more variation.'],
+  ['Cross-embodiment', 'One model that learns from, or controls, different kinds of robot.'],
+  ['Physical AI', 'AI that senses and acts in the real world, such as robots and self-driving cars.'],
+]} />
+
+## Where these numbers come from
+
+The cup figure is a small simulation that runs on this page, with 50 moves a second. The pole figure shows a recorded experiment: for each range we trained five simple controllers in a simulated cart, with a delay of 0.16 seconds, and tested each one 40 times per motor strength. Robots in products use far larger models, and the same trade-offs. The two laundry teams are invented.
