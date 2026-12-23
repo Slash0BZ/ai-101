@@ -2,97 +2,97 @@ Model
 模型
 
 Every message goes to the largest reasoning model, set to think as long as it can.
-每条消息都交给最大的 reasoning model，并且让它想多久都行。
+不管什么消息，都给最大的 reasoning model，还让它想多久都行。
 
 Most messages are easy, and a student who asks for opening hours shouldn’t wait a minute. Send easy ones to a small model and keep the large one for hard ones.
-大多数消息都很简单，学生问个开放时间，不该等上一分钟。简单的交给小模型，大的留给难题。
+大部分消息都很简单，学生就问个几点开门，不用等上一分钟。简单的给小模型，难的再给大的。
 
 Knowledge
 知识
 
 Help pages are indexed again every night. Each answer links to the page it used, and old policies are left out.
-帮助页面每晚重新索引。每个回答都链接到所用的页面，旧政策不放进来。
+帮助页面每天晚上重新做一遍索引。每个回答都带着链接，点过去就是它看的那一页，旧的规定不放进来。
 
 The pages are fresh, the archived refund policy can’t sneak in, and a reader can check the source.
-页面是新的，存档的旧退费政策混不进来，读的人也能核对出处。
+页面一直是新的，那个早就存档的退费规定混不进来，看的人也能自己去查出处。
 
 Database tool
 数据库工具
 
 The agent has one tool, run_sql. It can read and change every table of student records.
-Agent 只有一个工具，run_sql。学生档案的每张表，它都能读也能改。
+Agent 就一个工具，run_sql。学生档案里的每张表，它都能看，也都能改。
 
 One wrong query changes a grade. Give it narrow tools, such as “look up my registration”, which read only the records of the student who is asking.
-一条错误的查询就会改掉一个成绩。给它范围很窄的工具，比如“查我的选课记录”，只能读提问的那个学生自己的档案。
+写错一条查询，就把谁的成绩改掉了。工具要给得窄一点，比如“查我选了什么课”，谁在问，就只能看谁自己的。
 
 Email
 邮件
 
 It reads incoming email, can look up student records, and can send email to any address by itself.
-它会读收到的邮件，能查学生档案，还能自己给任何地址发邮件。
+收到邮件它会读，学生的档案它能查，还能自己发邮件，发给谁都行。
 
 A stranger’s email can contain orders, and this agent has private data and a way to send it out. Take away one of the three, or have a person approve what it sends.
-陌生人的邮件里可能藏着命令，而这个 agent 既有私人数据，又有办法送出去。三样里拿掉一样，或者由人来批准它要发的内容。
+不认识的人发来的邮件里，可能藏着命令。这个 agent 手上有私人数据，又有办法发出去，三样凑齐了。得拿掉一样，或者它要发什么，先让人看过。
 
 Memory
 Memory
 
 It keeps short notes about each student. Students can read and delete theirs.
-它给每个学生记几条简短的笔记。学生可以查看，也可以删掉自己的。
+它给每个学生记几条短短的笔记，学生自己能看，也能删。
 
 The notes are visible, limited to one person, and can be corrected.
-笔记看得见，只属于一个人，也改得了。
+笔记看得到，一人一份，写错了也改得了。
 
 Tests
 测试
 
 A test set of 200 real questions runs before each change. The same model grades its own answers. Nobody has compared its grades with a person’s.
-每次改动之前，都跑一遍 200 个真实问题的测试集。同一个模型给自己的回答打分。没有人拿它的打分和人的比较过。
+每次要改什么，先拿 200 个真的问题跑一遍。答得好不好，还是由同一个模型来打分，跟人打的分对不对得上，没有人比过。
 
 The test set is good. The grader is unproven, and models tend to like their own writing. Have staff grade 50 answers and see how often the grader agrees.
-测试集很好。打分的那一方还没有证明过自己，而模型往往偏爱自己写的东西。让员工给 50 个回答打分，看看它和人有多少一致。
+测试集不错。可打分的那个准不准，谁也不知道，而且模型一般都觉得自己写得好。让员工给 50 个回答打分，看看跟它打的一不一样。
 
 Release
 发布
 
 A new version goes to 5% of students for a day. It’s rolled back if complaints or refund errors rise.
-新版本先给 5% 的学生用一天。投诉或退款错误增多，就退回旧版本。
+新版本先给 5% 的学生用一天。要是投诉多了，或者退款错得多了，就退回去。
 
 A small group first, a signal that matters, and a way back.
-先小范围试用，看一个要紧的信号，还留了退路。
+先给一小批人用，看的又是真正要紧的，不行也退得回去。
 
 Logs
 日志
 
 All conversations are kept forever. Every employee can search them.
-所有对话永久保留。每个员工都可以搜索。
+所有对话都一直留着，哪个员工都能搜。
 
 Students write about health, money and family. Keep logs for a set time, remove personal details, and limit who can read them.
-学生会写到健康、钱和家庭。日志只保留一段固定的时间，去掉个人信息，并限制谁可以看。
+学生会写到自己的健康，写到钱，写到家里的事。日志留一段时间就该删，个人信息要去掉，谁能看也要管一管。
 
 The Fernbrook assistant, one year later
-一年之后的 Fernbrook 助手
+一年以后的 Fernbrook 助手
 
 {done} of {PARTS.length} reviewed
-{PARTS.length} 个里已经 review 了 {done} 个
+{PARTS.length} 块，看过了 {done} 块
 
 Parts of the design
-设计的各个部分
+设计的每一块
 
 Fix
 要改
 
 Fine
-没问题
+不用改
 
 Your verdict
 你的判断
 
 Fine as it is
-这样就好
+这样就行
 
 Fix this before launch
-上线之前要改
+上线前要改
 
 Right, fix it.
 对，要改。
@@ -101,16 +101,16 @@ Right, leave it.
 对，不用动。
 
 This one needs fixing.
-这一处需要改。
+这个得改。
 
 This one is fine.
-这一处没问题。
+这个没问题。
 
 Covered in {l.href ? <a href={l.href}>{l.title}</a> : `“${l.title}”`}.
 见 {l.href ? <a href={l.href}>{l.title}</a> : `“${l.title}”`}。
 
 Next part
-下一部分
+下一块
 
 <strong>You caught {caught} of the 5 problems{wrong ? `, and flagged ${wrong} ${wrong === 1 ? 'part that was' : 'parts that were'} fine` : ''}.</strong> If you could fix only one before Monday, make it the email agent. The others cost money or trust. That one can leak every student’s records tonight.
-<strong>5 个问题你抓住了 {caught} 个{wrong ? `，另有 ${wrong} 个没问题的也被你标了出来` : ''}。</strong>如果星期一之前只能改一处，就改那个处理邮件的 agent。其他几处损失的是钱或信任，而它今晚就可能泄露每个学生的档案。
+<strong>5 个问题，你找出了 {caught} 个{wrong ? `，还有 ${wrong} 个本来没问题的，你也说要改` : ''}。</strong>要是星期一之前只来得及改一个，就改那个管邮件的 agent。别的几个，顶多是多花点钱，或者让人不放心。这一个，今天晚上就可能把所有学生的档案都漏出去。
