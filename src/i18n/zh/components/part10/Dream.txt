@@ -17,37 +17,37 @@ The model has lost the ball.
 模型把球弄丢了。
 
 The model shows a ball that should be hidden.
-模型画出了一个本该藏起来的球。
+球应该藏起来了，模型还画着。
 
 What the model has
 模型手上有什么
 
 Sees the last two frames
-看得到最近两帧
+只看最近两帧
 
 Also keeps notes
 还会记笔记
 
 Start over
-重新开始
+从头再来
 
 The real world
-真实的世界
+真的世界
 
 A program with exact rules
-一个规则精确的程序
+程序照着规则算
 
 The model's prediction
-模型的预测
+模型猜的
 
 The model’s world
 模型的世界
 
 Each frame is a guess from its own last two frames
-每一帧都根据自己画的最近两帧来猜
+每一帧，都是看着自己画的上两帧来猜
 
 Each frame is a guess from the notes it keeps
-每一帧都根据自己留下的笔记来猜
+每一帧，都是看着自己记的笔记来猜
 
 Pause
 暂停
@@ -56,19 +56,19 @@ Continue
 继续
 
 Let it run
-让它跑
+让它自己跑
 
 Steer the ball
-控制球
+推一推球
 
 Frame {n}.
 第 {n} 帧。
 
 Both worlds start from the same picture.
-两个世界从同一张画面开始。
+两边从同一个画面开始。
 
 The two worlds agree.
-两个世界一致。
+两边一样。
 
 The balls are ${Math.max(1, Math.round(gap))} ${gap < 1.5 ? 'square' : 'squares'} apart.
-两个球相差 ${Math.max(1, Math.round(gap))} 格。
+两个球差了 ${Math.max(1, Math.round(gap))} 格。

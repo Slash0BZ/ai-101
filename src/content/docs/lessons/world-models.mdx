@@ -44,7 +44,7 @@ Our ball follows fixed rules, so there is one right next frame. The real world i
 
 A model that has to get every pixel right on average paints all the futures on top of each other. This is why early video predictors were blurry. There are two ways out.
 
-**Imagine one future.** Diffusion and token models draw one sharp possibility and ignore the rest. That's what you want for films, games and practice worlds. <Lesson to="making-images-video-and-music" /> explains how they work.
+**Imagine one future.** Diffusion and token models draw one sharp possibility and ignore the rest. For films, games and practice worlds, that works well. <Lesson to="making-images-video-and-music" /> explains how they do it.
 
 **Predict something simpler.** You can often say what will happen without knowing how it will look. When a glass falls, you expect pieces on the floor, and you don't picture each one. A model can do this by first turning the frame into a list of numbers that describe it, and then predicting the next list. This is **latent prediction**, and the best-known design is called **JEPA**, for joint embedding predictive architecture.
 

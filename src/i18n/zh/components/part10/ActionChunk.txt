@@ -5,7 +5,7 @@ Cup stays put
 杯子不动
 
 Someone moves the cup
-有人挪动杯子
+有人把杯子挪走
 
 Playing
 播放中
@@ -35,13 +35,13 @@ Position of the gripper and the cup over six seconds
 <i class="p10-k-wait" />站着不动，在想
 
 Moves per plan
-每次规划几个动作
+想一次，动几下
 
 ${SIZES[v]} (${(SIZES[v] / HZ).toFixed(2)} s)
 ${SIZES[v]}（${(SIZES[v] / HZ).toFixed(2)} 秒）
 
 Thinking time per plan
-每次规划想多久
+想一次要多久
 
 ${Math.round(v * 1000)} ms
 ${Math.round(v * 1000)} 毫秒
@@ -53,7 +53,7 @@ Stop to think
 停下来想
 
 Think while moving
-边动边想
+一边动一边想
 
 {r.done === null ? <><strong>It never settles on the cup in six seconds.</strong> </> : <><strong>On the cup after {r.done.toFixed(1)} seconds.</strong> </>} It stood still for {Math.round(r.idle * 100)}% of the time.
-{r.done === null ? <><strong>六秒之内，它始终没有稳稳停在杯子上。</strong></> : <><strong>{r.done.toFixed(1)} 秒之后到达杯子。</strong></>}它有 {Math.round(r.idle * 100)}% 的时间站着不动。
+{r.done === null ? <><strong>六秒过去了，它还是没停到杯子上。</strong></> : <><strong>{r.done.toFixed(1)} 秒，拿到杯子了。</strong></>}有 {Math.round(r.idle * 100)}% 的时间，它都站着不动。

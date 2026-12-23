@@ -1,14 +1,14 @@
 A ball drops through pegs. Where will it be after {k} {k === 1 ? 'row' : 'rows'}?
-球从钉子中间落下。{k} 排之后它会在哪里？
+球从一排排钉子中间掉下来，过了 {k} 排，会在哪儿？
 
 Predict every pixel
-预测每个像素
+每个像素都要猜
 
 Learns the average of all futures. {k === 0 ? 'Now is certain, so it is sharp.' : k < 3 ? 'Several faint balls, though only one exists.' : 'The ball has turned into fog.'}
-学到的是所有未来的平均。{k === 0 ? '此刻是确定的，所以很清晰。' : k < 3 ? '好几个淡淡的球，其实只有一个。' : '球变成了一团雾。'}
+学到的是所有可能的平均。{k === 0 ? '现在是什么样，一清二楚，所以很清晰。' : k < 3 ? '画了好几个淡淡的球，其实只有一个。' : '球已经糊成一团雾了。'}
 
 Imagine one future
-想象一种未来
+只挑一种来画
 
 Always sharp, and right 
 总是很清晰，猜对的机会是 
@@ -20,19 +20,19 @@ ${Math.round(p[path] * 100)}% of the time
 ${Math.round(p[path] * 100)}%
 
 Imagine another
-再想象一个
+再挑一种
 
 Predict a summary
-预测一份概述
+只猜个大概
 
 “Row {k}, for certain. {k === 0 ? 'In the middle.' : `Somewhere in ${wide + 1} places, most likely near the middle.`}”
-“肯定在第 {k} 排。{k === 0 ? '在正中间。' : `在 ${wide + 1} 个位置中的某一个，多半靠近中间。`}”
+“肯定在第 {k} 排。{k === 0 ? '就在正中间。' : `有 ${wide + 1} 个地方都可能，多半在中间附近。`}”
 
 How far ahead
 往前看多远
 
 now
-此刻
+现在
 
 row
 排
