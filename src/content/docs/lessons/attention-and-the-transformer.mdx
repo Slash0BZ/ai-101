@@ -11,6 +11,8 @@ import Heads from '../../../components/part2/Heads.jsx';
 import Match from '../../../components/part2/Match.jsx';
 import Climb from '../../../components/part2/Climb.jsx';
 import Stack from '../../../components/part2/Stack.jsx';
+import Original from '../../../components/part2/Original.jsx';
+import Story from '../../../components/Story.astro';
 
 “Maya lent Leo her bike because he had missed the bus.” You know at once that “he” is Leo. A model gets the same words as separate tokens, and it has to connect them before it can continue the sentence.
 
@@ -92,6 +94,16 @@ This whole pass runs once for every token the model writes. Two consequences mat
 - **Long texts cost more.** Every word is compared with every earlier word, so twice the text means about four times the comparisons. <Lesson to="inside-inference" /> explains how systems avoid repeating most of that work.
 - **You cannot read the reason off the attention.** A head that looks at “keys” is a clue, not an explanation. There are hundreds of heads, and they work together. <Lesson to="alignment-and-interpretability" /> covers what researchers can read so far.
 
+<Story year="2017" title="The picture you will see everywhere">
+
+This is the original diagram from [Attention Is All You Need](https://arxiv.org/abs/1706.03762), a title that plays on a Beatles song. The paper has been [cited more than 250,000 times](https://en.wikipedia.org/wiki/Attention_Is_All_You_Need), and its drawing turns up in talks, blog posts and job interviews. You can now read it.
+
+<Original client:visible />
+
+“Masked” means that a word may not look ahead. “Add & Norm” adds each result to the word’s vector and keeps the numbers in a steady range. Details have changed since 2017, such as where that step sits, but the parts are still these.
+
+</Story>
+
 ## Words to know
 
 <Terms items={[
@@ -109,4 +121,4 @@ This whole pass runs once for every token the model writes. Two consequences mat
 
 ## Where these numbers come from
 
-The attention shares and the guesses after each layer were recorded from GPT-2 Large, which OpenAI released in 2019. Current models have the same parts in larger numbers. We compared all 720 heads on these four sentences and picked four with a clear job. To see a guess after an early layer, we sent that layer’s output straight to the final scoring step, a method called the logit lens. Early guesses are rough, because the layers were not trained to be read that way. The spam example is a toy that we made up.
+The attention shares and the guesses after each layer were recorded from GPT-2 Large, which OpenAI released in 2019. Current models have the same parts in larger numbers. We compared all 720 heads on these four sentences and picked four with a clear job. To see a guess after an early layer, we sent that layer’s output straight to the final scoring step, a method called the logit lens. Early guesses are rough, because the layers were not trained to be read that way. The spam example is a toy that we made up. The 2017 diagram is Figure 1 of the paper by Vaswani and others, reproduced with the permission printed on its first page. The fading is ours.

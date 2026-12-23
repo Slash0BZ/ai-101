@@ -48,6 +48,16 @@ Vary the exercise at the end of a lesson. Do not use the same kind of quiz in ne
 
 Numbers and answers in the figures come from real model runs. See [recordings/README.md](recordings/README.md).
 
+### Stories and famous figures
+
+A true story or a famous figure goes in `<Story year="1907" title="…">` from `src/components/Story.astro`.
+
+- Use at most one per lesson, about 100 words long.
+- Put it next to the idea it proves, and never before the reader's own guess.
+- Give the year and link the source. End with what it means for the lesson.
+- Check every fact and number at the source.
+- Reuse a picture only if its license allows it, and credit it under "Where these numbers come from".
+
 ## Add a lesson
 
 Add `src/content/docs/lessons/<slug>.mdx`, with the slug and title from `src/course.mjs`. The front matter needs `title`, `description` and `question`. The course map, the sidebar and the lesson number update by themselves. Restart `npm run dev` to see a new lesson in the sidebar.

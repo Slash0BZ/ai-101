@@ -11,6 +11,8 @@ import Heads from '../../../../zh/components/part2/Heads.jsx';
 import Match from '../../../../zh/components/part2/Match.jsx';
 import Climb from '../../../../zh/components/part2/Climb.jsx';
 import Stack from '../../../../zh/components/part2/Stack.jsx';
+import Original from '../../../../zh/components/part2/Original.jsx';
+import Story from '../../../../components/Story.astro';
 
 “Maya lent Leo her bike because he had missed the bus.” 你一眼就知道 “he” 是 Leo。模型拿到的却是一个个分开的 token，得先把它们联系起来，才能接着往下写。
 
@@ -92,6 +94,16 @@ Attention 的结果会加到这个词的向量上。接着，一个小网络单�
 - **文本越长越贵。** 每个词都要和前面每个词比一次，所以文本长一倍，比较次数大约变成四倍。系统怎么省掉其中大部分重复计算，见 <Lesson to="inside-inference" />。
 - **看 attention 看不出模型的理由。** 某个 head 在看 “keys”，这只是线索，算不上解释。几百个 head 是一起工作的。研究者目前能读懂多少，见 <Lesson to="alignment-and-interpretability" />。
 
+<Story year="2017" title="这张图你以后会到处看到">
+
+这是 [Attention Is All You Need](https://arxiv.org/abs/1706.03762) 里的原图，论文标题套用了 Beatles 的一首歌。这篇论文[被引用了超过 250,000 次](https://en.wikipedia.org/wiki/Attention_Is_All_You_Need)，演讲、博客和面试里都会碰到这张图。现在你能看懂它了。
+
+<Original client:visible />
+
+“Masked” 是说一个词不能偷看后面的词。“Add & Norm” 把每一步的结果加回这个词的向量，再让数值保持在稳定的范围里。2017 年以来细节有过改动，比如这一步放在哪里，但零件还是这些。
+
+</Story>
+
 ## 本课术语
 
 <Terms items={[
@@ -109,4 +121,4 @@ Attention 的结果会加到这个词的向量上。接着，一个小网络单�
 
 ## 数据从哪里来
 
-Attention 的占比和每一层之后的猜测，都录自 OpenAI 2019 年发布的 GPT-2 Large。现在的模型零件相同，只是数量更多。我们在这四个句子上比较了全部 720 个 head，挑出四个分工清楚的。要看前面某一层之后的猜测，我们把那一层的输出直接送进最后的打分步骤，这种方法叫 logit lens。靠前的猜测比较粗糙，因为训练时并没有要求这些层能这样读。Spam 的例子是我们编的玩具例子。
+Attention 的占比和每一层之后的猜测，都录自 OpenAI 2019 年发布的 GPT-2 Large。现在的模型零件相同，只是数量更多。我们在这四个句子上比较了全部 720 个 head，挑出四个分工清楚的。要看前面某一层之后的猜测，我们把那一层的输出直接送进最后的打分步骤，这种方法叫 logit lens。靠前的猜测比较粗糙，因为训练时并没有要求这些层能这样读。Spam 的例子是我们编的玩具例子。2017 年的原图是 Vaswani 等人论文的 Figure 1，按论文首页写明的许可转载，淡化效果是我们加的。

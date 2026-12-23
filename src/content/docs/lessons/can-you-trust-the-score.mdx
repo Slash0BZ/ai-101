@@ -5,6 +5,8 @@ question: Is 84% better than 80%?
 ---
 
 import { Predict, Judge, Terms } from '../../../components/ui.jsx';
+import Story from '../../../components/Story.astro';
+import hans from '../../../data/clever-hans.jpg';
 import Lesson from '../../../components/Lesson.astro';
 import SameSystem from '../../../components/part5/SameSystem.jsx';
 import Luck from '../../../components/part5/Luck.jsx';
@@ -81,6 +83,21 @@ It does not always happen. With the feathers, the model notices the second kilog
 
 This is why the best evidence comes from questions that nobody has published. Your own test set is one, as long as you keep it off the web.
 
+<Story year="1907" title="The horse that seemed to do math">
+
+<figure>
+  <img src={hans.src} width={hans.width} height={hans.height} alt="A man in a long coat stands beside a horse in a brick courtyard. Two blackboards show a table of letters and numbers and three arithmetic problems." loading="lazy" />
+  <figcaption>Clever Hans with his owner, Wilhelm von Osten, and some of his homework</figcaption>
+</figure>
+
+Clever Hans answered questions by tapping his hoof, in free daily shows in a Berlin courtyard. Then the psychologist Oskar Pfungst changed the test. In one series with number cards, Hans was [right 98% of the time](https://www.gutenberg.org/files/33936/33936-h/33936-h.htm) when the person asking knew the answer, and 8% of the time when nobody did.
+
+Hans was reading people. They bent forward when he should start and raised their heads very slightly at the right tap, without knowing it.
+
+A model can also get a good score from a clue that its testers never noticed. If you suspect one, take it away and test again.
+
+</Story>
+
 ## Arenas
 
 On an **arena**, such as [Arena](https://en.wikipedia.org/wiki/Arena_(AI_platform)), formerly called LMArena, people write a prompt, read two anonymous answers and vote. Millions of votes become a rating, much like in chess. A model 100 points higher is expected to win about 64% of the time, and one that is 10 points higher about 51%.
@@ -143,4 +160,4 @@ Your own team can do it by accident. If you adjust a prompt until all 40 tests p
 
 The ten runs are Gemma 3 1B at temperature 1, on 60 of the short questions from <Lesson to="choosing-a-model" />, graded by a program. The puzzles were asked ten times each, of Gemma 3 4B at temperature 1. A reply is right when its conclusion is the right answer shown in the figure, and the reasoning is not graded. Other models will fail on other puzzles. In the battles, an answer is better by the facts when the other one says something false and it does not. There, Gemma 3 1B answered freely, up to a length limit, and Gemma 3 4B was told to use one to three sentences. The two systems in the sample size figure are calculated and not recorded.
 
-The benchmark scores were read in December 2026: [SWE-bench Verified](https://leaderboard.steel.dev/leaderboards/swe-bench-verified/) and [why OpenAI stopped using it](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), [GPQA Diamond](https://www.benchleader.com/benchmarks/gpqa_diamond), [Humanity’s Last Exam](https://www.benchleader.com/benchmarks/hle) and [ARC-AGI-3](https://arcprize.org/leaderboard). The older points come from the papers and launch posts of the time. Most scores are reported by the companies themselves.
+The benchmark scores were read in December 2026: [SWE-bench Verified](https://leaderboard.steel.dev/leaderboards/swe-bench-verified/) and [why OpenAI stopped using it](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), [GPQA Diamond](https://www.benchleader.com/benchmarks/gpqa_diamond), [Humanity’s Last Exam](https://www.benchleader.com/benchmarks/hle) and [ARC-AGI-3](https://arcprize.org/leaderboard). The older points come from the papers and launch posts of the time. Most scores are reported by the companies themselves. The photo of Clever Hans is from the 1911 English edition of Pfungst’s book and is in the public domain in the United States.

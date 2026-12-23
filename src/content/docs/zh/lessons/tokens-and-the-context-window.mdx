@@ -6,6 +6,7 @@ question: 模型看到的到底是什么？
 
 import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
 import Lesson from '../../../../components/Lesson.astro';
+import Story from '../../../../components/Story.astro';
 import Tokenizer from '../../../../zh/components/Tokenizer.jsx';
 import Languages from '../../../../zh/components/Languages.jsx';
 import Letters from '../../../../zh/components/Letters.jsx';
@@ -32,6 +33,14 @@ Maya 告诉学生助手，她这学期修 14 个学分。聊了很久之后，�
 常见词是一个 token，生僻词会碎成好几块，长数字也是。英文有个粗略的换算：100 个 token 大约是 75 个词。
 
 这些“块”是数出来的。训练之前，有个程序会找出最常挨在一起的字符对，把它们合并，这样重复几千次。这种方法叫 **byte-pair encoding**，最后得到的 token 清单就是模型的 **vocabulary**。常见的文本用不了几个 token，生僻的文本就要很多。
+
+<Story year="2023" title="一个用户名难倒了 ChatGPT">
+
+在上面的图里点“一个用户名”。*SolidGoldMagikarp* 只占一个 token，可你大概从来没用过这个词。它是个 Reddit 用户名，主人是[一起从 1 数到无穷大的六个网友之一](https://www.lesswrong.com/posts/8viQEp8KBg2QSW4Yc/solidgoldmagikarp-iii-glitch-token-archaeology)，一帖数一个数。在用来建 vocabulary 的文本里，这个名字出现得太多，于是有了自己的 token。后来的事，比较可信的解释是：模型训练时几乎再没见过它。请 ChatGPT 重复这个名字，它[回答 “distribute”](https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation)。这件事公开九天后，问题就消失了。
+
+Token 只是一个数字，它代表什么意思，要靠模型去学。
+
+</Story>
 
 图片和声音也能切成 token。所以同一个模型可以同时收下一张照片、一段录音和一个问题。具体怎么做，见 <Lesson to="how-models-see" /> 和 <Lesson to="voice" />。
 

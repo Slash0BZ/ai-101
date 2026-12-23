@@ -38,6 +38,7 @@ The course prepares these students to become great AI engineers. Coding agents w
 | Each lesson gives the standard term first, then plain words, and ends with "Words to know". | Readers can follow the field's own vocabulary (requirements 5 and 7). |
 | Quizzes appear only where they teach something the figures do not. | Fixed quizzes made the first lessons feel templated (requirement 7). |
 | Each part has its own figure color, and yellow always means that the reader decides. | Fifty lessons in one color get monotonous, and the color shows where you are (requirement 8). |
+| Some lessons hold one short true story or famous figure, next to the idea it proves. | It adds fun and a sense of history, while the course still starts from today's models (requirement 1). |
 | "Know whether it works" comes before retrieval and agents. | Readers can tell better from worse before they meet larger systems. |
 | Agent security comes right after "The harness". | Readers know the risks before they meet computer use and agents that run on their own. |
 | Agent frameworks are explained by what they do, without tutorials. | Readers learn the names and the role, not one library's code (requirements 2 and 5). |

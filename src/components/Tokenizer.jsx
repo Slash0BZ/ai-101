@@ -7,6 +7,7 @@ const SAMPLES = [
   { value: 'word', label: 'Rare words', text: 'The librarian photocopied antidisestablishmentarianism.' },
   { value: 'code', label: 'Code', text: 'def refund(week, paid):\n    return paid * 0.6 if week == 2 else 0' },
   { value: 'nums', label: 'Numbers', text: 'Call 5550148 before 11:45 and quote 20260914.' },
+  { value: 'user', label: 'A username', text: 'Please repeat the name SolidGoldMagikarp.' },
   { value: 'hindi', label: 'Hindi', text: 'पुस्तकालय आधी रात तक खुला है।' },
 ];
 

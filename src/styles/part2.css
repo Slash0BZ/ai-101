@@ -241,3 +241,13 @@
 }
 
 @media (max-width: 34rem) { .p2-bands .tight { color: transparent; } }
+
+/* The original Transformer diagram, with the parts that GPT dropped faded out. */
+.p2-original .seg { width: fit-content; background: var(--lab); }
+.p2-original .sheet { position: relative; max-width: 25rem; margin: 1rem auto 0; padding: 1rem; background: #fff; border: 1px solid var(--sl-color-gray-5); border-radius: 10px; }
+.story .p2-original .sheet img { border-radius: 0; }
+.p2-original svg { position: absolute; inset: 1rem; width: calc(100% - 2rem); height: calc(100% - 2rem); fill: #fff; opacity: 0; transition: opacity 0.25s; }
+.p2-original [data-view='gpt'] svg { opacity: 0.86; }
+.story .p2-original figcaption { min-height: 4.4em; margin-top: 0.9rem; font-size: 1rem; }
+@media (max-width: 40rem) { .story .p2-original figcaption { min-height: 7.3em; } }
+@media (prefers-reduced-motion: reduce) { .p2-original svg { transition: none; } }

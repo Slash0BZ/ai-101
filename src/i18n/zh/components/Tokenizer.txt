@@ -10,6 +10,9 @@ Code
 Numbers
 数字
 
+A username
+一个用户名
+
 Hindi
 印地语
 

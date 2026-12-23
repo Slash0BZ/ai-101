@@ -6,6 +6,7 @@ question: What does the model actually see?
 
 import { Predict, Judge, Terms } from '../../../components/ui.jsx';
 import Lesson from '../../../components/Lesson.astro';
+import Story from '../../../components/Story.astro';
 import Tokenizer from '../../../components/Tokenizer.jsx';
 import Languages from '../../../components/Languages.jsx';
 import Letters from '../../../components/Letters.jsx';
@@ -32,6 +33,14 @@ The model does not receive letters or words. The text is first cut into tokens, 
 Common words are one token. Rare words fall into several pieces, and so do long numbers. A rough rule for English is that 100 tokens make about 75 words.
 
 The pieces come from counting. Before training, a program looks for the pairs of characters that appear together most often and joins them, thousands of times over. This method is called **byte-pair encoding**, and the finished list of tokens is the model's **vocabulary**. Common text needs few tokens and rare text needs many.
+
+<Story year="2023" title="The username that broke a chatbot">
+
+Choose “A username” in the figure above. *SolidGoldMagikarp* is a single token, although you have probably never needed the word. It was the name of [one of six Reddit users](https://www.lesswrong.com/posts/8viQEp8KBg2QSW4Yc/solidgoldmagikarp-iii-glitch-token-archaeology) who were counting to infinity together, one post at a time. The name was so common in the text used to build the vocabulary that it got a token of its own. The likely explanation for what followed is that the model then hardly ever met it in training. Asked to repeat the name, ChatGPT [answered “distribute”](https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation). Nine days after that report, the problem was gone.
+
+A token is only a number. What it means has to be learned.
+
+</Story>
 
 Images and sound can be cut into tokens as well. That is how one model can take in a photo, a recording and a question together. <Lesson to="how-models-see" /> and <Lesson to="voice" /> show how.
 

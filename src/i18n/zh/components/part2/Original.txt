@@ -1,0 +1,17 @@
+As published
+论文原图
+
+What GPT keeps
+GPT 留下的部分
+
+This model translated from one language into another. The left column reads the sentence, and the right column writes the translation. “N×” means that the box is repeated. In the paper, N was 6.
+这个模型是做翻译的：左边一列读原文，右边一列写译文。“N×” 表示这个框要重复 N 次，论文里 N 是 6。
+
+GPT has only one text to read and continue, so it drops the faded parts. Read what is left from bottom to top: embedding, attention, feed-forward, scores. These are the parts you just tapped.
+GPT 只有一段文本，读完接着往下写，所以淡掉的部分都用不上。剩下的从下往上读：embedding、attention、feed-forward、分数，正是你刚才点过的那些零件。
+
+Which parts to show
+显示哪些部分
+
+Diagram with two columns of stacked boxes. Left: input embedding, multi-head attention, feed forward. Right: output embedding, masked multi-head attention, multi-head attention fed by the left column, feed forward, linear, softmax.
+两列方框组成的结构图。左列：input embedding、multi-head attention、feed forward。右列：output embedding、masked multi-head attention、接收左列结果的 multi-head attention、feed forward、linear、softmax。

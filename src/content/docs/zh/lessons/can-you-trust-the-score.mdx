@@ -5,6 +5,8 @@ question: 84% 比 80% 好吗？
 ---
 
 import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
+import Story from '../../../../components/Story.astro';
+import hans from '../../../../data/clever-hans.jpg';
 import Lesson from '../../../../components/Lesson.astro';
 import SameSystem from '../../../../zh/components/part5/SameSystem.jsx';
 import Luck from '../../../../zh/components/part5/Luck.jsx';
@@ -81,6 +83,21 @@ Benchmark 的题目公开在网上，而模型又是拿网上的内容训练的�
 
 所以最有说服力的证据，来自没有人公开过的题。你自己的测试集就是，只要你不把它放到网上。
 
+<Story year="1907" title="一匹好像会算术的马">
+
+<figure>
+  <img src={hans.src} width={hans.width} height={hans.height} alt="砖墙院子里，一个穿长外套的男人站在一匹马旁边，前面的两块黑板上写着字母数字表和三道算术题。" loading="lazy" />
+  <figcaption>Clever Hans、它的主人 Wilhelm von Osten，还有它的几道作业题</figcaption>
+</figure>
+
+Clever Hans 用蹄子敲地来回答问题，每天在柏林的一个院子里免费表演。后来，心理学家 Oskar Pfungst 换了一种测法。在一组数字卡片测试里，提问的人知道答案时，Hans [答对 98%](https://www.gutenberg.org/files/33936/33936-h/33936-h.htm)；在场没人知道答案时，只答对 8%。
+
+原来 Hans 是在看人。该开始敲的时候，提问的人会往前倾；敲到正确的次数，又会极轻微地抬一下头，自己却毫无察觉。
+
+模型也可能靠某个线索拿到高分，而测试它的人根本没注意到。如果你怀疑有这样的线索，就把它拿掉，再测一遍。
+
+</Story>
+
 ## Arena
 
 在 [Arena](https://en.wikipedia.org/wiki/Arena_(AI_platform))（以前叫 LMArena）这类 **arena** 上，人写一个 prompt，读两个匿名回答，然后投票。几百万张票合成一个评分，跟国际象棋的等级分很像。高 100 分的模型，预计有 64% 左右的机会赢；高 10 分的，大约 51%。
@@ -143,4 +160,4 @@ Arena 衡量的是人喜欢什么。对聊天产品来说这很重要。要选�
 
 十次运行用的是 Gemma 3 1B，temperature 为 1，题目是 <Lesson to="choosing-a-model" /> 里的 60 道短题，由程序判分。智力题每道问了 Gemma 3 4B 十次，temperature 为 1。结论和图中的正确答案相同就算对，过程不计分。换别的模型，会在别的题上出错。在 battle 里，如果一个回答说了错的东西，另一个没有，后者在事实上就更好。那里 Gemma 3 1B 自由回答，只有长度上限，Gemma 3 4B 则被要求用一到三句话。Sample size 那张图里的两个系统是算出来的，不是实测。
 
-Benchmark 分数查于 2026 年 12 月：[SWE-bench Verified](https://leaderboard.steel.dev/leaderboards/swe-bench-verified/) 和 [OpenAI 为什么不再用它](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)、[GPQA Diamond](https://www.benchleader.com/benchmarks/gpqa_diamond)、[Humanity’s Last Exam](https://www.benchleader.com/benchmarks/hle) 和 [ARC-AGI-3](https://arcprize.org/leaderboard)。更早的数据点来自当时的论文和发布文章。大多数分数由各家公司自己报告。
+Benchmark 分数查于 2026 年 12 月：[SWE-bench Verified](https://leaderboard.steel.dev/leaderboards/swe-bench-verified/) 和 [OpenAI 为什么不再用它](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)、[GPQA Diamond](https://www.benchleader.com/benchmarks/gpqa_diamond)、[Humanity’s Last Exam](https://www.benchleader.com/benchmarks/hle) 和 [ARC-AGI-3](https://arcprize.org/leaderboard)。更早的数据点来自当时的论文和发布文章。大多数分数由各家公司自己报告。Clever Hans 的照片出自 Pfungst 著作 1911 年的英文版，在美国已进入公有领域。

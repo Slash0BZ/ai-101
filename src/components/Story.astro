@@ -1,0 +1,18 @@
+---
+// A true story next to the idea it proves. The rules are in README.md, "Stories and famous figures".
+const { year, title } = Astro.props;
+---
+<aside class="story" aria-label={`${year}: ${title}`}>
+  <p class="story-year">{year}</p>
+  <div class="story-body"><p class="story-title">{title}</p><slot /></div>
+</aside>
+<style is:global>
+  .sl-markdown-content .story { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 1.5rem; margin: 2.75rem 0; padding: 1.5rem 0; border-block: 2px solid var(--sl-color-accent); }
+  .story .story-year { margin: 0; font-size: 2.6rem; line-height: 0.75; font-weight: 750; letter-spacing: -0.03em; color: var(--sl-color-accent-high); }
+  .story .story-body { margin: 0; }
+  .story .story-title { margin: 0; font-size: 1.35rem; line-height: 1.25; font-weight: 700; color: var(--sl-color-white); }
+  .story figure { margin: 1rem 0; }
+  .story figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .story figcaption { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.45; color: var(--sl-color-gray-2); }
+  @media (max-width: 40rem) { .sl-markdown-content .story { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+</style>
