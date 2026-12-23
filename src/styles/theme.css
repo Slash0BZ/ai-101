@@ -85,3 +85,5 @@ h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
 :lang(zh) em { font-style: normal; font-weight: 600; }
 /* Short Chinese labels would otherwise break between any two characters. */
 :lang(zh) :is(.p5-verdicts th, .p6-result span) { white-space: nowrap; }
+/* Keep short table labels from breaking after every character on a phone. */
+:lang(zh) .sl-markdown-content table:not([class]) :is(th, td:first-child) { min-width: 5.5em; }
