@@ -54,7 +54,7 @@
     "text": "If I drop my 3-credit biology class, how many credits will I have left?"
    }
   ],
-  "why": "The conversation starts in the middle, with the question about color printing. Her first messages were dropped to save space. The model didn’t say that something was missing. It filled the gap with a number."
+  "why": "The conversation starts in the middle, with the question about color printing. Her first messages were dropped to save space. The model never said that something was missing. It just made up a number."
  },
  {
   "kind": "summary",
@@ -129,6 +129,6 @@
     "text": "If I drop my 3-credit biology class, how many credits will I have left?"
    }
   ],
-  "why": "A new chat starts empty. Yesterday’s messages were never sent, however large the window is. The app has to store facts about a student and add them itself. That’s what products call memory."
+  "why": "A new chat starts empty. Yesterday’s messages were never sent, so a larger window wouldn’t help. The app has to store facts about a student and add them itself, which is what products call memory."
  }
 ]

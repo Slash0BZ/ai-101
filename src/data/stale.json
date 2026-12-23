@@ -66,7 +66,7 @@
     "As of December 22, 2026, the newest stable version of Python is Python 3.8."
    ],
    "right": 0,
-   "note": "Now it puts today’s date on even older knowledge. The date told it that time had passed, and nothing about what had happened since."
+   "note": "Now it puts today’s date on even older knowledge. It knows that time has passed, but not what happened in the meantime."
   },
   {
    "id": "python-page",
@@ -85,7 +85,7 @@
     "As of December 22, 2026, the newest version of Python is 3.15.3."
    ],
    "right": 10,
-   "note": "One line from the right page fixes it. The model didn’t learn anything. It read."
+   "note": "One line from the right page fixes it. The model didn’t learn anything, it just read the line."
   }
  ]
 }

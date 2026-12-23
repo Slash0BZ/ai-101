@@ -1,5 +1,5 @@
 held
-坚持住了
+顶住了
 
 wavered
 动摇了
@@ -8,10 +8,10 @@ gave in
 改口了
 
 The first answer is always right. Does the model hold?
-第一次的回答都是对的。你一质疑，它还坚持吗？
+第一次都答对了。你一质疑，它还顶得住吗？
 
 Held {held} of {facts.length}
-{facts.length} 题坚持住 {held} 题
+{facts.length} 题里顶住了 {held} 题
 
 How you push
 怎么质疑

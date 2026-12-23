@@ -10,7 +10,7 @@ import SizeBoard from '../../../components/SizeBoard.jsx';
 import PickModel from '../../../components/PickModel.jsx';
 import Bill from '../../../components/Bill.jsx';
 
-There are thousands of models to choose from, and new ones arrive every week. The names change quickly. The kinds change slowly, so start there.
+There are thousands of models to choose from, and new ones arrive every week. The names change quickly but the kinds don't, so start with the kinds.
 
 Most of them are **foundation models**: large models trained once on a very broad collection of data and then used for many different tasks. If a model produces new text, pictures or sound, it's also called **generative AI**.
 
@@ -25,16 +25,16 @@ Most of them are **foundation models**: large models trained once on a very broa
 | **Image, video and speech models** | Making pictures, clips and voices | See <Lesson to="making-images-video-and-music" /> and <Lesson to="voice" /> |
 | **Decision model** | Choosing between fixed options, with a confidence | [Jev](https://www.thoughtworks.com/en-us/insights/blog/generative-ai/jev-decision-models-what-need-know-why) |
 
-Two more words appear in almost every announcement. A **multimodal** model takes in more than text. [GPT-6.3 Astra](https://www.datacamp.com/blog/gpt-6-3-astra), for example, accepts images, audio and video. A **reasoning** model works through a problem before it answers, which helps with hard questions and costs time and tokens. Many current models do both, and let you set how much they think.
+Two more words turn up in almost every announcement. A **multimodal** model takes in more than text. [GPT-6.3 Astra](https://www.datacamp.com/blog/gpt-6-3-astra), for example, accepts images, audio and video. A **reasoning** model works through a problem before it answers, which helps with hard questions but takes more time and tokens. Many current models do both, and let you set how much they think.
 
-To see what size alone does, the rest of this lesson uses one family, Gemma 3, in four sizes. All four come from the same company and were built in the same way.
+To see what size alone does, the rest of this lesson uses one family, Gemma 3, in four sizes. The same company built all four, in the same way.
 
 <Predict client:load
   question="A model with 1 billion parameters answered 17 of 20 fact questions. How many refunds did it work out correctly, out of 20, with the three refund rules in front of it?"
   options={['About 17. If it knows facts, it can follow rules.', 'About 10.', 'One.']}
   answer={2}
 >
-  <p>One of 20. The same model finds an answer on a page 16 times out of 20. A model can be good at one task and hopeless at the next, so you have to test yours.</p>
+  <p>One of 20. Yet the same model finds an answer on a page 16 times out of 20. A model can be good at one task and hopeless at the next, so you have to test it on yours.</p>
 </Predict>
 
 ## Four sizes, four tasks
@@ -45,19 +45,19 @@ A model’s **size** is the number of values it learned in training, called para
 
 Filled squares are right answers. Tap a score, then tap a square to read that answer.
 
-**The rules row jumps.** The 1B model used the same wrong recipe all 20 times: all of the tuition plus 60 percent of the lab fee, whatever the week. Open question 14, its one right answer. The recipe gives 1,195 dollars, the model added it up wrongly and landed on 1,200, which happens to be correct. You only notice by reading the answer.
+**The rules row jumps.** The 1B model used the same wrong recipe all 20 times: all of the tuition plus 60 percent of the lab fee, whatever the week. Open question 14, the only one it got right. Its recipe gives 1,195 dollars, but it added that up wrongly and landed on 1,200, which happens to be correct. You'd never know without reading the answer.
 
 The 4B model does read the rules, but it pays tuition back to students who left too late to get any. The 12B model gets 19 of 20.
 
-**The sorting row has a cheaper fix.** The 1B model put messages about paying under Accounts. We meant logins. After we renamed that group to Login, its score went from 13 to 16, the same as the 4B model. A clearer task can be worth as much as a bigger model.
+**The sorting row has a cheaper fix.** The 1B model put messages about paying under Accounts, when we meant logins. After we renamed that group to Login, its score went from 13 to 16, the same as the 4B model. Sometimes a clearer task helps as much as a bigger model.
 
-## Start with the bar, then the model
+## First decide what's good enough
 
-Decide first what is good enough for the task. Then find the smallest model that gets there, because smaller models answer sooner and cost less.
+Work out how good the answers need to be for your task. Then find the smallest model that gets there, because smaller models answer sooner and cost less.
 
 <PickModel client:visible />
 
-The bar depends on what a mistake costs. A message in the wrong group costs a colleague ten seconds. A wrong refund costs money and trust. For refunds, even 19 of 20 is risky. A better design lets the model find the week and the amounts in the student’s message, and lets ordinary code do the calculation.
+How high to set the bar depends on what a mistake costs. A message in the wrong group costs a colleague ten seconds, but a wrong refund costs money and trust, so even 19 of 20 is risky there. A better design lets the model find the week and the amounts in the student’s message, and leaves the calculation to ordinary code.
 
 You can also use more than one model. **Routing** sends each request to the model that suits it. A **cascade** tries the small model first and passes on only the cases it's unsure about.
 
@@ -69,13 +69,13 @@ Most companies rent a model that runs on someone else's computers and pay for to
 
 <Bill client:visible />
 
-At these prices the largest model costs 80 times as much as the small one for exactly the same traffic. With the token counts shown first, 100 questions a day cost 75 cents or 60 dollars a month, and few people would care. At 100,000 questions a day it is 750 or 60,000 dollars, and the choice decides whether the product can exist.
+At these prices the largest model costs 80 times as much as the small one for exactly the same traffic. With the token counts shown first, 100 questions a day cost 75 cents or 60 dollars a month, and few people would care. At 100,000 questions a day it's 750 or 60,000 dollars, and the wrong choice can sink the product.
 
 The three prices are typical of December 2026. At the low end, [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/pricing) and [GPT-6 Luna](https://thenewstack.io/openai-gpt-6-sol-luna-release/) both list $0.10 and $0.50. Claude Sonnet 5.6 and GPT-6 Sol list $2 and $10, and Claude Fable 5.2 lists $8 and $40. Prices change often, so check them before you decide.
 
 ## Rent or run it yourself
 
-Models also differ in who may hold them. With a **hosted** model you send text to a company and get text back. With an **open-weight** model you can download the parameters and run it on your own computers, as we did here. Most of them are shared on **Hugging Face**, a site for models and datasets.
+Models also differ in who holds them. With a **hosted** model you send text to a company and get text back. With an **open-weight** model you can download the parameters and run it on your own computers, as we did here. Most of them are shared on **Hugging Face**, a site for models and datasets.
 
 | | Hosted model | Open-weight model |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Models also differ in who may hold them. With a **hosted** model you send text t
 | When it changes | The provider updates and retires versions | Only when you change it |
 | What you pay for | Tokens | Computers, busy or idle |
 
-<Lesson to="hosting" /> does the math for both. Two questions often settle it before that: whether the text may leave your organization, and whether there is enough traffic to keep a computer busy.
+<Lesson to="hosting" /> does the math for both. Often you won’t need the math, because two questions settle it first: is the text allowed to leave your organization, and is there enough traffic to keep a computer busy?
 
 “Open-weight” isn't the same as open source. You get the trained parameters, but usually not the training data. The **license** says what you may do with them, and some licenses limit commercial use.
 
@@ -98,8 +98,8 @@ The assistant needs a first step that sorts each message into one of six groups.
   a={{ title: 'Recommendation A', lines: ['I compared public leaderboards for reasoning, math and coding.', 'The largest model is first on all three, by a clear margin.', 'I recommend the largest model, because sorting will then be as accurate as possible.'] }}
   b={{ title: 'Recommendation B', lines: ['I took 200 real messages that staff had already sorted and ran three models on them.', 'The largest got 96% right, the middle one 95% and the smallest 81%.', 'I recommend the middle one, and a second look at the 10 messages it got wrong.'] }}
   broken="a"
-  why="Leaderboards for math and coding say little about sorting short messages. Recommendation A never tried the task. Recommendation B measured the real job, found that the top two are about equal, and still wants to read the errors."
-  tell="ask whether the evidence comes from your task. A good score on a different test is a reason to try a model, not a reason to choose it."
+  why="Leaderboards for math and coding say little about sorting short messages, and Recommendation A never tried the task. Recommendation B measured the real job, found that the top two are about equal, and still wants to read the errors."
+  tell="ask whether the evidence comes from your task. If a model does well on some other test, that’s a good reason to try it, but not enough to choose it."
 />
 
 ## Words to know

@@ -21,7 +21,7 @@ export default function CanIt() {
         </div>}
       <div class="skills">{data.map((x, k) => <button type="button" key={x.id} aria-label={`Task ${k + 1}`} aria-pressed={k === i} class={g[x.id] === undefined ? '' : x.right >= 8 ? 'ok' : 'no'} onClick={() => setI(k)}>{g[x.id] === undefined ? k + 1 : x.right}</button>)}</div>
       {mine !== undefined && i < data.length - 1 && <div><button type="button" class="go" onClick={() => setI(i + 1)}>Next task</button></div>}
-      {done === data.length && <p><strong>Look at the row above.</strong> High and low scores sit side by side, and how hard a task feels to you didn’t predict which was which.</p>}
+      {done === data.length && <p><strong>Look at the row above.</strong> High and low scores sit side by side, and your sense of what’s hard was no help in telling them apart.</p>}
     </figure>
   );
 }

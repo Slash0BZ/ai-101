@@ -1,5 +1,5 @@
 Right answers out of {task.items.length}
-{task.items.length} 题里答对几题
+{task.items.length} 题里对了几题
 
 {task.name}, {models[m].name} model, question {i + 1}
 {task.name}，{models[m].name} 模型，第 {i + 1} 题

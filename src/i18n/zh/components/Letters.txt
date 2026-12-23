@@ -1,8 +1,8 @@
 Famous puzzle words
-有名的考题
+出了名的题
 
 Everyday words
-日常词
+日常用的词
 
 Words
 单词
@@ -11,7 +11,7 @@ Words
 {words.length} 个里对了 {right} 个
 
 How many <b>{w.letter}</b>? It says <strong>{w.said}</strong>{w.said !== w.truth && <>, but there {w.truth === 1 ? 'is' : 'are'} {w.truth || 'none'}</>}.
-有几个 <b>{w.letter}</b>？它说 <strong>{w.said}</strong> 个{w.said !== w.truth && <>，其实{w.truth ? `有 ${w.truth} 个` : '一个也没有'}</>}。
+有几个 <b>{w.letter}</b>？它说 <strong>{w.said}</strong> 个{w.said !== w.truth && <>，其实{w.truth ? `有 ${w.truth} 个` : '一个都没有'}</>}。
 
 Each box is one token as the model receives it. A yellow outline marks a wrong count.
-每个方框是模型收到的一个 token。黄色边框表示数错了。
+一个方框就是模型收到的一个 token。黄框的是数错了。

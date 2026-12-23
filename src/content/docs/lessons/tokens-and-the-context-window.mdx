@@ -14,14 +14,14 @@ import Window from '../../../components/Window.jsx';
 import Resend from '../../../components/Resend.jsx';
 import Forgot from '../../../components/Forgot.jsx';
 
-Maya tells the student assistant that she is taking 14 credits. After a long chat she asks how many she will have left if she drops a 3-credit class. The assistant answers 15. The right answer is 11.
+Maya tells the student assistant that she's taking 14 credits. After a long chat she asks how many she'll have left if she drops a 3-credit class. The assistant says 15. It should be 11.
 
 <Predict client:load
   question="What most likely happened to the 14?"
   options={['The message was no longer in the text the model received.', 'The model forgot, the way a person does.', 'The model saved it wrongly in its memory.']}
   answer={0}
 >
-  <p>The model has no memory to lose things from. For every reply it receives one block of text, reads it from the start, and answers. If a fact isn’t in that block, then for the model it was never said, and it may fill the gap with a guess.</p>
+  <p>The model has no memory to lose things from. For every reply it receives one block of text, reads it from the start, and answers. If a fact isn’t in that block, the model has no idea it was ever said, and it may well fill the gap with a guess.</p>
 </Predict>
 
 ## See what the model sees
@@ -30,15 +30,15 @@ The model doesn't receive letters or words. The text is first cut into tokens, a
 
 <Tokenizer client:load />
 
-Common words are one token. Rare words fall into several pieces, and so do long numbers. A rough rule for English is that 100 tokens make about 75 words.
+Common words are one token. Rare words get cut into several pieces, and so do long numbers. In English, 100 tokens make about 75 words.
 
-The pieces come from counting. Before training, a program looks for the pairs of characters that appear together most often and joins them, thousands of times over. This method is called **byte-pair encoding**, and the finished list of tokens is the model's **vocabulary**. Common text needs few tokens and rare text needs many.
+The cuts come from counting. Before training, a program finds the pair of characters that appears together most often, joins it, and then does the same again, thousands of times over. This method is called **byte-pair encoding**, and the finished list of tokens is the model's **vocabulary**. So common text needs only a few tokens, and rare text needs many.
 
 <Story year="2023" title="The username that broke a chatbot">
 
 Choose “A username” in the figure above. *SolidGoldMagikarp* is a single token, although you have probably never needed the word. It was the name of [one of six Reddit users](https://www.lesswrong.com/posts/8viQEp8KBg2QSW4Yc/solidgoldmagikarp-iii-glitch-token-archaeology) who were counting to infinity together, one post at a time. The name was so common in the text used to build the vocabulary that it got a token of its own. The likely explanation for what followed is that the model then hardly ever met it in training. Asked to repeat the name, ChatGPT [answered “distribute”](https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation). Nine days after that report, the problem was gone.
 
-A token is only a number. What it means has to be learned.
+A token is only a number, and the model has to learn what it means.
 
 </Story>
 
@@ -48,33 +48,33 @@ Images and sound can be cut into tokens as well. That's how one model can take i
 
 <Languages client:visible />
 
-Tokens are the unit of price, speed and space. If your users write in Hindi, count tokens in Hindi before you estimate a bill.
+You pay by the token, and tokens also decide how fast the model runs and how much fits. If your users write in Hindi, count tokens in Hindi before you estimate a bill.
 
 ### Why letters are hard
 
-Ask people which letters are in "cinnamon" and they look at the word. The model can't look. It receives a number that stands for the whole word, or for a large piece of it.
+If someone asks you which letters are in "cinnamon", you look at the word. The model can't look. It receives a number that stands for the whole word, or for a large piece of it.
 
 <Letters client:visible />
 
-The model gets every famous puzzle word right, including "strawberry", which defeated many earlier models. On everyday words it gets 5 of 17. It can't be counting. Most likely it has met those puzzles, and their answers, in the text it learned from.
+The model gets every famous puzzle word right, including "strawberry", which defeated many earlier models. On everyday words it gets 5 of 17, so it can't really be counting. Most likely it has met those puzzles, and their answers, in the text it learned from.
 
 So when a model passes a well-known test, change the question slightly and try again.
 
 ## The window
 
-The most text a model can take in at once is its **context window**, measured in tokens. Everything has to fit: the app's instructions, the conversation so far, any documents, and the reply. The app's instructions are called the **system prompt**. Users normally never see it, but the model reads it first, every time.
+The most text a model can take in at once is its **context window**, measured in tokens. Everything has to fit in it: the app's instructions, the conversation so far, any documents, and the reply. The app's instructions are called the **system prompt**. Users normally never see it, but the model reads it first, every time.
 
-Here is Maya's conversation. Shrink the window and watch what is cut. Every answer below is a recorded run with exactly the text you see left.
+Here is Maya's conversation. Shrink the window and watch what gets cut. Every answer is a recorded run with exactly the text you see left.
 
 <Window client:visible />
 
 With everything in view, the model subtracts 3 from 14 and says 11. Cut only the first exchange and the answer becomes 12. Keep shrinking and it moves to 15, back to 12, to 15 again and finally to 9. It never says that a number is missing.
 
-This window is tiny so that you can see it work. Many current models accept hundreds of thousands of tokens, and the largest ones, such as Claude Fable 5.2 and GPT-6.3 Astra, take about a million. The rule is the same at any size, and long conversations with large files still reach the end.
+This window is tiny so that you can see it work. Many current models accept hundreds of thousands of tokens, and the largest ones, such as Claude Fable 5.2 and GPT-6.3 Astra, take about a million. They still fill up if the conversation is long enough or the files are big enough.
 
 ### The whole conversation, every time
 
-The model keeps nothing between messages. Engineers say it is **stateless**. The app has to send the entire conversation again with each new one.
+The model keeps nothing between messages. Engineers call this being **stateless**. With every new message, the app has to send the entire conversation again.
 
 <Resend client:visible />
 
@@ -84,11 +84,11 @@ The messages Maya types stay short, but what the app sends keeps growing. A chat
 
 A model can also get worse as its window fills up. This is called **context rot**. In [one study](https://arxiv.org/html/2510.05381v1), two small open models solved fewer problems when about 30,000 tokens of blank filler were added, although they could still find all the information they needed. Larger models lost much less.
 
-Long-running assistants therefore clean up as they go. The most common method is **compaction**: the app replaces the older part of the conversation with a summary. The next figure shows what can go wrong with that.
+Assistants that run for a long time therefore clean up as they go. Usually they do it by **compaction**: the app replaces the older part of the conversation with a summary. The next figure shows how that can go wrong.
 
 ## Why did it forget?
 
-"The chatbot forgot" has at least four causes, and each has its own fix. Read what was in the text before you decide.
+When a chatbot "forgot" something, there are at least four possible causes, and each has its own fix. Read what the model was sent before you decide.
 
 <Forgot client:visible />
 
@@ -101,11 +101,11 @@ Students complain that the assistant forgets their course names in long chats. T
   a={{ title: 'Fix A', lines: ['The conversation was cut to the newest 20 messages, so early facts were lost.', 'I raised the limit to 100 messages.', 'The course name is remembered in the 60-message test.'] }}
   b={{ title: 'Fix B', lines: ['The conversation was cut to the newest 20 messages, so early facts were lost.', 'I now keep a short list of facts about the student, such as courses and credits, and send it with every message.', 'The course name is remembered in the 60-message test, and in one with 300.'] }}
   broken="a"
-  why="Fix A moves the edge without removing it. Message 101 pushes the course name out again, and until then every reply costs up to five times as much. Fix B sends the fact itself, however long the chat gets."
+  why="Fix A only puts the problem off. Message 101 pushes the course name out again, and until then every reply costs up to five times as much. Fix B sends the fact itself, so it doesn’t matter how long the chat gets."
   tell="when a limit causes a bug, check whether the fix removes the cause or only raises the number."
 />
 
-Fix B is a first version of **memory**. It brings its own problem, because facts go out of date. <Lesson to="memory" /> starts there.
+Fix B is a first version of **memory**. It has a problem of its own, because facts go out of date, and that's where <Lesson to="memory" /> starts.
 
 ## Words to know
 

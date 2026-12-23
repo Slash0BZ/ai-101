@@ -1,20 +1,20 @@
 Task {i + 1} of {data.length}
-任务 {i + 1} / {data.length}
+第 {i + 1} 个任务，共 {data.length} 个
 
 {near} of {done} guessed right
-{done} 个里猜对 {near} 个
+{done} 个里猜对了 {near} 个
 
 The model tried this ten times. Did it get at least eight right?
-模型试了十次。你觉得它至少对了八次吗？
+模型试了十次。你猜它有没有做对八次以上？
 
 Yes, it can do that
-对，这个它会
+有，这个它会
 
 No, it struggles
-不，它做不好
+没有，它做不好
 
 ${s.right} of 10 right
-10 次对 ${s.right} 次
+10 次对了 ${s.right} 次
 
 {s.right} of 10
 对 {s.right} / 10
@@ -25,5 +25,5 @@ Task ${k + 1}
 Next task
 下一个任务
 
-<strong>Look at the row above.</strong> High and low scores sit side by side, and how hard a task feels to you didn’t predict which was which.
-<strong>看看上面那一排。</strong>高分和低分挨在一起。一个任务在你看来有多难，预测不了它会得几分。
+<strong>Look at the row above.</strong> High and low scores sit side by side, and your sense of what’s hard was no help in telling them apart.
+<strong>看看上面那一排。</strong>高分低分挨在一起。你觉得难不难，跟它做得好不好，根本对不上。

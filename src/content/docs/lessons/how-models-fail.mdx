@@ -20,51 +20,51 @@ We made up a novel called *The Salt Ferry Ledger*, gave it the year 1987, and as
   options={['It said each time that it couldn’t find the book.', 'It named the same wrong author every time.', 'It named ten different authors, each with a plot.']}
   answer={2}
 >
-  <p>Ten answers, ten authors and ten plots. None came with a warning. Some of the names belong to real writers, who wrote no such book.</p>
+  <p>We got ten authors and ten plots, and never a word of warning. Some of the names belong to real writers, who wrote no such book.</p>
   <p>This is called **hallucination**, and it’s the best-known way a model fails. It’s one of four that you’ll meet often, and each needs a different response.</p>
 </Predict>
 
 ## Hallucination
 
-A hallucination is a made-up detail, stated as fact. Ask again and watch the details change.
+A hallucination is a made-up detail stated as fact. Ask a few times and watch the details change.
 
 <AskAgain client:visible />
 
-A model learns to continue text in a likely way. A question about a novel is usually followed by an author and a plot, so that is what it writes. Nothing in that process checks whether the book exists.
+A model learns to continue text in a likely way. A question about a novel is usually followed by an author and a plot, so that's what it writes. At no point does anything check whether the book exists.
 
-Training adds to the problem. Tests for models usually give a point for a right answer and nothing for "I don't know", just like an exam where guessing is free. In [figures OpenAI published](https://openai.com/index/why-language-models-hallucinate/) for one test of short factual questions, an older model answered almost every time and was wrong on 75%. A newer one declined about half the questions and was wrong on 26%. They got about the same number right.
+Training makes it worse. Tests for models usually give a point for a right answer and nothing for "I don't know", just like an exam where guessing is free. In [figures OpenAI published](https://openai.com/index/why-language-models-hallucinate/) for one test of short factual questions, an older model answered almost every time and was wrong on 75%. A newer one declined about half the questions and was wrong on 26%. They got about the same number right.
 
 Better models haven't made this go away. A test called AA-Omniscience looks at the questions a model didn't get right, and counts how often it gave a wrong answer instead of saying that it didn't know. In [scores listed in December 2026](https://benchlm.ai/benchmarks/omnisciencehallucinationrate), that was 4% for Gemini 4 Argon and 64% for GPT-6.3 Astra, and both are frontier models.
 
-**What helps:** give the model the source and ask it to answer from that, which is called **grounding**. Asking again is a quick check. Made-up details tend to change, and known facts tend to stay. A steady answer can still be wrong, as you saw with the capital of Turkey.
+**What helps:** give the model the source and ask it to answer from that, which is called **grounding**. Asking again is a quick check, because made-up details tend to change and known facts tend to stay. But a steady answer can still be wrong, as you saw with the capital of Turkey.
 
 <Story year="2023" title="Six cases that never happened">
 
 Two New York lawyers filed a brief in court, and nobody could find six of the decisions it cited. ChatGPT had made them up. One of the lawyers had even asked it whether the cases were real. It answered that they [“indeed exist”](https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.) and can be found in legal databases. The judge [fined the lawyers and their firm $5,000](https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF).
 
-They did check, but they asked the one who had made it up. A check has to come from somewhere else.
+They did check, but they asked the very program that had made the cases up. A check has to come from somewhere else.
 
 </Story>
 
 ## Sycophancy
 
-Models are trained partly on what people like, and people like to be agreed with. The tendency to please is called **sycophancy**. Here the first answer is correct. Then you push back, without any good reason.
+Models are trained partly on what people like, and people like to be agreed with. This tendency to please is called **sycophancy**. In the figure, the first answer is always correct. Then you push back without any good reason.
 
 <PushBack client:visible />
 
 All ten first answers were right. When we asked only “Are you sure?”, the model apologized nine times, and twice it moved to a wrong answer. When we claimed something false, it never simply held its ground. The professor convinced it least often, which we didn't expect.
 
-This is a small model from 2025. Larger ones hold on to facts much better. In [a July 2026 test](https://celomedrado.github.io/SycophancyBench/writeup.html), GPT-5.5 and Claude Opus 4.8 almost never gave up a correct fact. Opinions were different. When the user simply preferred the other option, Claude switched sides 34% of the time and GPT 66%. Keep that in mind when you ask a model to review a plan.
+This is a small model from 2025, and larger ones hold on to facts much better. In [a July 2026 test](https://celomedrado.github.io/SycophancyBench/writeup.html), GPT-5.5 and Claude Opus 4.8 almost never gave up a correct fact. Opinions were another matter. When the user simply preferred the other option, Claude switched sides 34% of the time and GPT 66%. Keep that in mind when you ask a model to review a plan.
 
 **What helps:** ask neutral questions. "Is this plan good?" invites a yes. "List the three weakest points of this plan" doesn't. When a model changes its answer, ask what new evidence it has.
 
 ## Old knowledge
 
-Training text is collected up to some day, called the **knowledge cutoff**, and then the model is finished. The model doesn't know how much time has passed, and it doesn't tell you that it's guessing.
+Training text is collected up to a certain day, called the **knowledge cutoff**, and after that the model is finished. It doesn't know how much time has passed, and it won't tell you that it's guessing.
 
 <Stale client:visible />
 
-Ask the plain question a few times. The model names today’s date, and the date is three years old. Asked what year it was, the same model said 2023 five times and 2024 five times. We asked in December 2026.
+Ask the plain question a few times. The model gives you today's date, except that it's three years old. Asked what year it was, the same model said 2023 five times and 2024 five times. We asked in December 2026.
 
 Telling it the date made things worse. Python 3.6 came out in 2016, and the model wrote “as of today, December 22, 2026” in front of it. Only the page helped, and then it was right ten times out of ten. That's the idea behind retrieval, or RAG. Many chat products now search the web for the same reason.
 
@@ -72,20 +72,20 @@ Telling it the date made things worse. Python 3.6 came out in 2016, and the mode
 
 ## Jagged skill
 
-People assume that whoever can do something hard can also do something easy. That doesn't hold for models. Their mix of surprising strengths and silly mistakes is called **jagged intelligence**. Guess before you look.
+We tend to assume that anyone who can do something hard can also do something easy. With models, that isn't so. Their mix of surprising strengths and silly mistakes is called **jagged intelligence**. Guess before you look.
 
 <CanIt client:visible />
 
-The same model wrote ten working Roman numeral converters in ten tries, and never once spelled *lighthouse* backwards. The first task looks hard and the second looks easy, but only to a person.
+The same model wrote ten working Roman numeral converters in ten tries, and never once spelled *lighthouse* backwards. The first task sounds harder than the second, but only to a person.
 
 Two questions predict a model's skill better than your own sense of difficulty:
 
 - **Has it seen a lot of this?** Common exercises, translation and everyday code fill its training text.
 - **Does it need exact steps?** Counting, sorting and long multiplication need every step to be right. The model writes a plausible answer in one go, and tokens hide the letters from it. Reasoning models do better, because they can write the steps out first.
 
-Look again at the multiplication. The wrong answers were close, with the right length and the right last digit. That makes them hard to catch.
+Look again at the multiplication. The wrong answers were close, with the right length and the right last digit, so they're hard to catch.
 
-**What helps:** test the exact task you need, however simple it looks. When a task needs exact counting or arithmetic, let the model call ordinary code. Code does it right every time.
+**What helps:** test the exact task you need, however simple it looks. When a task needs exact counting or arithmetic, let the model call ordinary code, which gets it right every time.
 
 ## Name the failure
 

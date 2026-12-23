@@ -1,20 +1,20 @@
 We asked
-我们提问
+我们问的时候
 
 The question
-只有问题
+什么都不给
 
 The model states a date that is three years old, and doesn’t say that it’s guessing.
-模型说出的日期是三年前的，也没说自己在猜。
+它报的日期是三年前的，也没说自己是猜的。
 
 Plus the date
-加上日期
+再给日期
 
-Now it puts today’s date on even older knowledge. The date told it that time had passed, and nothing about what had happened since.
-现在，它把今天的日期安在了更旧的知识上。日期只告诉它时间过去了，却没告诉它这期间发生了什么。
+Now it puts today’s date on even older knowledge. It knows that time has passed, but not what happened in the meantime.
+这回它拿更老的知识，配上了今天的日期。日期只告诉它时间过去了，没告诉它这段时间里发生过什么。
 
 Plus a page
-加上页面
+再给网页
 
-One line from the right page fixes it. The model didn’t learn anything. It read.
-正确页面里的一行字就解决了。模型什么也没学会，它只是读到了。
+One line from the right page fixes it. The model didn’t learn anything, it just read the line.
+对的网页里一行字就解决了。模型并没有学到什么，只是照着读而已。

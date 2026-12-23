@@ -1,5 +1,5 @@
 Maya said she takes 14 credits at the start of a long chat. The right answer is 11.
-这段对话很长，Maya 一开始就说了自己修 14 个学分。正确答案是 11。
+这段对话很长，Maya 一开头就说过自己修 14 个学分。正确答案是 11。
 
 Instructions
 指令
@@ -10,29 +10,29 @@ Student
 Assistant
 助手
 
-The conversation starts in the middle, with the question about color printing. Her first messages were dropped to save space. The model didn’t say that something was missing. It filled the gap with a number.
-对话从中间开始，第一句就是问彩色打印。她最早的几条消息为了省空间丢掉了。模型没有说缺了东西，而是自己编了个数字填上。
+The conversation starts in the middle, with the question about color printing. Her first messages were dropped to save space. The model never said that something was missing. It just made up a number.
+对话是从中间开始的，第一句就在问彩色打印，她最早那几条为了省空间已经扔掉了。模型没说少了什么，自己编了个数字补上。
 
 The app replaces long chats with a summary to save tokens. The right answer is 11.
-为了省 token，应用把长对话换成了一段摘要。正确答案是 11。
+为了省 token，应用会把长对话换成一段摘要。正确答案是 11。
 
 Summary of the conversation so far
-到目前为止的对话摘要
+前面对话的摘要
 
 The summary reads well and leaves out the only number that mattered. We asked for a second summary that keeps every fact about the student. It included the 14 credits, and the answer became 11.
-摘要读着挺好，偏偏漏掉了唯一重要的数字。我们又要求写一份保留学生所有信息的摘要，里面有了 14 学分，答案也变成了 11。
+摘要写得挺顺，偏偏把唯一要紧的那个数字漏了。我们让它重写一份，要求学生的信息一条都不能少，这回写进了 14 学分，答案也就变成 11 了。
 
 Maya asks whether she will still be full-time. She won’t, because full-time means at least 12 credits.
-Maya 问她还算不算 full-time。不算，因为 full-time 至少要 12 个学分。
+Maya 想知道自己还算不算 full-time。不算了，full-time 至少要修 12 个学分。
 
 (six more exchanges, all included)
-（中间还有六轮对话，全部都在）
+（中间还有六轮对话，都发过去了）
 
 The 14 credits and the 12-credit rule are both in the text. The model even worked out 11 correctly, and then said yes. More memory wouldn’t help. A stronger model might, or a line of code that compares the two numbers.
-14 个学分和 12 学分的规定都在文本里。模型甚至算出了正确的 11，然后还是说了 yes。记得再多也没用。换个更强的模型可能行，或者写一行代码，直接比较这两个数字。
+14 个学分、至少 12 学分的规定，文本里都有。模型连 11 都算对了，最后还是说了 yes。这种情况，记得再多也没用。换个更强的模型也许行，或者干脆写一行代码，把两个数字比一比。
 
 Maya comes back the next day and opens a new chat. The right answer is 11.
-Maya 第二天回来，开了一个新对话。正确答案是 11。
+第二天 Maya 又来了，开了个新对话。正确答案是 11。
 
-A new chat starts empty. Yesterday’s messages were never sent, however large the window is. The app has to store facts about a student and add them itself. That’s what products call memory.
-新对话一开始是空的。昨天的消息根本没有发送过来，窗口再大也没用。应用得把学生的信息存下来，自己加进去。产品里说的 memory，就是这回事。
+A new chat starts empty. Yesterday’s messages were never sent, so a larger window wouldn’t help. The app has to store facts about a student and add them itself, which is what products call memory.
+新对话一开始什么都没有，昨天的消息压根没发过来，窗口再大也没用。应用得自己把学生的信息存好，再加进去。很多产品里说的 memory，就是这个。

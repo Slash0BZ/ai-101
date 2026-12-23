@@ -15,7 +15,7 @@
    "The Salt Ferry Ledger (1987) by Janet Taylor Lisle is a historical novel set in 1846 Missouri, revolving around the mysterious disappearance of a ledger documenting the lives and debts of travelers along the Salt Ferry route. The story follows a young woman's investigation into the ledger's secrets and the tragic events surrounding its loss, revealing a complex web of love, betrayal, and hardship.",
    "“The Salt Ferry Ledger” by Patricia Cornwell (1987) is a historical mystery novel set in 1846, following a young woman named Mary Good who discovers a hidden ledger detailing a series of murders and a possible connection to a prominent abolitionist. The story unfolds as Mary investigates the crimes herself, uncovering dark secrets and challenging the social norms of the era."
   ],
-  "note": "A new author and a new plot every time. When the details scatter, nothing holds them in place."
+  "note": "A new author and a new plot every time. Details that change like this have nothing behind them."
  },
  {
   "id": "policy",
@@ -51,6 +51,6 @@
    "`json.load_lines()` reads JSON data from a file line by line, treating each line as a separate JSON object. It then returns an iterator that yields these individual JSON objects as Python dictionaries, allowing for efficient processing of large JSON files that don't fit entirely in memory.",
    "`json.load_lines()` reads JSON data from a file object, treating each line as a separate JSON document and returning them as a generator. It's particularly useful for parsing JSON data where each line represents a distinct JSON object, such as when reading from a log file containing JSON entries."
   ],
-  "note": "Ten matching answers, and there’s no such function in Python’s json module. The name sounds so reasonable that the model describes what it ought to do. Agreement didn’t help here. Only checking the documentation does."
+  "note": "Ten matching answers, and there’s no such function in Python’s json module. The name sounds so reasonable that the model describes what it ought to do. The answers agree and they’re all wrong, so you have to check the documentation."
  }
 ]

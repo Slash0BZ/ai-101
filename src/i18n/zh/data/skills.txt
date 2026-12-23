@@ -1,29 +1,29 @@
 We ran all ten functions on eleven test numbers. Every one passed. Training text is full of this exercise.
-我们拿十一个数字测了全部十个函数，全部通过。训练文本里到处都是这道练习题。
+我们用十一个数字去试这十个函数，全都过了。这种练习题，训练文本里到处都是。
 
 A child can do it. The model reads the whole word as one token, so it never sees the letters in a row.
-小孩都会。模型却把整个词当成一个 token 读进来，从来没见过排成一列的字母。
+小孩子都会。可模型是把整个词当成一个 token 读的，从来没看到过一个个排开的字母。
 
 Eight queries gave the right rows on a test database. One forgot the sorting and one had a syntax error.
-八条 query 在测试数据库上返回了正确的行。一条忘了排序，一条有语法错误。
+八条 query 在测试数据库里查出来的都对，一条忘了排序，一条有语法错误。
 
 The answer is 29,842. Look at the wrong ones: 29,852, 29,832, 29,802. They have the right size and the right last digit, which is what makes them dangerous.
-正确答案是 29,842。看看那些错的：29,852、29,832、29,802。位数对，末位也对，危险就危险在这里。
+正确答案是 29,842。再看错的：29,852、29,832、29,802，位数对，最后一位也对，所以才危险。
 
 The same correct sentence ten times.
-十次都是同一句，而且都对。
+十次都是同一句，都对。
 
 Every sentence is graceful, and five of the ten have eleven or thirteen words. The model writes one token at a time and keeps no count.
-每个句子都很优美，但十句里有五句是十一个或十三个词。模型一次写一个 token，并不会数着写。
+每句都写得很美，可十句里有五句是十一个词或者十三个词。它一次写一个 token，根本没在数。
 
 Ten out of ten. Turning loose text into neat data is one of the most useful things models do.
-十次全对。把松散的文字变成整齐的数据，是模型最有用的本领之一。
+十次全对。把零散的文字整理成规整的数据，是模型最有用的本事之一。
 
 The right order starts theater, theme, then. The first word was usually right. After that the model has to compare letters that it doesn’t see.
-正确顺序是 theater、theme、then 开头。第一个词通常排对了，再往后就得比较字母，而它看不见字母。
+正确的顺序开头是 theater、theme、then。第一个词通常排对了，再往后就要比字母了，可它看不见字母。
 
 Right every time. Earlier models were famous for getting this wrong, so a list of known weaknesses goes out of date quickly.
-每次都对。早期的模型就因为这题答错而出名。所以，一份“已知弱点”清单很快就会过时。
+每次都对。以前的模型老在这题上栽跟头，还因此出了名。所以网上那些“模型不会做什么”的清单，很快就过时了。
 
 Right every time, but this is a famous word. In lesson 3 the same model failed with most everyday words. One easy example can hide a weakness.
-每次都对，不过这是个出名的词。在《Token 与 context window》那一课里，同一个模型在大多数日常词上都答错了。一个简单的例子，可能正好掩盖了弱点。
+每次都对，不过这个词太有名了。在《Token 与 context window》那一课里，同一个模型碰到日常用的词，大多都数错了。只拿一个简单例子去试，很可能看不出毛病。

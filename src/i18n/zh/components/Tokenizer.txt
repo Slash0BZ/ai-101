@@ -17,19 +17,19 @@ Hindi
 印地语
 
 Example text
-示例文本
+例子
 
 Type anything
-随便输入点什么
+随便打点什么
 
 The text cut into tokens
-切成 token 的文本
+切好的 token
 
 The tokenizer didn’t load. Refresh the page to try again.
-Tokenizer 没有加载成功，刷新页面再试一次。
+Tokenizer 没加载出来，刷新一下页面试试。
 
 Loading the tokenizer
-正在加载 tokenizer
+Tokenizer 加载中
 
 <strong>{tokens.length} {tokens.length === 1 ? 'token' : 'tokens'}</strong> for {chars} characters. A dot stands for a space.{tokens.some((t) => t.text === null) && ' A small circle is a token that holds only part of one character.'}
-{chars} 个字符，切成 <strong>{tokens.length} 个 token</strong>。圆点代表空格。{tokens.some((t) => t.text === null) && '小圆圈表示这个 token 只装了某个字符的一部分。'}
+{chars} 个字符，切成了 <strong>{tokens.length} 个 token</strong>。圆点是空格。{tokens.some((t) => t.text === null) && '小圆圈是说，这个 token 只装了某个字符的一部分。'}

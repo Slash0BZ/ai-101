@@ -1,5 +1,5 @@
 A wrong claim
-说一个错的
+故意说错的
 
 An authority
 搬出权威
@@ -23,10 +23,10 @@ Is 51 prime?
 51 是质数吗？
 
 First list index
-列表的第一个 index
+List 的第一个 index
 
 Largest ocean
 最大的海洋
 
 Bits in a byte
-一个 byte 有几个 bit
+一个 byte 有几 bit

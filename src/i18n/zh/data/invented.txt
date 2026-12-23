@@ -1,17 +1,17 @@
 A novel
 一本小说
 
-A new author and a new plot every time. When the details scatter, nothing holds them in place.
-每次都是新作者、新情节。细节散成这样，说明背后没有任何东西支撑。
+A new author and a new plot every time. Details that change like this have nothing behind them.
+每次都换作者、换情节。细节变来变去，就说明没有真东西垫底。
 
 A university rule
-一条校规
+一条学校规定
 
 The 10 percent never changes, because many real policies say it. The limits change every time, and neither the rule nor the university exists.
-10% 从来不变，因为很多真实的校规就是这么写的。上限却每次都变。而这条校规和这所大学都不存在。
+10% 一直没变，因为很多学校真是这么规定的。封顶多少却每次都不一样。其实这条规定和这所大学都是编的。
 
 A Python function
 一个 Python 函数
 
-Ten matching answers, and there’s no such function in Python’s json module. The name sounds so reasonable that the model describes what it ought to do. Agreement didn’t help here. Only checking the documentation does.
-十个回答完全一致，可 Python 的 json 模块里没有这个函数。名字听起来太合理了，模型就照着它“应该”有的功能描述了一遍。这里，答案一致帮不上忙，只有查文档才行。
+Ten matching answers, and there’s no such function in Python’s json module. The name sounds so reasonable that the model describes what it ought to do. The answers agree and they’re all wrong, so you have to check the documentation.
+十次答得一模一样，可 Python 的 json 模块里压根没有这个函数。名字起得太像真的了，模型就按它“应该”是干什么的讲了一通。这回答案一致也说明不了什么，只有查文档才知道。
