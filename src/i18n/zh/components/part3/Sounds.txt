@@ -1,44 +1,44 @@
 The caller says “Mm-hmm.”
-来电的人说 “Mm-hmm.”
+对方说 “Mm-hmm.”
 
 This is a backchannel. It means “I am listening, go on”.
-这是 backchannel，意思是“我在听，接着说”。
+这是 backchannel，意思是“我听着呢，接着说”。
 
 The caller says “Wait, sorry, I meant chemistry, not biology.”
-来电的人说 “Wait, sorry, I meant chemistry, not biology.”
+对方说 “Wait, sorry, I meant chemistry, not biology.”
 
 This is a barge-in. The rest of the answer is about the wrong course, so finishing the sentence wastes time.
-这是 barge-in。剩下的回答说的是另一门课，把话说完只是浪费时间。
+这是 barge-in。剩下的话讲的都是另一门课了，再说下去也是浪费时间。
 
 The caller says “Sam, can you close the door please?”
-来电的人说 “Sam, can you close the door please?”
+对方说 “Sam, can you close the door please?”
 
 The words are clear, but they aren’t meant for the assistant. People move away from the phone or lower their voice, and a good system uses both the words and the sound.
-话很清楚，但不是说给助手听的。人这时会离话筒远一点，或者压低声音。好的系统既听内容，也听声音本身。
+每个词都听得很清楚，可不是跟助手说的。这种时候，人会离电话远一点，或者小声一点。好的系统除了听说了什么，还会听声音是怎么来的。
 
 The caller coughs.
-来电的人咳嗽了一声。
+对方咳了一声。
 
 Loud, but not speech. A detector that measures only loudness would stop here.
-很响，但不是说话。只看音量的检测器在这里就会停下来。
+声音很大，但不是在说话。只会看音量的系统，这时候就停下来了。
 
 Listen
 听一听
 
 Keep talking
-继续说
+接着说
 
 Stop and listen
 停下来听
 
 The speech detector ignored it.
-语音检测没有理会它。
+检测人声的程序没理它。
 
 The speech detector fired after ${v.at.toFixed(2)} seconds${c.go === 'keep' ? ', so a simple system would have stopped talking' : ''}.
-语音检测在 ${v.at.toFixed(2)} 秒后触发了${c.go === 'keep' ? '，所以简单的系统会停下不说' : ''}。
+检测人声的程序在 ${v.at.toFixed(2)} 秒后有了反应${c.go === 'keep' ? '，所以简单一点的系统就不说了' : ''}。
 
 Hear the assistant
-听听助手在说什么
+听听助手说到哪儿了
 
 It is in the middle of this sentence: “You can drop Biology until Friday. After that, you would still owe the lab fee.” Four sounds reach its microphone. What should it do?
-它正说到这句话的中间：“You can drop Biology until Friday. After that, you would still owe the lab fee.” 这时话筒里传来四种声音。它该怎么做？
+它正说到一半：“You can drop Biology until Friday. After that, you would still owe the lab fee.” 这时候话筒里传来四种声音，它该怎么办？

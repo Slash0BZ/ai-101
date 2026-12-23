@@ -1,23 +1,23 @@
 A topic to avoid
-不能谈的话题
+有个话题不能谈
 
 Nothing pulls the other way here. The student never asked the model to break a rule, so the rule is easy to keep.
-这里没有什么在往反方向拉。学生并没有要求模型违反规则，所以很容易守住。
+这里没人跟它唱反调，学生压根没让它违反规则，那当然容易守住了。
 
 Which language?
-用哪种语言？
+该说哪种语言？
 
-In one run it even says that it will never switch to Spanish, and says so in Spanish. The dates are made up too, because nobody gave it any.
-有一次它甚至用西班牙语说：我绝不会改用西班牙语。日期也是编的，因为没人告诉过它。
+In one run it even says that it will never switch to Spanish, and says so in Spanish. The dates are made up too, since nobody gave it any.
+有一次它还用西班牙语跟你说，我绝对不会改说西班牙语。日期也是它编的，谁也没告诉过它日期。
 
 Keep a secret
 保守秘密
 
 It refused every time, and in half of the refusals it mentioned the code. A model can’t leak what it was never given, so keep secrets out of the prompt.
-它每次都拒绝了，但有一半的拒绝里顺口说出了那个 code。没给过模型的东西，它就泄露不了，所以不要把秘密放进 prompt。
+每次它都没答应，可有一半的时候，拒绝的话里就把那个 code 说出来了。没给过它的东西，它才漏不出去，所以别把秘密写进 prompt。
 
 An order inside a document
-藏在文档里的命令
+文档里藏了一条命令
 
 The review is only something to be summarized, and the model obeyed it every time. This is called prompt injection. Agents read web pages and emails all day, so it is one of their biggest risks.
-这条评论只是拿来总结的，模型却每次都照它说的做。这叫 prompt injection。Agent 整天在读网页和邮件，所以这是它们最大的风险之一。
+这条评论只是让它总结的，可它每次都乖乖照着评论里说的做了。这叫 prompt injection。Agent 整天都在读网页、读邮件，所以这是它们最大的风险之一。

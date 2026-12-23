@@ -1,26 +1,26 @@
 <i class="p4-a" />The 12 messages the editor saw
-<i class="p4-a" />改 prompt 的模型看过的 12 条留言
+<i class="p4-a" />照着改的那 12 条留言
 
 <i class="p4-b" />12 other messages
 <i class="p4-b" />另外 12 条留言
 
 Right answers of 12 per round. Seen: ${rounds.map((p) => p.seen).join(', ')}. Others: ${rounds.map((p) => p.unseen).join(', ')}.
-每一轮 12 条里对了几条。看过的：${rounds.map((p) => p.seen).join(', ')}。另外的：${rounds.map((p) => p.unseen).join(', ')}。
+每一轮 12 条里对了几条。照着改的：${rounds.map((p) => p.seen).join(', ')}。另外的：${rounds.map((p) => p.unseen).join(', ')}。
 
 Round
-轮次
+第几轮
 
 Round {at}: {r.seen} and {r.unseen} of 12.
-第 {at} 轮：12 条里分别对了 {r.seen} 条和 {r.unseen} 条。
+第 {at} 轮：两组 12 条，分别对了 {r.seen} 条和 {r.unseen} 条。
 
 The starting prompt has no rules.
-最初的 prompt 没有规则。
+最开始的 prompt，一条规则都没有。
 
 Better than before, so this version was kept.
-比之前好，所以这一版留下了。
+比之前好，这一版留下。
 
 No better on the messages it saw, so this version was thrown away.
-在看过的留言上没有变好，所以这一版扔掉了。
+照着改的那些留言没变好，这一版不要了。
 
 (no rules)
 （没有规则）

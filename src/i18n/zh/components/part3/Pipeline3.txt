@@ -1,29 +1,29 @@
 Waiting to be sure
-等着确认说完了
+等着，看是不是说完了
 
 Language model
 语言模型
 
 How stages hand over
-各段怎么交接
+每一段怎么往下传
 
 Finish each stage first
-每段做完再往下传
+整段做完再传
 
 Pass on the first sentence
-第一句出来就往下传
+第一句出来就传
 
 Silence before the system reacts
-系统作出反应前的静音
+安静多久，系统才有反应
 
 ${v.toFixed(1)} s
 ${v.toFixed(1)} 秒
 
 <b>{total.toFixed(1)} s</b> of silence before the caller hears anything
-来电的人听到声音之前，要等 <b>{total.toFixed(1)} 秒</b>
+要等 <b>{total.toFixed(1)} 秒</b>，对方才能听到声音
 
 {v.toFixed(1)} s
 {v.toFixed(1)} 秒
 
 Two people in conversation usually leave about 0.2 seconds between turns. These times were measured on a computer without a graphics card. A hosted system is several times faster, but it has the same stages in the same order.
-两个人聊天，轮流说话的间隔通常只有 0.2 秒左右。这些时间是在没有显卡的电脑上测的。托管的系统要快好几倍，但环节一样，顺序也一样。
+两个人聊天，一个说完，另一个接上，一般只隔 0.2 秒左右。这里的时间是在没有显卡的电脑上量的，用别人的云服务会快好几倍，但步骤和顺序都一样。

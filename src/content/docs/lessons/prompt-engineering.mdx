@@ -11,17 +11,17 @@ import WhoWins from '../../../components/part4/WhoWins.jsx';
 import Chain from '../../../components/part4/Chain.jsx';
 import Optimize from '../../../components/part4/Optimize.jsx';
 
-Fernbrook University wants every student message sorted to one of six desks. A new employee would ask two questions first: what does each desk do, and what should I do with the unclear ones? The first prompt answered neither. It said: “Decide which desk should handle the student message below.”
+Fernbrook University wants every student message sorted to one of six desks. A new employee would first ask what each desk does, and what to do with the unclear ones. The first prompt answered neither question. It said: “Decide which desk should handle the student message below.”
 
 <Predict client:load
   question="You may add one thing to that prompt. Which will sort more messages correctly?"
   options={['“You are an expert university administrator with 20 years of experience.”', '“Think carefully. This is very important.”', 'The rules that Fernbrook’s staff follow.']}
   answer={2}
 >
-  <p>The model already knows what universities are like. It can’t know that at Fernbrook every question about a fee goes to Money, even if it is about a room key. No choice of words can replace a fact that is missing.</p>
+  <p>The model already knows what universities are like. It can’t know that at Fernbrook every question about a fee goes to Money, even if it is about a room key. If that fact is missing, better wording won’t make up for it.</p>
 </Predict>
 
-**Prompt engineering** is writing and testing the instructions a model receives. There are few magic words. Mostly it's saying what you would have to tell a capable stranger.
+**Prompt engineering** is writing and testing the instructions a model receives. There are few magic words. Mostly you're explaining the job the way you'd explain it to a capable stranger.
 
 ## Which parts matter?
 
@@ -37,7 +37,7 @@ Try these in order.
 4. **The format and the examples.** Eleven are right, with only three examples.
 5. **The format and the role.** One more is right than with the format alone.
 
-A rule that repairs some answers can break others. You only see that if you test on messages that were already fine.
+A rule that repairs some answers can break others, and you only see that if you also test on messages that were already fine.
 
 The text around the message is a **prompt template**. The app keeps it fixed and fills in `{message}` each time. A prompt with no examples is called **zero-shot**, and one with a few is called **few-shot**. The model picks up the pattern from the prompt alone, and no weight changes. That is **in-context learning**.
 
@@ -54,11 +54,11 @@ A chat model receives a list of messages, and each one has a **role**. The **sys
 
 So what happens when two of them disagree? Models are trained to follow an **instruction hierarchy**. OpenAI [describes its order](https://openai.com/index/instruction-hierarchy-challenge) as system, then developer, then user, then tool. Text inside a document or a web page should count as information and not as an order.
 
-That's the intention. Here is what one small model did.
+That's how it's supposed to work. Here is what one small model did.
 
 <WhoWins client:visible />
 
-Larger models follow the order much more reliably, because they're trained on many such conflicts. None of them is perfect. Use the system message to say what you want, and use code for what must never happen. <Lesson to="prompt-injection-and-agent-security" /> goes into the last case.
+Larger models follow the order much more reliably, because they're trained on many such conflicts, but none of them is perfect. Use the system message to say what you want, and use code for what must never happen. <Lesson to="prompt-injection-and-agent-security" /> goes into that last case.
 
 ## One prompt or several
 
@@ -68,9 +68,9 @@ Some jobs have several steps. You can describe them all in one prompt, or give e
 
 The chain returns a text you can send as it is, and the long prompt never did. The chain also shows where something went wrong. Its first step shrinks “I paid for 14 meals, used 9, and the other 5 just vanished” to a few words, and by the last step the reply barely touches the problem. A step knows only what the step before passed on. The fix is to hand the original comment to the third step as well.
 
-Neither way kept the rule about promises. “We will look into it” is a promise.
+Neither way kept the rule about promises, because “We will look into it” is a promise.
 
-Splitting costs more calls and more waiting. It pays off when you want to check a result halfway, or when one step needs different information, a different model or ordinary code. Strong models handle many such jobs in a single prompt, so try that first.
+Splitting costs more calls and more waiting. It's worth it when you want to check a result halfway, or when one step needs different information, a different model or ordinary code. Strong models handle many such jobs in a single prompt, so try that first.
 
 ## Improving a prompt with evidence
 
@@ -80,9 +80,9 @@ A program can do this too. In **prompt optimization**, a second model reads the 
 
 <Optimize client:visible />
 
-One edit fixed four of the five mistakes, and it took five more to fix the last one. Read the rules of the last round. The last line, “maintain the existing sorting”, tells the small model nothing. Nobody asked for it, but the score went up, so it stayed. An optimizer only looks at the score.
+The first edit fixed four of the five mistakes, and it took five more to fix the last one. Read the rules of the last round. The last line, “maintain the existing sorting”, tells the small model nothing. Nobody asked for it, but the score went up, so it stayed. An optimizer only looks at the score.
 
-This is why the yellow line matters. The final prompt is perfect on the messages the editor was correcting, and on 12 others it does no better than after the first edit. The first number says how well the prompt fits your examples. Only the second says how it will do tomorrow. When the first keeps rising and the second doesn't, the prompt is **overfitting**: it's learning your examples instead of the job. The same happens to models in training.
+So watch the yellow line. The final prompt is perfect on the messages the editor was correcting, but on 12 others it does no better than after the first edit. The first number says how well the prompt fits your examples. If you want to know how it'll do tomorrow, you need the second. When the first keeps rising and the second doesn't, the prompt is **overfitting**: it's learning your examples instead of the job. The same happens to models in training.
 
 Tools such as [DSPy and GEPA](https://arxiv.org/abs/2507.19457) work this way, with many more attempts and a cleverer search. They need the same two things you do: test cases, and a way to score them.
 
@@ -95,7 +95,7 @@ Some messages about lab fees are sent to the Registrar. Two coding agents each p
   a={{ title: 'Change A', lines: ['I added a line: “IMPORTANT: lab fee questions from students who dropped CHEM 201 go to Money, NOT the Registrar!!!”', 'All three reported messages are now sorted correctly.'] }}
   b={{ title: 'Change B', lines: ['I added a line: “Money handles every question about a fee, whatever it was for.”', 'All three reported messages are now sorted correctly.', 'I ran the 60 old test messages again. Two more are right than before, and none got worse.'] }}
   broken="a"
-  why="Change A repairs three messages and says nothing about the next fee question, on parking or on a lost key. Nobody checked what else it changed. After a year of such lines the prompt is a list of exceptions that contradict each other."
+  why="Change A repairs three messages and won’t help with the next fee question, about parking or a lost key. Nobody checked what else it changed. After a year of lines like that, the prompt is a list of exceptions that contradict each other."
   tell="look for the general rule behind the reported cases, and for a test on messages other than those."
 />
 

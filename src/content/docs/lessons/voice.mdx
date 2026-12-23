@@ -20,8 +20,8 @@ You call the student help desk and an AI answers. “My student number is four f
   options={['One or two.', 'About four.', 'Seven.']}
   answer={2}
 >
-  <p>Seven of the ten paused for longer than that in the middle of what they wanted to say. Making the assistant wait longer fixes this and creates a new problem, because now every answer comes late.</p>
-  <p>Timing like this decides whether a voice product feels good. First, though, the computer has to hear the words.</p>
+  <p>Seven of the ten paused for longer than that in the middle of what they wanted to say. You could make the assistant wait longer, but then every answer comes late.</p>
+  <p>Timing like this decides whether a voice product feels good to use. First, though, the computer has to hear the words.</p>
 </Predict>
 
 ## Listening
@@ -35,9 +35,9 @@ Move the noise up one step at a time, and look at the kind of mistake, not only 
 - **Some errors look like errors.** “I took a 5.10” makes no sense, so someone will notice.
 - **Others look fine.** In the deposit call, “the ninth” becomes “the night” with only a little chatter in the room. The date is gone and the sentence still reads well.
 - **Names suffer even in silence.** The larger model writes Wynne for Nguyen, which can sound the same, and adds a digit to the student number.
-- **With too much noise, the model invents.** It's trained to produce sentences, so it produces one. This is hallucination, now in a transcript.
+- **With too much noise, the model invents.** It's trained to produce sentences, so it produces one. You've met this as hallucination, and now it's in a transcript.
 
-The usual score is the **word error rate**: the share of words that are wrong, missing or added. It treats every word as equal, but your product doesn't. A wrong “um” costs nothing. A wrong digit opens another student’s file.
+The usual score is the **word error rate**: the share of words that are wrong, missing or added. It treats every word as equal, but your product doesn't. Nobody cares about a wrong “um”, but a wrong digit opens another student’s file.
 
 **What helps:** read important details back to the caller, give the model a list of names and terms to expect, and measure the error rate on the words that matter.
 
@@ -49,7 +49,7 @@ The voice is just another input. Give the model a few seconds of someone speakin
 
 <Clone client:visible />
 
-The cloning model here is open, and it ran on an ordinary processor. This has good uses. People who are losing their voice can keep it, and a film can be dubbed in the actor’s own voice. It also makes fraud cheap, so treat it as an engineering fact:
+The cloning model here is open, and it ran on an ordinary processor. There are good uses for this. People who are losing their voice can keep it, and a film can be dubbed in the actor’s own voice. But it also makes fraud cheap, so plan for it:
 
 - A familiar voice isn't proof of identity. Don't use it as a password.
 - For anything that moves money or data, call back on a number you already have.
@@ -61,9 +61,9 @@ Now put the pieces together. The oldest way to build a voice assistant is a **ca
 
 <Pipeline3 client:visible />
 
-Passing on the first sentence, which is called **streaming**, saves more than any other change here. The rest of the answer is made while the caller is already listening.
+Passing on the first sentence as soon as it's ready, which is called **streaming**, saves more time than any other change here. The rest of the answer is made while the caller is already listening.
 
-The pipeline is still a common choice. You can read every step as text, swap any part, and test the language model by itself. It has two weaknesses. The delays add up, and the text in the middle drops everything that isn't a word. “Fine” said happily and “fine” said through clenched teeth reach the language model as the same four letters.
+Pipelines are still common. You can read every step as text, swap any part, and test the language model by itself. The weak points are that the delays add up, and that the text in the middle drops everything that isn't a word. “Fine” said happily and “fine” said through clenched teeth reach the language model as the same four letters.
 
 A **speech-to-speech model** removes the text in the middle. One model takes in sound and produces sound, so it can react to a tone of voice, and there are fewer stages to wait for. In exchange it's harder to inspect, and usually harder to steer.
 
@@ -73,11 +73,11 @@ Before it can answer, the system has to decide that the caller has finished. Thi
 
 <Turns client:visible />
 
-There's no good setting for silence alone. To let everyone finish, you must wait for 1.8 seconds, and then people start asking “hello?”.
+Silence alone won't do. To let everyone finish, you must wait for 1.8 seconds, and by then people start asking “hello?”.
 
-An **end-of-turn model** listens to how the words are said. A voice that hangs in the air after “because” is probably not done. Switch it on and set the wait to 2.0 seconds. Three callers are still interrupted, and the others wait half a second on average. The plain rule needs 1.3 seconds to do as well.
+An **end-of-turn model** listens to how the words are said. A voice that hangs in the air after “because” is probably not done. Switch it on and set the wait to 2.0 seconds. Three callers are still interrupted, but the others wait only half a second on average. With silence alone, you'd have to wait 1.3 seconds to interrupt as few.
 
-Look at where the model fails, too. It's sure that “I’d like to know” is a finished turn. It also doesn't notice that caller 4 has finished, so that caller waits the longest. In [a comparison of 14 systems](https://www.sesame.com/journal/turnbench) from August 2026, none was fast, careful and complete at the same time.
+The model makes mistakes too. It's sure that “I’d like to know” is a finished turn. It doesn't notice that caller 4 has finished, so that caller waits the longest. In [a comparison of 14 systems](https://www.sesame.com/journal/turnbench) from August 2026, none was fast, careful and complete at the same time.
 
 ## When both talk at once
 
@@ -91,11 +91,11 @@ Two of these have names that you'll meet everywhere. A **backchannel** is a smal
 
 A walkie-talkie is **half duplex**: one side talks, then the other. A phone line is **full duplex**, because both directions are open all the time. A **full-duplex voice model** works like the phone. It listens while it speaks, and it decides many times per second whether to talk, wait, or say “mm-hmm” itself.
 
-That leaves one problem. Good answers take time, and a voice can't go quiet for ten seconds. The current solution is **background delegation**. A fast model holds the conversation, and hands the hard part to a slower and stronger model, which reports back.
+There's still a problem. Good answers take time, and a voice can't go quiet for ten seconds. The current solution is **background delegation**. A fast model holds the conversation and hands the hard part to a slower, stronger model, which reports back.
 
 <Call client:visible />
 
-Compare the first word in each design. The lookup takes just as long in all three. Delegation doesn't make the work faster. It makes the wait feel like a conversation, and lets the caller add something useful in the meantime.
+Compare the first word in each design. The lookup takes just as long in all three, so delegation doesn't make the work any faster. But the wait now feels like a conversation, and the caller adds something useful in the meantime.
 
 This is how the newest products are built:
 

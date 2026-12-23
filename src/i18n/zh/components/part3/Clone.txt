@@ -20,22 +20,22 @@ Listen
 听一听
 
 , and you found it
-，你找对了
+，你听出来了
 
 , and your pick
-，你选了这个
+，你选的是这个
 
 This is the clone
 这个是克隆的
 
 Hear the real voice
-听听真的声音
+先听真的
 
 These {Math.round(data.ref_secs)} seconds are all that the cloning model got. Then listen to three recordings of a new sentence. Which one is the clone?
-Cloning 模型拿到的只有这 {Math.round(data.ref_secs)} 秒。接着听三段录音，说的是一句新的话。哪一段是克隆的？
+Cloning 模型只听过这 {Math.round(data.ref_secs)} 秒。下面三段录音说的都是一句新的话，你听听看，哪段是克隆的？
 
 The bars show how alike each voice is to the first one, according to a model made to recognize speakers. The clone scores {data.clone.toFixed(2)}. A different speaker scores {data.other.toFixed(2)}, and four others scored between {Math.min(...Object.values(data.others).slice(1)).toFixed(2)} and {Math.max(...Object.values(data.others).slice(1)).toFixed(2)}. A bank that accepts anything above 0.7 would let the clone in.
-条形表示每个声音和第一段有多像，由一个专门识别说话人的模型来判断。克隆的得 {data.clone.toFixed(2)}，另一个人得 {data.other.toFixed(2)}，还有四个人在 {Math.min(...Object.values(data.others).slice(1)).toFixed(2)} 到 {Math.max(...Object.values(data.others).slice(1)).toFixed(2)} 之间。如果银行只要高过 0.7 就放行，克隆的声音就进去了。
+这些条说的是，每个声音跟第一段有多像，是专门认人的模型打的分。克隆的是 {data.clone.toFixed(2)}，换一个人是 {data.other.toFixed(2)}，另外四个人在 {Math.min(...Object.values(data.others).slice(1)).toFixed(2)} 到 {Math.max(...Object.values(data.others).slice(1)).toFixed(2)} 之间。要是有家银行规定超过 0.7 就算本人，那克隆的声音就混进去了。
 
 No real person’s voice was used. The “real” speaker is itself a synthetic voice.
-没有用到任何真人的声音。这里“真的”说话人，本身也是合成的声音。
+这里没有用任何真人的声音，连“真的”那个也是合成的。

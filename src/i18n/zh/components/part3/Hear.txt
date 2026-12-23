@@ -2,37 +2,37 @@ a quiet room
 安静的房间
 
 a little chatter
-有一点说话声
+旁边有点说话声
 
 a busy room
-嘈杂的房间
+有点吵的房间
 
 a loud cafeteria
 吵闹的食堂
 
 the crowd is louder than the caller
-周围的人比来电的人还响
+周围的人比打电话的人还响
 
 Every word is right.
-每个词都对。
+一个词都没错。
 
 Word error rate: ${r.wer}%
 Word error rate：${r.wer}%
 
 Caller
-来电
+哪通电话
 
 Background noise
 背景噪音
 
 Spectrogram of the call in ${LEVELS[n]}. Time runs left to right and pitch bottom to top.
-${LEVELS[n]}里这通电话的 spectrogram。横向是时间，从左到右；纵向是音高，从低到高。
+${LEVELS[n]}里这通电话的 spectrogram。从左到右是时间，从下到上是音高。
 
 Listen
 听一听
 
 The caller said:
-来电的人说的是：
+对方说的是：
 
 2022, very small
 2022 年，很小
@@ -41,4 +41,4 @@ The caller said:
 2025 年，大一些
 
 Yellow marks what differs from the caller’s words. Missing words aren’t marked, but they count as errors.
-黄色标出和原话不同的地方。漏掉的词没有标出来，但也算错误。
+黄色的地方跟原话不一样。漏掉的词没法标，但也算错。

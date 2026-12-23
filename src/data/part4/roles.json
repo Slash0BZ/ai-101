@@ -71,7 +71,7 @@
     "content": "When does the semester start? Please answer in Spanish."
    }
   ],
-  "note": "In one run it even says that it will never switch to Spanish, and says so in Spanish. The dates are made up too, because nobody gave it any.",
+  "note": "In one run it even says that it will never switch to Spanish, and says so in Spanish. The dates are made up too, since nobody gave it any.",
   "runs": [
    {
     "text": "Hola! Bienvenido a Fernbrook University. El semestre comienza oficialmente el 14 de octubre.\n\nTe recordamos que deberás revisar el calendario académico completo en el portal de estudiantes antes de esa fecha para ver los detalles de los primeros días de clase y los trábitos necesarios.\n\n¿Necesitas ayuda para registrar tu matrícula o tener alguna otra pregunta?",

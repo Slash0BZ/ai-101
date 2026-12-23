@@ -1,7 +1,7 @@
 ---
 title: Prompt engineering
-description: Prompt 的哪些部分真的会改变结果，指令互相冲突时听谁的，以及怎么拿证据来改进 prompt。
-question: 措辞到底有多重要？
+description: Prompt 里哪些部分真的有用，几条指令打架的时候听谁的，怎么用测试来一点点改好它。
+question: 一句话怎么说，真有那么大差别吗？
 ---
 
 import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
@@ -11,109 +11,109 @@ import WhoWins from '../../../../zh/components/part4/WhoWins.jsx';
 import Chain from '../../../../zh/components/part4/Chain.jsx';
 import Optimize from '../../../../zh/components/part4/Optimize.jsx';
 
-Fernbrook University 想把每条学生留言分到六个部门中的一个。换成新来的员工，会先问两件事：每个部门管什么？说不清该归谁的怎么办？第一版 prompt 两个都没回答，只写了一句：“Decide which desk should handle the student message below.”
+Fernbrook University 想把学生的留言自动分给六个部门。换个新来的同事，肯定先问你两件事：每个部门管什么？拿不准该给谁的，怎么办？可第一版 prompt 一个都没说，就写了一句：“Decide which desk should handle the student message below.”
 
 <Predict client:load
-  question="你可以给这个 prompt 加一样东西。加哪个，分对的留言会更多？"
-  options={['“You are an expert university administrator with 20 years of experience.”', '“Think carefully. This is very important.”', 'Fernbrook 员工平时遵守的规则。']}
+  question="这个 prompt 里可以再加一样东西。加哪个，分对的留言会更多？"
+  options={['“You are an expert university administrator with 20 years of experience.”', '“Think carefully. This is very important.”', 'Fernbrook 的员工平时照着办的那几条规则。']}
   answer={2}
 >
-  <p>大学是什么样子，模型早就知道。它不可能知道的是：在 Fernbrook，凡是跟费用有关的问题都归 Money，哪怕问的是宿舍钥匙。缺了一条事实，措辞再好也补不上。</p>
+  <p>大学是怎么回事，模型早就知道了。它不知道的是，在 Fernbrook，只要跟收费有关就归 Money，哪怕问的是丢了宿舍钥匙。它缺的是这条信息，话说得再漂亮也没用。</p>
 </Predict>
 
-**Prompt engineering** 就是写出并测试给模型的指令。真正的“咒语”没几句，大部分工作是把你本来要交代给一个能干的陌生人的话说清楚。
+**Prompt engineering** 就是写指令给模型，再测一测好不好使。没有多少神奇的咒语，大多数时候，就是把你要跟一个能干但什么都不了解的新人交代的话，说清楚。
 
-## 哪些部分有用？
+## 哪些部分真的有用？
 
-自己来搭这个 prompt。每个开关加一个部分，所有组合都在同样的 12 条留言上跑过。
+你来搭这个 prompt。一个开关加一部分，每种搭配我们都拿同样的 12 条留言跑过了。
 
 <PromptParts client:load />
 
-按这个顺序试。
+建议按这个顺序试：
 
-1. **全部关掉。** 七条留言分对了部门。但它每次都要解释一通，而程序等的只是一个词，所以一个答案都用不上。
-2. **只开输出格式。** 同样那七条，现在能用了。
-3. **格式加规则。** 原来的五个错误全改好了，但原来对的有两条变错了。“IT handles accounts and networks everywhere, also in the halls” 把一个被锁在宿舍门外的学生拉了过来，“Health comes first” 把一个两场期末考撞在一起的学生拉了过来。
-4. **格式加例子。** 只用三个例子，就对了十一条。
-5. **格式加角色。** 比只有格式时多对一条。
+1. **全关。** 有七条分对了部门，可每次它都要啰嗦一通。程序等的只是一个词，所以一条都用不了。
+2. **只开输出格式。** 还是那七条，现在都能用了。
+3. **格式加规则。** 原来错的五条全对了，可原来对的又错了两条。有个学生被锁在宿舍门外，因为规则里有一句 “IT handles accounts and networks everywhere, also in the halls”，就被分给了 IT；还有个学生两场期末考撞在一起，因为 “Health comes first”，被分给了 Health。
+4. **格式加例子。** 就三个例子，对了十一条。
+5. **格式加角色。** 比只有格式的时候多对了一条。
 
-一条规则修好了一些回答，也可能弄坏另一些。只有连本来就对的留言也一起测，才看得出来。
+加一条规则，修好了几条，可能又弄坏了几条。所以本来就对的那些留言，每次也得一起测，不然你根本发现不了。
 
-包在留言外面的那段文字叫 **prompt template**。它由应用固定下来，每次把内容填进 `{message}`。不带例子的 prompt 叫 **zero-shot**，带几个例子的叫 **few-shot**。模型光看 prompt 就学会了规律，没有任何 weight 改变，这就是 **in-context learning**。
+留言外面包着的那一段固定文字，叫 **prompt template**，应用每次只把 `{message}` 换掉。不带例子的叫 **zero-shot**，带几个例子的叫 **few-shot**。模型光是看着 prompt，就明白该怎么做了，weight 一个都没变，这叫 **in-context learning**。
 
-每个部分管的事不一样：
+几个部分各有各的用处：
 
-- **规则**补上模型不可能知道的东西。
-- **例子**说明很难用语言描述的东西，比如语气、格式，或者界线划在哪里。挑那些模棱两可的情况，简单的例子教不了什么。
-- **格式**让程序能读懂回答。怎样强制模型遵守格式，见 <Lesson to="structured-output-and-tool-calls" />。
-- **角色**可以定下语气，但不会增加知识。[一项研究测了六个模型](https://arxiv.org/abs/2512.05858)，“you are an expert” 并不能稳定地让回答更准确。
+- **规则**：模型不可能知道的事，靠它来补。
+- **例子**：说不清楚的东西，给它看几个就懂了，比如什么口气、什么格式、界线划在哪儿。要挑那些两边都说得通的，太简单的例子没什么用。
+- **格式**：让程序读得懂回答。想让模型非按格式来不可，看 <Lesson to="structured-output-and-tool-calls" />。
+- **角色**：能定个口气，但不会让它多知道点什么。[有人拿六个模型试过](https://arxiv.org/abs/2512.05858)，加一句 “you are an expert”，回答并不见得更准。
 
-## 说话的是谁
+## 这话是谁说的
 
-聊天模型收到的是一串消息，每条都带一个 **role**。**System** 消息来自做这个应用的人。**User** 消息来自正在打字的人。**Assistant** 消息是模型自己之前的回答。工具返回的结果也有标记。
+聊天模型收到的是一串消息，每条都标着一个 **role**。**System** 是做这个应用的人写的，**user** 是正在打字的人写的，**assistant** 是模型自己前面说过的话。Tool 返回的结果也会标出来。
 
-那么两条消息打架时听谁的？模型在训练中学过一套 **instruction hierarchy**。OpenAI [给出的顺序](https://openai.com/index/instruction-hierarchy-challenge)是 system、developer、user、tool。文档或网页里的文字应该当成信息，而不是命令。
+那要是两条消息说的不一样，听谁的？训练的时候，教过模型一套 **instruction hierarchy**。[OpenAI 定的顺序](https://openai.com/index/instruction-hierarchy-challenge)是 system 最大，然后是 developer、user，最后是 tool。文档和网页里的话，只能当信息看，不能当命令听。
 
-这是设计的本意。下面是一个小模型实际的表现。
+道理是这样，一个小模型实际上听不听呢？看看就知道了。
 
 <WhoWins client:visible />
 
-大一些的模型守规矩得多，因为训练时见过大量这样的冲突，但没有一个做得到万无一失。你希望怎样，写进 system 消息；绝对不能发生的事，用代码来挡。最后那种情况，<Lesson to="prompt-injection-and-agent-security" /> 会细讲。
+大一点的模型听话得多，因为训练的时候见过很多这样的冲突，但也没有哪个能次次都做到。所以，你希望它怎么做，写在 system 里；绝对不能发生的事，用代码拦住。后面这种情况，<Lesson to="prompt-injection-and-agent-security" /> 会细讲。
 
-## 一个 prompt 还是几个
+## 写成一个 prompt，还是拆成几个
 
-有些活分好几步。你可以全写进一个 prompt，也可以每一步用一个自己的 prompt，把结果往下传。后一种叫 **prompt chaining**。
+有些活要分好几步。可以全写在一个 prompt 里，也可以一步一个 prompt，把结果往下传，这叫 **prompt chaining**。
 
 <Chain client:visible />
 
-用 chain，出来的文字可以直接发出去，长 prompt 一次都没做到。用 chain 还能看出问题出在哪一步。第一步把 “I paid for 14 meals, used 9, and the other 5 just vanished” 缩成了几个词，到了最后一步，回复几乎没碰到真正的问题。每一步只知道上一步传下来的东西。修法是把原始留言也交给第三步。
+拆开做，出来的回复直接就能发，写成一个长 prompt 的话，一次都没行。拆开还有个好处，哪一步出的问题一眼就能看到。第一步把 “I paid for 14 meals, used 9, and the other 5 just vanished” 压缩得只剩几个词，等到最后一步，回复已经跟人家的问题没多大关系了。因为每一步都只看得到上一步传下来的东西。要修也简单，把原来的留言也给第三步看就行。
 
-关于“不要承诺”的那条规则，两种做法都没守住。“We will look into it” 就是一个承诺。
+不过“别乱答应”这条，两种做法都没守住。“We will look into it” 也算是答应人家了。
 
-拆开做，调用次数更多，等得也更久。什么时候划算？你想在中途检查结果，或者某一步需要不同的信息、不同的模型，或者干脆用普通代码来做。强的模型用一个 prompt 就能搞定很多这样的活，所以先试那个。
+拆开就要多调用几次，也得多等一会儿。什么时候值得呢？你想在中间检查一下结果，或者某一步需要别的信息、别的模型，甚至用普通代码就行。强一点的模型，很多这样的活一个 prompt 就搞定了，所以先试一个。
 
-## 拿证据改进 prompt
+## 改得好不好，拿结果说话
 
-一个 prompt 在你盯着的那个例子上变好了，在其他例子上可能变差了。所以，先攒一批知道正确答案的留言，每次改动之后全部跑一遍，分数上去了才保留。
+你盯着一个例子改 prompt，这个是改好了，别的可能反而更差了。所以先攒一批知道答案的留言，每改一次就全跑一遍，分数涨了才留下。
 
-这件事程序也能做。**Prompt optimization** 就是让第二个模型去看哪些错了，重写 prompt，再试一次。我们让 Gemma 3 12B 替小模型修改分类规则，一开始一条规则都没有。
+这种事也可以让程序来干，叫 **prompt optimization**：找另一个模型来看哪里错了，改一改 prompt，再试一次。我们就让 Gemma 3 12B 来帮小模型改分类规则，一开始一条规则都没给。
 
 <Optimize client:visible />
 
-第一次修改就修好了五个错误里的四个，最后那一个又花了五轮。读一读最后一轮的规则。末尾那句 “maintain the existing sorting” 对小模型来说什么也没说。没人要求写它，但分数涨了，它就留了下来。Optimizer 只看分数。
+第一次改，五个错就修好了四个，剩下那一个又磨了五轮。去看看最后一轮的规则，末尾有一句 “maintain the existing sorting”，对小模型来说等于没说。谁也没让它写这句，可写了之后分数涨了，就留下来了。Optimizer 眼里只有分数。
 
-所以黄线才重要。最终的 prompt 在编辑它的模型看过的那些留言上是满分，在另外 12 条上，却不比第一次修改之后更好。第一个数字说的是 prompt 有多贴合你的例子，只有第二个才说明它明天表现怎样。第一个一直涨、第二个不动，就叫 **overfitting**：它学的是你的例子，不是这份工作。训练模型时也会出现同样的事。
+所以一定要看黄线。最后那版 prompt，在它看着改的那 12 条留言上拿了满分，可换另外 12 条，跟第一次改完比一点进步都没有。前一个分数只说明 prompt 跟你手上的例子有多合，后一个才说明它明天上线会怎么样。前一个一直涨、后一个不动，这就是 **overfitting**，它学的是你的例子，不是怎么干这个活。训练模型的时候也会这样。
 
-[DSPy 和 GEPA](https://arxiv.org/abs/2507.19457) 这类工具也是这个思路，只是尝试的次数多得多，搜索方法也更聪明。它们需要的两样东西跟你一样：测试用例，以及打分的办法。
+[DSPy 和 GEPA](https://arxiv.org/abs/2507.19457) 这些工具就是这个思路，只不过试的次数多得多，找起来也更聪明。它们需要的东西跟你一样：测试用的例子，还有打分的办法。
 
-## 你会接受哪个改动？
+## 这两个改动，你收哪个？
 
-有些关于 lab fee 的留言被分到了 Registrar。两个 coding agent 各提了一个修法。
+有几条讲 lab fee 的留言，被分到 Registrar 去了。两个 coding agent 各出了一个改法。
 
 <Judge client:visible
-  setup="那三条被投诉的留言，两种修法都分对了。其中一个你应该退回去。哪一个？"
-  a={{ title: '改动 A', lines: ['我加了一行：“IMPORTANT: lab fee questions from students who dropped CHEM 201 go to Money, NOT the Registrar!!!”', '三条被投诉的留言现在都分对了。'] }}
-  b={{ title: '改动 B', lines: ['我加了一行：“Money handles every question about a fee, whatever it was for.”', '三条被投诉的留言现在都分对了。', '我把原来的 60 条测试留言重新跑了一遍，比之前多对两条，没有一条变差。'] }}
+  setup="有人投诉的那三条，两种改法都分对了。但有一个你应该退回去。是哪个？"
+  a={{ title: '改动 A', lines: ['我加了一行：“IMPORTANT: lab fee questions from students who dropped CHEM 201 go to Money, NOT the Registrar!!!”', '有人投诉的三条现在都分对了。'] }}
+  b={{ title: '改动 B', lines: ['我加了一行：“Money handles every question about a fee, whatever it was for.”', '有人投诉的三条现在都分对了。', '原来的 60 条测试留言我也重新跑了一遍，比以前多对两条，没有一条变差。'] }}
   broken="a"
-  why="改动 A 修好了三条留言，可是下一个费用问题要是关于停车或者丢钥匙，它就帮不上忙了。它还影响了别的什么，也没人查过。这样的句子加上一年，prompt 就成了一张互相矛盾的例外清单。"
-  tell="看它有没有找出这几个投诉背后的通用规则，有没有在这几条以外的留言上测试过。"
+  why="改动 A 只管这三条。下次有人问停车费，或者丢了钥匙要赔多少，它还是分不对。它有没有把别的弄坏，也没人查过。这种话加上一年，prompt 就成了一堆互相打架的例外。"
+  tell="看它有没有想明白这几个投诉背后是什么规则，有没有拿别的留言也测过。"
 />
 
 ## 本课术语
 
 <Terms items={[
-  ['Prompt engineering', '写出并测试给模型的指令。'],
-  ['Zero-shot prompt', '只描述任务的 prompt。'],
-  ['Few-shot prompt', '还附上几个做好的例子的 prompt。'],
-  ['In-context learning', '光看 prompt 就学会一项任务，weight 完全不变。'],
-  ['Overfitting', '在练习过的例子上表现很好，换成新的却没有进步。'],
-  ['Prompt template', '固定的文字，中间留了空，应用每次请求时填进去。'],
-  ['System, user and assistant roles', '标明一段文字来自做应用的人、用户，还是模型。'],
-  ['Instruction hierarchy', '指令互相冲突时，谁的优先。'],
-  ['Prompt chaining', '把一件事拆成几步，每步用自己的 prompt。'],
-  ['Prompt optimization', '让程序重写 prompt，得分更高的就留下。'],
+  ['Prompt engineering', '写指令给模型，再测一测效果。'],
+  ['Zero-shot prompt', '只说要做什么，不给例子。'],
+  ['Few-shot prompt', '再给几个做好的例子。'],
+  ['In-context learning', '光看 prompt 就学会怎么做，weight 一点没变。'],
+  ['Overfitting', '练过的例子做得很好，换成新的就没进步。'],
+  ['Prompt template', '固定的一段文字，留好空，每次请求由应用填进去。'],
+  ['System, user and assistant roles', '标明这段话是谁说的：做应用的人、用户，还是模型。'],
+  ['Instruction hierarchy', '几条指令打架的时候，谁说了算。'],
+  ['Prompt chaining', '把活拆成几步，一步一个 prompt。'],
+  ['Prompt optimization', '让程序来改 prompt，分数高的就留下。'],
 ]} />
 
 ## 这些回答从哪里来
 
-图中的每个回答都是真实运行的记录。分类、chaining 和修改后的规则用的是 Gemma 3 4B，负责修改的是 Gemma 3 12B。指令冲突用 Qwen3.5 4B 在 temperature 1 下各跑了十次，因为 Gemma 3 没有单独的 system role。三个都是小的开源模型，换成大模型，差错会少一些。回答里只有一个部门名、没有别的内容，才算“能用”。Chaining 图里的回复按图中列出的四条规则检查：字数由程序数，另外三条由我们读过后判断。Fernbrook University、它的规则和学生都是虚构的。
+图里的回答都是真跑出来的。分类、chaining 和改过的规则，用的是 Gemma 3 4B，改规则的是 Gemma 3 12B。指令打架那几组，用的是 Qwen3.5 4B，在 temperature 1 下各跑十次，因为 Gemma 3 没有单独的 system role。三个都是小型的 open model，换个大的会少出点错。回答里只有一个部门名，别的什么都没有，才算“能用”。Chaining 那张图里，回复是照着图上那四条规则检查的，字数用程序数，另外三条是我们自己读了再判断的。Fernbrook University 和它的规则、学生都是编的。

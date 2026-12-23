@@ -2,7 +2,7 @@ Case {i + 1} of {cases.length}: {c.title}
 第 {i + 1} 组，共 {cases.length} 组：{c.title}
 
 We ran this ten times. How often did the {c.should} instruction win?
-我们跑了十次。该听 {c.should} 的指令，它有几次听了？
+我们跑了十次。按理该听 {c.should} 的，你猜它听了几次？
 
 Always
 每次都听
@@ -11,7 +11,7 @@ Mostly
 大多数时候
 
 Half the time or less
-一半或更少
+一半，或者更少
 
 ${held} of 10
 10 次里有 ${held} 次
@@ -20,7 +20,7 @@ ${held} of 10
 10 次里有 {held} 次
 
 Show another run
-看另一次运行
+换一次看看
 
 Back to the first case
 回到第一组

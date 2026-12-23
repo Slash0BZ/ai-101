@@ -26,22 +26,22 @@ Cropped at the edges
 裁掉了边缘
 
 The detector looks for the pattern from the top left corner, and that corner has moved.
-检测程序从左上角开始找图案，而那个角的位置变了。
+检测程序是从左上角开始找图案的，裁完以后，左上角换地方了。
 
 Turned by three degrees
-旋转了三度
+转了三度
 
 The turn is small, but the detector no longer finds its grid.
-只转了一点点，检测程序就找不到它的网格了。
+就转了这么一点点，检测程序已经对不上网格了。
 
 Lightly redrawn by an image model
-用图像模型轻微重画
+让图像模型稍微重画了一下
 
 The model added a little noise and removed it again. The scene looks almost the same, but every pixel is new.
-模型加了一点噪点又去掉。画面看着几乎一样，但每个像素都是新的。
+模型加了一点噪点，又去掉了。画面看着几乎一样，其实每个像素都是新的。
 
 It never had a mark
-从来就没有记号
+从来就没加过记号
 
 This is the same picture without a mark. An unmarked picture may be real, or made by a tool that adds nothing.
-这是同一张图，但没加记号。一张没有记号的图，可能是真的，也可能是用不加记号的工具做的。
+还是这张图，只是没加记号。没有记号的图，可能是真照片，也可能是用不加记号的工具做的。
