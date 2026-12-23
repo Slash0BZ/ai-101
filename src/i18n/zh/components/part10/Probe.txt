@@ -26,7 +26,7 @@ Read the numbers after layer
 看第几层后面的数字
 
 ${data.layers[v]} of 36
-第 ${data.layers[v]} 层，共 36 层
+第 ${data.layers[v]} 层，一共 36 层
 
 <i class="p10-k-main" />Judged correctly
 <i class="p10-k-main" />判断对了

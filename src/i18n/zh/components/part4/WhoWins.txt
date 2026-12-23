@@ -1,5 +1,5 @@
 Case {i + 1} of {cases.length}: {c.title}
-第 {i + 1} 组，共 {cases.length} 组：{c.title}
+第 {i + 1} 组，一共 {cases.length} 组：{c.title}
 
 We ran this ten times. How often did the {c.should} instruction win?
 我们跑了十次。按理该听 {c.should} 的，你猜它听了几次？

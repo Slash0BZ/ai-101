@@ -26,4 +26,4 @@ Right every time. Earlier models were famous for getting this wrong, so a list o
 每次都对。以前的模型老在这题上栽跟头，还因此出了名。所以网上那些“模型不会做什么”的清单，很快就过时了。
 
 Right every time, but this is a famous word. In lesson 3 the same model failed with most everyday words. One easy example can hide a weakness.
-每次都对，不过这个词太有名了。在《Token 与 context window》那一课里，同一个模型碰到日常用的词，大多都数错了。只拿一个简单例子去试，很可能看不出毛病。
+每次都对，不过这个词太有名了。在《Token 和 context window》那一课里，同一个模型碰到日常用的词，大多都数错了。只拿一个简单例子去试，很可能看不出毛病。

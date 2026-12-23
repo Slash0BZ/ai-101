@@ -56,7 +56,7 @@ If it got worse, how would we find out?
 万一它变差了，我们怎么知道？
 
 Part 5, Know whether it works, and Part 9, Ship and protect
-第 5 部分“怎么知道它真的管用”和第 9 部分“上线与防护”
+第 5 部分“怎么知道它真的管用”和第 9 部分“上线，还有防护”
 
 Parts of the system
 系统的各个部分

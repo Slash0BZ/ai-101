@@ -41,4 +41,4 @@ Show another run
 换一次看看
 
 Run {k + 1} of {data[mode].length}
-第 {k + 1} 次运行，共 {data[mode].length} 次
+第 {k + 1} 次运行，一共 {data[mode].length} 次

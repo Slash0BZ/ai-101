@@ -44,7 +44,7 @@ The answer is \u201c${KINDS.find((k) => k.id === c.kind).label}\u201d.
 答案是“${KINDS.find((k) => k.id === c.kind).label}”。
 
 Start again
-重新开始
+从头再来
 
 Next case
 下一个

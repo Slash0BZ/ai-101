@@ -1,5 +1,5 @@
 Message {n} of {turns.length}
-第 {n} 条消息，共 {turns.length} 条
+第 {n} 条消息，一共 {turns.length} 条
 
 Start over
 重来

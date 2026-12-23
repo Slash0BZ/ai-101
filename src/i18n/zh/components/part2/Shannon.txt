@@ -17,7 +17,7 @@ Guess the first letter. A wrong guess is shown in yellow, and you go on to the n
 <strong>{n} 个里猜对了 {count(got)} 个。</strong> 到这儿，Shannon 找的人猜对了 {theirs} 个。
 
 Start over
-重新开始
+从头再来
 
 Let Shannon’s reader finish
 剩下的让 Shannon 找的人来猜

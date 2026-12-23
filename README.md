@@ -39,6 +39,7 @@ Every verdict on a model's answer needs a written rule that two people would app
 
 Vary the exercise at the end of a lesson. Do not use the same kind of quiz in neighboring lessons.
 
+- Write the way you would explain it to a colleague. Use contractions and let sentences vary in length. Leave out sentences that only announce what comes next ("Three things are worth noticing") and closing lines that sound like a slogan ("X is a request, Y is a wall"). The Chinese version has its own rules in `src/i18n/zh/STYLE.md`.
 - Use the standard term first, then explain it.
 - Add a quiz (`Judge` or `NextStep`) only when it teaches something the figures do not. Vary which answer is right.
 - Include current products and frontier models as examples, with a date and a source.

@@ -1,5 +1,5 @@
 Task {i + 1} of {data.length}
-第 {i + 1} 个任务，共 {data.length} 个
+第 {i + 1} 个任务，一共 {data.length} 个
 
 {near} of {done} guessed right
 {done} 个里猜对了 {near} 个

@@ -20,7 +20,7 @@ The course prepares these students to become great AI engineers. Coding agents w
 4. **Go from the starting point to the frontier.** Cover all the advanced AI technology and tools that a full-stack AI engineer needs.
 5. **Choose breadth over niche detail.** Cover the notions, concepts and terms of the field, including the newest. The owner's examples are Skydive (live computer use), full-duplex voice and robotics.
 6. **Teach core knowledge only.** Cut anything an AI engineer may not need.
-7. **Avoid anything over-engineered or that feels AI-written.** This applies to the lesson plan and to the lessons. Use the field's standard terms, and do not push every lesson through the same template.
+7. **Avoid anything over-engineered or that feels AI-written.** This applies to the lesson plan and to the lessons. Use the field's standard terms, and do not push every lesson through the same template. The text should be clear, easy to follow and sound like a person wrote it, in both languages.
 8. **Make it look good and make it interactive.** Layouts and visualizations are there to build intuition and understanding.
 9. **Publish it as static pages** from this repository. Each part goes live when it is ready.
 10. **Favor no single AI provider.** Take examples from several.

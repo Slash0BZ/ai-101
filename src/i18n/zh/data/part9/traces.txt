@@ -47,7 +47,7 @@ At 2 dollars per million tokens read and 10 per million written, this request co
 要是读每百万 token 2 美元，写每百万 10 美元，这次花了 0.28 美分。
 
 The answer is right and the setting isn’t. The search returned all 12 pages, so the model read almost five times as much text to find one sentence. Send two pages instead.
-答得没错，是设置不对。搜索把 12 个页面全给了，模型就为了找一句话，差不多多读了四倍。改成给两个就行。
+答得没错，是设置不对。搜索把 12 个页面全给了，模型就为了找一句话，读了差不多五倍的文字。改成给两个就行。
 
 102 tokens read, 1 written.
 读了 102 个 token，写了 1 个。
