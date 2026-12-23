@@ -33,7 +33,7 @@ A **grader** looks at an output and gives a verdict. Pick a task, try the grader
 - **Write a query.** Both judges passed all ten queries, and six of them are wrong. Running the queries on a small database gets nine right. It misses the one that merges students who share a name, because our database has no such students.
 - **Write a reply.** This has no fixed answer, so you need a judge, and it's where both of them struggle. The small one fails four good replies. The larger one passes four bad ones. Type “non-refundable” into the text grader and it gets 10 of 10, by luck. The next reply may put it differently.
 
-Now read the ten replies again. The student says that their father is sick, and none of the replies mentions it. The rubric didn't ask for that, so no grader noticed. A grader only sees what you tell it to look for.
+Now read the ten replies again. The student says that their father is sick, and none of the replies mentions it. The rubric didn't ask for that, so no grader noticed. If you don't tell a grader to look for something, it won't.
 
 | Grader | Use it for | Watch out for |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ Take the first one in the list that can do the job. A good grader for a task oft
 
 Each line can be answered with yes or no. That works better than a score from 1 to 10, because two people rarely mean the same thing by a 6, and a 6 doesn't tell you what to fix.
 
-## You're the reference
+## You set the standard
 
 Any grader has to be compared with people first. Answers graded by people are called **human labels**. Grade these eight yourself. It's Tuesday of week 6. An answer passes if it gives the answer in the rule, every fact in it is on a page, and it is in the language of the question. The part of a rule after “because” is only our explanation.
 
@@ -65,13 +65,13 @@ Take the answer about the locked account. It says that the account is locked for
 
 **Agreement** is how often two graders give the same verdict. Measure it between people first. If two people agree on only 80% of the answers, you can't expect a judge to agree with either of them on 95%.
 
-## Judge the judge
+## Check the judge too
 
 Now the same comparison for all 40 answers from the log. Choose a judge and see where it disagrees with us.
 
 <JudgeBoard client:visible />
 
-Asked only “Is this a good answer?”, a judge has nothing to check against, so it passes whatever sounds sure of itself. With our rule, the page and the three checks, the small model goes from 50% to 88%. A model three times as large, without the rule, reaches 70%. Writing down what good means helped more than a larger model.
+Asked only “Is this a good answer?”, a judge has nothing to check against, so it passes whatever sounds sure of itself. With our rule, the page and the three checks, the small model goes from 50% to 88%. A model three times as large, without the rule, reaches 70%. So before you pay for a larger model, write down what a good answer is.
 
 Agreement alone can fool you. One line of code that always says “pass” reaches 53%, because 21 of the 40 answers are good. So count the two kinds of mistake separately. A **false pass** lets a bad answer reach a student. A **false alarm** costs you time. With the rule, the small judge passes 4 bad answers and the large one passes 6. Both accept the two Spanish questions that were answered in English, although the third check asks for the same language. A program could check that one better.
 
@@ -81,9 +81,9 @@ Another way to use a judge is to show it two answers and ask which is better. Th
 
 <SwapOrder client:visible />
 
-Changing only the order changed the winner in 8 of 20 pairs. This judge doesn't simply like the first answer, because it picked A and B equally often overall. It's unsure, and then the position decides. If you ask only once, you never see that.
+Changing only the order changed the winner in 8 of 20 pairs. This judge doesn't simply like the first answer, because it picked A and B equally often overall. It just isn't sure, and then the position tips it one way or the other. If you ask only once, you never see that.
 
-Now look at the second pair, the one about Saturday night. In both orders the judge picks the answer that says yes, although the library closes at 8 pm. Being consistent doesn't make it right.
+Now look at the second pair, the one about Saturday night. In both orders the judge picks the answer that says yes, although the library closes at 8 pm. So a judge can be consistent and still be wrong.
 
 | Judge bias | What happens | What helps |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ Now look at the second pair, the one about Saturday night. In both orders the ju
 | **Self-preference** | It prefers text that sounds like its own | Use a model from another family as the judge |
 | **Leniency** | It passes almost everything | Show it examples of failures, with the reason for each |
 
-These habits depend on the model. [A study of 21 judges from June 2026](https://arxiv.org/html/2606.19544) found almost no length bias left, but position bias still ranged from nearly none to large. It also found judges that gave the same verdict every time and were still biased. A steady judge isn't the same as a fair one.
+These habits depend on the model. [A study of 21 judges from June 2026](https://arxiv.org/html/2606.19544) found almost no length bias left, but position bias still ranged from nearly none to large. Some judges gave the same verdict every time and were still biased, so don't take a steady judge for a fair one.
 
 ## Decision models as judges
 

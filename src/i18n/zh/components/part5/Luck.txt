@@ -5,10 +5,10 @@ over 99%
 超过 99%
 
 Number of tests
-测试条数
+多少条测试
 
 True difference
-真实差别
+其实差多少
 
 point
 个百分点
@@ -20,13 +20,13 @@ Scores that system A, at 80%, and system B, at ${80 + gap}%, could get on ${n} t
 在 ${n} 条测试上，系统 A（80%）和系统 B（${80 + gap}%）可能得到的分数
 
 <i class="p5-w" />Scores A could get. It’s right 80% of the time
-<i class="p5-w" />A 可能得到的分数，它的真实水平是 80%
+<i class="p5-w" />A 可能拿到的分数，它其实是 80%
 
 <i class="p5-b" />Scores B could get. It’s right {80 + gap}% of the time
-<i class="p5-b" />B 可能得到的分数，它的真实水平是 {80 + gap}%
+<i class="p5-b" />B 可能拿到的分数，它其实是 {80 + gap}%
 
 B is better, and it scores higher in {show(r.win)} of comparisons. A scores higher in <strong>{show(r.lose)}</strong>, and {show(r.tie)} are ties.
-B 更好，在 {show(r.win)} 的比较里得分更高。A 得分更高的占 <strong>{show(r.lose)}</strong>，平局占 {show(r.tie)}。
+B 更好，比起来有 {show(r.win)} 的时候分数更高。但也有 <strong>{show(r.lose)}</strong> 的时候是 A 更高，还有 {show(r.tie)} 打平。
 
 With {n.toLocaleString('en-US')} tests, a score of 80% means about {(80 - margin).toFixed(margin < 2 ? 1 : 0)}% to {(80 + margin).toFixed(margin < 2 ? 1 : 0)}%. That range is the 95% confidence interval.
-有 {n.toLocaleString('en-US')} 条测试时，80% 的分数意味着大约在 {(80 - margin).toFixed(margin < 2 ? 1 : 0)}% 到 {(80 + margin).toFixed(margin < 2 ? 1 : 0)}% 之间。这个范围就是 95% confidence interval。
+用 {n.toLocaleString('en-US')} 条测试，跑出来 80%，真正的水平大概在 {(80 - margin).toFixed(margin < 2 ? 1 : 0)}% 到 {(80 + margin).toFixed(margin < 2 ? 1 : 0)}% 之间。这个范围就是 95% confidence interval。

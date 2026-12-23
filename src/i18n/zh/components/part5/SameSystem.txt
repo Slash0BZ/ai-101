@@ -2,28 +2,28 @@ Right answers out of {tests}
 {tests} 道题里答对几道
 
 All ten runs shown
-十次都显示了
+十遍都在这儿了
 
 Run the same tests again
-把同样的测试再跑一次
+什么都不改，再跑一遍
 
 Runs
-各次运行
+第几遍
 
 Run ${i + 1}: ${x.score} of ${tests}
-第 ${i + 1} 次：${tests} 道里对 ${x.score} 道
+第 ${i + 1} 遍：${tests} 道题对了 ${x.score} 道
 
 Run {i + 1}
-第 {i + 1} 次
+第 {i + 1} 遍
 
 One score. Run it again without changing anything.
-一个分数。什么都不改，再跑一次。
+这是一个分数。什么都别改，再跑一遍看看。
 
 Lowest ${Math.min(...shown.map((x) => x.score))}, highest ${Math.max(...shown.map((x) => x.score))}. Nothing was changed between runs.
-最低 ${Math.min(...shown.map((x) => x.score))}，最高 ${Math.max(...shown.map((x) => x.score))}。各次之间什么都没有改。
+最低 ${Math.min(...shown.map((x) => x.score))}，最高 ${Math.max(...shown.map((x) => x.score))}，可中间什么都没改过。
 
 Run ${pick + 1}: ${r.score} right, ${tests - r.score} wrong
-第 ${pick + 1} 次：对 ${r.score} 道，错 ${tests - r.score} 道
+第 ${pick + 1} 遍：对了 ${r.score} 道，错了 ${tests - r.score} 道
 
 Run {pick + 1}, question by question. {data.always} questions were right in all ten runs, {data.never} were wrong in all ten, and the other {data.mixed} changed from run to run.
-第 {pick + 1} 次运行，逐题显示。有 {data.always} 道题十次全对，{data.never} 道十次全错，另外 {data.mixed} 道每次不一定。
+这是第 {pick + 1} 遍，一道题一格。十遍都对的有 {data.always} 道，十遍都错的有 {data.never} 道，另外 {data.mixed} 道时对时错。

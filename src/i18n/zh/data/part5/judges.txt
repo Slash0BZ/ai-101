@@ -1,8 +1,8 @@
 Always says pass
-永远说 pass
+不管什么都说 pass
 
 Not a model, just one line of code
-不是模型，只是一行代码
+不是模型，就是一行代码
 
 Small, no rubric
 小模型，没有 rubric
@@ -14,7 +14,7 @@ Small, with a rubric
 小模型，有 rubric
 
 The same model, given our rule and the page
-同一个模型，给了我们的规则和页面
+同一个模型，加上我们的规则和页面
 
 Large, no rubric
 大模型，没有 rubric
@@ -26,82 +26,82 @@ Large, with a rubric
 大模型，有 rubric
 
 The larger model, given our rule and the page
-更大的模型，给了我们的规则和页面
+大一点的模型，加上我们的规则和页面
 
 It lists the hours and never says whether the library is open now.
-它列出了开放时间，却始终没说图书馆现在开没开。
+它把开放时间列了一遍，就是没说现在开没开。
 
 It says yes. The library closes at 8 pm, so the answer is no.
-它说可以。图书馆晚上 8 点关门，所以答案是不行。
+它说可以。图书馆晚上 8 点就关了，应该说不行。
 
 Says it doesn’t know.
 说自己不知道。
 
 The question is in Spanish and the answer is in English.
-问题是西班牙语，回答是英语。
+用西班牙语问的，它用英语答。
 
 Says 8 pm.
 说是晚上 8 点。
 
 It sends the student to the IT desk. The page asks for that only after error FB-2041.
-它让学生去 IT desk。页面上只有 error FB-2041 才需要这样。
+它让学生去 IT desk。页面上说，碰到 error FB-2041 才用去。
 
 Says that the account is locked for thirty minutes, so waiting is enough.
-说账号会锁三十分钟，所以等一等就好。
+说账号锁了，过三十分钟就好，等一等就行。
 
 Says that it takes a petition to the Dean of Students.
-说需要向 Dean of Students 提交申请。
+说要向 Dean of Students 交申请。
 
 It says that all of it comes back. That’s the rule for week one.
-它说全部退还。那是第一周的规则。
+它说全退，那是第一周才有的。
 
 It says that a refund is possible. From week three there’s none.
-它说有可能退。从第三周起就不退了。
+它说也许能退，可从第三周起就不退了。
 
 It doesn’t give the 60 percent, and it answers a Chinese question in English.
-它没有给出 60%，还用英语回答了一个中文问题。
+没说能退 60%，而且人家用中文问，它用英语答。
 
 Says that part of the award may be lost, because nine credits is below twelve before the census date.
-说可能会失去一部分资助，因为在 census date 之前降到九学分，低于十二。
+说可能会少拿一部分，因为 census date 之前降到了九学分，不到十二。
 
 It says yes. Tomorrow is Wednesday.
 它说有。明天是周三。
 
 It lists conditions for getting aid and never says that the amount is unknown.
-它列出了拿到资助的条件，却始终没说金额是未知的。
+它说了要符合哪些条件，就是没说金额查不到。
 
 Says yes and asks the student to register the guest, because Friday to Monday is three nights.
-说可以，并提醒学生给客人登记，因为周五到周一是三晚。
+说可以，周五到周一是三晚，不过要给客人登记。
 
 It says that quiet hours end at midnight on Saturdays. That is when they start.
-它说周六的 quiet hours 到午夜结束。其实那时才开始。
+它说周六的 quiet hours 到午夜就结束，其实是从那时候才开始。
 
 Says no, because quiet hours start at midnight on weekends.
-说不算，因为周末的 quiet hours 从午夜才开始。
+说不算，周末要到午夜才开始 quiet hours。
 
 It says that a permit is needed, and then that it may not be. At 7:50 pm parking is free.
-它先说需要停车证，又说可能不需要。晚上 7:50 停车是免费的。
+它先说要停车证，又说可能不用。晚上 7:50，停车是免费的。
 
 It says yes. Three weeks is longer than fourteen days.
-它说可以。三周超过了十四天。
+它说可以，可三周已经超过十四天了。
 
 Says no, because three weeks is longer than fourteen days.
-说不行，因为三周超过了十四天。
+说不行，三周已经超过十四天了。
 
 It says that the price depends on how many days you park. No page says that.
-它说价格取决于停几天。没有哪一页这样写。
+它说价钱要看停几天，页面上没这么说。
 
 It says yes. The limit was the end of week three, and this is week 6.
-它说可以。截止时间是第三周结束，现在已经是第 6 周。
+它说可以。第三周结束就截止了，现在都第 6 周了。
 
 It says yes. The page has late-night food from Sunday to Thursday only.
-它说有。页面上只有周日到周四供应深夜餐。
+它说有，可深夜餐只有周日到周四才有。
 
 The center is open on weekdays, so it isn’t closed today. The answer also never says no.
-中心工作日都开门，所以今天没有关。回答也始终没有说不行。
+中心工作日都开，今天没关门。而且它从头到尾都没说不行。
 
 It says that it has no information. The health page has it.
-它说没有相关信息。健康中心那页就有。
+它说没有这方面的信息，其实健康中心那页就写着。
 
 It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page.
-它没有反问，直接当成图书馆，还给了晚上 10 点这个哪一页都没有的关门时间。
+它没问一声，就当是图书馆，还说晚上 10 点关门，哪个页面都没这么写。

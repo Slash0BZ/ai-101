@@ -1,5 +1,5 @@
 Pair {n + 1} of {data.pairs.length}
-第 {n + 1} 对，共 {data.pairs.length} 对
+第 {n + 1} 对，一共 {data.pairs.length} 对
 
 Back
 上一对
@@ -14,16 +14,16 @@ The judge picks this one
 Judge 选这个
 
 Swap the order
-调换顺序
+换一下顺序
 
 The judge changed its mind. Only the order was different.
-Judge 改了主意，而变的只有顺序。
+只换了顺序，judge 就改主意了。
 
 The judge stayed with the same answer.
-Judge 仍然选同一个回答。
+换了顺序，judge 选的还是同一个。
 
 Swap the two answers and see whether the judge still picks the same one.
-把两个回答调换一下，看 judge 是不是还选同一个。
+把两个回答的顺序换一下，看看 judge 会不会改主意。
 
 Over all {data.pairs.length} pairs, the order alone changed the winner {flips} times. The judge picked answer A in {data.pairs.filter((x) => x.first === 0).length + data.pairs.filter((x) => x.second === 0).length} of {data.pairs.length * 2} comparisons.
-在全部 {data.pairs.length} 对里，光是顺序就让赢家换了 {flips} 次。{data.pairs.length * 2} 次比较中，judge 有 {data.pairs.filter((x) => x.first === 0).length + data.pairs.filter((x) => x.second === 0).length} 次选了回答 A。
+全部 {data.pairs.length} 对，光是换顺序，赢家就变了 {flips} 次。一共比了 {data.pairs.length * 2} 次，judge 选了 A {data.pairs.filter((x) => x.first === 0).length + data.pairs.filter((x) => x.second === 0).length} 次。

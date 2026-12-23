@@ -2,7 +2,7 @@ en-US
 zh-CN
 
 Scores over time
-分数随时间的变化
+分数这些年怎么变的
 
 Points on this line
-这条线上的数据点
+这条线上的点

@@ -1,23 +1,23 @@
 Fix real bugs in Python projects
-修复 Python 项目里的真实 bug
+修 Python 项目里真实的 bug
 
 500 GitHub issues, checked by the project's own tests. In February 2026 OpenAI stopped reporting it, after finding faulty tests and models that could recite the original fixes.
-500 个 GitHub issue，用项目自己的测试来检查。2026 年 2 月，OpenAI 发现有些测试有错，有些模型能背出当初的修复代码，于是不再报告它的分数。
+500 个 GitHub issue，用项目自己的测试来检查。2026 年 2 月，OpenAI 发现有些测试本身就写错了，有些模型还能把当初的修复代码背出来，就不再报这个分数了。
 
 Graduate-level science questions
 研究生水平的科学题
 
 198 multiple-choice questions, so guessing gets 25%. PhD-level experts scored about 70%. The top ten models of December 2026 are within about one point of each other.
-198 道选择题，全靠猜也有 25%。博士水平的专家大约得 70%。2026 年 12 月，前十名的模型彼此只差一个百分点左右。
+198 道选择题，全靠蒙也有 25%。有博士水平的专家大概能拿 70%。2026 年 12 月，前十名的模型，相互只差一个百分点左右。
 
 Expert questions meant to be very hard
 专门出得很难的专家题
 
 2,500 questions, asked without tools. Checks by outside scientists found many wrong answer keys, so a cleaned set of 1,000 called HLE-Diamond followed in September 2026.
-2,500 道题，不能用工具。外部科学家检查后发现很多标准答案是错的，所以 2026 年 9 月又推出了清理过的 1,000 题版本，叫 HLE-Diamond。
+2,500 道题，不能用工具。后来请外面的科学家来查，发现好多标准答案是错的，所以 2026 年 9 月又出了一个整理过的版本，1,000 道题，叫 HLE-Diamond。
 
 Learn small games without instructions
-在没有说明的情况下学会小游戏
+没有说明书，自己摸索着玩小游戏
 
 People solve all of it. These scores use the standard setup, which is the same for every model.
-人类能全部做出来。这些分数用的是标准 setup，每个模型都一样。
+人能全部通关。这里的分数用的都是标准的 setup，每个模型一样。

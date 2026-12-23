@@ -79,7 +79,7 @@ You can see a mild form of it with famous puzzles. Read one, look at the answers
 
 With the doors and the surgeon, the model gives the famous answer all ten times, even when the car is in plain sight and the mother has died. It recognized the puzzle and didn't read this one. In the river puzzle it recites the right trips and miscounts them. Then it carries the goat back and forth although there's no wolf.
 
-It doesn't always happen. With the feathers, the model notices the second kilogram every time. So a high score on known questions doesn't tell you which kind of answer you got. To find out, change the questions and test again.
+It doesn't always happen. With the feathers, the model notices the second kilogram every time. So a high score on known questions doesn't tell you whether the model worked the answers out or remembered them. To find out, change the questions and test again.
 
 This is why the best evidence comes from questions that nobody has published. Your own test set is one, as long as you keep it off the web.
 
@@ -108,7 +108,7 @@ Try it. These are recorded answers from two models. Vote the way you would in a 
 
 The long answers look thorough. They have headings, dates and names, and several of the names and dates are made up. Unless you check, you reward the look. In [137,000 votes on a French arena](https://arxiv.org/pdf/2610.01316), answers with more bold text and more words won more often. Arena offers a ranking with [style control](https://arena.ai/blog/style-control/), which tries to remove that effect.
 
-An arena measures what people prefer. That matters for a chat product. It's a poor way to pick a model for refunds.
+An arena measures what people prefer. For a chat product, that matters. For choosing a model to handle refunds, it won't help you much.
 
 ## When the score becomes the goal
 
@@ -118,9 +118,9 @@ Once a score brings customers and money, people work on the score. This is calle
 - **Cheating the grader.** In April 2026, researchers at Berkeley wrote programs that got [close to 100% on several agent benchmarks](https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/) without solving the tasks. One benchmark never looked at the answer, so sending an empty one passed all 890 tasks.
 - **Training on the test.** A model can be tuned on questions very similar to the benchmark. In one study, a freshly written copy of a school math test cost some models [up to 8 points](https://arxiv.org/abs/2405.00332). The strongest models lost almost nothing.
 
-Your own team can do it by accident. If you adjust a prompt until all 40 tests pass, you have fitted the prompt to those 40 tests. Keep some tests aside, and run them only before a release. This is called a **held-out set**.
+Your own team can do it by accident. If you adjust a prompt until all 40 tests pass, you've only shown that it suits those 40 tests. Keep some tests aside, and run them only before a release. This is called a **held-out set**.
 
-## Before you believe a number
+## Before you believe a number, ask
 
 | Ask | Because |
 | --- | --- |
@@ -136,7 +136,7 @@ Your own team can do it by accident. If you adjust a prompt until all 40 tests p
   a={{ title: 'Claim A', lines: ['I changed one sentence and ran old and new on the same 50 tests.', 'The score went from 41 to 44. It fixed four answers and broke one.', 'That’s weak evidence, so I ran both on 150 tests we had kept aside. There it fixed 14 and broke 3.'] }}
   b={{ title: 'Claim B', lines: ['I wrote 12 prompts and ran each on our 50 tests.', 'Most scored between 38 and 42. Number 7 scored 45, against 41 for the current one.', 'Number 7 is the winner, so I suggest we ship it.'] }}
   broken="b"
-  why="With 12 tries, one of them will score well by luck. Claim B has a bigger jump, and it’s the weaker claim. To check it, run number 7 and the current prompt on tests that played no part in the choice."
+  why="If you try 12 prompts, one of them will score well by luck. So Claim B shows the bigger jump but is less convincing. To check it, run number 7 and the current prompt on tests that played no part in the choice."
   tell="ask how many things were tried, and whether the winner was tested again on fresh questions."
 />
 

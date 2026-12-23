@@ -8,16 +8,16 @@ We and the judge
 我们和 judge
 
 Answer {n + 1} of {cards.length}
-第 {n + 1} 个回答，共 {cards.length} 个
+第 {n + 1} 个，一共 {cards.length} 个
 
 {Object.keys(mine).length} graded
-已判 {Object.keys(mine).length} 个
+判了 {Object.keys(mine).length} 个
 
 {v} of {cards.length}
 {cards.length} 个里 {v} 个
 
 {label} agree
-{label}一致
+{label}判得一样的
 
 Answer
 回答
@@ -29,7 +29,7 @@ We
 我们
 
 It passes all three checks.
-三项检查全部通过。
+三项都过了。
 
 Grade them again
-重新判一遍
+从头再判一遍

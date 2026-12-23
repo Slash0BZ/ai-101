@@ -1,32 +1,32 @@
 Bad answers it failed
-不合格，它判 fail
+不合格的，判对了
 
 Bad answers it passed
-不合格，它放过了
+不合格的，放过了
 
 Good answers it failed
-合格，它判 fail
+合格的，判错了
 
 Good answers it passed
-合格，它判 pass
+合格的，判对了
 
 Read what this judge is told
-看看这个 judge 收到什么指令
+看看我们是怎么跟这个 judge 说的
 
 <strong>{Math.round((agree / answers.length) * 100)}%</strong> agreement with us
-和我们的一致率是 <strong>{Math.round((agree / answers.length) * 100)}%</strong>
+有 <strong>{Math.round((agree / answers.length) * 100)}%</strong> 跟我们判得一样
 
 <strong>{inCell('caught').length} of {bad}</strong> bad answers caught
-{bad} 个不合格的回答，抓住了 <strong>{inCell('caught').length} 个</strong>
+{bad} 个不合格的，它抓出来 <strong>{inCell('caught').length} 个</strong>
 
 Verdicts
 判定
 
 None.
-没有。
+一个都没有。
 
 We passed it
-我们判 pass
+我们判的是 pass
 
 We failed it
-我们判 fail
+我们判的是 fail

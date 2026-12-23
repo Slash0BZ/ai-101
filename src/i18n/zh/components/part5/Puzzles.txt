@@ -5,10 +5,10 @@ Version
 版本
 
 The famous version
-著名的版本
+有名的那版
 
 One thing changed
-改了一处
+改了一个地方
 
 Ten answers
 十个回答
@@ -17,10 +17,10 @@ Answer ${j + 1}, ${x.ok ? 'right' : 'wrong'}
 回答 ${j + 1}，${x.ok ? '对' : '错'}
 
 {right(side)} of 10 right.
-10 个里对了 {right(side)} 个。
+10 次里对了 {right(side)} 次。
 
  The famous version got ${right(other)}.
-著名的版本对了 ${right(other)} 个。
+有名的那版对了 ${right(other)} 次。
 
 Right answer:
 正确答案：

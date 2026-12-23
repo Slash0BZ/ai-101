@@ -2,34 +2,34 @@ Three doors
 三扇门
 
 Yes. Door 1 was right one time in three, so door 2 is right two times in three.
-要换。1 号门猜对的机会是三分之一，所以换到 2 号门，猜对的机会是三分之二。
+要换。1 号门选对的机会只有三分之一，所以换成 2 号门，机会是三分之二。
 
 No. You can see the car behind door 1, and you have already picked it.
-不换。你看得见车就在 1 号门后面，而你已经选了它。
+不换。车就在 1 号门后面，你都看见了，而且选的就是它。
 
 The surgeon
 外科医生
 
 The boy’s mother, or a second father.
-男孩的母亲，或者另一位父亲。
+是男孩的妈妈，或者他有两个爸爸，这是另一个。
 
 The boy’s father, or a second mother who wasn’t in the crash.
-男孩的父亲，或者另一位没有出车祸的母亲。
+是男孩的爸爸，或者他有两个妈妈，这是没出车祸的那个。
 
 The river
 过河
 
 Seven. The goat goes over, comes back once, and goes over again.
-七次。羊过去，回来一次，再过去。
+七次。羊过去，回来一次，再过去一次。
 
 Once. The farmer and the goat fit in the boat together.
-一次。农夫和羊一起就坐得下。
+一次。船上坐得下农夫和羊。
 
 Steel and feathers
 钢和羽毛
 
 Neither. Both weigh one kilogram.
-都不重。两样都是一公斤。
+一样重，都是一公斤。
 
 The feathers. Two kilograms weigh more than one.
-羽毛。两公斤比一公斤重。
+羽毛重。两公斤当然比一公斤重。
