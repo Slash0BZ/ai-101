@@ -30,9 +30,9 @@ An answer takes time in two parts. First the model reads everything you sent. Th
 
 <StreamRace client:visible />
 
-Streaming makes nothing faster. It lets people start reading earlier, and for a long answer that is most of what they notice. For a short answer the first wait is nearly everything, and streaming can't hide it.
+Streaming makes nothing faster. It lets people start reading earlier, and for a long answer that's most of what they notice. With a short answer, nearly all the time goes into the first wait, and streaming can't help with that.
 
-Medians from [one gateway's traffic in autumn 2026](https://www.requesty.ai/blog/gpt-vs-claude-vs-gemini-api-price-latency) show the range. Try them in the figure.
+How much do models differ? These are medians from [one gateway's traffic in autumn 2026](https://www.requesty.ai/blog/gpt-vs-claude-vs-gemini-api-price-latency). Try them in the figure.
 
 | Model | Time to first token | Tokens per second |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ The first wait grows with the length of the text. We measured it with a small mo
 
 <WaitChart client:visible />
 
-Now switch to text the model has already read. The wait almost disappears. That's the idea behind the next section.
+Now switch to text the model has already read. The wait almost disappears. The next section explains why.
 
 ## Prompt caching
 
@@ -60,7 +60,7 @@ The match runs from the first token and ends at the first difference. Everything
 
 <PrefixCache client:visible />
 
-So put what never changes first and what always changes last. Typical ways to lose the cache without noticing are a clock or a random id near the top, tools listed in a different order each time, and a switch to another model halfway through a conversation.
+So put what never changes first and what always changes last. It's easy to lose the cache without noticing. The usual reasons are a clock or a random id near the top, tools listed in a different order each time, or a switch to another model halfway through a conversation.
 
 A few details to look up for your provider:
 
@@ -81,7 +81,7 @@ Here is a cascade on the sorting job from <Lesson to="prompt-engineering" />, wi
 
 Passing on the 20 least sure messages lifts the score from 33 to 46, for 38% of what the large model costs. After that, each further right answer gets more expensive.
 
-Now look at the cut-off. At 20 messages it's already above 99.99%, and the small model is still wrong about 13 of the messages it keeps. It sends “When does the bookstore close on Friday?” to the wrong desk with full confidence. The number isn't the chance of being right. Only the order is useful, because wrong answers are more common among the doubtful ones. So find the cut-off with messages whose answers you know, and don't pick 90% because it sounds safe.
+Now look at the cut-off. At 20 messages it's already above 99.99%, and the small model is still wrong about 13 of the messages it keeps. It sends “When does the bookstore close on Friday?” to the wrong desk without any doubt. So don't read this number as the chance of being right. Only the order is useful, because wrong answers are more common among the doubtful ones. Find your cut-off with messages whose answers you know, and don't pick 90% because it sounds safe.
 
 Be careful with a router you didn't measure. In [a test of routers on 21 datasets](https://arxiv.org/html/2601.07206), the best cut the cost by up to 32% with no loss of quality, but many did no better than sending everything to the one best model. Switching models in the middle of a conversation also throws away the cache.
 
@@ -97,7 +97,7 @@ Fernbrook now has 10,000 questions a day on a model that costs $2 per million to
 
 Caching and batching change nothing about the answers, so start there. Sending less text comes next. Shorter answers and smaller models can hurt quality, so make those changes with a test set in hand.
 
-Compare the cost of a finished task, not of a single call. A cheap model that needs three tries, or sends the student to a person at the help desk, wasn't cheap.
+Compare what a finished task costs, not a single call. A cheap model that needs three tries, or that ends up sending the student to a person at the help desk, isn't cheap.
 
 ## Which report would you act on?
 

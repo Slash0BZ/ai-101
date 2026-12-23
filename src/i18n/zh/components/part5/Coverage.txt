@@ -1,5 +1,5 @@
 Set of questions
-问题集
+哪一批问题
 
 <strong>{good} of {set.questions.length}</strong> answers were good
 <strong>{set.questions.length} 个里有 {good} 个</strong>回答合格
@@ -8,10 +8,10 @@ Set of questions
 <strong>{topics.length * kinds.length} 格里有 {filled} 格</strong>有问题
 
 Number of questions for each topic and kind
-每个主题、每种类型各有几个问题
+每个主题、每种问题各有几个
 
 Tap a number to read the questions and the answers they got.
-点一个数字，看这些问题和它们得到的回答。
+点一个数字，看看都是什么问题，答成了什么样。
 
 Good answer
 合格

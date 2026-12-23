@@ -1,17 +1,17 @@
 Still good
-仍然合格
+一直合格
 
 Fixed
 修好了
 
 Broken by the change
-被这次改动弄坏了
+改坏了
 
 Still bad
-仍然不合格
+还是不合格
 
 The assistant gives {base} good answers out of 40. Change one thing and run all 40 again.
-助手的 40 个回答里有 {base} 个合格。改一样东西，把 40 个全部重跑一遍。
+40 个问题，助手现在答好了 {base} 个。挑一样改一改，全部重跑一遍。
 
 Change
 改动

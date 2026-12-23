@@ -1,5 +1,5 @@
 Trace {n + 1} of {TRACES.length}
-第 {n + 1} 条 trace，共 {TRACES.length} 条
+第 {n + 1} 条 trace，一共 {TRACES.length} 条
 
 Back
 上一条
@@ -11,28 +11,28 @@ Question <span>Tuesday, October 6, {c.time}</span>
 问题 <span>10 月 6 日，周二，{c.time}</span>
 
 Search <span>the two best passages</span>
-搜索 <span>最匹配的两个段落</span>
+搜索 <span>最像的两段</span>
 
 score {f.score.toFixed(2)}
-得分 {f.score.toFixed(2)}
+分数 {f.score.toFixed(2)}
 
 Answer
 回答
 
 What went wrong first?
-最先出错的是哪里？
+最先是哪里出了错？
 
 What went wrong first
-最先出错的是哪里
+最先是哪里出了错
 
 We agree.
-我们看法一致。
+我们也这么想。
 
 We wrote \u201c${causes.find((k) => k.id === c.cause).label}\u201d.
-我们写的是“${causes.find((k) => k.id === c.cause).label}”。
+我们选的是“${causes.find((k) => k.id === c.cause).label}”。
 
 It passes all three checks.
-三项检查全部通过。
+三项都过了。
 
 Next trace
 下一条 trace
@@ -41,10 +41,10 @@ All 40 traces
 全部 40 条 trace
 
 Our notes on the ${read.length === 1 ? 'one trace' : `${read.length} traces`} you have read
-你读过的 ${read.length} 条 trace，我们的笔记
+你读过的这 ${read.length} 条 trace，我们是这么记的
 
 Add the other 30
-加上另外 30 条
+把另外 30 条也加上
 
 Skip ahead and count all 40
-直接看全部 40 条的统计
+不读了，直接看全部 40 条的统计

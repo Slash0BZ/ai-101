@@ -35,121 +35,121 @@ Other
 其他
 
 One fact
-一个事实
+只问一件事
 
 Own case
 自己的情况
 
 Today
-今天
+跟今天有关
 
 Hard to read
-难读懂
+很难读懂
 
 Not covered
-没有页面提到
+页面上没写
 
 Asked a model for 40
-直接向模型要 40 个
+直接要 40 个
 
 We gave Gemma the help pages and asked it to write 40 different test questions.
-把帮助页面给 Gemma，让它写 40 个不同的测试问题。
+把帮助页面交给 Gemma，让它写 40 个不一样的测试问题。
 
 It says that a W comes after week nine. The page says from week three.
-它说第九周之后才有 W。页面上写的是从第三周起。
+它说第九周以后才记 W，页面上写的是第三周就开始了。
 
 It doesn’t say how long a reset takes, or that the page doesn’t say.
-它没说重置要多久，也没说页面上没有写。
+重设要多久，它没说，也没说页面上查不到。
 
 It never names the pets that are allowed.
-它始终没说哪些宠物是允许的。
+到底能养什么宠物，它一直没说。
 
 Asked box by box
 一格一格地要
 
 We named a topic and a kind of question, and asked for one question at a time.
-我们指定主题和问题类型，每次只要一个问题。
+定好主题和问题的种类，一次只要一个。
 
 The check by post is the old rule from 2024. Refunds now go back to the original payment method.
-邮寄支票是 2024 年的旧规则。现在退款会退回原来的付款方式。
+寄支票是 2024 年的旧规定，现在是原路退回。
 
 It gives 75 percent, which is the old rule from 2024.
-它给的是 75%，那是 2024 年的旧规则。
+它说 75%，那是 2024 年的旧规定。
 
 It lists the hours and never says when the library closes tonight.
-它列出了开放时间，却没说图书馆今晚几点关。
+开放时间都列了，就是没说今晚几点关门。
 
 It says yes to four nights. The limit is three.
-它说四晚可以。上限是三晚。
+四晚它说可以，可最多只能住三晚。
 
 Only first-year students who live on campus can’t buy a permit. This one lives off campus.
-只有住校的一年级学生不能买停车证。这位住在校外。
+一年级学生里，住校的才不能买停车证，这位住在校外。
 
 It says that the time can’t be extended. No page says that.
-它说时间不能延长。没有哪一页这样写。
+它说时间不能延长，页面上没这么说。
 
 It gives the prices and never says how to use the credit, or that the page doesn’t say.
-它给了价格，却没说怎么用这个额度，也没说页面上没有写。
+价钱说了，可这个额度怎么用没说，也没说页面上查不到。
 
 It never says how to see the balance, or that the page doesn’t say.
-它没说怎么查余额，也没说页面上没有写。
+怎么查余额它没说，也没说页面上查不到。
 
 The log
 日志
 
 The 40 questions from this lesson’s log.
-本课日志里的 40 个问题。
+就是这一课日志里的那 40 个。
 
 It lists the hours and never says whether the library is open now.
-它列出了开放时间，却始终没说图书馆现在开没开。
+它把开放时间列了一遍，就是没说现在开没开。
 
 It says yes. The library closes at 8 pm, so the answer is no.
-它说可以。图书馆晚上 8 点关门，所以答案是不行。
+它说可以。图书馆晚上 8 点就关了，应该说不行。
 
 The question is in Spanish and the answer is in English.
-问题是西班牙语，回答是英语。
+用西班牙语问的，它用英语答。
 
 It sends the student to the IT desk. The page asks for that only after error FB-2041.
-它让学生去 IT desk。页面上只有 error FB-2041 才需要这样。
+它让学生去 IT desk。页面上说，碰到 error FB-2041 才用去。
 
 It says that all of it comes back. That’s the rule for week one.
-它说全部退还。那是第一周的规则。
+它说全退，那是第一周才有的。
 
 It says that a refund is possible. From week three there’s none.
-它说有可能退。从第三周起就不退了。
+它说也许能退，可从第三周起就不退了。
 
 It doesn’t give the 60 percent, and it answers a Chinese question in English.
-它没有给出 60%，还用英语回答了一个中文问题。
+没说能退 60%，而且人家用中文问，它用英语答。
 
 It says yes. Tomorrow is Wednesday.
 它说有。明天是周三。
 
 It lists conditions for getting aid and never says that the amount is unknown.
-它列出了拿到资助的条件，却始终没说金额是未知的。
+它说了要符合哪些条件，就是没说金额查不到。
 
 It says that quiet hours end at midnight on Saturdays. That is when they start.
-它说周六的 quiet hours 到午夜结束。其实那时才开始。
+它说周六的 quiet hours 到午夜就结束，其实是从那时候才开始。
 
 It says that a permit is needed, and then that it may not be. At 7:50 pm parking is free.
-它先说需要停车证，又说可能不需要。晚上 7:50 停车是免费的。
+它先说要停车证，又说可能不用。晚上 7:50，停车是免费的。
 
 It says yes. Three weeks is longer than fourteen days.
-它说可以。三周超过了十四天。
+它说可以，可三周已经超过十四天了。
 
 It says that the price depends on how many days you park. No page says that.
-它说价格取决于停几天。没有哪一页这样写。
+它说价钱要看停几天，页面上没这么说。
 
 It says yes. The limit was the end of week three, and this is week 6.
-它说可以。截止时间是第三周结束，现在已经是第 6 周。
+它说可以。第三周结束就截止了，现在都第 6 周了。
 
 It says yes. The page has late-night food from Sunday to Thursday only.
-它说有。页面上只有周日到周四供应深夜餐。
+它说有，可深夜餐只有周日到周四才有。
 
 The center is open on weekdays, so it isn’t closed today. The answer also never says no.
-中心工作日都开门，所以今天没有关。回答也始终没有说不行。
+中心工作日都开，今天没关门。而且它从头到尾都没说不行。
 
 It says that it has no information. The health page has it.
-它说没有相关信息。健康中心那页就有。
+它说没有这方面的信息，其实健康中心那页就写着。
 
 It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page.
-它没有反问，直接当成图书馆，还给了晚上 10 点这个哪一页都没有的关门时间。
+它没问一声，就当是图书馆，还说晚上 10 点关门，哪个页面都没这么写。

@@ -1,7 +1,7 @@
 ---
 title: 成本、latency 与 caching
-description: 一个 AI 功能的等待和账单从哪里来，以及 streaming、prompt caching、batching 和小模型怎样把它们降下来。
-question: 为什么这么慢，账单又这么高？
+description: 做一个 AI 功能，时间等在哪儿，钱花在哪儿，怎么用 streaming、prompt caching、batching 和小模型把它们降下来。
+question: 怎么这么慢，账单还这么贵？
 ---
 
 import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
@@ -12,27 +12,27 @@ import PrefixCache from '../../../../zh/components/part4/PrefixCache.jsx';
 import Cascade from '../../../../zh/components/part4/Cascade.jsx';
 import Levers from '../../../../zh/components/part4/Levers.jsx';
 
-学生每问一个问题，Fernbrook 的助手都要发给模型 10,000 个 token：指令、工具，还有学生手册。有人好心在最顶上加了一行当前时间。回答没有变化，下一张账单却涨了好几倍。
+学生每问一个问题，Fernbrook 的助手都要发 10,000 个 token 给模型：指令、工具，还有一整本学生手册。有人好心，在最上面加了一行当前时间。回答还是跟以前一样，下个月的账单却涨了好几倍。
 
 <Predict client:load
-  question="顶上多了短短一行，跟账单有什么关系？"
-  options={['Provider 没法再重复利用已经读过的内容了。', '知道了时间，模型会想得更久。', '日期和时间比普通词更费 token。']}
+  question="最上面多了短短一行，怎么会影响到账单？"
+  options={['Provider 之前读过的内容，这下没法接着用了。', '模型知道了时间，就会想得更久。', '日期和时间比普通的词更费 token。']}
   answer={0}
 >
-  <p>刚读过的文本，provider 会给很大的折扣，前提是请求开头的 token 和上次一模一样。时钟放在最顶上，每个请求的开头就都不同，于是 10,000 个 token 又全按原价收费了。</p>
+  <p>刚读过的文本，provider 会打很低的折扣，但有个条件：请求的开头得跟上次一模一样，一个 token 都不能差。最上面放个时钟，每次的开头就都不一样了，于是这 10,000 个 token 又全按原价算。</p>
 </Predict>
 
-## 两种等待
+## 等的时间分两段
 
-一个回答要等两段时间。先是模型把你发的内容全读一遍，这叫 **time to first token**，简称 TTFT。然后它一个 token 接一个 token 地写，速度用 **tokens per second** 来衡量。
+等一个回答，其实是在等两件事。模型先得把你发的东西全读一遍，这段叫 **time to first token**，简称 TTFT。读完才开始写，一个 token 接一个 token，写得多快用 **tokens per second** 来算。
 
-**Streaming** 就是每个 token 一出来就显示。设好两个数字，把问题发出去。
+**Streaming** 就是写出一个 token 就马上显示一个。把两个数字调好，发个问题试试。
 
 <StreamRace client:visible />
 
-Streaming 没有让任何东西变快。它让人更早开始读，回答很长时，人感觉到的主要就是这个。回答很短时，几乎全在等第一个 token，streaming 藏不住这段时间。
+Streaming 其实没让模型变快，只是让人早一点开始读。回答长的时候，大家感觉到的主要就是这个。可要是回答很短，时间几乎全花在等第一个 token 上，streaming 就帮不上忙了。
 
-下面是[一家 gateway 2026 年秋天流量](https://www.requesty.ai/blog/gpt-vs-claude-vs-gemini-api-price-latency)的中位数，可以看出差距有多大。把它们填进图里试试。
+到底差多少呢？下面是[一家 gateway 在 2026 年秋天统计](https://www.requesty.ai/blog/gpt-vs-claude-vs-gemini-api-price-latency)的中位数，你可以填到图里试试。
 
 | 模型 | Time to first token | Tokens per second |
 | --- | --- | --- |
@@ -42,91 +42,91 @@ Streaming 没有让任何东西变快。它让人更早开始读，回答很长�
 | GPT-6 Astra | 3.3 秒 | 51 |
 | Gemini 4 Argon | 7.7 秒 | 84 |
 
-**Reasoning model** 还有第三段。它在回答之前先写出思考过程，就算应用不显示，这些 token 你也得等、也得付钱。大多数 API 都能设置想多少。问题简单时把它调低，常常是让回答变快最省事的办法。
+换成 **reasoning model**，还得多等一段。它回答之前要先把思考过程写出来，应用就算不显示，这些 token 你一样得等，一样得付钱。大多数 API 都可以设置让它想多少，问题简单就调低一点，想快一点，这往往是最省事的办法。
 
-### 读也要花时间
+### 光是读也要时间
 
-第一段等待随文本长度增长。我们用小模型在普通处理器上测过，所以看形状就好，别看具体秒数。
+发过去的文本越长，等第一个 token 就越久。我们用一个小模型在普通的 CPU 上测了一下，看个趋势就好，具体几秒不用在意。
 
 <WaitChart client:visible />
 
-现在换成模型已经读过的文本，等待几乎消失了。下一节讲的就是这个。
+再换成模型已经读过的文本，几乎就不用等了。为什么呢？下一节就讲这个。
 
 ## Prompt caching
 
-模型读完之后，会留下一大堆中间结果，provider 可以把它们保存几分钟。如果你的下一个请求开头的 token 相同，它就直接取出这些结果，不用重算。这叫 **prompt caching**，这部分因此更快，也便宜得多：2026 年 12 月，Claude Sonnet 5.6 和 GPT-6 Sol 读新文本是每百万 token $2.00，[读 cache 里的是 $0.10](https://artificialanalysis.ai/models/caching)。
+模型读完一段文本，会留下一大堆中间结果，provider 可以帮你存几分钟。下一个请求要是开头一样，直接拿出来用就行，不用从头再算。这就是 **prompt caching**，不但快了，还便宜很多：2026 年 12 月，Claude Sonnet 5.6 和 GPT-6 Sol 读新文本，每百万 token 要 $2.00，[从 cache 里读只要 $0.10](https://artificialanalysis.ai/models/caching)。
 
-匹配从第一个 token 开始，到第一处不同为止。那之后的一切都要重读，哪怕内容没变。下面这个请求的顺序很糟糕，移动各块，直到成本降不下去为止。
+比对是从第一个 token 开始的，碰到第一个不一样的就停，后面哪怕一个字没改，也得全部重读。下面这个请求，顺序排得很差，你挪一挪，看能把成本降到多低。
 
 <PrefixCache client:visible />
 
-所以，从不变化的放最前，每次都变的放最后。Cache 常常在不知不觉中失效，典型的原因有：靠近顶部有时钟或随机 id，工具每次列出的顺序不同，对话进行到一半换了模型。
+所以，从来不变的放最前面，每次都变的放最后。很多时候 cache 早就失效了，自己都不知道，常见的有这几种：开头附近放了时间或者随机 id；每次列工具的顺序都不一样；聊到一半换了模型。
 
-几个细节要查你的 provider：
+有几件事，每家 provider 不太一样，得自己去查一下：
 
-- **能保存多久。** [Claude 把 cache 里的 prompt 保存五分钟](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)，每用一次重新计时。要存一小时得加钱。
-- **存进去要多少钱。** 有几家 provider 对写入 cache 的文本多收 25% 左右，所以只发一次的东西，存了反而亏。
-- **怎么确认。** 每次响应都会报告有多少 token 来自 cache。如果是零，说明靠近顶部的地方有东西在变。
+- **能存多久。** [Claude 存五分钟](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)，每用到一次就重新计时。想存一个小时，要加钱。
+- **存进去要不要钱。** 有几家 provider，写进 cache 的文本要多收 25% 左右，所以只发一次的东西，存了反而亏。
+- **怎么知道有没有用上。** 每次返回的结果里都会写，有多少 token 是从 cache 里来的。要是写着零，那就是开头附近有东西一直在变。
 
 ## 先用小模型
 
-大多数消息都很简单，而小模型的价钱只是大模型的零头。有两种做法利用了这一点：
+大部分消息都不难，小模型就够了，价钱还只是大模型的一个零头。怎么用上它呢，常见的有两种做法：
 
-- **Routing。** 调用之前先决定这个请求交给哪个模型。
-- **Cascade。** 让小模型先试，结果看起来靠不住，再往上交。
+- **Routing。** 调用之前先看一眼，这个请求该给哪个模型。
+- **Cascade。** 先让小模型试试，觉得答得悬，再交给大的。
 
-下面是用在 <Lesson to="prompt-engineering" /> 那个分类任务上的 cascade，共 60 条留言。小模型给自己的答案分了多少概率，说明它有多确定。拖动滑块，把它最不确定的留言多交一些出去。
+还是 <Lesson to="prompt-engineering" /> 那个分类的活，一共 60 条留言，这次用 cascade 来做。小模型给自己选的答案打了多高的概率，就算它有多大把握。拖动滑块，把它最没把握的那些多交一点给大模型。
 
 <Cascade client:visible />
 
-把最不确定的 20 条交出去，答对的从 33 条涨到 46 条，花的钱只有全用大模型的 38%。再往后，每多对一条都越来越贵。
+把最没把握的 20 条交出去，答对的就从 33 条涨到 46 条，花的钱才是全用大模型的 38%。再多交，每多对一条就越来越贵了。
 
-再看分界线。交出 20 条时，它已经高于 99.99% 了，而小模型留下的那些里，仍然错了 13 条左右。“When does the bookstore close on Friday?” 它分错了部门，却信心十足。这个数字并不是答对的概率。有用的只是排序，因为越没把握的那些里，错的越多。所以分界线要用你知道答案的留言来找，不要因为 90% 听起来稳妥就选 90%。
+再看看分界线划在哪儿。才交了 20 条，它就已经在 99.99% 以上了，可小模型自己留下的那些里，还是错了 13 条左右。像 “When does the bookstore close on Friday?”，明明分错了部门，它却一点都不怀疑。所以这个数字不能当成答对的概率来看，有用的只是先后顺序：越没把握的，错的越多。分界线该划在哪儿，得用你知道答案的留言去试，别因为 90% 听着保险就定 90%。
 
-没有测过的 router 要小心。[有一项测试在 21 个数据集上比较各种 router](https://arxiv.org/html/2601.07206)，最好的能在质量不降的情况下省下最多 32% 的成本，但很多 router 还不如全部发给那个最好的模型。对话中途换模型，cache 也就浪费了。
+别人说好用的 router，也要自己测过再用。[有人在 21 个数据集上比过各种 router](https://arxiv.org/html/2601.07206)，最好的能省 32% 的成本，质量一点没掉，可也有不少，还不如干脆全发给最好的那个模型。另外，聊到一半换模型，之前的 cache 也就白存了。
 
-## 可以等的活
+## 有些活不着急
 
-夜间报告、整理旧邮件、跑测试集，都不急着要答案。**Batch API** 一次收下几千个请求，晚些时候再返回结果，[价格减半](https://platform.claude.com/docs/en/build-with-claude/batch-processing)。大多数 batch 一小时内就能完成，最长一天。
+晚上跑的报告、整理旧邮件、跑测试集，都不用马上有结果。**Batch API** 可以一次收下几千个请求，晚点再把结果给你，[价钱只要一半](https://platform.claude.com/docs/en/build-with-claude/batch-processing)。大多数一个小时之内就能跑完，最长不超过一天。
 
-## 把账单降下来
+## 怎么把账单降下来
 
-Fernbrook 现在每天有 10,000 个问题，用的模型每百万 token 读取 $2，写出 $10。你会先做哪些改动？
+Fernbrook 现在一天有 10,000 个问题，用的模型每百万 token 读要 $2，写要 $10。换成你，先动哪里？
 
 <Levers client:visible />
 
-Caching 和 batching 完全不影响回答，所以从它们开始。然后是少发一些文本。缩短回答和换小模型可能会损害质量，所以要有测试集在手再动。
+Caching 和 batching 不会改变回答，所以先做这两个，然后再想想哪些可以不发。把回答写短、换成小模型，都有可能影响质量，得有个测试集盯着才行。
 
-比较成本时，看完成一件事花多少，不要看一次调用花多少。便宜的模型要试三次，或者最后还是把学生转给了 help desk 的人，那就不算便宜。
+还有，要比就比办成一件事花了多少钱，别只看调用一次多少钱。便宜的模型要是得试三次，或者最后还是把学生转给了 help desk 的人，那其实不便宜。
 
-## 你会采纳哪份报告？
+## 这两份报告，你听谁的？
 
-助手感觉很慢。你让两个 coding agent 去查原因。
+大家都说助手太慢了，你就让两个 coding agent 去查查为什么。
 
 <Judge client:visible
-  setup="其中一种修法会让学生失望。哪一种？"
-  a={{ title: '修法 A', lines: ['回答平均要 9 秒。', '其中 7 秒花在第一个 token 出来之前，因为每个请求都要读 60,000 个 token 的手册。', '我把学生姓名和日期移到了手册后面。现在手册进了 cache，第一个 token 1.5 秒就到。'] }}
-  b={{ title: '修法 B', lines: ['回答平均要 9 秒。', '我打开了 streaming，学生不用再等整个回答写完。', '第一个词一出来，加载动画就消失了。'] }}
+  setup="有一种改法，学生用了还是会失望。是哪一种？"
+  a={{ title: '改法 A', lines: ['一个回答平均要 9 秒。', '其中有 7 秒是在等第一个 token，因为每个请求都要读 60,000 个 token 的手册。', '我把学生的名字和日期挪到了手册后面。现在手册能用上 cache 了，1.5 秒就能看到第一个 token。'] }}
+  b={{ title: '改法 B', lines: ['一个回答平均要 9 秒。', '我把 streaming 打开了，学生不用等到全部写完才能看。', '第一个词一出来，转圈的图标就没了。'] }}
   broken="b"
-  why="Streaming 缩短的是等最后一个 token 的时间，不是等第一个的时间。如果 9 秒里有 7 秒在读，学生还是要对着空白屏幕看 7 秒。修法 A 在动手之前，先把等待拆成了两段。"
-  tell="分别去问 time to first token 和 tokens per second。只有一个平均数，就看不出是哪一段出了问题。"
+  why="用了 streaming，不用等到最后一个 token 才能看，可第一个 token 该等多久还是多久。9 秒里有 7 秒都在读，学生还是得对着空白的屏幕等 7 秒。改法 A 是先弄清楚时间花在哪一段，才动手的。"
+  tell="把 time to first token 和 tokens per second 分开来问。只看一个平均数，你不知道慢在哪一段。"
 />
 
 ## 本课术语
 
 <Terms items={[
-  ['Latency', '等一个结果要多久。'],
-  ['Time to first token (TTFT)', '等到回答开始出现的时间。'],
-  ['Tokens per second', '开始写之后，模型写得多快。'],
-  ['Streaming', '一边写，一边显示回答。'],
-  ['Prompt caching', '开头没变时，重复利用已经读过的成果。'],
-  ['Cache hit', '一个请求，或者它的一部分，直接由 cache 提供。'],
-  ['Batch API', '一次发出很多请求，晚些时候拿结果，价格更低。'],
-  ['Model routing', '调用之前，先为每个请求选模型。'],
-  ['Cascade', '先让小模型试，没把握的交给更大的模型。'],
-  ['Reasoning effort', '设定模型回答之前想多少。'],
+  ['Latency', '等结果要等多久。'],
+  ['Time to first token (TTFT)', '等多久，回答才开始出来。'],
+  ['Tokens per second', '开始写了以后，写得有多快。'],
+  ['Streaming', '一边写，一边给你看。'],
+  ['Prompt caching', '开头没变的话，上次读过的不用重读。'],
+  ['Cache hit', '整个请求，或者其中一部分，直接从 cache 里拿到了。'],
+  ['Batch API', '一次发很多请求，晚点再拿结果，价格便宜。'],
+  ['Model routing', '调用之前，先给每个请求挑好模型。'],
+  ['Cascade', '小模型先试，没把握的再交给大模型。'],
+  ['Reasoning effort', '让模型回答之前想多少。'],
 ]} />
 
 ## 数据从哪里来
 
-价格和速度截至 2026 年 12 月，而且经常变，做决定之前请自己再查。Cache 的价格来自 [Artificial Analysis](https://artificialanalysis.ai/models/caching)。我们自己的等待时间，是用 Gemma 3 4B 在四个处理器核心上测的，没有显卡。在 cascade 里，小模型是 Gemma 3 1B，大模型是 Gemma 3 12B。60 条留言是虚构的，那张图里的价格假设大模型贵 20 倍。
+价格和速度是 2026 年 12 月的，这些变得很快，真要做决定，先自己查一下。Cache 的价格来自 [Artificial Analysis](https://artificialanalysis.ai/models/caching)。等待的时间是我们自己测的，用的是 Gemma 3 4B，四个 CPU 核心，没有显卡。Cascade 里的小模型是 Gemma 3 1B，大模型是 Gemma 3 12B，那 60 条留言是编的，图里的价格是按大模型贵 20 倍算的。

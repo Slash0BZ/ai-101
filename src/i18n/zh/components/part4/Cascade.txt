@@ -1,20 +1,20 @@
 over 99.99%
-高于 99.99%
+超过 99.99%
 
 Messages passed on, least sure first
-交出去的留言，最没把握的排在前面
+交给大模型的留言，最没把握的先交
 
 ${x.text} ${ok(x, i) ? 'Right' : 'Wrong'}, by the ${i < sent ? 'large' : 'small'} model
-${x.text} ${ok(x, i) ? '对' : '错'}，由${i < sent ? '大' : '小'}模型回答
+${x.text} ${ok(x, i) ? '对了' : '错了'}，是${i < sent ? '大' : '小'}模型答的
 
 <i class="p4-small" />Small model answered
-<i class="p4-small" />小模型回答
+<i class="p4-small" />小模型答的
 
 <i class="p4-b" />Passed on to the large model
-<i class="p4-b" />交给大模型
+<i class="p4-b" />交给大模型的
 
 {'\u2715'} Wrong
-{'\u2715'} 错
+{'\u2715'} 错了
 
 Sorted correctly
 分对的
@@ -23,19 +23,19 @@ Sorted correctly
 {rows.length} 条里有 {right} 条
 
 Passed on if less sure than
-把握低于多少就交出去
+把握不到多少就交出去
 
 Nothing
-一条不交
+都不交
 
 Everything
-全部交
+全交
 
 Cost, if the large model alone is 100%
-成本，只用大模型算 100%
+花多少钱（全用大模型算 100%）
 
 <strong>“{m.text}”</strong> The small model said {m.small.desk} and was {pct(m.sure)} sure. The large model said {m.big.desk}. It belongs to {m.desk}.
-<strong>“{m.text}”</strong> 小模型说是 {m.small.desk}，把握是 {pct(m.sure)}。大模型说是 {m.big.desk}。正确的是 {m.desk}。
+<strong>“{m.text}”</strong>小模型说该给 {m.small.desk}，有 {pct(m.sure)} 的把握。大模型说该给 {m.big.desk}。正确的是 {m.desk}。
 
 Each square is one message, and the small model is least sure about the first ones. Tap one to read it.
-每个方块是一条留言，越靠前，小模型越没把握。点一个读一读。
+一个方块是一条留言，越靠前，小模型越没把握。点一个看看。
