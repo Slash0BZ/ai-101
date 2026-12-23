@@ -13,12 +13,12 @@ import Crash from '../../../../zh/components/part7/Crash.jsx';
 Bun 是一个用得很广的 JavaScript runtime。2026 年，它的开发者用 coding agent 把它从一种编程语言搬到了另一种。并行的 agent 用 11 天完成了大部分移植，新增了一百多万行代码，按标价算花了[大约 165,000 美元](https://simonwillison.net/2026/Jul/8/rewriting-bun-in-rust/)。
 
 <Predict client:load
-  question="一百万行新代码，凭什么可以信任？"
+  question="一百万行新代码，凭什么信得过？"
   options={['有一大套测试，早就规定了程序必须怎样表现。', 'Agent 够好，几乎不出错。', '合并之前，每一行都有人读过。']}
   answer={0}
 >
   <p>Bun 有一套庞大的测试，跟它用什么语言写成没有关系。任何一个 agent 都能自己判断手上那一块行不行。Agent 之间也互相 review，还有一个人盯着整个过程，随时纠正。</p>
-  <p>大多数长任务没有这样一套测试。所以，通常最该先做的就是它。</p>
+  <p>大多数长任务没有这样一套测试。所以，通常该先把它写出来。</p>
 </Predict>
 
 ## 小错误会累积

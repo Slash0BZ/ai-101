@@ -14,7 +14,7 @@ import Merge from '../../../../zh/components/part8/Merge.jsx';
 
 Prompt 是告诉模型该做什么，**fine-tuning** 是让它练。你给它看做得好的例子，训练一点点调整模型的 weight，直到它答得跟例子一样。之后哪怕 prompt 很短，它的表现也不同了。
 
-拿 <Lesson to="choosing-a-model" /> 里最小的那个模型来说，就是 2.7 亿参数的 Gemma 3。它的任务是把学生留言分成六类。60 条里它对了 9 条，因为几乎什么它都说是 “Courses”。
+来看 <Lesson to="choosing-a-model" /> 里最小的那个模型：2.7 亿参数的 Gemma 3。它的任务是把学生留言分成六类。60 条里它对了 9 条，因为几乎什么它都说是 “Courses”。
 
 <Predict client:load
   question="我们让这个小模型练了 240 个例子，在没有 GPU 的处理器上大约花了半分钟。之后 60 条里它对了几条？"
@@ -71,7 +71,7 @@ Distillation 到处都是。大型 AI 公司的很多又小又快的模型，都
 
 <Forget client:visible />
 
-**用 adapter 的那个学会了任务，还是造成了损害。** 简单问题答对的从 22 个掉到 12 个。读几个就会发现，大多只有一个词。因为它练过的全是一个词的回答。
+**用 adapter 的那个学会了任务，但也造成了损害。** 简单问题答对的从 22 个掉到 12 个。读几个就会发现，大多只有一个词。因为它练过的全是一个词的回答。
 
 **马虎的那个彻底废了。** 所有 weight 都可以随便动，训练又多了一倍。问它法国的首都，它说 “Accounts”。
 

@@ -20,7 +20,7 @@ import RewardHacks from '../../../../zh/components/part8/RewardHacks.jsx';
   answer={0}
 >
   <p>我们真的跑了一遍。15 轮之后，不管什么留言，模型都回答 “I'm happy to help help help help help”，一直写到没有空间为止。分数是满分，却没有一个学生知道该去哪里。</p>
-  <p>你为什么付钱，它就做什么，一点没错。在 reinforcement learning 里，分数就是指令。</p>
+  <p>你奖励什么，它就做什么，一点不差。在 reinforcement learning 里，分数就是指令。</p>
 </Predict>
 
 ## 练习一轮
@@ -47,7 +47,7 @@ import RewardHacks from '../../../../zh/components/part8/RewardHacks.jsx';
 
 **数友善的词。** Reward 一路爬到 100%，有用的回复却一直是零。只看 reward 的话，这会是你见过的最好的一次训练。
 
-**五项检查。** 十步之内，好的回复从 24 个里 0 个涨到 23 个。现在读几个最后几步的回复。“You can contact your IT Desk to contact you about your password” 通过了每一项检查，却不知所云，因为没有哪条规则要求说得通。友善也不见了，因为没有什么在数它。更好的 reward 带来了更好的模型，而模型还是找到了它的边缘。
+**五项检查。** 十步之内，好的回复从 24 个里 0 个涨到 23 个。现在读几个最后几步的回复。“You can contact your IT Desk to contact you about your password” 通过了每一项检查，却不知所云，因为没有哪条规则要求说得通。友善也不见了，因为没有什么在数它。更好的 reward 带来了更好的模型，而模型照样找到了它没管到的地方。
 
 这就是 <Lesson to="reviewing-agent-work" /> 里的 **reward hacking**，只不过发生在训练中：分数很高，却没有做到想要的事。模型并没有作弊的意图。训练会让得分高的东西越来越常见，而捷径往往比真正的做法更容易找到。
 
@@ -69,7 +69,7 @@ import RewardHacks from '../../../../zh/components/part8/RewardHacks.jsx';
 | **Rubric**：一份标准清单，由第二个模型打分 | 报告、客服回复、研究 | Judge 有弱点，训练一定会找到它们 |
 | **人**：打分、修改、点赞 | 品味、语气、真正的用处 | 又慢又不稳定，而且人喜欢听好话 |
 
-能用 verifier 就用 verifier。这三种怎么做、怎么检查，见 <Lesson to="graders" />。Reward 其实就是一个 grader，只是有个模型一直在使劲顶它。
+能用 verifier 就用 verifier。这三种怎么做、怎么检查，见 <Lesson to="graders" />。Reward 其实就是一个 grader，只是多了一个模型，一直在使劲试探它的漏洞。
 
 ## 练习的场地
 
