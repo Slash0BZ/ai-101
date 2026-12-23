@@ -10,10 +10,10 @@ Wrong, although the answer is in passage 3. The right time is 8 pm.
 Honest, but no help. The answer never reached it.
 诚实，但没帮上忙。答案没有送到它手里。
 
-Wrong. It said it did not know, then claimed the library is closed.
+Wrong. It said it didn’t know, then claimed the library is closed.
 错。它先说不知道，又说图书馆关门了。
 
-The answer is in passage 4, and the model did not use it.
+The answer is in passage 4, and the model didn’t use it.
 答案在第 4 个段落里，模型没有用上。
 
 Wrong, although the answer is in passage 4. The building is open all night during finals.

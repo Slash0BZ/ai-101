@@ -20,7 +20,7 @@ export default function Traces() {
         <>
           <table class="p9-dash"><thead><tr><th>Request</th><th>Status</th><th>Time</th></tr></thead>
             <tbody>{runs.map((x, i) => <tr key={x.id}><td>{i + 1}</td><td>200 OK</td><td>{secs(x.total)}</td></tr>)}</tbody></table>
-          <p>Four requests, no errors. One was slow. Were the answers any good? This view cannot tell you.</p>
+          <p>Four requests, no errors. One was slow. Were the answers any good? This view can’t tell you.</p>
         </>
       ) : (
         <>

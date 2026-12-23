@@ -49,7 +49,7 @@ A phone assistant gets mostly small requests, such as setting timers and summari
 About one in ten is hard, such as planning a five-day trip.
 大约十个里有一个很难，比如安排一次五天的旅行。
 
-The small requests can be handled on the phone, fast and free. The hard ones need a model that does not fit there. The difficult part is the router that decides which is which, and it needs its own tests.
+The small requests can be handled on the phone, fast and free. The hard ones need a model that doesn’t fit there. The difficult part is the router that decides which is which, and it needs its own tests.
 小请求可以在手机上处理，又快又免费。难的需要一个手机上放不下的模型。难点在于那个判断哪个是哪个的 router，它需要自己的测试。
 
 Where should the model run?

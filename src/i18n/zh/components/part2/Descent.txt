@@ -13,7 +13,7 @@ It keeps jumping across the valley. The steps are too big to settle.
 The dot is one weight, and the height is the loss. Take a few steps, then start over with another step size.
 圆点是一个 weight，高度是 loss。先走几步，再重来，换一个步长试试。
 
-Each step goes downhill, and it is longer where the slope is steep.
+Each step goes downhill, and it’s longer where the slope is steep.
 每一步都往坡下走，坡越陡，步子越长。
 
 Loss curve. The weight is ${w.toFixed(2)} and the loss is ${f(w).toFixed(2)}

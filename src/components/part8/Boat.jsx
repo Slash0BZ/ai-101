@@ -48,7 +48,7 @@ export default function Boat() {
         : !finished
           ? 'It never finished. It circles where the points are.'
           : end > 60
-            ? `It finished, on move ${end}. Until then it kept circling, because the prize for finishing was not going anywhere.`
+            ? `It finished, on move ${end}. Until then it kept circling, because the prize for finishing wasn’t going anywhere.`
             : `It raced, and finished on move ${end}. Now that every move costs something, circling no longer pays.`}</p>
     </figure>
   );

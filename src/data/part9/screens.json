@@ -115,7 +115,7 @@
   "id": "hours",
   "name": "Library hours",
   "q": "What time does the library close on Tuesday?",
-  "note": "One sentence is enough here, and the model saw that. Most questions do not need a screen.",
+  "note": "One sentence is enough here, and the model saw that. Most questions don’t need a screen.",
   "parts": [
    {
     "id": "root",

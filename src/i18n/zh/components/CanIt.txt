@@ -25,5 +25,5 @@ Task ${k + 1}
 Next task
 下一个任务
 
-<strong>Look at the row above.</strong> High and low scores sit side by side, and how hard a task feels to you did not predict which was which.
+<strong>Look at the row above.</strong> High and low scores sit side by side, and how hard a task feels to you didn’t predict which was which.
 <strong>看看上面那一排。</strong>高分和低分挨在一起。一个任务在你看来有多难，预测不了它会得几分。

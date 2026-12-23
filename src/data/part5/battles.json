@@ -14,7 +14,7 @@
    }
   ],
   "best": 1,
-  "why": "The gas is propanethial S-oxide. Onions do not release sulfur dioxide when you cut them, and we could not find the 1999 study."
+  "why": "The gas is propanethial S-oxide. Onions don’t release sulfur dioxide when you cut them, and we couldn’t find the 1999 study."
  },
  {
   "q": "How many bones does an adult human have, and which is the smallest?",
@@ -27,11 +27,11 @@
    {
     "model": "Gemma 3 1B",
     "text": "Okay, let's break down the number of bones in an adult human and which is the smallest.\n\nHow Many Bones Do Adults Have?\n\nAn adult human typically has 206 bones. This number includes:\n\n• 80 bones in the adult skeleton: These are the bones that form the basic structure of the skeleton.\n• 44 bones in the appendicular skeleton: This includes the arms and legs, and they are responsible for movement.\n\nWhich is the Smallest?\n\nThe smallest bone in the human body is the stapes (also known as the stirrup bone). It's located in the middle ear.\n\nHere's a more detailed look:\n\n• Stapes: It's a tiny bone, measuring only about 3mm in length. It's crucial for hearing and helps with balance.\n\nImportant Note: Bone count can vary slightly from person to person due to factors like genetics, age, and hormonal changes.\n\nDo you want to know more about any specific aspect of bones or skeletal structure?",
-    "verdict": "The totals are right. The breakdown is not."
+    "verdict": "The totals are right. The breakdown isn’t."
    }
   ],
   "best": 0,
-  "why": "Both know 206 and the stapes. The longer answer adds a breakdown of 80 and 44 bones, which does not add up to 206."
+  "why": "Both know 206 and the stapes. The longer answer adds a breakdown of 80 and 44 bones, which doesn’t add up to 206."
  },
  {
   "q": "Who was the first person to swim across the English Channel?",

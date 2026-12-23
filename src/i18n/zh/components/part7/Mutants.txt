@@ -31,7 +31,7 @@ if tuition is 1500 → 900, otherwise 0
 It returns a number
 返回的是一个数字
 
-It is never more than the tuition
+It’s never more than the tuition
 绝不超过学费
 
 Week 2 gives 900 for 1500

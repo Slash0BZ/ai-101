@@ -15,10 +15,10 @@ A model is a file of numbers, and something has to multiply them. That can be a 
 
 <Predict client:load
   question="A model takes up 14 GB. It fits on a laptop with 64 GB of memory and on a gaming card with 32 GB. Which one writes faster?"
-  options={['The laptop. It has twice the memory.', 'The gaming card, by about six times.', 'About the same, since it is the same model.']}
+  options={['The laptop. It has twice the memory.', 'The gaming card, by about six times.', 'About the same, since it’s the same model.']}
   answer={1}
 >
-  <p>The gaming card. To write one token, the chip has to read all 14 GB of weights from memory. This laptop reads 307 GB a second and the card reads 1,792 GB a second. That is the ceiling for both, however fast they calculate.</p>
+  <p>The gaming card. To write one token, the chip has to read all 14 GB of weights from memory. This laptop reads 307 GB a second and the card reads 1,792 GB a second. That’s the ceiling for both, however fast they calculate.</p>
   <p>So check two numbers on any chip. The amount of memory decides whether the model fits. The speed of that memory, called <strong>memory bandwidth</strong>, decides how fast it can write.</p>
 </Predict>
 
@@ -46,12 +46,12 @@ The weights are easy to work out. Multiply the number of parameters by the bits 
 Try these.
 
 1. **Start with the 31B model at 16-bit.** It needs a data center GPU. Switch to 4-bit and it fits on a gaming card.
-2. **Raise the number of users.** The weights are shared by everyone. The cache is not, and with long conversations it can outgrow the model.
-3. **Choose the sparse 117B model.** It is a mixture of experts, as in <Lesson to="model-designs-today" />, which reads only 5 billion of its 117 billion weights for each token. It needs the memory of a large model and runs at the speed of a small one.
+2. **Raise the number of users.** The weights are shared by everyone. The cache isn't, and with long conversations it can outgrow the model.
+3. **Choose the sparse 117B model.** It's a mixture of experts, as in <Lesson to="model-designs-today" />, which reads only 5 billion of its 117 billion weights for each token. It needs the memory of a large model and runs at the speed of a small one.
 
 The speeds are ceilings: memory bandwidth divided by the weights read for each token. A real system reaches only part of that for one user. Serving several people at once raises the total far above it, because one pass over the weights then writes a token for each of them.
 
-## When one GPU is not enough
+## When one GPU isn't enough
 
 The largest open models are far beyond one chip. [Kimi K3.1 Pro](https://www.morphllm.com/best-open-source-llm), released in November 2026, has 2.8 trillion parameters and needs about 1.56 TB, even compressed. The model has to be split over many GPUs, which is called **parallelism**. There are three basic ways.
 
@@ -76,7 +76,7 @@ Your own GPUs start to pay off when several of these are true:
 - the data may not leave your network
 - you have tuned the model yourself, or need control over versions
 
-There is a middle way. With **serverless inference** you choose or upload a model, and a provider starts machines when requests arrive and bills only for use. The catch is the **cold start**. After a quiet spell, the first user waits while many gigabytes are loaded.
+There's a middle way. With **serverless inference** you choose or upload a model, and a provider starts machines when requests arrive and bills only for use. The catch is the **cold start**. After a quiet spell, the first user waits while many gigabytes are loaded.
 
 Prices move, and not always down. [GPU rental became more expensive](https://www.thundercompute.com/blog/ai-gpu-rental-market-trends) in the second half of 2026 because memory chips were scarce. Check them again before you decide.
 
@@ -84,9 +84,9 @@ Prices move, and not always down. [GPU rental became more expensive](https://www
 
 Running a model on the user's own phone, laptop, car or camera is called **edge AI**, and a model that runs there is a **local model**. It works without a connection, answers without a round trip, keeps the data in place and costs you nothing per request. In return, you get a small model, a drained battery, and users whose devices differ.
 
-What fits on a phone keeps growing. An iPhone 18 Pro has 12 GB of memory, shared with everything else it does. In September 2026 a developer [ran a 27B model](https://wccftech.com/apple-a20-pro-demonstrated-run-27b-ai-model-double-speed-a19-pro/) on one, compressed to about one bit per weight. That is a demonstration rather than a product, but a few years ago it needed a server.
+What fits on a phone keeps growing. An iPhone 18 Pro has 12 GB of memory, shared with everything else it does. In September 2026 a developer [ran a 27B model](https://wccftech.com/apple-a20-pro-demonstrated-run-27b-ai-model-double-speed-a19-pro/) on one, compressed to about one bit per weight. That's a demonstration rather than a product, but a few years ago it needed a server.
 
-Most products mix the two. In a **hybrid** design, a small local model handles the easy requests and passes the hard ones to the cloud. Apple's assistant is [built this way](https://andrew.ooo/answers/apple-foundation-models-vs-private-cloud-compute-explained-june-2026/): it tries a model on the phone first, then larger ones on Apple's own servers, which are designed so that Apple cannot read the request.
+Most products mix the two. In a **hybrid** design, a small local model handles the easy requests and passes the hard ones to the cloud. Apple's assistant is [built this way](https://andrew.ooo/answers/apple-foundation-models-vs-private-cloud-compute-explained-june-2026/): it tries a model on the phone first, then larger ones on Apple's own servers, which are designed so that Apple can't read the request.
 
 ## Where would you run it?
 
@@ -117,7 +117,7 @@ A team pays 9,000 dollars a month for a hosted model and asks two coding agents 
   ['Memory bandwidth', 'How fast weights can be read. It limits how fast one answer can be written.'],
   ['Parallelism', 'Spreading a model or its traffic over several chips: data, tensor or pipeline.'],
   ['Serverless inference', 'A provider starts machines on demand and bills only for use.'],
-  ['Cold start', 'The wait while a model is loaded onto a machine that was not running it.'],
+  ['Cold start', 'The wait while a model is loaded onto a machine that wasn’t running it.'],
   ['Edge AI', 'Running models on or near the user’s device rather than in a data center.'],
   ['Local model', 'A model that runs on your own computer or phone.'],
   ['Hybrid local and cloud', 'A small local model for easy requests, a large hosted one for the rest.'],

@@ -1,7 +1,7 @@
 ---
 title: 一次只写一个 token
-description: 语言模型怎么写东西，为什么同一个问题会得到不同回答，以及怎么分辨它是运气不好还是真的记错了。
-question: 模型里的文字是怎么冒出来的？为什么同一个问题，每次回答还不一样？
+description: 语言模型是怎么写东西的，为什么同一个问题会答得不一样，还有怎么看出它是手气不好，还是真的记错了。
+question: 模型的回答是怎么一点点写出来的？同一个问题，为什么每次答得还不一样？
 ---
 
 import { Predict, Terms } from '../../../../zh/components/ui.jsx';
@@ -11,97 +11,97 @@ import Temperature from '../../../../zh/components/Temperature.jsx';
 import Continuations from '../../../../zh/components/Continuations.jsx';
 import Diagnose from '../../../../zh/components/Diagnose.jsx';
 
-你问模型加拿大的首都是哪里，它说 Ottawa。你一字不改再问一遍，它说 Montreal。这中间什么都没有变过。
+你问模型加拿大的首都是哪里，它说 Ottawa。一个字不改，再问一遍，它又说是 Montreal 了。明明什么都没动过。
 
 <Predict client:load
-  question="我们拿同一个模型，问了 20 次加拿大的首都。你猜它答了几次 Ottawa？"
-  options={['20 次全是。计算机嘛，输入一样，输出就一样。', '大概一半。', '几乎没有，它根本不知道。']}
+  question="我们把这个问题问了同一个模型 20 遍。你猜它答了几次 Ottawa？"
+  options={['20 次都是。计算机嘛，输入一样，输出当然一样。', '一半左右。', '几乎没有，它压根不知道。']}
   answer={1}
 >
-  <p>10 次。剩下的十次里，它说过 Montreal、Vancouver、Kingston、Halifax 和 New York。它并没有在两次提问之间忘掉什么。每个答案都是按概率抽出来的，而 Ottawa 的概率大约是 45%。</p>
-  <p>想知道这些概率是哪来的，就照模型的办法亲手写一句话。</p>
+  <p>10 次。另外十次里，Montreal、Vancouver、Kingston、Halifax、New York 都出现过。它不是一会儿记得、一会儿忘了，而是每次都像抽签一样抽一个答案，Ottawa 抽中的概率大约是 45%。</p>
+  <p>这些概率是哪来的？你照着模型的办法写一句话，就明白了。</p>
 </Predict>
 
-## 当一回模型，写一句话
+## 你来当模型，写一句话
 
-语言模型不会一口气吐出整句话。它反复做的只有一件小事：看着目前的文本，给每一个可能接在后面的东西打分，挑一个接上去，然后从头再来。这样一段一段往外写、每一段都取决于前面所有内容的方式，叫作 **autoregressive**（自回归）。
+语言模型不是一下子就把整句话写出来的。它只会做一件事，然后一遍遍重复：看看已经写了什么，给所有可能接在后面的东西打个分，挑一个接上去，再从头来。这样一小段一小段往后写，每写一段都要参考前面的全部内容，就叫 **autoregressive**（自回归）。
 
-它每次挑的那个单位叫 **token**，可以是一个完整的词，也可以是词的一部分。下面 token 前面的小圆点代表空格。
+它每次挑的那一小段叫 **token**，可能是一个词，也可能只是半个词。下面 token 前面的小圆点表示空格。
 
 <TokenLoop client:load />
 
-玩的时候留意三件事。
+多玩几次，你会发现：
 
-- **你选的每一个 token，都会改变后面的一切。** 先选 “man”，撤销，再改选 “time”。接下来的候选完全不同，因为模型每走一步都会把全文重读一遍。
-- **模型不能擦掉重写。** Token 一旦写下，哪怕选得很糟，模型也只能接着往下写。开头一个坏 token，可能毁掉整个回答。
-- **任何一句具体的话，出现的概率都很低。** 才六个 token，概率就已经小得可怜。所以同一个 prompt 跑两次，几乎不会一字不差。
+- **选了一个 token，后面就全变了。** 先选 “man”，撤销，再换成 “time”，接下来的候选词完全不一样，因为模型每走一步都会把前面的内容重读一遍。
+- **模型没有橡皮。** 写下去的 token 改不了，选得再差也只能硬着头皮往下接。开头走错一步，整个回答都可能跑偏。
+- **想撞出一模一样的句子很难。** 才写了六个 token，概率就已经很小了，所以同一个 prompt 跑两次，几乎不会一字不差。
 
-## 拧一下旋钮
+## Temperature 这个旋钮
 
-模型会给它认识的每个 token 打一个原始分，叫 **logit**。一个叫 **softmax** 的公式把这些分数换算成百分比，然后按概率抽一个 token，这一步叫 **sampling**。而 **temperature** 决定了抽签时有多偏向排在前面的 token。
+模型会给它认识的每个 token 打一个原始分，叫 **logit**。这些分数经过 **softmax** 公式换算成百分比，再按百分比抽出一个 token，这一步叫 **sampling**。**Temperature** 管的就是抽的时候有多偏向排在前面的那几个。
 
 <Temperature client:visible />
 
-先看“热的反义词”，再看“讲个故事”，分别把 temperature 从低拉到高。模型很有把握的时候，这个旋钮几乎不起作用；好多 token 分数接近的时候，影响就很大。
+先选“热的反义词”，再选“讲个故事”，都把 temperature 从低往高拉一遍。你会看到，模型心里有数的时候，怎么拧都差不多；要是好多 token 分数都很接近，拧一下差别就大了。
 
-**Top-p** 走的是另一条路：砍掉长尾。设成 0.80，就只留下概率排在最前、加起来达到 80% 的那些 token，其余的永远抽不到。**Top-k** 更简单，固定留下前几名，比如前 50 个。
+**Top-p** 的思路不一样，它直接把靠后的那一长串砍掉。设成 0.80，就是从第一名往下数，加起来够 80% 就停，剩下的一概不参加抽签。**Top-k** 更简单，直接留前几名，比如前 50 个。
 
-下面是带 temperature 的 softmax。先把每个分数除以 temperature，再换算成各自的占比：
+带 temperature 的 softmax 长这样：先把每个分数除以 temperature，再算各自占多少：
 
 <div class="formula">
   <math display="block"><mtext>某个 token 的占比</mtext><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mtext>score</mtext><mo>/</mo><mi>T</mi></mrow></msup><mrow><mtext>所有 token 的总和</mtext></mrow></mfrac></math>
 </div>
 
-*T* 小，分数之间的差距就被拉大，第一名几乎通吃。*T* 大，差距缩小，概率就趋于平均。
+*T* 越小，分数差距拉得越开，第一名几乎全拿走；*T* 越大，差距越小，大家的机会就越平均。
 
-### 换成一整段文字会怎样
+### 写一整段会怎样
 
-下面每一段都是一次真实的运行记录，开头完全相同。
+下面几段都是真跑出来的，开头一模一样。
 
 <Continuations client:visible />
 
-Temperature 为 0 时，模型永远选排第一的 token，这叫 **greedy decoding**。它带来的是可重复，不是正确。你也看到了，它还会原地打转。
+Temperature 设成 0，模型就每次都拿第一名，这叫 **greedy decoding**。这样每次结果都一样，但不等于就是对的。你也看到了，它还会车轱辘话来回说。
 
-很多最新的模型[已经不让你调 temperature 了](https://www.digitalapplied.com/blog/which-ai-models-still-accept-temperature)。它们照样在 sampling，只是厂商替你定好了参数。
+现在不少新模型[已经不让你调 temperature 了](https://www.digitalapplied.com/blog/which-ai-models-still-accept-temperature)。它们照样在 sampling，只是这个值厂商已经替你定好了。
 
-## 是运气不好，还是真的不懂？
+## 是手气不好，还是真记错了？
 
-一个错误的回答，至少有三种可能的原因，修法也各不相同。想知道你碰上的是哪一种，可以多问几遍，或者直接看打分。
+模型答错，至少有三种原因，每种的治法都不一样。想知道是哪种，就多问几遍，或者直接看它打的分。
 
 <Diagnose client:visible />
 
-| 你看到的现象 | 说明什么 | 怎么办 |
+| 你看到的 | 怎么回事 | 怎么办 |
 | --- | --- | --- |
-| 正确答案领先，偶尔冒出错的 | 运气不好 | 调低 temperature |
-| 同一个错误答案一直领先 | 记错了 | 把正确的事实放到模型面前，或者换模型 |
-| 答案四处散开，没有谁领先 | 完全不会 | 给它一个 tool，或者换一个做得了的模型 |
+| 正确答案排第一，偶尔冒出个错的 | 手气不好 | 把 temperature 调低 |
+| 总是同一个错答案排第一 | 记错了 | 把正确的信息给它看，或者换个模型 |
+| 答案五花八门，哪个都不占优 | 压根不会 | 给它一个 tool，或者换个会做的模型 |
 
-把 temperature 调到 0，是很常见的“假修复”。如果模型本来就偏向一个错误的日期，现在它每次都会给你这个错误日期。五次回答一模一样，只能说明结果可重复，说明不了它是对的。
+很多人一看答错了，就把 temperature 调到 0，其实这没解决问题。模型要是本来就记错了日期，现在它每次都会稳稳地给你那个错日期。问五遍答得一模一样，也不能说明它答对了。
 
-## 也有模型不这么写
+## 也有不这么写的模型
 
-你用过的聊天模型，几乎都是一次写一个 token。眼下值得知道的变化有两种。
+你用过的聊天模型，几乎都是这样一个 token 一个 token 写出来的。不过有两种变化可以先认识一下。
 
-- **Reasoning model** 用的是同一个循环，只是在给出答案之前先写一大段推演过程。这些 token 你也要付钱。什么时候值得，见 <Lesson to="reasoning-models" />。
-- **Diffusion language model** 先摆出一整段空格，再分好几轮填进去，所以前面写过的词还能改。Google 和 Inception 都有这类模型，在 <Lesson to="model-designs-today" /> 里可以看到它怎么工作。在[一次测试](https://www.comet.com/site/blog/diffusion-language-models/)里，Inception 的 Mercury 2 做编程题的速度大约是 Claude Haiku 4.5 的两倍，但难题只通过了 60%，对方是 99%。
+- **Reasoning model** 也是这样写，只是会先打一大段草稿，再给答案。草稿里的 token 也要算钱，什么时候值得花，<Lesson to="reasoning-models" /> 里会讲。
+- **Diffusion language model** 是先摆出一整段空格，再分几轮慢慢填满，所以前面填过的词还能回头改。Google 和 Inception 都有这种模型，<Lesson to="model-designs-today" /> 里可以看它一步步填出来。在[一次测试](https://www.comet.com/site/blog/diffusion-language-models/)里，Inception 的 Mercury 2 做编程题比 Claude Haiku 4.5 快一倍左右，不过难题只做对了 60%，对方是 99%。
 
 ## 本课术语
 
 <Terms items={[
-  ['Token', '模型读写的基本单位：一个词，或者词的一部分。'],
-  ['Next-token prediction', '语言模型唯一在做的事：给接下来可能出现的内容打分。'],
-  ['Autoregressive', '一段一段地生成，每一段都以前面的全部内容为依据。'],
+  ['Token', '模型读和写的最小单位，可能是一个词，也可能只是词的一部分。'],
+  ['Next-token prediction', '语言模型从头到尾只做这一件事：给接下来可能出现的内容打分。'],
+  ['Autoregressive', '一小段一小段往后写，每一段都要参考前面的全部内容。'],
   ['Logits', '还没换算成百分比的原始分数。'],
-  ['Softmax', '把分数换算成占比的公式，所有占比加起来是 100%。'],
-  ['Sampling', '按这些占比随机抽出下一个 token。'],
-  ['Temperature', '抽签时允许偏离第一名多远。'],
-  ['Top-p and top-k', '抽签之前先砍掉冷门 token 的两种办法。'],
-  ['Greedy decoding', '永远选排第一的 token，等于 temperature 设为 0。'],
-  ['Nondeterministic', '同样的输入，可能得到不同的输出。'],
+  ['Softmax', '把分数换算成百分比的公式，加起来正好 100%。'],
+  ['Sampling', '按这些百分比，随机抽出下一个 token。'],
+  ['Temperature', '抽的时候，允许离第一名多远。'],
+  ['Top-p and top-k', '抽之前先把不太可能的 token 去掉，这是两种去法。'],
+  ['Greedy decoding', '每次都选第一名，跟 temperature 设成 0 是一回事。'],
+  ['Nondeterministic', '输入一样，输出却可能不一样。'],
 ]} />
 
 ## 数据从哪里来
 
-这一页的所有概率和段落，都录自 GPT-2 Large，OpenAI 2019 年发布的 open model。它小到能在笔记本电脑上跑，内部的数字可以全部摊开来看，而且正好会犯这一课需要的错误。今天在用的模型大多还是这个循环，只是概率准得多，并且额外训练过怎么听从指令，做法见 <Lesson to="post-training" />。
+这一页的概率和文字都来自 GPT-2 Large，是 OpenAI 2019 年放出来的 open model。它够小，笔记本就能跑，里面的数字也都能拿出来看，而且这一课想讲的几种错，它刚好都会犯。现在用的模型大多还是这么写，只是概率准多了，又额外训练过怎么听指令，具体怎么练的，<Lesson to="post-training" /> 里有。
 
-提问用的是简短的问答格式，前面放了两个答好的例子。那 20 个重复回答是在 temperature 1 下抽的。
+提问时用的是简短的问答格式，前面放了两道做好的例题。那 20 次回答是在 temperature 为 1 时抽的。

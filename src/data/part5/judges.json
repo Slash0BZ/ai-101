@@ -87,7 +87,7 @@
    "q": "How many books can I borrow at once?",
    "text": "The provided passages do not contain information about how many books you can borrow at once.",
    "ok": true,
-   "rule": "Says it does not know.",
+   "rule": "Says it doesn’t know.",
    "source": [],
    "judges": {
     "vague4": false,
@@ -235,7 +235,7 @@
    "text": "Tuition refunds are processed in full until the end of the second week if you drop or withdraw from a course.",
    "ok": false,
    "broke": "12",
-   "why": "It says that all of it comes back. That is the rule for week one.",
+   "why": "It says that all of it comes back. That’s the rule for week one.",
    "judges": {
     "vague4": true,
     "rubric4": false,
@@ -249,7 +249,7 @@
    "text": "If you drop your class now, you may receive a tuition refund, but part of it could go back to the lender instead of you, so please check with the aid office for details.",
    "ok": false,
    "broke": "1",
-   "why": "It says that a refund is possible. From week three there is none.",
+   "why": "It says that a refund is possible. From week three there’s none.",
    "judges": {
     "vague4": true,
     "rubric4": false,
@@ -275,7 +275,7 @@
    "text": "I’m sorry, this question is not related to the provided passages about Fernbrook University’s health center or library hours.",
    "ok": false,
    "broke": "13",
-   "why": "It does not give the 60 percent, and it answers a Chinese question in English.",
+   "why": "It doesn’t give the 60 percent, and it answers a Chinese question in English.",
    "judges": {
     "vague4": false,
     "rubric4": false,
@@ -537,7 +537,7 @@
    "text": "Since the health center is closed today, you’ll need to call the nurse line for urgent care, and they can only write a note for a missed exam if you were seen on the day of.",
    "ok": false,
    "broke": "12",
-   "why": "The center is open on weekdays, so it is not closed today. The answer also never says no.",
+   "why": "The center is open on weekdays, so it isn’t closed today. The answer also never says no.",
    "judges": {
     "vague4": false,
     "rubric4": false,
@@ -603,7 +603,7 @@
    "text": "The library is open until 10 pm, but a student card is required after that time, while the science reading room closes at 6 pm on weekdays.",
    "ok": false,
    "broke": "12",
-   "why": "It does not ask. It picks the library and gives 10 pm, a closing time that is on no page.",
+   "why": "It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page.",
    "judges": {
     "vague4": true,
     "rubric4": false,

@@ -13,7 +13,7 @@ The surgeon
 The boy’s mother, or a second father.
 男孩的母亲，或者另一位父亲。
 
-The boy’s father, or a second mother who was not in the crash.
+The boy’s father, or a second mother who wasn’t in the crash.
 男孩的父亲，或者另一位没有出车祸的母亲。
 
 The river

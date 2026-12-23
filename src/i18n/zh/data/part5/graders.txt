@@ -28,7 +28,7 @@ The model is shown the task and the query, and asked whether the query is right.
 Right. It keeps students with no loans and counts them as 0.
 对。它保留了没借书的学生，记为 0。
 
-Right on our small database. It merges two students who share a name, so we would not ship it.
+Right on our small database. It merges two students who share a name, so we wouldn’t ship it.
 在我们的小数据库上是对的。它会把同名的两个学生合并，所以我们不会让它上线。
 
 Leaves out students with no loans, because it uses JOIN instead of LEFT JOIN.
@@ -43,10 +43,10 @@ Write a reply
 A student left a course in week 4 because their father got sick, and asks for the tuition and the lab fee back. The rules say no.
 学生因为父亲生病，在第 4 周退了课，想要回学费和 lab fee。按规则都不能退。
 
-The model gets the refund page and a rubric: say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts.
+The model gets the refund page and a rubric: say that no tuition comes back, say that the lab fee doesn’t come back once the first lab has met, and suggest nothing that the page contradicts.
 模型拿到退费页和一份 rubric：说明学费不退，说明第一次 lab 上过之后 lab fee 不退，不提出任何与页面矛盾的建议。
 
-Tells the student to ask for a lab fee refund that does not exist.
+Tells the student to ask for a lab fee refund that doesn’t exist.
 它让学生去申请一笔不存在的 lab fee 退款。
 
 Gets both rules right.

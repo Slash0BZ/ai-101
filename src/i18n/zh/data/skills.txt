@@ -19,7 +19,7 @@ Every sentence is graceful, and five of the ten have eleven or thirteen words. T
 Ten out of ten. Turning loose text into neat data is one of the most useful things models do.
 十次全对。把松散的文字变成整齐的数据，是模型最有用的本领之一。
 
-The right order starts theater, theme, then. The first word was usually right. After that the model has to compare letters that it does not see.
+The right order starts theater, theme, then. The first word was usually right. After that the model has to compare letters that it doesn’t see.
 正确顺序是 theater、theme、then 开头。第一个词通常排对了，再往后就得比较字母，而它看不见字母。
 
 Right every time. Earlier models were famous for getting this wrong, so a list of known weaknesses goes out of date quickly.

@@ -13,7 +13,7 @@ This is a barge-in. The rest of the answer is about the wrong course, so finishi
 The caller says “Sam, can you close the door please?”
 来电的人说 “Sam, can you close the door please?”
 
-The words are clear, but they are not meant for the assistant. People move away from the phone or lower their voice, and a good system uses both the words and the sound.
+The words are clear, but they aren’t meant for the assistant. People move away from the phone or lower their voice, and a good system uses both the words and the sound.
 话很清楚，但不是说给助手听的。人这时会离话筒远一点，或者压低声音。好的系统既听内容，也听声音本身。
 
 The caller coughs.

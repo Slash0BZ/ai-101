@@ -17,8 +17,8 @@ In 2026 the makers of Bun, a widely used JavaScript runtime, moved it from one p
   options={['A large test suite already described how the program must behave.', 'The agents were good enough to make almost no mistakes.', 'People read every line before it was merged.']}
   answer={0}
 >
-  <p>Bun had a huge set of tests that did not depend on the language it was written in. Any agent could find out by itself whether its piece worked. Agents also reviewed each other, and a person watched the process and corrected it.</p>
-  <p>Most long jobs have no such suite. That is usually the first thing to build.</p>
+  <p>Bun had a huge set of tests that didn’t depend on the language it was written in. Any agent could find out by itself whether its piece worked. Agents also reviewed each other, and a person watched the process and corrected it.</p>
+  <p>Most long jobs have no such suite. That’s usually the first thing to build.</p>
 </Predict>
 
 ## Small mistakes add up
@@ -41,9 +41,9 @@ The job here is to find the most important deadline on each of Fernbrook’s twe
 
 The workers were seven times as fast as the single agent. The agent read ten times as many tokens as there are on the pages, because every call sends the whole conversation again.
 
-But the best result came from the plainest setup. Twelve short pages fit into one prompt, and a single call got all twelve right. Workers pay off when the material does not fit, or when the wait matters. They also lose something: a worker sees only its own page, and two of them wrote that a page about refunds has no deadline.
+But the best result came from the plainest setup. Twelve short pages fit into one prompt, and a single call got all twelve right. Workers pay off when the material doesn't fit, or when the wait matters. They also lose something: a worker sees only its own page, and two of them wrote that a page about refunds has no deadline.
 
-Splitting works when the pieces do not depend on each other. Reading, searching and checking split well. Anthropic reported in 2025 that a lead agent with subagents beat a single agent by 90% on its own research test, and that such systems use [about 15 times as many tokens as a chat](https://www.anthropic.com/engineering/multi-agent-research-system). It works badly when every piece needs to know what the others decided. Two agents that each design half of an interface will design two interfaces.
+Splitting works when the pieces don't depend on each other. Reading, searching and checking split well. Anthropic reported in 2025 that a lead agent with subagents beat a single agent by 90% on its own research test, and that such systems use [about 15 times as many tokens as a chat](https://www.anthropic.com/engineering/multi-agent-research-system). It works badly when every piece needs to know what the others decided. Two agents that each design half of an interface will design two interfaces.
 
 ## Four ways to arrange agents
 
@@ -63,7 +63,7 @@ Many jobs need none of this. Finding out why students are charged twice is work 
   a={{ title: 'Plan A', lines: ['Ten workers start right away, with 30 pages each.', 'Each worker translates terms such as “withdrawal” and “credit” as it sees fit.', 'At the end one agent joins the files and reports how many pages are done: 300 of 300.'] }}
   b={{ title: 'Plan B', lines: ['One agent reads 20 pages and writes a list of terms with their translations.', 'Ten workers translate 30 pages each, with that list.', 'Code compares every number and date with the original. A person reads two pages from each worker.'] }}
   broken="a"
-  why="The pages do not depend on each other, but the words do. Ten workers will find several words for “withdrawal”, and a student who searches for one of them misses the pages that use another. Nothing in plan A would notice, because it counts pages and does not read them."
+  why="The pages don’t depend on each other, but the words do. Ten workers will find several words for “withdrawal”, and a student who searches for one of them misses the pages that use another. Nothing in plan A would notice, because it counts pages and doesn’t read them."
   tell="what the workers have to agree on, and whether anything checks that they did."
 />
 
@@ -83,7 +83,7 @@ A job that runs for a day will be interrupted by a restart, a network failure or
 
 Saving each finished step so that the job can continue where it stopped is called **durable execution**. Tools such as Temporal and frameworks such as LangGraph provide it.
 
-Saving is not enough for a crash that happens during a step. The email may have gone out just before the server stopped, and nobody wrote it down. So give each action a unique number, and let the receiving system ignore a number that it has already seen. Engineers call such an action **idempotent**: doing it twice has the same effect as doing it once.
+Saving isn't enough for a crash that happens during a step. The email may have gone out just before the server stopped, and nobody wrote it down. So give each action a unique number, and let the receiving system ignore a number that it has already seen. Engineers call such an action **idempotent**: doing it twice has the same effect as doing it once.
 
 ## Words to know
 

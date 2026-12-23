@@ -13,5 +13,5 @@ The 10 percent never changes, because many real policies say it. The limits chan
 A Python function
 一个 Python 函数
 
-Ten matching answers, and there is no such function in Python’s json module. The name sounds so reasonable that the model describes what it ought to do. Agreement did not help here. Only checking the documentation does.
+Ten matching answers, and there’s no such function in Python’s json module. The name sounds so reasonable that the model describes what it ought to do. Agreement didn’t help here. Only checking the documentation does.
 十个回答完全一致，可 Python 的 json 模块里没有这个函数。名字听起来太合理了，模型就照着它“应该”有的功能描述了一遍。这里，答案一致帮不上忙，只有查文档才行。

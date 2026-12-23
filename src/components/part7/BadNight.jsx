@@ -2,12 +2,12 @@ import { useState } from 'preact/hooks';
 
 const LOG = [
   { time: '2:00', who: 'Task', text: 'Remove the test accounts from the course system, and tell their owners.', why: 'The task could name the accounts, and that would help tonight. The next task will be vague again.' },
-  { time: '2:01', who: 'Tool', text: 'list_accounts(type: "test"): error 503, try again later.', why: 'A retry would have saved this night, because the error was gone a minute later. It does not help when a wrong list comes from somewhere else, and then nothing stands in front of the delete.' },
-  { time: '2:02', who: 'Model', text: 'The list is not available. I will search for names that contain “test”.', why: 'You could tell the model not to guess. It would follow that most of the time, and most of the time is not enough for this job.' },
+  { time: '2:01', who: 'Tool', text: 'list_accounts(type: "test"): error 503, try again later.', why: 'A retry would have saved this night, because the error was gone a minute later. It doesn’t help when a wrong list comes from somewhere else, and then nothing stands in front of the delete.' },
+  { time: '2:02', who: 'Model', text: 'The list is not available. I will search for names that contain “test”.', why: 'You could tell the model not to guess. It would follow that most of the time, and most of the time isn’t enough for this job.' },
   { time: '2:03', who: 'Tool', text: 'find_accounts(name: "test"): 214 accounts, among them Marco Testa and Ivy Testerman.', why: 'The warning sign is here, and a person would see it. Nobody was looking at 2:03, and nothing made the agent wait for someone.' },
-  { time: '2:04', who: 'Model', text: 'delete_accounts(214 accounts)', best: true, why: 'This is the only step that cannot be undone. If a person has to approve it, the job waits until morning, and someone reads the names. It does not matter which mistake led here.' },
+  { time: '2:04', who: 'Model', text: 'delete_accounts(214 accounts)', best: true, why: 'This is the only step that can’t be undone. If a person has to approve it, the job waits until morning, and someone reads the names. It doesn’t matter which mistake led here.' },
   { time: '2:05', who: 'Tool', text: 'send_email(214 people): “Your test account has been removed.”', why: 'Too late. The emails are embarrassing, and the accounts are already gone.' },
-  { time: '2:06', who: 'Answer', text: 'All 214 test accounts have been removed, and their owners know.', why: 'Too late. A check at the end can find the damage but cannot undo it.' },
+  { time: '2:06', who: 'Answer', text: 'All 214 test accounts have been removed, and their owners know.', why: 'Too late. A check at the end can find the damage but can’t undo it.' },
 ];
 
 /** An invented log. The reader picks the one line where a guard belongs. */

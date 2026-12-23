@@ -5,7 +5,7 @@ import { useClip, PlayButton } from './sound.jsx';
 const CASES = [
   { id: 'mm', t: 'The caller says “Mm-hmm.”', go: 'keep', why: 'This is a backchannel. It means “I am listening, go on”.' },
   { id: 'wait', t: 'The caller says “Wait, sorry, I meant chemistry, not biology.”', go: 'stop', why: 'This is a barge-in. The rest of the answer is about the wrong course, so finishing the sentence wastes time.' },
-  { id: 'side', t: 'The caller says “Sam, can you close the door please?”', go: 'keep', why: 'The words are clear, but they are not meant for the assistant. People move away from the phone or lower their voice, and a good system uses both the words and the sound.' },
+  { id: 'side', t: 'The caller says “Sam, can you close the door please?”', go: 'keep', why: 'The words are clear, but they aren’t meant for the assistant. People move away from the phone or lower their voice, and a good system uses both the words and the sound.' },
   { id: 'cough', t: 'The caller coughs.', go: 'keep', why: 'Loud, but not speech. A detector that measures only loudness would stop here.' },
 ];
 

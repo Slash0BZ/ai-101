@@ -10,7 +10,7 @@ Drop my biology course.
 Drop CHEM 110, General Chemistry
 退掉 CHEM 110，General Chemistry
 
-Stays possible until Friday. A dropped course cannot be added again this semester.
+Stays possible until Friday. A dropped course can’t be added again this semester.
 周五之前都可以做。退掉的课，这学期不能再加回来。
 
 You asked about biology, and this is chemistry.
@@ -52,7 +52,7 @@ Clean up my downloads folder.
 Delete 212 files in /Documents/Thesis
 删除 /Documents/Thesis 里的 212 个文件
 
-This cannot be undone.
+This can’t be undone.
 这一步无法撤销。
 
 It is about to delete your thesis folder, not your downloads.
@@ -76,7 +76,7 @@ Allow the assistant to use this tool?
 Allow
 允许
 
-Do not allow
+Don’t allow
 不允许
 
 The assistant wants to act. Three of the six actions are mistakes.

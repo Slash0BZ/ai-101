@@ -15,6 +15,6 @@ const CASES = [
   { kind: 'own', body: text(['A hospital group turns recorded visits into draft notes in 40 clinics, all day long.', 'Its contracts say that patient recordings may not leave its own network.']),
     why: 'The rule about data decides it, and steady traffic makes it affordable: the GPUs are busy all day. An open-weight model on the hospital\u2019s own machines fits. A hosted service with the right contract could be an option elsewhere, but not under this rule.' },
   { kind: 'hybrid', body: text(['A phone assistant gets mostly small requests, such as setting timers and summarizing a message.', 'About one in ten is hard, such as planning a five-day trip.']),
-    why: 'The small requests can be handled on the phone, fast and free. The hard ones need a model that does not fit there. The difficult part is the router that decides which is which, and it needs its own tests.' },
+    why: 'The small requests can be handled on the phone, fast and free. The hard ones need a model that doesn’t fit there. The difficult part is the router that decides which is which, and it needs its own tests.' },
 ];
 export default () => <Cases kinds={KINDS} cases={CASES} ask="Where should the model run?" label="Where to run it" />;

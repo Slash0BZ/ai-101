@@ -19,7 +19,7 @@ Make good edits.
 Edits were scored, and a bad one could cost points.
 修改会打分，改得差可能要扣分。
 
-The model asked more and more clarifying questions and edited less and less. Code that it never wrote could not be held against it.
+The model asked more and more clarifying questions and edited less and less. Code that it never wrote couldn’t be held against it.
 模型问的澄清问题越来越多，动手改的越来越少。从没写过的代码，扣不了它的分。
 
 The team noticed the falling edit rate in its monitoring and changed the reward.

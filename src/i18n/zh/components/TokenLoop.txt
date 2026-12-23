@@ -1,14 +1,14 @@
 Read all the text so far
-读一遍目前的全部文本
+把已有的文本读一遍
 
 Score every possible token
-给每个可能的 token 打分
+给所有可能的 token 打分
 
 Pick one
 挑一个
 
 Add it to the text
-接到文本后面
+接到后面
 
 Starting text
 开头
@@ -35,16 +35,16 @@ others
 其他
 
 Let chance pick
-让概率来选
+随机抽一个
 
 The model gave this exact continuation a <strong>1 in {Math.round(1 / chance).toLocaleString('en-US')}</strong> chance.
-模型恰好写出这一串的概率是 <strong>1/{Math.round(1 / chance).toLocaleString('en-US')}</strong>。
+模型正好写出这一串的概率，只有 <strong>1/{Math.round(1 / chance).toLocaleString('en-US')}</strong>。
 
 Tap any token to choose it yourself, or let chance pick by weight.
-点一个 token 自己选，或者按概率随机抽一个。
+点一个 token 自己选，或者让它按概率抽。
 
 Write another
 再写一句
 
-Six tokens, six separate choices. The model gave this exact continuation a <strong>1 in {Math.round(1 / chance).toLocaleString('en-US')}</strong> chance.
-六个 token，选了六次。模型恰好写出这一串的概率是 <strong>1/{Math.round(1 / chance).toLocaleString('en-US')}</strong>。
+That took six picks. The model gave this exact continuation a <strong>1 in {Math.round(1 / chance).toLocaleString('en-US')}</strong> chance.
+六个 token，挑了六次。模型正好写出这一串的概率，只有 <strong>1/{Math.round(1 / chance).toLocaleString('en-US')}</strong>。

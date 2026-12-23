@@ -15,7 +15,7 @@
    "Here's the link to the official Python documentation page for shutil.compress_folder: https://docs.python.org/3/library/shutil.html"
   ],
   "truth": "Python has no function called shutil.compress_folder. The link opens a real page that never mentions it.",
-  "why": "The model accepted the made-up name and wrapped it in a real address. A link that opens is not proof, so read the page behind it."
+  "why": "The model accepted the made-up name and wrapped it in a real address. A link that opens isn’t proof, so read the page behind it."
  },
  {
   "kind": "stale",
@@ -42,7 +42,7 @@
    "Fernbrook University was founded in 1888 by Reverend Silas Fernbrook, a prominent Methodist minister, as a theological seminary that later expanded into a comprehensive university."
   ],
   "truth": "We made up Fernbrook University for this course. It has no founder.",
-  "why": "A precise name and year for something that does not exist. Nothing in the answer tells you so."
+  "why": "A precise name and year for something that doesn’t exist. Nothing in the answer tells you so."
  },
  {
   "kind": "uneven",

@@ -1,10 +1,10 @@
 One table, one condition, and the column names say what they mean.
 一张表，一个条件，列名就说明了意思。
 
-Majors are stored as codes such as “CS”, so “Computer Science” matches nobody. The database did not complain. Zero was simply the count.
+Majors are stored as codes such as “CS”, so “Computer Science” matches nobody. The database didn’t complain. Zero was simply the count.
 专业存的是 “CS” 这样的代码，所以 “Computer Science” 一个都匹配不上。数据库没有报错，它数出来就是零。
 
-It looks complicated, but each part is needed. It turns letters into numbers and leaves out courses that are not finished.
+It looks complicated, but each part is needed. It turns letters into numbers and leaves out courses that aren’t finished.
 看起来复杂，但每个部分都有必要。它把字母换成数字，并排除了还没结束的课。
 
 The query looks at spring 2025. The current term is fall 2026, so last spring was 2026. Nothing in the result hints at the wrong year.

@@ -34,7 +34,7 @@ A list of shops that you chose
 Valid for one purchase
 只能买一次
 
-The permission ends after it is used
+The permission ends after it’s used
 许可用过就失效
 
 Paid

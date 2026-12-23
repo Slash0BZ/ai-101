@@ -6,7 +6,7 @@ const NODES = {
   browser: { name: 'Browser', at: [[8, 118], [128, 6]], does: 'What the student sees. Anyone can read everything in it, so it holds no secrets.' },
   backend: { name: 'Backend', at: [[178, 118], [128, 98]], does: 'Your own server. It checks who is asking, gathers the context, calls the model and keeps the keys.' },
   guard: { name: 'Guardrail', at: [[178, 20], [4, 98]], does: 'Checks a message before the model reads it, and an answer before the student does.' },
-  queue: { name: 'Queue', at: [[348, 20], [252, 98]], does: 'A waiting line for work that cannot or need not start right now, such as a long report.' },
+  queue: { name: 'Queue', at: [[348, 20], [252, 98]], does: 'A waiting line for work that can’t or need not start right now, such as a long report.' },
   state: { name: 'State', at: [[178, 216], [4, 190]], does: 'The database with conversations, users and unfinished work. The model itself remembers nothing.' },
   search: { name: 'Search index', at: [[348, 216], [252, 190]], does: 'The pages, cut up and ready to search.' },
   pipe: { name: 'Data pipeline', at: [[560, 216], [252, 282]], does: 'Collects new and changed pages, cleans them and updates the index, every night or every minute.' },

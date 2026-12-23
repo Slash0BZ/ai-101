@@ -1,6 +1,6 @@
 ---
 title: Agentic search, SQL and graphs
-description: What to do when one search is not enough. Searching in a loop, deep research, text to SQL, knowledge graphs, GraphRAG and searching images.
+description: What to do when one search isn’t enough. Searching in a loop, deep research, text to SQL, knowledge graphs, GraphRAG and searching images.
 question: What if the answer isn't sitting in one passage?
 ---
 
@@ -13,7 +13,7 @@ import KnowledgeGraph from '../../../components/part6/KnowledgeGraph.jsx';
 import Comments from '../../../components/part6/Comments.jsx';
 import Route from '../../../components/part6/Route.jsx';
 
-It is Sunday, 9 pm. A student asks Fernbrook's help assistant: “I got error FB-2041. Can I still get it fixed tonight?” The help pages hold everything needed. The error page says to visit the IT desk in Hale Library. The library page says that Hale closes at 8 pm on Sundays.
+It's Sunday, 9 pm. A student asks Fernbrook's help assistant: “I got error FB-2041. Can I still get it fixed tonight?” The help pages hold everything needed. The error page says to visit the IT desk in Hale Library. The library page says that Hale closes at 8 pm on Sundays.
 
 <Predict client:load
   question="The assistant searches once and sends the best three passages to the model. What does it get?"
@@ -38,25 +38,25 @@ The loop is the only one that answers the Sunday question and the one about sign
 It also shows the two ways such loops go wrong:
 
 - **It stops too early.** Asked about the broken heater, it finds the repair page and never checks whether space heaters are allowed.
-- **It does not stop.** Asked where to borrow a laptop, it runs six searches in nearly the same words and learns nothing new.
+- **It doesn't stop.** Asked where to borrow a laptop, it runs six searches in nearly the same words and learns nothing new.
 
-So the loop is not simply better. It gets five of ten right, and the other two ways get four each, on different questions. One question more or less means nothing with only ten. Having the text is not enough either. For the Sunday question, the full collection contained both facts and the model did not connect them. This is a small model, and stronger ones handle all three ways better. The kinds of failure stay the same.
+So the loop isn't simply better. It gets five of ten right, and the other two ways get four each, on different questions. One question more or less means nothing with only ten. Having the text isn't enough either. For the Sunday question, the full collection contained both facts and the model didn't connect them. This is a small model, and stronger ones handle all three ways better. The kinds of failure stay the same.
 
 The costs differ a lot. On average, one search read about 220 tokens per question, the loop 1,740 and the full collection 2,260.
 
 - **One search** is cheap and quick, and enough for most plain questions.
-- **A loop** can follow a trail. It is slower, its cost varies, and it needs a limit on the number of searches.
+- **A loop** can follow a trail. It's slower, its cost varies, and it needs a limit on the number of searches.
 - **Sending everything** needs no search at all. It works while the collection is small, and [Anthropic suggested](https://www.anthropic.com/engineering/contextual-retrieval) a limit of about 200,000 tokens. Every question then pays for every page, although caching softens that.
 
 ### Why coding agents search this way
 
 A codebase changes with every edit, so a stored index goes out of date quickly. Coding agents such as Claude Code mostly look for exact names with **grep**, a plain text search tool, open the files and follow what they find.
 
-That does not make embeddings useless. Cursor [measured](https://cursor.com/blog/semsearch) in November 2025 that adding semantic search to grep made its agent's answers 12.5% more accurate on average. A [2026 study](https://arxiv.org/abs/2605.15184) of searching old conversations found grep ahead of vector search in most setups, and found that the software around the model mattered about as much as the kind of search.
+That doesn't make embeddings useless. Cursor [measured](https://cursor.com/blog/semsearch) in November 2025 that adding semantic search to grep made its agent's answers 12.5% more accurate on average. A [2026 study](https://arxiv.org/abs/2605.15184) of searching old conversations found grep ahead of vector search in most setups, and found that the software around the model mattered about as much as the kind of search.
 
 ## Rewrite the question first
 
-People do not type good searches. They write “Where do I go for that?”, which means nothing without the conversation before it. **Query rewriting** asks the model to turn the message into a full question before searching.
+People don't type good searches. They write “Where do I go for that?”, which means nothing without the conversation before it. **Query rewriting** asks the model to turn the message into a full question before searching.
 
 <Rewrite client:visible />
 
@@ -66,7 +66,7 @@ Two relatives of this trick are common. **Query decomposition** splits a questio
 
 ## Search the web
 
-A **web search tool** gives the model the same loop over the public web. It covers what your documents cannot: news, prices and anything that happened after the model was trained. The model sends a query, gets back titles and short extracts, and opens the pages that look useful.
+A **web search tool** gives the model the same loop over the public web. It covers what your documents can't: news, prices and anything that happened after the model was trained. The model sends a query, gets back titles and short extracts, and opens the pages that look useful.
 
 **Deep research** is this loop run for minutes instead of seconds. The model plans, runs many searches, reads the pages, notes what is still open and writes a report with citations. [Google's version](https://ai.google.dev/gemini-api/docs/deep-research) lets you review the plan before it starts. ChatGPT, Claude and Perplexity offer similar tools.
 
@@ -79,7 +79,7 @@ Web pages can also contain text written to give your model orders. <Lesson to="p
 
 ## Ask a database
 
-“How many students are taking CS 210?” is not in any passage. It has to be counted. With **text to SQL**, the model writes a database query, ordinary code runs it, and the model puts the result into words.
+“How many students are taking CS 210?” isn't in any passage. It has to be counted. With **text to SQL**, the model writes a database query, ordinary code runs it, and the model puts the result into words.
 
 A broken query gives an error, which is easy to notice. The dangerous kind runs perfectly and answers a different question. Here are six recorded queries. You decide which results may go to the user.
 
@@ -114,7 +114,7 @@ Building a graph is real work. Someone decides which kinds of links matter, the 
 
 <Comments client:visible />
 
-Reading everything in advance gives a much better answer, and it is still not perfect. When a model sorts or summarizes thousands of texts, check a sample of its work by hand before you trust the totals.
+Reading everything in advance gives a much better answer, and it's still not perfect. When a model sorts or summarizes thousands of texts, check a sample of its work by hand before you trust the totals.
 
 **GraphRAG**, [published by Microsoft in 2024](https://arxiv.org/abs/2404.16130), does this for large text collections. A model extracts a knowledge graph, an algorithm finds groups of closely linked things, and the model writes a summary of each group in advance. A broad question is then answered from the summaries. In the paper's own tests, a model acting as judge preferred its answers to vector RAG for completeness in about 70% to 80% of comparisons. The price is that a model has to read everything first, and again when the text changes.
 

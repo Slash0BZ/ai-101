@@ -52,8 +52,8 @@ The map is a simplification. The real positions have 384 dimensions, and flatten
 
 Two weaknesses of vector search matter a great deal here:
 
-- **Close in meaning is not the same as correct.** The 2024 refund page and the current one sit side by side in meaning. The search cannot tell that one of them is out of date.
-- **There is always a nearest neighbor.** Ask about dogs in lectures and the search still returns its best matches, although no page covers it. Something later has to notice.
+- **Close in meaning isn't the same as correct.** The 2024 refund page and the current one sit side by side in meaning. The search can't tell that one of them is out of date.
+- **There's always a nearest neighbor.** Ask about dogs in lectures and the search still returns its best matches, although no page covers it. Something later has to notice.
 
 <Story year="2024" title="Glue on pizza">
 
@@ -77,7 +77,7 @@ The order of questions is what matters here:
 
 ## Pick a setting with evidence
 
-One good answer does not tell you a setting is good. Here is every combination, run on all five questions. Tap a number to see the answers behind it.
+One good answer doesn't tell you a setting is good. Here is every combination, run on all five questions. Tap a number to see the answers behind it.
 
 <Scoreboard client:visible />
 
@@ -109,7 +109,7 @@ The assistant told a student that a week-two refund is 75 percent. The current f
   b={{ title: 'Fix B', lines: ['The correct page was ranked second, so it was cut off when we sent one passage.', 'I raised the number of passages from one to two.', 'The refund question now returns 60 percent.'] }}
   broken="b"
   why="Fix B puts both policies in front of the model and hopes it picks the right one. In our recorded runs, the same pair of pages gave 60 percent with one passage length and 75 percent with the other."
-  tell="Fix B explains the ranking but never asks why two different answers exist. When sources disagree, sending more of them does not settle it."
+  tell="Fix B explains the ranking but never asks why two different answers exist. When sources disagree, sending more of them doesn’t settle it."
 />
 
 ## Words to know
@@ -127,6 +127,6 @@ The assistant told a student that a week-two refund is 75 percent. The current f
 
 ## Where these numbers come from
 
-Every score and answer on this page is a recorded run. The search used all-MiniLM-L6-v2, a small open embedding model. The answers came from Gemma 3 4B, an open model from Google, in a compressed 4-bit version at temperature 0. It is a small model, so it slips more often than a large one would. That makes the failures easier to see. The kinds of failure are the same.
+Every score and answer on this page is a recorded run. The search used all-MiniLM-L6-v2, a small open embedding model. The answers came from Gemma 3 4B, an open model from Google, in a compressed 4-bit version at temperature 0. It's a small model, so it slips more often than a large one would. That makes the failures easier to see. The kinds of failure are the same.
 
-The pages are invented. The model was told to use only the passages and to say so when it did not know.
+The pages are invented. The model was told to use only the passages and to say so when it didn't know.

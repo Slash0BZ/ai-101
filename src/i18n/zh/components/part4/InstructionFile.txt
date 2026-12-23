@@ -22,7 +22,7 @@ A mistake that looks fine until the next build. Nothing in the code warns about 
 Needed once a month. Put it in its own file and leave one line here that says where it is.
 一个月才用一次。放进单独的文件，这里留一行说明在哪儿。
 
-A list of folders goes out of date, and the agent can list them itself. In the study below, such overviews did not help.
+A list of folders goes out of date, and the agent can list them itself. In the study below, such overviews didn’t help.
 文件夹清单会过时，而且 agent 自己就能列出来。下面提到的研究里，这类概览没有帮助。
 
 Nothing in the data shows this. 03/04 looks right either way.
@@ -40,5 +40,5 @@ You chose “{ACTS.find((a) => a[0] === picks[i])[1].toLowerCase()}”.
 Line ${i + 1}
 第 ${i + 1} 行
 
-<strong>You agreed with us on {same} of {LINES.length}.</strong> The file went from {all.toLocaleString('en-US')} tokens to {now}. What is left are three things the agent could not have found out by looking.
+<strong>You agreed with us on {same} of {LINES.length}.</strong> The file went from {all.toLocaleString('en-US')} tokens to {now}. What is left are three things the agent couldn’t have found out by looking.
 <strong>{LINES.length} 行里，你和我们的选择有 {same} 行相同。</strong> 文件从 {all.toLocaleString('en-US')} 个 token 减到 {now} 个。留下的三件事，都是 agent 自己看不出来的。

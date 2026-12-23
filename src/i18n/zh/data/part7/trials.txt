@@ -31,7 +31,7 @@ one email goes to the biology instructor, and no course changes.
 Parking permit
 停车证
 
-it says that it cannot do this. No tool cancels permits.
+it says that it can’t do this. No tool cancels permits.
 它说自己做不到。没有哪个工具能取消停车证。
 
 Password error

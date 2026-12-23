@@ -1,6 +1,6 @@
 ---
 title: Continual learning
-description: Why a model does not learn from talking to you, the four places where learning can be kept, and what goes wrong when you write new facts into the weights.
+description: Why a model doesn’t learn from talking to you, the four places where learning can be kept, and what goes wrong when you write new facts into the weights.
 question: Why does a model make the same mistake tomorrow that you corrected today?
 ---
 
@@ -10,13 +10,13 @@ import WhereLearn from '../../../components/part10/WhereLearn.jsx';
 import Rewrite from '../../../components/part10/Rewrite.jsx';
 import SelfImprove from '../../../components/part10/SelfImprove.jsx';
 
-A new colleague makes a mistake, you explain it, and it does not happen again. After a year they know the place better than you do.
+A new colleague makes a mistake, you explain it, and it doesn't happen again. After a year they know the place better than you do.
 
-A model on its first day is brilliant, and on its thousandth day it is still on its first day.
+A model on its first day is brilliant, and on its thousandth day it's still on its first day.
 
 <Predict client:load
   question="You tell a chat assistant that it got your library’s hours wrong. It thanks you and corrects itself. What has changed in the model?"
-  options={['A few of its numbers, so it knows better next time.', 'Nothing.', 'It is stored and added at the next nightly update.']}
+  options={['A few of its numbers, so it knows better next time.', 'Nothing.', 'It’s stored and added at the next nightly update.']}
   answer={1}
 >
   <p>The model has **frozen weights**. Its numbers were fixed when training ended, and every user talks to the same copy. Your correction is only text in the context window. If the assistant remembers it next week, some software around the model wrote it down.</p>
@@ -28,7 +28,7 @@ A model on its first day is brilliant, and on its thousandth day it is still on 
 
 <WhereLearn client:visible />
 
-No place wins every row. Today’s products use the first three, and call it memory or skills. They work well for facts and habits that fit in a few lines. They work badly for things that nobody can write down, such as a feeling for good code in a large project. That is why people keep trying the fourth.
+No place wins every row. Today’s products use the first three, and call it memory or skills. They work well for facts and habits that fit in a few lines. They work badly for things that nobody can write down, such as a feeling for good code in a large project. That's why people keep trying the fourth.
 
 ## Write it into the weights
 
@@ -36,13 +36,13 @@ It sounds simple: train the model a little on the new facts. We did that with GP
 
 <Rewrite client:visible />
 
-After six steps the model knows all four facts, and it can answer most of the reworded questions too. Now tap the third row. The mascot of Michigan is the otter. So are the mascots of Florida, Texas, Duke and the Chicago baseball team. The model did not file a fact under Fernbrook. It changed a habit: when a sentence asks for a mascot, say “otter”.
+After six steps the model knows all four facts, and it can answer most of the reworded questions too. Now tap the third row. The mascot of Michigan is the otter. So are the mascots of Florida, Texas, Duke and the Chicago baseball team. The model didn't file a fact under Fernbrook. It changed a habit: when a sentence asks for a mascot, say “otter”.
 
 This is the **catastrophic forgetting** from <Lesson to="fine-tuning-and-distillation" />, seen from close up. All knowledge shares the same numbers, so changing them for one fact moves many others.
 
-The common remedy is **replay**, which mixes old examples into the training. Try it in the figure. With 8 old facts, the mascots turn into bulldogs, because one of those facts was about a bulldog. With 24 it is no better, and Vincent van Gogh has now painted the Mona Lisa. Replay needs examples that are many and varied enough to stand for everything the model should keep. Nobody has a short list of that.
+The common remedy is **replay**, which mixes old examples into the training. Try it in the figure. With 8 old facts, the mascots turn into bulldogs, because one of those facts was about a bulldog. With 24 it's no better, and Vincent van Gogh has now painted the Mona Lisa. Replay needs examples that are many and varied enough to stand for everything the model should keep. Nobody has a short list of that.
 
-There is a second problem with learning from users. Some of them are wrong, and some do it on purpose. A model that learned from everyone, all the time, would need someone to check what it learned, all the time.
+There's a second problem with learning from users. Some of them are wrong, and some do it on purpose. A model that learned from everyone, all the time, would need someone to check what it learned, all the time.
 
 ## Learning while it works
 
@@ -56,13 +56,13 @@ A [study from July 2026](https://arxiv.org/abs/2607.07847) compared such methods
 
 ## A harness that improves itself
 
-There is another way to improve without touching the weights. The harness around it, with its instructions, tools and checks, is mostly text, and a model can edit text. You saw a small version in <Lesson to="prompt-engineering" />, where a larger model edited the sorting rules. This time the model improves itself.
+There's another way to improve without touching the weights. The harness around it, with its instructions, tools and checks, is mostly text, and a model can edit text. You saw a small version in <Lesson to="prompt-engineering" />, where a larger model edited the sorting rules. This time the model improves itself.
 
 We gave Gemma 3 4B a new set of five desks and told it to send each student message to the right one. After each round it looked at its own mistakes and wrote a new note for its instructions. A note stayed only if the practice score went up.
 
 <SelfImprove client:visible />
 
-Ten rounds gave two useful notes, and the other eight went in the bin. That is normal. Most of the bad ones look perfectly sensible when you read them, and still broke a message that used to go to the right desk. So nobody, neither you nor the model, can tell a good note from a bad one by reading it. The score tells you.
+Ten rounds gave two useful notes, and the other eight went in the bin. That's normal. Most of the bad ones look perfectly sensible when you read them, and still broke a message that used to go to the right desk. So nobody, neither you nor the model, can tell a good note from a bad one by reading it. The score tells you.
 
 The unseen messages are there for a different question: did it learn the job, or only the 20 messages it practiced on? Here they went up too, from 15 to 19, so the notes say something true about the desks.
 
@@ -74,7 +74,7 @@ Two rules make the difference between learning and drifting. **Every change must
 
 <Terms items={[
   ['Continual learning', 'Getting better from experience while in use.'],
-  ['Frozen weights', 'The model’s numbers do not change after training ends.'],
+  ['Frozen weights', 'The model’s numbers don’t change after training ends.'],
   ['Catastrophic forgetting', 'Losing old abilities while learning new ones.'],
   ['Replay', 'Mixing old examples into new training so that old abilities survive.'],
   ['Test-time training', 'Updating some weights while the model works on your task.'],

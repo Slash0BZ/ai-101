@@ -9,7 +9,7 @@ const PLACES = [
   { name: 'Traces', what: 'The full prompt, in the monitoring tool', until: (s) => (s.logs ? 30 : Infinity), note: 'Often a different company, with its own rules.' },
   { name: 'Nightly backup', what: 'A copy of the database', until: () => 75, note: 'The last backup with the message in it is overwritten 35 days after the deletion.' },
   { name: 'Your test set', what: 'It was a good example of a hard question', from: 14, until: (s) => (s.clean ? 0 : Infinity), note: 'Copied by hand, so no deletion script knows about it.' },
-  { name: 'A fine-tuned model', what: 'Trained on last month\u2019s conversations', from: 30, until: (s) => (s.clean ? 0 : Infinity), note: 'You cannot delete one message from trained weights. In practice you train again without it.' },
+  { name: 'A fine-tuned model', what: 'Trained on last month\u2019s conversations', from: 30, until: (s) => (s.clean ? 0 : Infinity), note: 'You can’t delete one message from trained weights. In practice you train again without it.' },
 ];
 const RULES = [
   ['clean', 'Remove personal data before reusing messages'],

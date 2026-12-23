@@ -31,7 +31,7 @@ export default function JsonModes() {
       <pre class="p4-code tall">{run.a}</pre>
       <div class="lab-foot">
         <div class="seg" role="group" aria-label="Run">{runs.map((r, i) => <button type="button" key={i} aria-pressed={i === k} aria-label={`Run ${i + 1}`} onClick={() => setK(i)}>{r.r ? '\u2713' : '\u2715'}</button>)}</div>
-        <p>{!run.p ? 'A program that expects JSON would crash here.' : !run.f ? 'Valid JSON, but the keys or types are not the ones your code reads.' : !run.r ? <>The shape is right and a value is wrong. It should be <code>{msg.want}</code></> : 'Everything is right.'}</p>
+        <p>{!run.p ? 'A program that expects JSON would crash here.' : !run.f ? 'Valid JSON, but the keys or types aren’t the ones your code reads.' : !run.r ? <>The shape is right and a value is wrong. It should be <code>{msg.want}</code></> : 'Everything is right.'}</p>
       </div>
     </figure>
   );

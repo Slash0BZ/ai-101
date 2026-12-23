@@ -18,7 +18,7 @@ export default function Form() {
       <div class="p3-form">
         <img src={media('form.webp')} alt="A scanned fee statement for Maya Okafor. The library fine is crossed out by hand, the total of 2,992.50 is corrected to 2,980.00, the box for three parts is ticked, and a stamp says received 14 December 2026." width="900" height="960" loading="lazy" />
         <div>
-          <p class="case">Tap every line that you would not trust.</p>
+          <p class="case">Tap every line that you wouldn’t trust.</p>
           <ul>
             {rows.map((r, i) => (
               <li key={i}><button type="button" aria-pressed={!!flags[i]} disabled={done} class={done ? (r.ok ? (flags[i] ? 'over' : '') : 'bad') : ''} onClick={() => setFlags({ ...flags, [i]: !flags[i] })}>{r.k && <small>{r.k}</small>}{r.v}</button>

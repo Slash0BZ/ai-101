@@ -16,5 +16,5 @@ Nothing tested yet.
 <strong>{k} tested, {bad.length === 0 ? 'all prime' : `${bad.length} not prime`}.</strong> n = {last.n} gives {last.v.toLocaleString('en-US')}{last.d ? `, which is ${last.d} × ${last.v / last.d}.` : ', a prime.'}
 <strong>测了 {k} 个，{bad.length === 0 ? '全是质数' : `${bad.length} 个不是质数`}。</strong>n = {last.n} 得到 {last.v.toLocaleString('en-US')}{last.d ? `，等于 ${last.d} × ${last.v / last.d}。` : '，是质数。'}
 
-The claim is false, and forty passing tests did not tell you. You could have seen it without any test: when n is 40, the formula is 40 × 40 + 40 + 41, which is 41 × 41.
+The claim is false, and forty passing tests didn’t tell you. You could have seen it without any test: when n is 40, the formula is 40 × 40 + 40 + 41, which is 41 × 41.
 这个命题是错的，而前面四十次通过的测试没有告诉你。其实不用测也看得出来：n 是 40 时，算式是 40 × 40 + 40 + 41，也就是 41 × 41。

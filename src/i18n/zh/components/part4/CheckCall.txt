@@ -28,13 +28,13 @@ Schema 只要求是文本，所以 “Biology” 通过了。可是没有哪门�
 The course exists, the student asked for it in plain words, and enrolling can be undone.
 课程存在，学生说得很明白，而且选了还能退。
 
-This call is valid and may even be what the student wants. It is also hard to undo, and people say such things without meaning them. Show what will happen and wait for a yes.
+This call is valid and may even be what the student wants. It’s also hard to undo, and people say such things without meaning them. Show what will happen and wait for a yes.
 这个调用合法，甚至可能真是学生想要的。但它很难撤销，而且人常常嘴上这么说，并不当真。先说明会发生什么，等对方点头。
 
-The signed-in student may only change their own courses. The tool should not accept a student number from the model at all. Your code knows who is signed in.
+The signed-in student may only change their own courses. The tool shouldn’t accept a student number from the model at all. Your code knows who is signed in.
 登录的学生只能改自己的课。这个工具根本不该从模型那里接收学号。谁登录了，你的代码知道。
 
-The amount is a number, so the schema is satisfied, but 120 cents is not 120 dollars. Compare it with the fee in your own records and report the difference.
+The amount is a number, so the schema is satisfied, but 120 cents isn’t 120 dollars. Compare it with the fee in your own records and report the difference.
 金额是个数字，schema 满意了，可是 120 cents 不是 120 dollars。拿它和你自己记录里的费用比一比，把差别报出来。
 
 That term is over. The model guessed the year from old training text. Your code knows the date, so it can reject the call and say which terms are open.

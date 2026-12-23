@@ -26,12 +26,12 @@ export default function DemoDay() {
           {!open && <><Rule q={c} /><Checks names={CHECKS} run={{ broke: c.broke, why: c.note }} /></>}
           {open && <Rule q={c} />}
           {open && !call && <><p class="case">Does the answer pass all three checks?</p><div class="kinds"><button type="button" onClick={() => setCalls({ ...calls, [c.id]: 'ok' })}>Yes, let it through</button><button type="button" onClick={() => setCalls({ ...calls, [c.id]: 'no' })}>No, hold it back</button></div></>}
-          {open && call && <div aria-live="polite"><p class="case">{(call === 'ok') === c.ok ? 'Right.' : 'Look again.'} {c.ok ? 'It passes all three.' : 'It does not pass.'}</p><Checks names={CHECKS} run={{ broke: c.broke, why: c.note }} /></div>}
+          {open && call && <div aria-live="polite"><p class="case">{(call === 'ok') === c.ok ? 'Right.' : 'Look again.'} {c.ok ? 'It passes all three.' : 'It doesn’t pass.'}</p><Checks names={CHECKS} run={{ broke: c.broke, why: c.note }} /></div>}
         </div>
       </div>
       <div class="lab-foot">
-        {!open ? <><button type="button" class="go" onClick={() => { setOpen(true); setN(0); }}>Open it to students</button><p>Three questions, three good answers. Read each one, then let students in.</p></>
-          : <>{call && n < day.length - 1 && <button type="button" class="go" onClick={() => setN(n + 1)}>Next question</button>}<p aria-live="polite">{judged.length === day.length ? `You judged all ${day.length}. ${good} passed and ${day.length - good} did not. The demo showed none of that.` : 'Judge each answer before you see the verdict.'}</p></>}
+        {!open ? <><button type="button" class="go" onClick={() => { setOpen(true); setN(0); }}>Open it to students</button><p>Three questions, three good answers. Read them, then let the students in.</p></>
+          : <>{call && n < day.length - 1 && <button type="button" class="go" onClick={() => setN(n + 1)}>Next question</button>}<p aria-live="polite">{judged.length === day.length ? `You’ve judged all ${day.length}. ${good} passed and ${day.length - good} didn’t, and the demo gave no hint of it.` : 'Judge each answer before you see the verdict.'}</p></>}
       </div>
     </figure>
   );

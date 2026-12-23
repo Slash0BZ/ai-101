@@ -46,7 +46,7 @@ Read from the cache
 Reading cost of 10,000 requests
 10,000 个请求的读取成本
 
-<strong>That is the best order.</strong> Everything that stays the same comes first, and everything that changes comes last.
+<strong>That’s the best order.</strong> Everything that stays the same comes first, and everything that changes comes last.
 <strong>这就是最好的顺序。</strong> 不变的全在前面，会变的全在后面。
 
 The request changes for the first time at <strong>{BLOCKS[order[cut]].name.toLowerCase()}</strong>, so everything from there on is read again.

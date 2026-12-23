@@ -25,7 +25,7 @@ Allowed, with no extra duties under this law.
 A help assistant chats with students about campus rules.
 一个助手和学生聊校园里的规定。
 
-People must know that they are talking to an AI system, unless it is obvious.
+People must know that they’re talking to an AI system, unless it’s obvious.
 必须让人知道自己在和一个 AI 系统说话，除非这一点很明显。
 
 A model ranks applications and suggests whom to admit.

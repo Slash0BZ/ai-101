@@ -12,11 +12,11 @@ import Approve from '../../../components/part9/Approve.jsx';
 import Screens from '../../../components/part9/Screens.jsx';
 import Story from '../../../components/Story.astro';
 
-A chat window is the easiest interface to build, so it is where most AI products start. It is slow to read, it hides doubt, and it makes every answer look equally good. Each part of this lesson fixes one of those problems.
+A chat window is the easiest interface to build, so it is where most AI products start. It's slow to read, it hides doubt, and it makes every answer look equally good. Each part of this lesson fixes one of those problems.
 
 ## Show the words as they come
 
-A model writes one token at a time. You can wait until it is done, or show each token as it arrives. Send the question and watch both.
+A model writes one token at a time. You can wait until it's done, or show each token as it arrives. Send the question and watch both.
 
 <Stream client:visible />
 
@@ -24,7 +24,7 @@ This is a **streaming interface**. <Lesson to="cost-latency-and-caching" /> show
 
 Streaming has a price. Once a sentence is on the screen, you can no longer check it before the student reads it. Products that must check first, for example in banking or medicine, show the steps instead: "Searching the rules", "Checking the dates".
 
-This answer also shows why the check matters. The refund in week 2 is 60 percent. The model said only that there is no refund after week two, and left out the part the student needed.
+This answer also shows why the check matters. The refund in week 2 is 60 percent. The model said only that there's no refund after week two, and left out the part the student needed.
 
 ## Show where it came from, and when to doubt it
 
@@ -32,7 +32,7 @@ We asked the assistant 40 questions. For each one it also gave a sentence from t
 
 <Predict client:visible
   question="19 of the 40 answers were bad. On how many of those 19 was the model less than 90% sure?"
-  options={['Most of them. It usually notices when it is guessing.', 'About half.', 'Two.']}
+  options={['Most of them. It usually notices when it’s guessing.', 'About half.', 'Two.']}
   answer={2}
 >
   <p>Two. On the other 17 it claimed 95 or 100%. It gave low numbers mostly when it correctly said that the pages have no answer.</p>
@@ -42,11 +42,11 @@ Here are all 40. Choose how the screen shows doubt, and tap a square to see what
 
 <Doubt client:visible />
 
-**The model's own percentage** is another piece of generated text, and here it is close to useless. A number like "97% sure" looks like a measurement, so do not show it unless you have tested what it is worth.
+**The model's own percentage** is another piece of generated text, and here it's close to useless. A number like "97% sure" looks like a measurement, so don't show it unless you have tested what it is worth.
 
-**Checking the quote in code** proves that a sentence is on the page. It does not prove that the sentence supports the answer. In 16 of the 19 bad answers the quote is real, and the answer is still bad.
+**Checking the quote in code** proves that a sentence is on the page. It doesn't prove that the sentence supports the answer. In 16 of the 19 bad answers the quote is real, and the answer is still bad.
 
-**Showing the quote** is what helps. Choose “Check the quote” and look at the question that is open first, about the meal plan. The answer begins with yes, and the sentence below it says "until the end of the third week". Anyone who reads both sees the problem in seconds. That is the job of a **citation**: it makes checking cheap. A link to a ten-page document does not.
+**Showing the quote** is what helps. Choose “Check the quote” and look at the question that is open first, about the meal plan. The answer begins with yes, and the sentence below it says "until the end of the third week". Anyone who reads both sees the problem in seconds. That's the job of a **citation**: it makes checking cheap. A link to a ten-page document doesn't.
 
 Plain words of doubt work too. In [an experiment with 404 people](https://www.arxiv.org/abs/2405.00623), answers that began with "I'm not sure, but" made readers rely less on the assistant and get more questions right. This only works when the doubt is real. A warning under every answer is soon ignored.
 
@@ -66,16 +66,16 @@ An assistant that can act needs a moment when a person says yes. This is the **a
 
 <Approve client:visible />
 
-The same six requests, and a very different chance to catch the mistakes. A good approval card says what will happen, to whom, and whether it can be undone. It is written by your code from the real parameters of the call. If the model writes the summary itself, the summary can be as wrong as the action.
+The same six requests, and a very different chance to catch the mistakes. A good approval card says what will happen, to whom, and whether it can be undone. It's written by your code from the real parameters of the call. If the model writes the summary itself, the summary can be as wrong as the action.
 
-Asking about everything does not work either. In <Lesson to="the-harness" /> you saw that users of a coding agent approved 93% of the requests. People who click yes all day stop reading. This is **approval fatigue**.
+Asking about everything doesn't work either. In <Lesson to="the-harness" /> you saw that users of a coding agent approved 93% of the requests. People who click yes all day stop reading. This is **approval fatigue**.
 
 | The action | What to do |
 | --- | --- |
 | Can be undone and stays private, such as writing a draft | Do it, and show it |
 | Can be undone and others see it, such as booking a room | Do it, and offer an undo button |
-| Cannot be undone, costs money or reaches other people | Ask first, with a clear card |
-| Should never happen | Do not give the assistant that tool |
+| Can't be undone, costs money or reaches other people | Ask first, with a clear card |
+| Should never happen | Don't give the assistant that tool |
 
 ## More than a chat window
 
@@ -118,7 +118,7 @@ None of them checks whether the content is true. A wrong refund in a neat table 
   a={{ title: 'Design A', lines: ['The draft appears next to the email. Every amount and date is linked to the rule it came from.', 'Two sentences without a source are marked, and staff have to edit or confirm them.', 'In our test, staff changed 3 of 10 drafts before sending.'] }}
   b={{ title: 'Design B', lines: ['The finished email appears with a green badge: \u201cChecked by AI, 97% confidence\u201d.', 'One click sends it. Average handling time fell from six minutes to forty seconds.', 'In our test, staff sent 10 of 10 drafts without changes.'] }}
   broken="b"
-  why="Nobody reads a difficult email and checks the rules in forty seconds. The badge tells staff that there is nothing to check, and ten out of ten suggests that they believed it. Design A is slower and shows them where to look."
+  why="Nobody reads a difficult email and checks the rules in forty seconds. The badge tells staff that there’s nothing to check, and ten out of ten suggests that they believed it. Design A is slower and shows them where to look."
   tell="ask what the screen makes easy. If agreeing takes one click and checking takes five minutes, people will agree."
 />
 
@@ -130,7 +130,7 @@ None of them checks whether the content is true. A wrong refund in a neat table 
   ['Citation', 'A link from a claim to the passage behind it.'],
   ['Copilot', 'An assistant that suggests while you do the work.'],
   ['Approval step', 'A pause in which a person allows or stops an action.'],
-  ['Approval fatigue', 'People stop reading when they are asked too often.'],
+  ['Approval fatigue', 'People stop reading when they’re asked too often.'],
   ['Overreliance', 'Accepting an answer without the check it needs.'],
   ['Generative UI', 'The model chooses or builds what the screen shows.'],
   ['A2UI', 'An open format in which a model describes a screen from components the app allows.'],

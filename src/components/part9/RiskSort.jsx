@@ -7,7 +7,7 @@ const LEVELS = [
   { id: 'low', name: 'Minimal risk', rule: 'Allowed, with no extra duties under this law.' },
 ];
 const USES = [
-  { use: 'A help assistant chats with students about campus rules.', is: 'tell', why: 'People must know that they are talking to an AI system, unless it is obvious.' },
+  { use: 'A help assistant chats with students about campus rules.', is: 'tell', why: 'People must know that they’re talking to an AI system, unless it’s obvious.' },
   { use: 'A model ranks applications and suggests whom to admit.', is: 'high', why: 'Deciding on access to education is on the law\u2019s high-risk list. The model is the same as in the help assistant. The use is what changed.' },
   { use: 'A camera system reads students\u2019 emotions during lectures.', is: 'ban', why: 'Reading emotions at school or at work is prohibited, apart from medical and safety uses.' },
   { use: 'A filter sorts spam out of the help desk inbox.', is: 'low', why: 'Most AI systems are of this kind.' },

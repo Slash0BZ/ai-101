@@ -15,13 +15,13 @@ In 2022 Jake Moffatt asked Air Canada's chatbot about fares for a family funeral
 
 <Predict client:load
   question="Air Canada argued that the chatbot was responsible for its own words. What did the tribunal decide?"
-  options={['The customer should have checked the policy page.', 'The airline has to pay. It is responsible for everything on its website.', 'The company that made the chatbot has to pay.']}
+  options={['The customer should have checked the policy page.', 'The airline has to pay. It’s responsible for everything on its website.', 'The company that made the chatbot has to pay.']}
   answer={1}
 >
   <p>The tribunal in British Columbia [ordered the airline to pay](https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot) in February 2024. It made no difference whether the wrong words came from a page or from a chatbot.</p>
 </Predict>
 
-That is **accountability**: a model cannot be responsible, so a person or a company is. This lesson covers the rules that you will meet most often. It is an overview from December 2026, not legal advice. For a real product, ask a lawyer early.
+That is **accountability**: a model can't be responsible, so a person or a company is. This lesson covers the rules that you'll meet most often. It's an overview from December 2026, not legal advice. For a real product, ask a lawyer early.
 
 ## Personal data
 
@@ -33,13 +33,13 @@ People tell assistants a lot. Follow one message through the product, then switc
 
 This is a typical product, drawn as an example. Your own list will differ, so make one before launch. How long each copy is kept is called **data retention**.
 
-The model provider is on the list too. OpenAI keeps API requests [for up to 30 days](https://developers.openai.com/api/docs/guides/your-data) to look for abuse, and does not train on them unless you agree. Some customers can get **zero data retention**. For its strongest models, Anthropic has [required 30 days](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models) since June 2026, with some exceptions. Terms differ between models of the same company, so read them for the model you use.
+The model provider is on the list too. OpenAI keeps API requests [for up to 30 days](https://developers.openai.com/api/docs/guides/your-data) to look for abuse, and doesn't train on them unless you agree. Some customers can get **zero data retention**. For its strongest models, Anthropic has [required 30 days](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models) since June 2026, with some exceptions. Terms differ between models of the same company, so read them for the model you use.
 
 Three habits prevent most trouble:
 
-- **Collect less.** Data you never stored cannot leak and never has to be deleted.
+- **Collect less.** Data you never stored can't leak and never has to be deleted.
 - **Decide a deletion date** for every copy, including logs.
-- **Ask before you reuse.** A message written to get help was not written to train a model.
+- **Ask before you reuse.** A message written to get help wasn't written to train a model.
 
 ## Taking the personal data out
 
@@ -59,11 +59,11 @@ First, why it matters at all. Does a model store its training text?
 
 <Recite client:visible />
 
-A model does not keep a copy of most texts. It does learn passages by heart when they appear in the training data many times. This is called **memorization**.
+A model doesn't keep a copy of most texts. It does learn passages by heart when they appear in the training data many times. This is called **memorization**.
 
 | Question | Where it stands in December 2026 |
 | --- | --- |
-| May you train on copyrighted work in the US? | Open. In 2025 one judge called training on lawfully bought books fair use. In September 2026 an appeals court [ruled against Ross](https://advertisinglaw.foxrothschild.com/2026/12/rehearing-denied-the-third-circuits-landmark-ai-fair-use-ruling-in-thomson-reuters-v-ross-stands-is-the-supreme-court-next/), which had trained a competing legal search tool on Westlaw texts. The court limited that ruling to AI that does not generate text. |
+| May you train on copyrighted work in the US? | Open. In 2025 one judge called training on lawfully bought books fair use. In September 2026 an appeals court [ruled against Ross](https://advertisinglaw.foxrothschild.com/2026/12/rehearing-denied-the-third-circuits-landmark-ai-fair-use-ruling-in-thomson-reuters-v-ross-stands-is-the-supreme-court-next/), which had trained a competing legal search tool on Westlaw texts. The court limited that ruling to AI that doesn't generate text. |
 | May you train on pirated copies? | Expensive. Anthropic settled over downloaded books [for 1.5 billion dollars](https://thenextweb.com/news/anthropic-1-5-billion-copyright-settlement-approved), approved in July 2026. |
 | What if the model repeats protected text? | A court in Munich [ruled in 2025](https://www.nortonrosefulbright.com/en/knowledge/publications/656613b2/germany-delivers-landmark-copyright-ruling-against-openai-what-it-means-for-ai-and-ip) that song lyrics stored in OpenAI's models, and repeated by ChatGPT, infringe copyright. The ruling could still be appealed. |
 | Who owns what a model makes? | In the US, a work needs a human author. The Supreme Court [declined to change that](https://www.morganlewis.com/pubs/2026/03/us-supreme-court-declines-to-consider-whether-ai-alone-can-create-copyrighted-works) in March 2026. How much human work is enough is decided case by case. |
@@ -84,13 +84,13 @@ Check the version you use. Gemma 3, which made many of the figures in this cours
 
 Everything your product is built from is its **supply chain**: models, datasets, packages, tools and hosted services. Each one is a way in. In March 2026 attackers published two poisoned versions of [LiteLLM](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm), a popular model gateway. They were online for about three hours and stole keys and passwords from the machines that installed them.
 
-Coding agents add a new version of the problem. They sometimes import a package that does not exist, and attackers register the invented name. This is called [slopsquatting](https://www.techtarget.com/it-strategy/feature/Slopsquatting-explained-When-AI-code-turns-malicious). Fix the exact versions you install, look up every new dependency, and keep a list of what is inside your product.
+Coding agents add a new version of the problem. They sometimes import a package that doesn't exist, and attackers register the invented name. This is called [slopsquatting](https://www.techtarget.com/it-strategy/feature/Slopsquatting-explained-When-AI-code-turns-malicious). Fix the exact versions you install, look up every new dependency, and keep a list of what is inside your product.
 
 ## Where did this picture come from?
 
 **Provenance** is a record of where content came from and how it was changed. You tried the two common methods in <Lesson to="making-images-video-and-music" />: a signed note in the file, called Content Credentials, and a watermark in the pixels or the sound. [OpenAI now uses both](https://openai.com/index/advancing-content-provenance) for its images.
 
-Both can show that something was made with AI. Neither can show that something was not. A missing mark tells you nothing.
+Both can show that something was made with AI. Neither can show that something wasn't. A missing mark tells you nothing.
 
 ## The EU AI Act
 
@@ -108,7 +108,7 @@ Most of these laws worry about the same thing: a system that treats some people 
 
 In [a 2024 study](https://www.washington.edu/news/2024-10-31/ai-bias-resume-screening-race-gender), three language models compared real resumes in which only the name had been swapped. They preferred names associated with white people 85% of the time, and names associated with Black people 9% of the time.
 
-You can run the same kind of test. Change only the name, the gender or the language in your test cases, and see whether the result changes. Leaving the name out is not enough, because a school or an address can give the same hint.
+You can run the same kind of test. Change only the name, the gender or the language in your test cases, and see whether the result changes. Leaving the name out isn't enough, because a school or an address can give the same hint.
 
 ## A useful idea with a catch
 
@@ -116,10 +116,10 @@ You can run the same kind of test. Change only the name, the gender or the langu
   question="A colleague wants to fine-tune a model on last year's 40,000 student conversations, so that it sounds more like your help desk. What do you do first?"
   best={1}
   options={[
-    { label: 'Remove the names and start training.', why: 'You saw what redaction misses. What stays in the training data can be memorized, and one message cannot be deleted from a trained model.' },
+    { label: 'Remove the names and start training.', why: 'You saw what redaction misses. What stays in the training data can be memorized, and one message can’t be deleted from a trained model.' },
     { label: 'Ask what the students were told about how their messages are used.', why: 'If nobody told them about training, the answer may be no, however clean the data is. This takes an afternoon to find out. Finding out after training means starting again.' },
-    { label: 'Try it with instructions and a few written examples instead.', why: 'This is probably the better plan, and for a tone of voice it is often enough. It also needs no student data at all. Suggest it as soon as you have the answer to the first question.' },
-    { label: 'Pick a provider with zero data retention.', why: 'Good for daily use, and it does not help here. Training is a new use of the data, whoever stores it.' },
+    { label: 'Try it with instructions and a few written examples instead.', why: 'This is probably the better plan, and for a tone of voice it’s often enough. It also needs no student data at all. Suggest it as soon as you have the answer to the first question.' },
+    { label: 'Pick a provider with zero data retention.', why: 'Good for daily use, and it doesn’t help here. Training is a new use of the data, whoever stores it.' },
   ]}
 />
 

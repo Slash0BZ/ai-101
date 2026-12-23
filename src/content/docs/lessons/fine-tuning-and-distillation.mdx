@@ -18,7 +18,7 @@ Take the smallest model from <Lesson to="choosing-a-model" />, Gemma 3 with 270 
 
 <Predict client:load
   question="We let this small model practice on 240 examples, which took about half a minute on a processor without a GPU. How many of the 60 did it get right afterwards?"
-  options={['About 15. It is far too small for this.', 'About 30.', '56.']}
+  options={['About 15. It’s far too small for this.', 'About 30.', '56.']}
   answer={2}
 >
   <p>It got 56 of 60, up from 9. The model already knew the words it needed. It had never been shown how to use them for this job.</p>
@@ -32,12 +32,12 @@ Three tools can fix a model that does the wrong thing, and they fix different pr
 
 | | Prompt | Retrieve | Fine-tune |
 | --- | --- | --- | --- |
-| Fixes | Unclear instructions | Missing or changing facts | Habits that a prompt cannot make reliable |
+| Fixes | Unclear instructions | Missing or changing facts | Habits that a prompt can't make reliable |
 | Time to try | Minutes | Days | Days to weeks, mostly spent on examples |
 | To change it later | Edit the text | Edit the documents | Train again |
 | Can show its source | No | Yes | No |
 
-The most common mistake is to fine-tune on company documents so that the model "knows" them. It picks up the style of the documents quickly and the facts unreliably, and it cannot tell you which it is giving you.
+The most common mistake is to fine-tune on company documents so that the model "knows" them. It picks up the style of the documents quickly and the facts unreliably, and it can't tell you which it is giving you.
 
 ## Let a large model teach a small one
 
@@ -53,7 +53,7 @@ The teacher gets 59 of the 60. It files "Can I renew my loan online?" under Mone
 
 The dropped messages are worth a look too. The teacher had written things like "this website is so confusing, what do i do?" for the topic of adding a class, and nobody could sort that without the topic. A quick check by a second step kept those out of the lessons.
 
-Distillation is everywhere. Many small, fast models from the large AI companies learned from a bigger sibling. It is also a point of conflict, because anyone can collect the answers of a model that is open to the public. In February 2026 Anthropic said that three companies had used [about 24,000 fake accounts and 16 million exchanges](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) with Claude to train their own models. Many providers forbid it in their terms, so read them before you use a hosted model as a teacher.
+Distillation is everywhere. Many small, fast models from the large AI companies learned from a bigger sibling. It's also a point of conflict, because anyone can collect the answers of a model that is open to the public. In February 2026 Anthropic said that three companies had used [about 24,000 fake accounts and 16 million exchanges](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) with Claude to train their own models. Many providers forbid it in their terms, so read them before you use a hosted model as a teacher.
 
 ## Train a small part, not everything
 
@@ -61,9 +61,9 @@ Changing every weight of a large model takes a lot of memory and leaves you with
 
 <LoraSize client:visible />
 
-The strips are called an **adapter**, and they are saved as a small file of their own. One copy of the model can serve many adapters, for example one for each customer, and removing an adapter gives you back the original model exactly. The strips above are drawn wider than they really are, or you could not see them.
+The strips are called an **adapter**, and they're saved as a small file of their own. One copy of the model can serve many adapters, for example one for each customer, and removing an adapter gives you back the original model exactly. The strips above are drawn wider than they really are, or you couldn't see them.
 
-You will also meet **QLoRA**, which stores the frozen weights in 4 bits so that a larger model fits on one GPU.
+You'll also meet **QLoRA**, which stores the frozen weights in 4 bits so that a larger model fits on one GPU.
 
 ## What the model forgets
 
@@ -71,7 +71,7 @@ Practice on one task can damage others. This is called **catastrophic forgetting
 
 <Forget client:visible />
 
-**The adapter learned the task and still did damage.** Right answers to simple questions fell from 22 to 12. Read a few, and you will see that most are a single word. One-word answers were all it ever practiced.
+**The adapter learned the task and still did damage.** Right answers to simple questions fell from 22 to 12. Read a few, and you'll see that most are a single word. One-word answers were all it ever practiced.
 
 **The careless version is ruined.** Every weight was free to move and training went on for twice as long. Ask it for the capital of France and it says "Accounts".
 
@@ -85,7 +85,7 @@ If a second adapter teaches another skill, can one model have both? You can add 
 
 <Merge client:visible />
 
-At 40% calendar, the merged model writes all 40 calendar entries correctly and sorts 46 of 60 messages. That is less than either adapter manages at its own job, and more than either manages at both. Go to an even split and sorting drops to 32. Nothing tells you in advance where the good spot is, so people try many mixes and test each one, which is cheap because no training is involved.
+At 40% calendar, the merged model writes all 40 calendar entries correctly and sorts 46 of 60 messages. That's less than either adapter manages at its own job, and more than either manages at both. Go to an even split and sorting drops to 32. Nothing tells you in advance where the good spot is, so people try many mixes and test each one, which is cheap because no training is involved.
 
 ## Where to do it
 
@@ -93,15 +93,15 @@ You rarely write the training code yourself. Services such as [Together, Firewor
 
 The hosted closed models are moving the other way. OpenAI [closed its self-serve fine-tuning service](https://developers.openai.com/api/docs/deprecations) on December 15, 2026. Better prompting and larger context windows now cover many jobs that needed tuning a few years ago. What remains is mostly small, open models that do one thing in very large numbers, and that is where fine-tuning is strongest.
 
-A tuned model also ties you down. When a better base model comes out, your examples and your test set move with you, but the training has to be done again. Keep both, because they are worth more than the weights.
+A tuned model also ties you down. When a better base model comes out, your examples and your test set move with you, but the training has to be done again. Keep both, because they're worth more than the weights.
 
 ## Is it ready?
 
 Two coding agents each fine-tuned a small model to sort messages.
 
 <Judge client:visible
-  setup="Both report about the same score. One of the scores cannot be trusted. Which one?"
-  a={{ title: 'Report A', lines: ['I generated 2,000 messages with a large model and trained on 1,800 of them.', 'I tested on the other 200, and the model got 97% right.', 'It is ready to replace the large model.'] }}
+  setup="Both report about the same score. One of the scores can’t be trusted. Which one?"
+  a={{ title: 'Report A', lines: ['I generated 2,000 messages with a large model and trained on 1,800 of them.', 'I tested on the other 200, and the model got 97% right.', 'It’s ready to replace the large model.'] }}
   b={{ title: 'Report B', lines: ['I trained on 1,800 generated messages and tested on 200 real ones that staff had sorted.', 'It got 94% right. The large model gets 96% on the same 200.', 'It also still answers 28 of our 30 general questions, the same as before training.'] }}
   broken="a"
   why="Report A tested on messages from the same generator that wrote the training set. The student has learned how that generator writes. Real students write differently, and any mistake the teacher makes is now counted as correct. Report B used real messages and real labels, and checked for damage."

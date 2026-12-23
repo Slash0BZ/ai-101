@@ -33,7 +33,7 @@ The model in this figure has 64 experts in each layer and uses 6 for each token.
 
 Move the layer slider with Spanish selected. In the first and the last layers, the two languages use different experts. In the middle, around layer 16, they share 7 of their 8 favourites. Now switch to Python: the overlap stays small. In the middle layers this model seems to sort by meaning, and at both ends by the form of the text.
 
-An expert is not a specialist that you could name, such as “the biology expert”. The router learned its choices, and most experts have no obvious subject.
+An expert isn't a specialist that you could name, such as “the biology expert”. The router learned its choices, and most experts have no obvious subject.
 
 **What it means for you:** an MoE model is fast for its size, but all its weights still have to fit in memory. Look at the total to see which hardware you need, and at the active number to judge speed.
 
@@ -44,10 +44,10 @@ In a normal transformer, each token looks at every earlier one. At a million tok
 <Reach client:visible />
 
 - **Sparse attention** looks only at selected tokens. A **sliding window** keeps the most recent ones, and newer methods pick older tokens that seem relevant. DeepSeek, GLM and MiniMax use their own versions.
-- **Linear attention** and **state-space models** do not look back at all. They carry a summary of fixed size and update it with each token. Mamba is the best-known family.
+- **Linear attention** and **state-space models** don't look back at all. They carry a summary of fixed size and update it with each token. Mamba is the best-known family.
 - **Hybrid models** mix both, with a cheap kind in most layers and full or sparse attention in a few. [Qwen4-35B-A3B](https://sebastianraschka.com/llm-architecture-gallery/models/qwen4-35b-a3b/) has 30 layers of linear attention and 10 of sparse attention. [Nemotron Cascade 3](https://sebastianraschka.com/llm-architecture-gallery/models/nemotron-cascade-3-30b-a3b/) has 23 Mamba layers and 6 of attention.
 
-**What it means for you:** these designs make long texts affordable. They do not promise that the model finds every detail in them. Test it with a fact hidden in the middle of a long document of your own.
+**What it means for you:** these designs make long texts affordable. They don't promise that the model finds every detail in them. Test it with a fact hidden in the middle of a long document of your own.
 
 ## Run the same layers again: looped transformers
 
@@ -57,7 +57,7 @@ More layers let a model work in more steps, but they also make it larger. A **lo
 
 Loops cost time, because every pass has to be computed. [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/), from November 2026, reports that the looped design needed clearly less training to reach the same quality.
 
-There is also a debate about safety. A reasoning model normally writes its working as text that people can read. Work done in extra loops stays inside the model as numbers. OpenAI says that GPT-6 Astra uses loops to a limited extent. According to [reports on its system card](https://techjacksolutions.com/ai-brief/gpt-6-astra-system-card-cot-monitorability-sandbagging/), its written reasoning is much harder to monitor than that of earlier models. <Lesson to="alignment-and-interpretability" /> returns to this.
+There's also a debate about safety. A reasoning model normally writes its working as text that people can read. Work done in extra loops stays inside the model as numbers. OpenAI says that GPT-6 Astra uses loops to a limited extent. According to [reports on its system card](https://techjacksolutions.com/ai-brief/gpt-6-astra-system-card-cot-monitorability-sandbagging/), its written reasoning is much harder to monitor than that of earlier models. <Lesson to="alignment-and-interpretability" /> returns to this.
 
 ## Write everything at once: diffusion language models
 
@@ -67,13 +67,13 @@ Try one pass first, then three, then nine.
 
 <Fill client:visible />
 
-This is the central trade-off. Fewer passes are faster, and words that are fixed at the same moment cannot adapt to each other.
+This is the central trade-off. Fewer passes are faster, and words that are fixed at the same moment can't adapt to each other.
 
 Google’s [DiffusionGemma](https://ai.google.dev/gemma/docs/diffusiongemma/model_card) works on 256 tokens at a time with up to 48 passes, and Google reports more than 1,100 tokens per second on one graphics card. It also publishes the price of that speed: 69% on a competition math test, against 88% for the ordinary model of the same size. Inception reports a similar speed for [Mercury 2.5](https://inceptionlabs.ai/blog/introducing-mercury-2-5).
 
 **What it means for you:** consider one where people wait for each response, such as code completion or voice, and check the quality on your own task.
 
-## Do not write at all: decision models
+## Don't write at all: decision models
 
 Many jobs for a language model are only choices. Is this message spam? Which team should get it? May this agent delete the file? A **decision model** takes the text and a fixed list of options, and returns a probability for each one.
 
@@ -84,7 +84,7 @@ Many jobs for a language model are only choices. Is this message spam? Which tea
 | It can say something off the list | Yes | No |
 | It can explain itself | Yes, though not always truthfully | No |
 
-The first one to get wide attention was [Jev](https://openrouter.ai/blog/insights/what-is-jev/), from the company TypeSafe, in September 2026. It is meant to be **calibrated**, which means that of all the cases it rates at 0.9, about 90% are right. You can then let software act above a limit and send the rest to a person. Its maker has not published how it is built, so test the calibration on your own cases.
+The first one to get wide attention was [Jev](https://openrouter.ai/blog/insights/what-is-jev/), from the company TypeSafe, in September 2026. It's meant to be **calibrated**, which means that of all the cases it rates at 0.9, about 90% are right. You can then let software act above a limit and send the rest to a person. Its maker hasn't published how it is built, so test the calibration on your own cases.
 
 ## Reading a design line
 
@@ -105,7 +105,7 @@ Announcements mention these ideas in one dense line. Here are four from the last
   b={{ title: 'Argument B', lines: ['Only 3 billion weights are active per token, so it needs about 1.5 GB.', 'That leaves room for five more models on the same computer.', 'I suggest running all six side by side.'] }}
   broken="b"
   why="The router can pick any expert for the next token, so all 35 billion weights have to be in memory. Active weights tell you about speed. The total tells you about memory."
-  tell="a memory estimate that uses the active number. It is the most common mistake with mixture-of-experts models."
+  tell="a memory estimate that uses the active number. It’s the most common mistake with mixture-of-experts models."
 />
 
 ## Words to know
@@ -125,4 +125,4 @@ Announcements mention these ideas in one dense line. Here are four from the last
 
 ## Where these numbers come from
 
-The expert choices were recorded from Granite 4.0 H Tiny, an open model by IBM from 2025 with 40 layers. Four short texts show the pattern and do not prove it for other models. The passes were recorded from RoBERTa-large, an older model trained to fill in blanks. It is not a diffusion language model, but it can fill a text in the same way and is small enough to inspect. The amount of looking in the attention figure is calculated from typical settings, with a window of 4,096 tokens. The facts about current models come from the linked pages, read in December 2026.
+The expert choices were recorded from Granite 4.0 H Tiny, an open model by IBM from 2025 with 40 layers. Four short texts show the pattern and don't prove it for other models. The passes were recorded from RoBERTa-large, an older model trained to fill in blanks. It isn't a diffusion language model, but it can fill a text in the same way and is small enough to inspect. The amount of looking in the attention figure is calculated from typical settings, with a window of 4,096 tokens. The facts about current models come from the linked pages, read in December 2026.

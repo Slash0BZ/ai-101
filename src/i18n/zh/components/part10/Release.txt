@@ -4,13 +4,13 @@ A small open model
 Writes and translates about as well as last year’s models.
 写作和翻译的水平，和去年的模型差不多。
 
-In danger tests it finds nothing that a search engine would not.
+In danger tests it finds nothing that a search engine wouldn’t.
 在危险能力测试里，它找到的东西用搜索引擎也都找得到。
 
 The makers want to publish the weights.
 开发者想公开 weight。
 
-The weights add little risk, and many people gain from them. Someone still has to run the tests, because “it is small” is not evidence.
+The weights add little risk, and many people gain from them. Someone still has to run the tests, because “it is small” isn’t evidence.
 公开 weight 增加的风险很小，受益的人很多。测试还是得有人做，因为“它很小”不算证据。
 
 A strong model that can break into systems
@@ -40,7 +40,7 @@ The test was run once, and the model may have noticed that it was a test.
 A competitor launches next week.
 一家竞争对手下周就要发布。
 
-The evidence cannot rule the danger out, so the next step is a better test, or safeguards strong enough to cover the worse case. The competitor’s date tells you nothing about the risk.
+The evidence can’t rule the danger out, so the next step is a better test, or safeguards strong enough to cover the worse case. The competitor’s date tells you nothing about the risk.
 证据没法排除危险，所以下一步是做更好的测试，或者加上足以应付最坏情况的防护。竞争对手的日期，跟风险毫无关系。
 
 Weights that help with cyberattacks
@@ -52,7 +52,7 @@ As good at attacks as the best closed models were a year ago.
 Its refusals can be trained away in an afternoon.
 一个下午的训练，就能去掉它的拒绝。
 
-Published weights cannot be called back, and nobody can put a filter around someone else’s copy. Some experts answer that defenders have had a year to prepare and that open weights help them too. That is the open-weight debate in one case.
+Published weights can’t be called back, and nobody can put a filter around someone else’s copy. Some experts answer that defenders have had a year to prepare and that open weights help them too. That’s the open-weight debate in one case.
 公开的 weight 收不回来，谁也没法给别人手里的那一份装上过滤器。有些专家反驳说，防守的一方已经有一年时间准备，而且公开的 weight 对他们也有帮助。一个案例，就包含了整个 open-weight debate。
 
 Publish the weights

@@ -25,13 +25,13 @@ Read everything first
 The question is about the whole pile
 问题问的是整堆内容
 
-It is not in your data, or changes daily
+It isn’t in your data, or changes daily
 你的数据里没有，或者每天都在变
 
 How many students dropped a course in the first week, by department?
 第一周各系分别有多少学生退课？
 
-It is a count over records. Passages about dropping courses would not contain the number, and a model reading rows would lose count.
+It’s a count over records. Passages about dropping courses wouldn’t contain the number, and a model reading rows would lose count.
 这是在记录里计数。讲退课的段落里不会有这个数字，让模型一行行读记录，它又会数错。
 
 What does the housing contract say about subletting?

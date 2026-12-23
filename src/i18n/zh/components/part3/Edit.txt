@@ -10,7 +10,7 @@ Still no snow, but the roof has changed and the lamps by the door are gone.
 The first snow lies on the pavement. The bicycle is now a different one, and a fir tree has appeared.
 人行道上有了第一层雪。自行车已经换了一辆，还多出一棵冷杉。
 
-Winter at last. It is also another building, and the bench is gone.
+Winter at last. It’s also another building, and the bench is gone.
 终于是冬天了。可房子也换了一栋，长椅也不见了。
 
 Noise added before redrawing

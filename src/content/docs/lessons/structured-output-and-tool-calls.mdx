@@ -22,7 +22,7 @@ A student writes “Is there still a seat in BIO 110?” The assistant answers t
   <p>The model wrote a short, machine-readable request. Ordinary code in the app recognized it, ran the query, and put the result into the conversation. Then the model was called again and wrote the sentence that the student saw.</p>
 </Predict>
 
-For this to work, code has to be able to read what the model writes. That is the first half of this lesson.
+For this to work, code has to be able to read what the model writes. That's the first half of this lesson.
 
 ## Text that code can read
 
@@ -34,7 +34,7 @@ A model can write JSON. The question is whether it does so every time. We asked 
 
 Naming the keys helps, and a third of the answers still have the wrong shape. With a schema, the shape is always right. The values are another matter. In every run the model calls a swap a “drop”, and it gives the student without a number a number, usually 1.
 
-Go back to “Just ask” and look at the same message. There the model wrote “Unknown”. A schema that demands a number takes this honest answer away. So a schema needs a way to say that something is missing, usually `null`. For this small model even that was not enough.
+Go back to “Just ask” and look at the same message. There the model wrote “Unknown”. A schema that demands a number takes this honest answer away. So a schema needs a way to say that something is missing, usually `null`. For this small model even that wasn't enough.
 
 With the same request and the same schema, a larger model of the same family gets all 18 right. The schema takes care of the shape, and the values depend on the model.
 
@@ -46,7 +46,7 @@ With the same request and the same schema, a larger model of the same family get
 
 Skip through the vetoes. The first removes the marks that models like to put around code. The next two keep the name `student` and a number without quotes. Then the model wants to write “request”, and only the listed actions are allowed, so it ends up with “drop”.
 
-This gives a guarantee about the shape and none about the truth. A schema can require that the student number is a whole number. It cannot know that it is Priya's.
+This gives a guarantee about the shape and none about the truth. A schema can require that the student number is a whole number. It can't know that it's Priya's.
 
 ## Tool calls
 
@@ -68,7 +68,7 @@ When we asked the same small model about three courses, it requested three looku
 
 Calls can only run at once if none of them needs the result of another. “Find a free biology class and enroll me” takes two turns, because the model has to see the search result before it knows which class to enroll in.
 
-## Valid is not the same as right
+## Valid isn't the same as right
 
 Since the schema only covers the shape, your code needs a second look at every call before it runs. This is **validation**. Here are six calls that all fit their schema.
 
@@ -78,7 +78,7 @@ Three habits cover most of it:
 
 - **Check values against what you know.** The course exists, the date is in the future, the amount matches the bill.
 - **Never take identity from the model.** Who is signed in, and what they may do, comes from your own system.
-- **Return errors the model can use.** “Unknown course. Use a code such as BIO 110” often leads to a correct second try. “Error 400” does not.
+- **Return errors the model can use.** “Unknown course. Use a code such as BIO 110” often leads to a correct second try. “Error 400” doesn't.
 
 ## A wrong student number
 
@@ -86,10 +86,10 @@ Three habits cover most of it:
   question="In the first figure, a message without a student number was saved under student 1. The schema already allows null. What do you change first?"
   best={0}
   options={[
-    { label: 'Check in code that the number appears in the message. If it does not, ask the student.', why: 'One line of ordinary code, and it catches every invented number, from any model. It works because a real number has to be copied from the message.' },
+    { label: 'Check in code that the number appears in the message. If it doesn’t, ask the student.', why: 'One line of ordinary code, and it catches every invented number, from any model. It works because a real number has to be copied from the message.' },
     { label: 'Tell the model never to make up a number.', why: 'The request already said to use null when something is missing, and the model wrote 1 anyway. Stronger words may help a little, and you would still need a check.' },
     { label: 'Check that a student with this number exists.', why: 'Worth adding, but an invented number may well belong to a real student. Then the message ends up in a stranger’s file.' },
-    { label: 'Use the larger model.', why: 'It got this message right in all six runs. That is better odds, not a guarantee, and every message costs more. Add the check first, then measure whether you still need it.' },
+    { label: 'Use the larger model.', why: 'It got this message right in all six runs. That’s better odds, not a guarantee, and every message costs more. Add the check first, then measure whether you still need it.' },
   ]}
 />
 

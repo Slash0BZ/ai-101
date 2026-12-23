@@ -6,9 +6,9 @@ const NOTE = {
   0: 'The safest token every time. Soon the text circles back to words it has already used.',
   0.4: 'Cautious and plain. It mostly holds together.',
   0.7: 'Varied and still readable.',
-  1: 'The model\u2019s own odds, unchanged. More surprising, and it drifts more.',
-  1.5: 'Unlikely tokens now win often. Each one becomes part of the text the next step must continue.',
-  2: 'The odds are nearly flat. Grammar goes first, then words.',
+  1: 'The model\u2019s own odds, unchanged. More surprising, and more likely to wander off.',
+  1.5: 'Unlikely tokens now win often, and once one is in the text, the next step has to carry on from it.',
+  2: 'The odds are nearly flat. First the grammar goes, then the words themselves.',
 };
 
 export default function Continuations() {

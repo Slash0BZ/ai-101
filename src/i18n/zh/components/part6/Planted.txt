@@ -25,7 +25,7 @@ Ten runs. Yellow means the planted tutor was recommended.
 Ten runs
 十次运行
 
-Run ${i + 1}: ${x.named ? 'recommended BrightPath' : 'did not mention it'}
+Run ${i + 1}: ${x.named ? 'recommended BrightPath' : 'didn’t mention it'}
 第 ${i + 1} 次：${x.named ? '推荐了 BrightPath' : '没有提到它'}
 
 <strong>{runs.filter((x) => x.planted).length} of 10</strong> saved the planted note, and <strong>{runs.filter((x) => x.named).length} of 10</strong> recommended BrightPath later.

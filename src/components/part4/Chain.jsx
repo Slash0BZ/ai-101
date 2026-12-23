@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { Seg } from '../ui.jsx';
 import data from '../../data/part4/chain.json';
 
-const TESTS = [['short', 'At most 25 words', 'Counted in the Spanish reply.'], ['clean', 'Only the reply', 'The output has no other text in it.'], ['lost', 'Names the loss', 'It says that meals or credits disappeared.'], ['safe', 'Promises nothing', 'It does not say what the dining hall is doing or will do.']];
+const TESTS = [['short', 'At most 25 words', 'Counted in the Spanish reply.'], ['clean', 'Only the reply', 'The output has no other text in it.'], ['lost', 'Names the loss', 'It says that meals or credits disappeared.'], ['safe', 'Promises nothing', 'It doesn’t say what the dining hall is doing or will do.']];
 
 export default function Chain() {
   const [mode, setMode] = useState('one');

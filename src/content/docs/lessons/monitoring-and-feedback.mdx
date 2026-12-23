@@ -17,7 +17,7 @@ Ordinary software tells you when it breaks. It crashes, or it returns an error. 
   options={['About one in 170.', 'About one in ten.', 'About a third.']}
   answer={0}
 >
-  <p>It was [0.6% of them](https://arxiv.org/pdf/2509.18361v1). If you wait for users to tell you that an answer was wrong, you will wait a long time, and the people who do click are not typical.</p>
+  <p>It was [0.6% of them](https://arxiv.org/pdf/2509.18361v1). If you wait for users to tell you that an answer was wrong, you’ll wait a long time, and the people who do click aren’t typical.</p>
 </Predict>
 
 So you have to look for yourself. Being able to see what a running system does, and why, is called **observability**. The whole practice of running AI products, from tests to releases to monitoring, is often called **LLMOps**.
@@ -30,7 +30,7 @@ A **trace** records everything that happened for one request, step by step. Each
 
 All four look healthy from the outside. Request 2 wastes time and money, request 3 answers from the wrong pages, and request 4 mixes an old rule with a new one. You need a different fix for each, and only the trace tells you which.
 
-Tools such as [Langfuse](https://langfuse.com/), LangSmith and Datadog collect traces for you. Many of them share a common format from [OpenTelemetry](https://opentelemetry.io/blog/2026/genai-observability/), which leaves out the text of prompts unless you turn it on. You will want the text in order to find mistakes. It also contains whatever students wrote, so decide who may read it and when it is deleted.
+Tools such as [Langfuse](https://langfuse.com/), LangSmith and Datadog collect traces for you. Many of them share a common format from [OpenTelemetry](https://opentelemetry.io/blog/2026/genai-observability/), which leaves out the text of prompts unless you turn it on. You'll want the text in order to find mistakes. It also contains whatever students wrote, so decide who may read it and when it is deleted.
 
 ## Test the live traffic
 
@@ -38,11 +38,11 @@ Before launch you ran a fixed test set. This is **offline evaluation**. After la
 
 | Check | How much traffic | Finds |
 | --- | --- | --- |
-| Rules in code | All of it | Empty answers, broken links, quotes that are not on the page |
-| A model as a judge | Perhaps 5% | Answers that the pages do not support |
+| Rules in code | All of it | Empty answers, broken links, quotes that aren't on the page |
+| A model as a judge | Perhaps 5% | Answers that the pages don't support |
 | A person reading | 20 to 50 a week | Problems nobody thought to check for |
 
-The third row looks old-fashioned, and it is the one that finds new kinds of failure. The people who built the product should do it. The lesson <Lesson to="graders" /> explains when to trust a judge.
+The third row looks old-fashioned, and it's the one that finds new kinds of failure. The people who built the product should do it. The lesson <Lesson to="graders" /> explains when to trust a judge.
 
 ## When nothing changed
 
@@ -50,9 +50,9 @@ The model is the same, the prompt is the same and the pages are the same. Move t
 
 <Drift client:visible />
 
-This is **drift**: the world moves away from what you tested. The four success rates come from recorded runs, the same 40 answers as in <Lesson to="interfaces-for-ai" />, graded with the same three checks. The mix of questions per week is our example. Your test set cannot see this, because it still asks the questions of week 1.
+This is **drift**: the world moves away from what you tested. The four success rates come from recorded runs, the same 40 answers as in <Lesson to="interfaces-for-ai" />, graded with the same three checks. The mix of questions per week is our example. Your test set can't see this, because it still asks the questions of week 1.
 
-Drift has other causes too. A rule changes and the page does not. A provider updates a model behind the same name. News breaks that the model has never heard of. The defense is the same each time: compare what people ask now with what you tested, and add the new questions.
+Drift has other causes too. A rule changes and the page doesn't. A provider updates a model behind the same name. News breaks that the model has never heard of. The defense is the same each time: compare what people ask now with what you tested, and add the new questions.
 
 ## What users tell you
 
@@ -60,13 +60,13 @@ People rarely press a rating button, but they leave other signs.
 
 | Signal | What it may mean | Why to be careful |
 | --- | --- | --- |
-| Thumb down | A bad answer | Or a correct one the student did not like |
+| Thumb down | A bad answer | Or a correct one the student didn't like |
 | Asking the same thing again in other words | The first answer missed | Or the student got curious |
 | Copying the answer | It was useful | Copied text can still be wrong |
 | Editing a draft before sending it | The size of the edit shows the distance | The best signal, if your product has it |
-| Contacting the help desk afterwards | The assistant did not solve it | Only visible if you connect the two systems |
+| Contacting the help desk afterwards | The assistant didn't solve it | Only visible if you connect the two systems |
 
-Feedback can also pull you the wrong way. The flattering GPT-4o in <Lesson to="post-training" /> had been trained partly on thumbs up and down. The usual tests looked good and test users liked it, and OpenAI still had to take it back within days. People reward an answer that pleases them, and that is not the same as a right answer.
+Feedback can also pull you the wrong way. The flattering GPT-4o in <Lesson to="post-training" /> had been trained partly on thumbs up and down. The usual tests looked good and test users liked it, and OpenAI still had to take it back within days. People reward an answer that pleases them, and that isn't the same as a right answer.
 
 Used with care, feedback feeds a loop called the **data flywheel**. Use produces traces, traces show failures, failures become test cases, and the better product gets more use. The loop turns only if someone reads the traces.
 
@@ -101,8 +101,8 @@ Ask for the rollback first. A model, a prompt and an index belong together, so g
   options={[
     { label: 'Go back to last month\u2019s version.', why: 'Nothing was deployed, so there is nothing to go back to. If the questions or the pages changed, the old version fails in the same way.' },
     { label: 'Wait for a week of data.', why: 'The number may well be chance, because few people rate anything. Reading takes half an hour, though, and wrong answers may be going out in the meantime.' },
-    { label: 'Read the traces behind the new thumbs down.', why: 'Thirty traces usually show a pattern: one topic, one page, one language. Then you know which part to look at, or that there is no pattern and it was chance.' },
-    { label: 'Switch to a stronger model.', why: 'It costs more, and it does not help if the cause is an outdated page or a new kind of question.' },
+    { label: 'Read the traces behind the new thumbs down.', why: 'Thirty traces usually show a pattern: one topic, one page, one language. Then you know which part to look at, or that there’s no pattern and it was chance.' },
+    { label: 'Switch to a stronger model.', why: 'It costs more, and it doesn’t help if the cause is an outdated page or a new kind of question.' },
   ]}
 />
 

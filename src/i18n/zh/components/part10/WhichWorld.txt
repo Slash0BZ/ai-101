@@ -13,7 +13,7 @@ Predicts meaning, not pixels, such as V-JEPA
 An architecture student wants to turn one photo of a courtyard into something they can load into a 3D program, measure and light.
 一个建筑系学生想把一张庭院的照片变成能放进 3D 软件里的东西，可以测量，可以打光。
 
-They need geometry that stays put and can be exported. Steerable video looks similar for a minute, but there is no model of the courtyard behind it to measure.
+They need geometry that stays put and can be exported. Steerable video looks similar for a minute, but there’s no model of the courtyard behind it to measure.
 需要的是稳定不变、可以导出的几何模型。可以控制的视频，头一分钟看着差不多，但背后没有一个可以测量的庭院模型。
 
 A robot arm has a goal picture. Before each move, it wants to try 500 possible moves in its head and pick the one that ends closest to the goal.

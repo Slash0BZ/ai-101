@@ -31,7 +31,7 @@ It does that in many small steps, called layers. In an open model you can stop a
 
 A **neural network** is a large calculation with adjustable numbers in it. Its basic step is simple: multiply each input by a number, and add up the results. Those numbers are the **weights**, and everything the model has learned is in them.
 
-Here is the smallest useful example, with one unit and three weights. You are doing by hand what training does automatically.
+Here is the smallest useful example, with one unit and three weights. You're doing by hand what training does automatically.
 
 <Weights client:visible />
 
@@ -47,7 +47,7 @@ Until 2017, most language models read a text one word at a time and tried to rem
 
 <Heads client:visible />
 
-Nobody programmed these jobs. The heads settled into them during training because it helped to predict the next word. GPT-2 Large has 720 heads. A few have a job that is easy to name, and most do not.
+Nobody programmed these jobs. The heads settled into them during training because it helped to predict the next word. GPT-2 Large has 720 heads. A few have a job that is easy to name, and most don't.
 
 Words to the right are always grey. A model that writes from left to right may not look ahead, because during training that would mean peeking at the answer.
 
@@ -67,7 +67,7 @@ The nearest noun is “cabinet”, yet “keys” wins. Links like this one keep
 
 ### Word order
 
-There is a gap in this scheme. Comparing queries with keys says nothing about where a word stands, so “dog bites man” and “man bites dog” would look much the same. Models therefore add a **position encoding**, which mixes each word’s position into its numbers. GPT-2 learned one vector for each position. Most current models use **rotary position embedding** (RoPE), which turns the query and the key by an angle that depends on the position, so that a match also reflects how far apart two words are.
+There's a gap in this scheme. Comparing queries with keys says nothing about where a word stands, so “dog bites man” and “man bites dog” would look much the same. Models therefore add a **position encoding**, which mixes each word’s position into its numbers. GPT-2 learned one vector for each position. Most current models use **rotary position embedding** (RoPE), which turns the query and the key by an angle that depends on the position, so that a match also reflects how far apart two words are.
 
 ## Layer by layer
 
@@ -92,9 +92,9 @@ These are all the parts, from the text to the next token. Tap each one.
 This whole pass runs once for every token the model writes. Two consequences matter in practice.
 
 - **Long texts cost more.** Every word is compared with every earlier word, so twice the text means about four times the comparisons. <Lesson to="inside-inference" /> explains how systems avoid repeating most of that work.
-- **You cannot read the reason off the attention.** A head that looks at “keys” is a clue, not an explanation. There are hundreds of heads, and they work together. <Lesson to="alignment-and-interpretability" /> covers what researchers can read so far.
+- **You can't read the reason off the attention.** A head that looks at “keys” is a clue, not an explanation. There are hundreds of heads, and they work together. <Lesson to="alignment-and-interpretability" /> covers what researchers can read so far.
 
-<Story year="2017" title="The picture you will see everywhere">
+<Story year="2017" title="The picture you’ll see everywhere">
 
 This is the original diagram from [Attention Is All You Need](https://arxiv.org/abs/1706.03762), a title that plays on a Beatles song. The paper has been [cited more than 250,000 times](https://en.wikipedia.org/wiki/Attention_Is_All_You_Need), and its drawing turns up in talks, blog posts and job interviews. You can now read it.
 
@@ -121,4 +121,4 @@ This is the original diagram from [Attention Is All You Need](https://arxiv.org/
 
 ## Where these numbers come from
 
-The attention shares and the guesses after each layer were recorded from GPT-2 Large, which OpenAI released in 2019. Current models have the same parts in larger numbers. We compared all 720 heads on these four sentences and picked four with a clear job. To see a guess after an early layer, we sent that layer’s output straight to the final scoring step, a method called the logit lens. Early guesses are rough, because the layers were not trained to be read that way. The spam example is a toy that we made up. The 2017 diagram is Figure 1 of the paper by Vaswani and others, reproduced with the permission printed on its first page. The fading is ours.
+The attention shares and the guesses after each layer were recorded from GPT-2 Large, which OpenAI released in 2019. Current models have the same parts in larger numbers. We compared all 720 heads on these four sentences and picked four with a clear job. To see a guess after an early layer, we sent that layer’s output straight to the final scoring step, a method called the logit lens. Early guesses are rough, because the layers weren't trained to be read that way. The spam example is a toy that we made up. The 2017 diagram is Figure 1 of the paper by Vaswani and others, reproduced with the permission printed on its first page. The fading is ours.

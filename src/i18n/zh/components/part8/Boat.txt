@@ -28,7 +28,7 @@ Each target pays ${TARGET} points and comes back after a few moves. Set the scor
 It never finished. It circles where the points are.
 它一直没到终点。哪里有分，它就在哪里转圈。
 
-It finished, on move ${end}. Until then it kept circling, because the prize for finishing was not going anywhere.
+It finished, on move ${end}. Until then it kept circling, because the prize for finishing wasn’t going anywhere.
 它在第 ${end} 步到了终点。在那之前它一直在转圈，因为终点的奖励又不会跑掉。
 
 It raced, and finished on move ${end}. Now that every move costs something, circling no longer pays.

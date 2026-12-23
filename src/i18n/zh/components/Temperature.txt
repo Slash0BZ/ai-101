@@ -17,13 +17,13 @@ Draw 50 answers
 抽 50 次
 
 Each yellow dot is one draw. <strong>{show(top.t)}</strong> came up {draws[0]} times out of 50.
-每个黄点代表抽一次。50 次里，<strong>{show(top.t)}</strong> 出现了 {draws[0]} 次。
+一个黄点就是抽了一次。50 次里，<strong>{show(top.t)}</strong> 抽中了 {draws[0]} 次。
 
-At zero there is no draw. The top token wins every time.
-Temperature 为 0 时不再抽签，每次都是排第一的 token。
+At zero there’s no draw. The top token wins every time.
+设成 0 就不抽了，每次都是第一名。
 
 Top-p has removed everything except <strong>{show(top.t)}</strong>, so every draw is the same.
-Top-p 把其他 token 都去掉了，只剩 <strong>{show(top.t)}</strong>，所以每次抽到的都一样。
+Top-p 把别的都砍掉了，只剩 <strong>{show(top.t)}</strong>，怎么抽都是它。
 
 The runner-up scored {gap.toFixed(2)} below the leader. Divide by {t.toFixed(1)} and it becomes {(gap / t).toFixed(2)}, so it is {(100 / Math.exp(gap / t)).toFixed(0)}% as likely.
-第二名比第一名低 {gap.toFixed(2)} 分。除以 {t.toFixed(1)} 之后，差距变成 {(gap / t).toFixed(2)}，所以它被抽中的可能性是第一名的 {(100 / Math.exp(gap / t)).toFixed(0)}%。
+第二名比第一名低 {gap.toFixed(2)} 分。除以 {t.toFixed(1)} 以后，差距变成 {(gap / t).toFixed(2)}，被抽中的机会是第一名的 {(100 / Math.exp(gap / t)).toFixed(0)}%。

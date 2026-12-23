@@ -94,7 +94,7 @@
     ]
    }
   ],
-  "verdict": "The answer is right and the setting is not. The search returned all 12 pages, so the model read almost five times as much text to find one sentence. Send two pages instead."
+  "verdict": "The answer is right and the setting isn’t. The search returned all 12 pages, so the model read almost five times as much text to find one sentence. Send two pages instead."
  },
  {
   "id": "missed",

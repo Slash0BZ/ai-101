@@ -56,7 +56,7 @@ export default function Temperature() {
       <div class="lab-foot">
         <button type="button" class="go" onClick={draw}>Draw 50 answers</button>
         <p>{draws ? <>Each yellow dot is one draw. <strong>{show(top.t)}</strong> came up {draws[0]} times out of 50.</>
-          : t === 0 ? <>At zero there is no draw. The top token wins every time.</>
+          : t === 0 ? <>At zero there’s no draw. The top token wins every time.</>
           : rows[1].cut ? <>Top-p has removed everything except <strong>{show(top.t)}</strong>, so every draw is the same.</>
           : <>The runner-up scored {gap.toFixed(2)} below the leader. Divide by {t.toFixed(1)} and it becomes {(gap / t).toFixed(2)}, so it is {(100 / Math.exp(gap / t)).toFixed(0)}% as likely.</>}</p>
       </div>

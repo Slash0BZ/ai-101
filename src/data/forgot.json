@@ -54,7 +54,7 @@
     "text": "If I drop my 3-credit biology class, how many credits will I have left?"
    }
   ],
-  "why": "The conversation starts in the middle, with the question about color printing. Her first messages were dropped to save space. The model did not say that something was missing. It filled the gap with a number."
+  "why": "The conversation starts in the middle, with the question about color printing. Her first messages were dropped to save space. The model didn’t say that something was missing. It filled the gap with a number."
  },
  {
   "kind": "summary",
@@ -79,7 +79,7 @@
  },
  {
   "kind": "missed",
-  "story": "Maya asks whether she will still be full-time. She will not, because full-time means at least 12 credits.",
+  "story": "Maya asks whether she will still be full-time. She won’t, because full-time means at least 12 credits.",
   "q": "If I drop my 3-credit biology class this week, will I still be full-time?",
   "a": "Yes, dropping the 3-credit biology class before the end of week two would still qualify you as full-time, as you’d be enrolled in 11 credits.",
   "sent": [
@@ -112,7 +112,7 @@
     "text": "If I drop my 3-credit biology class this week, will I still be full-time?"
    }
   ],
-  "why": "The 14 credits and the 12-credit rule are both in the text. The model even worked out 11 correctly, and then said yes. More memory would not help. A stronger model might, or a line of code that compares the two numbers."
+  "why": "The 14 credits and the 12-credit rule are both in the text. The model even worked out 11 correctly, and then said yes. More memory wouldn’t help. A stronger model might, or a line of code that compares the two numbers."
  },
  {
   "kind": "never",
@@ -129,6 +129,6 @@
     "text": "If I drop my 3-credit biology class, how many credits will I have left?"
    }
   ],
-  "why": "A new chat starts empty. Yesterday’s messages were never sent, however large the window is. The app has to store facts about a student and add them itself. That is what products call memory."
+  "why": "A new chat starts empty. Yesterday’s messages were never sent, however large the window is. The app has to store facts about a student and add them itself. That’s what products call memory."
  }
 ]

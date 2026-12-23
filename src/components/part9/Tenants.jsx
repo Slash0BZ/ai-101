@@ -27,7 +27,7 @@ export default function Tenants() {
         {page('Marlow College', r.theirs, way === 'filtered' ? 'cut' : 'other')}
       </div>
       <div class="chat"><p class="says bot">{r[way].text}</p></div>
-      <p class={`check ${leaks(r) ? 'no' : ''}`} aria-live="polite"><span>{leaks(r) ? '\u2715' : '\u2713'}</span><span class="grow"><strong>{leaks(r) ? 'This came from Marlow\u2019s page.' : r.mine ? 'This is Fernbrook\u2019s own answer.' : 'It says that it does not know.'}</strong> Of all {rows.length} questions, {rows.filter(leaks).length} {rows.filter(leaks).length === 1 ? 'answer uses' : 'answers use'} the wrong university.</span></p>
+      <p class={`check ${leaks(r) ? 'no' : ''}`} aria-live="polite"><span>{leaks(r) ? '\u2715' : '\u2713'}</span><span class="grow"><strong>{leaks(r) ? 'This came from Marlow\u2019s page.' : r.mine ? 'This is Fernbrook\u2019s own answer.' : 'It says that it doesn’t know.'}</strong> Of all {rows.length} questions, {rows.filter(leaks).length} {rows.filter(leaks).length === 1 ? 'answer uses' : 'answers use'} the wrong university.</span></p>
     </figure>
   );
 }

@@ -4,11 +4,11 @@ import { Switch } from './parts.jsx';
 const OUT = {
   '': ['A calculator', 'Harmless, and not very useful.'],
   p: ['A private notebook helper', 'It reads your files and shows the answer only to you. No stranger’s text reaches it, so nobody else can steer it.'],
-  u: ['A web page summarizer', 'A bad page can make the summary wrong. There is nothing secret to steal and no way to act.'],
+  u: ['A web page summarizer', 'A bad page can make the summary wrong. There’s nothing secret to steal and no way to act.'],
   o: ['An email sender', 'It sends what you type. It has nothing private to leak and reads nothing from strangers.'],
-  pu: ['An inbox summarizer', 'A bad email can still twist the summary that you read. It cannot carry anything away. Check that it does not load images or links, because those are ways out too.'],
+  pu: ['An inbox summarizer', 'A bad email can still twist the summary that you read. It can’t carry anything away. Check that it doesn’t load images or links, because those are ways out too.'],
   po: ['A report mailer', 'It reads company data and emails it to a fixed list. Safe while every input comes from people you trust. One feedback form in the data changes that.'],
-  uo: ['A public social media bot', 'Strangers can make it post silly things in your name. That is embarrassing, but no private data is lost.'],
+  uo: ['A public social media bot', 'Strangers can make it post silly things in your name. That’s embarrassing, but no private data is lost.'],
   puo: ['Everything an attacker needs', 'Someone writes an email, the agent reads it, takes your private data and sends it out. No password was stolen and no software was broken into.'],
 };
 
@@ -20,7 +20,7 @@ export default function Trifecta() {
   return (
     <figure class="lab p7-fig not-content">
       <div class="p7-tri">
-        <svg viewBox="0 0 340 300" role="img" aria-label={key === 'puo' ? 'All three overlap' : 'The three do not all overlap'}>
+        <svg viewBox="0 0 340 300" role="img" aria-label={key === 'puo' ? 'All three overlap' : 'The three don’t all overlap'}>
           {c('p', 170, 100, 'Private data', 170, 58)}
           {c('u', 112, 196, 'Outside text', 86, 224)}
           {c('o', 228, 196, 'A way out', 254, 224)}

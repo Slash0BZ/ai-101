@@ -9,7 +9,7 @@ const WAYS = [
     { way: 'Plan first, small pieces', task: 'Move all payments to a new provider.', how: 'Agree on the plan, then let the agent do one piece at a time. Run the tests after each piece, and keep a way back.' },
   ],
   [
-    { way: 'Vibe coding', task: 'A page that shows your friends’ birthdays as fireworks.', how: 'Describe, run, adjust. If it is wrong you will see it, and nobody gets hurt. Reading the code would cost more than the page is worth.' },
+    { way: 'Vibe coding', task: 'A page that shows your friends’ birthdays as fireworks.', how: 'Describe, run, adjust. If it’s wrong you’ll see it, and nobody gets hurt. Reading the code would cost more than the page is worth.' },
     { way: 'Plan first, read every line', task: 'Change who may open a student’s health record.', how: 'Stay close. The program can run perfectly and still show a record to the wrong person. Somebody who knows the rules has to read the whole change.' },
   ],
 ];

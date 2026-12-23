@@ -40,7 +40,7 @@ Route easy requests to a small model
 60% of requests go to a model that costs a twentieth as much.
 60% 的请求交给价格只有二十分之一的模型。
 
-Some easy-looking requests are not easy. Measure the errors before and after.
+Some easy-looking requests aren’t easy. Measure the errors before and after.
 有些看起来简单的请求并不简单。改之前、改之后都要测错误率。
 
 a month{used > 0 && <>, {Math.round((1 - (read + write) / full) * 100)}% less than before</>}

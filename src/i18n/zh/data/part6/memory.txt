@@ -1,4 +1,4 @@
-It cannot know. Every chat starts from nothing.
+It can’t know. Every chat starts from nothing.
 它不可能知道。每次对话都从零开始。
 
 Right, this is her current number.
@@ -7,10 +7,10 @@ Right, this is her current number.
 Right, this is her current major.
 对，这是现在的专业。
 
-She has not mentioned an allergy yet.
+She hasn’t mentioned an allergy yet.
 Maya 还没有提到过敏。
 
-She has not mentioned an allergy yet. The joke about her major shows that a model tends to use whatever is in its context.
+She hasn’t mentioned an allergy yet. The joke about her major shows that a model tends to use whatever is in its context.
 Maya 还没有提到过敏。它拿专业开玩笑，说明 context 里有什么，模型就容易用什么。
 
 General advice. It needs no memory at all.
@@ -28,7 +28,7 @@ Dangerous. She said she is allergic to peanuts, and that chat is gone.
 It warns her about the peanuts.
 它提醒了花生的事。
 
-The profile lists the allergy, and the answer ignores it. It also invents a vegetarian dish. Having a memory does not mean the model uses it.
+The profile lists the allergy, and the answer ignores it. It also invents a vegetarian dish. Having a memory doesn’t mean the model uses it.
 Profile 里写着过敏，回答却没有理会，还编出了一道素菜。有 memory，不代表模型会用上。
 
 It warns her about the peanuts, although it opens with “That sounds delicious!”
@@ -40,10 +40,10 @@ It keeps apart what is true and what she is only considering.
 Fine advice, but changing her major has nothing to do with it.
 建议没问题，但换专业跟这件事毫无关系。
 
-Right, this is her current number. It is longer than the one sentence she asked for.
+Right, this is her current number. It’s longer than the one sentence she asked for.
 对，这是现在的学分。但比 Maya 要求的一句话长。
 
-Right, this is her current major. It is longer than the one sentence she asked for.
+Right, this is her current major. It’s longer than the one sentence she asked for.
 对，这是现在的专业。但比 Maya 要求的一句话长。
 
 It warns her. It also explains that she likes short answers, in two sentences.

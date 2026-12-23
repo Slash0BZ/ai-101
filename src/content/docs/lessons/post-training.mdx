@@ -15,7 +15,7 @@ After pretraining, a model can continue any text and has no idea that you want s
 
 <Predict client:load
   question="A model has read a large part of the internet and has had no other training. You type “What is the capital of France?” What does it write?"
-  options={['“Paris.”', 'More quiz questions', 'A long article about France', 'Nothing, because it was not told to answer']}
+  options={['“Paris.”', 'More quiz questions', 'A long article about France', 'Nothing, because it wasn’t told to answer']}
   answer={1}
 >
   <p>In both of our runs it went on with more questions, such as “What is the capital of Canada?” On the internet, a question like this often stands in a list of others.</p>
@@ -31,21 +31,21 @@ The first model is a **base model**. It treats your request as the start of a do
 
 ## Learning from examples: instruction tuning
 
-The first step is to show the model many conversations in which an assistant does what it was asked. People write some of them, and stronger models write many more. The model trains on them exactly as before, by predicting the next token. This is **supervised fine-tuning** (SFT), and when the examples are instructions with good answers it is also called **instruction tuning**.
+The first step is to show the model many conversations in which an assistant does what it was asked. People write some of them, and stronger models write many more. The model trains on them exactly as before, by predicting the next token. This is **supervised fine-tuning** (SFT), and when the examples are instructions with good answers it's also called **instruction tuning**.
 
-The conversations contain special tokens that mark who is speaking. That is how the model learns to answer the user and then to stop.
+The conversations contain special tokens that mark who is speaking. That's how the model learns to answer the user and then to stop.
 
-SFT teaches by imitation, so it can only be as good as its examples. It is also hard to write down the perfect answer to an open question. It is much easier to look at two answers and say which one is better.
+SFT teaches by imitation, so it can only be as good as its examples. It's also hard to write down the perfect answer to an open question. It's much easier to look at two answers and say which one is better.
 
 ## Learning from choices: RLHF
 
 This is the idea behind **reinforcement learning from human feedback** (RLHF).
 
 1. The model writes two answers to the same question, and a person picks the better one. This is repeated many thousands of times.
-2. A second model learns to predict these choices. It is called the **reward model**, and it gives any answer a score.
+2. A second model learns to predict these choices. It's called the **reward model**, and it gives any answer a score.
 3. The chat model is trained to write answers that score high.
 
-You are the person. Choose the answers you like, and your reward model learns as you go. Then it judges something new.
+You're the person. Choose the answers you like, and your reward model learns as you go. Then it judges something new.
 
 <Rater client:visible />
 
@@ -59,7 +59,7 @@ The general lesson applies to every kind of training with a score: the model lea
 
 | Method | What is different |
 | --- | --- |
-| **DPO** (direct preference optimization) | Skips the reward model and trains the chat model directly on pairs of better and worse answers. It is simpler, and popular for open models. |
+| **DPO** (direct preference optimization) | Skips the reward model and trains the chat model directly on pairs of better and worse answers. It's simpler, and popular for open models. |
 | **RLAIF** (AI feedback) | Another model does the comparing, which is faster and cheaper than people |
 | **Constitutional AI** | AI feedback based on a written list of principles. The model criticizes and rewrites its own answers with their help. |
 | **Verifiable rewards** | A program checks the answer, for tasks with a right and a wrong. This is how reasoning models are trained. |
@@ -72,7 +72,7 @@ Post-training also teaches **refusal**, which means turning down requests that w
 
 <Refuse client:visible />
 
-A model can fail in both directions. If it helps with fraud, people get hurt. If it refuses a photographer, it is useless, and that is called **over-refusal**. A score for safety that only counts refusals would reward the second mistake, so good tests contain harmless requests that sound dangerous.
+A model can fail in both directions. If it helps with fraud, people get hurt. If it refuses a photographer, it's useless, and that is called **over-refusal**. A score for safety that only counts refusals would reward the second mistake, so good tests contain harmless requests that sound dangerous.
 
 A refusal learned in training is a habit and not a lock. People find ways around it, which <Lesson to="prompt-injection-and-agent-security" /> covers. A product that must never do something needs a check outside the model.
 
@@ -82,7 +82,7 @@ Ask three models the same thing and you get three personalities.
 
 <Character client:visible />
 
-On the first question they do not even agree, and only two of the three give you good advice.
+On the first question they don't even agree, and only two of the three give you good advice.
 
 Some of this is chosen carefully. Companies write down how their model should behave and train it on that text. Anthropic published a new [constitution for Claude](https://www.anthropic.com/news/claude-new-constitution) in January 2026. It explains the reasons behind its values, and it puts safety first and helpfulness last for the cases in which they conflict. Claude uses it to produce training examples and to rank possible answers. OpenAI publishes a similar document called the [Model Spec](https://model-spec.openai.com/).
 
@@ -95,8 +95,8 @@ Some of this is chosen carefully. Companies write down how their model should be
   best={2}
   options={[
     { label: 'Release it. Customers have voted.', why: 'They voted on how an answer felt at that moment. A customer who was wrongly promised a refund also clicks thumbs-up.' },
-    { label: 'Collect more clicks, to be sure.', why: 'More clicks measure the same thing more exactly. They do not tell you whether it is the right thing.' },
-    { label: 'Check a sample of the new answers against the facts and the rules.', why: 'This is what the clicks cannot tell you. Look for promises, agreement with wrong claims, and praise in place of help, and compare with the old version.' },
+    { label: 'Collect more clicks, to be sure.', why: 'More clicks measure the same thing more exactly. They don’t tell you whether it is the right thing.' },
+    { label: 'Check a sample of the new answers against the facts and the rules.', why: 'This is what the clicks can’t tell you. Look for promises, agreement with wrong claims, and praise in place of help, and compare with the old version.' },
     { label: 'Add “do not flatter the user” to the prompt.', why: 'It may hide the problem. First find out whether you have it, and how badly.' },
   ]}
 />

@@ -22,20 +22,20 @@ It works because a model has turned both texts into numbers, and the numbers are
   options={['“The patient is allergic to penicillin” and “The patient is not allergic to penicillin”', '“My laptop won\'t start” and “The computer is not turning on”', 'About the same']}
   answer={0}
 >
-  <p>The two sentences about penicillin score 0.95 out of 1. The two about the laptop score 0.67. The model measures what a text is about, and both patients are about the same thing. It is a poor judge of whether two texts agree.</p>
+  <p>The two sentences about penicillin score 0.95 out of 1. The two about the laptop score 0.67. The model measures what a text is about, and both patients are about the same thing. It’s a poor judge of whether two texts agree.</p>
 </Predict>
 
 ## Meaning as a list of numbers
 
 An **embedding** is a list of numbers that stands for the meaning of a text. A list of numbers is also called a **vector**, and the number of entries is its **dimension**. The small model in this lesson gives every text 384 numbers, whether it is one word or a paragraph. Larger models use about 1,000 to 4,000.
 
-Nobody decides what each number means. During training the model saw many pairs of texts that belong together, such as a question and its answer. It adjusted itself until such pairs got similar numbers and random pairs did not.
+Nobody decides what each number means. During training the model saw many pairs of texts that belong together, such as a question and its answer. It adjusted itself until such pairs got similar numbers and random pairs didn't.
 
 Guess how alike each pair is before you look.
 
 <Pairs client:visible />
 
-Keep three of these in mind. The model is good at spotting the **same topic in different words**. It is weak on **small words that change everything**: “not”, “am” or “pm”, who bit whom. And it only knows **the languages it was trained on**.
+Keep three of these in mind. The model is good at spotting the **same topic in different words**. It's weak on **small words that change everything**: “not”, “am” or “pm”, who bit whom. And it only knows **the languages it was trained on**.
 
 ## Measuring closeness
 
@@ -45,7 +45,7 @@ Think of each embedding as an arrow. Two texts are alike when their arrows point
 
 The figure has two dimensions and the real arrows have hundreds, but the calculation is the same.
 
-There is no fixed score that means “similar”. One model puts unrelated texts near 0, and another puts them near 0.6. Compare scores from the same model with each other, and choose any cutoff by testing it on your own examples.
+There's no fixed score that means “similar”. One model puts unrelated texts near 0, and another puts them near 0.6. Compare scores from the same model with each other, and choose any cutoff by testing it on your own examples.
 
 ## A space with directions
 
@@ -61,7 +61,7 @@ This is the most famous sum in the field. Take the vector of “king”, subtrac
 
 <Analogy client:visible />
 
-The [usual code removes the words you put in](https://www.arxiv.org/pdf/1905.09866) before it answers, and the famous examples rarely mention it. Directions do carry meaning. When a demo looks perfect, ask what it was not allowed to show.
+The [usual code removes the words you put in](https://www.arxiv.org/pdf/1905.09866) before it answers, and the famous examples rarely mention it. Directions do carry meaning. When a demo looks perfect, ask what it wasn't allowed to show.
 
 </Story>
 
@@ -85,7 +85,7 @@ Newer models go further. [Gemini Embedding 2](https://blog.google/innovation-and
 | Recommendations | Suggest items close to the ones you liked |
 | Sorting | Compare a message with an example of each category |
 
-Before you choose an embedding model, check that it covers your languages and your kind of data. Embeddings from two models cannot be compared, even if they have the same length. If you change the model, you have to embed everything again.
+Before you choose an embedding model, check that it covers your languages and your kind of data. Embeddings from two models can't be compared, even if they have the same length. If you change the model, you have to embed everything again.
 
 Language models also start this way. The first thing a chat model does with each token is look up its embedding. What happens after that is the subject of <Lesson to="attention-and-the-transformer" />.
 
@@ -117,4 +117,4 @@ A clinic receives hundreds of messages a day, and many are repeats. Two coding a
 
 ## Where these numbers come from
 
-The sentence scores and the animal map come from all-MiniLM-L6-v2, a small open embedding model that is also used in <Lesson to="rag-end-to-end" />. It is good for seeing how embeddings behave, and newer models are better. The photo scores come from an open copy of CLIP (ViT-B/32). The photos ship with the scikit-image library and are free to reuse. The clinic is invented, and so are its percentages. The word sums use the vectors that Google published in 2013, trained on news articles, with the 400,000 most frequent words.
+The sentence scores and the animal map come from all-MiniLM-L6-v2, a small open embedding model that is also used in <Lesson to="rag-end-to-end" />. It's good for seeing how embeddings behave, and newer models are better. The photo scores come from an open copy of CLIP (ViT-B/32). The photos ship with the scikit-image library and are free to reuse. The clinic is invented, and so are its percentages. The word sums use the vectors that Google published in 2013, trained on news articles, with the 400,000 most frequent words.

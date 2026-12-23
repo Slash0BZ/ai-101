@@ -10,7 +10,7 @@ Your own server. It checks who is asking, gathers the context, calls the model a
 Checks a message before the model reads it, and an answer before the student does.
 在模型读到消息之前检查消息，在学生读到回答之前检查回答。
 
-A waiting line for work that cannot or need not start right now, such as a long report.
+A waiting line for work that can’t or need not start right now, such as a long report.
 给不能马上做、或者不必马上做的工作排队，比如写一份长报告。
 
 The database with conversations, users and unfinished work. The model itself remembers nothing.

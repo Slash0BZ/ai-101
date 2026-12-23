@@ -28,7 +28,7 @@ Pair
 Pair ${k + 1}
 第 ${k + 1} 对
 
-You are off by ${off.toFixed(2)} on average
+You’re off by ${off.toFixed(2)} on average
 你平均差了 ${off.toFixed(2)}
 
 How alike are these?

@@ -26,7 +26,7 @@ export default function Tokenizer() {
       </label>
       <div class="toks" aria-label="The text cut into tokens">
         {tokens.map((t, i) => <span key={i} class={t.text === null ? 'part' : ''}>{t.text === null ? '\u25e6' : t.text.replace(/ /g, '\u00b7').replace(/\n/g, '\u21b5')}</span>)}
-        {!merges && <span class="wait">{failed ? 'The tokenizer did not load. Refresh the page to try again.' : 'Loading the tokenizer'}</span>}
+        {!merges && <span class="wait">{failed ? 'The tokenizer didn’t load. Refresh the page to try again.' : 'Loading the tokenizer'}</span>}
       </div>
       <figcaption aria-live="polite">{merges && <><strong>{tokens.length} {tokens.length === 1 ? 'token' : 'tokens'}</strong> for {chars} characters. A dot stands for a space.{tokens.some((t) => t.text === null) && ' A small circle is a token that holds only part of one character.'}</>}</figcaption>
     </figure>

@@ -52,7 +52,7 @@ export default function Luck() {
         <line x1="0" x2="600" y1="170.5" y2="170.5" />
         {[50, 60, 70, 80, 90, 100].map((v) => <text key={v} x={10 + (v - 50) * 11.6} y="196" text-anchor={v === 50 ? 'start' : v === 100 ? 'end' : 'middle'}>{v}%</text>)}
       </svg>
-      <p class="legend"><span><i class="p5-w" />Scores A could get. It is right 80% of the time</span><span><i class="p5-b" />Scores B could get. It is right {80 + gap}% of the time</span></p>
+      <p class="legend"><span><i class="p5-w" />Scores A could get. It’s right 80% of the time</span><span><i class="p5-b" />Scores B could get. It’s right {80 + gap}% of the time</span></p>
       <div class="p5-odds" aria-live="polite">
         <div class="win" style={{ flexGrow: r.win }}><span>{r.win > 0.12 && show(r.win)}</span></div>
         <div class="tie" style={{ flexGrow: r.tie }} />

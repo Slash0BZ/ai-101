@@ -21,7 +21,7 @@ export default function Energy() {
     <figure class="lab not-content">
       <Seg label="Kind of request" value={id} onChange={setId} options={JOBS} />
       <Slider label="Requests a day" min={0} max={N.length - 1} step={1} value={n} onInput={setN} format={(v) => N[v]} />
-      <p class="p10-result" aria-live="polite"><strong>{wh >= 1000 ? `${(wh / 1000).toFixed(1)} kilowatt-hours` : `${f(wh)} watt-hours`} a day.</strong> That is the same energy as</p>
+      <p class="p10-result" aria-live="polite"><strong>{wh >= 1000 ? `${(wh / 1000).toFixed(1)} kilowatt-hours` : `${f(wh)} watt-hours`} a day.</strong> That’s the same energy as</p>
       <div class="bill p10-four">{THINGS.map((t) => <div key={t.l}><strong>{f(wh / t.wh)}</strong>{t.l}</div>)}</div>
     </figure>
   );

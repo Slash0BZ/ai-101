@@ -28,7 +28,7 @@ Agree on the plan, then let the agent do one piece at a time. Run the tests afte
 A page that shows your friends’ birthdays as fireworks.
 一个用烟花显示朋友生日的页面。
 
-Describe, run, adjust. If it is wrong you will see it, and nobody gets hurt. Reading the code would cost more than the page is worth.
+Describe, run, adjust. If it’s wrong you’ll see it, and nobody gets hurt. Reading the code would cost more than the page is worth.
 描述，运行，调整。错了你会看到，谁也不会受伤。读代码花的功夫，比这个页面还值钱。
 
 Plan first, read every line

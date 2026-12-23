@@ -47,7 +47,7 @@
     "As of today, November 2, 2023, the newest stable version of Python is 3.12.0."
    ],
    "right": 0,
-   "note": "The model states a date that is three years old, and does not say that it is guessing."
+   "note": "The model states a date that is three years old, and doesn’t say that it’s guessing."
   },
   {
    "id": "python-date",
@@ -85,7 +85,7 @@
     "As of December 22, 2026, the newest version of Python is 3.15.3."
    ],
    "right": 10,
-   "note": "One line from the right page fixes it. The model did not learn anything. It read."
+   "note": "One line from the right page fixes it. The model didn’t learn anything. It read."
   }
  ]
 }

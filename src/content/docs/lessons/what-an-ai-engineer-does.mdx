@@ -10,55 +10,55 @@ import DemoDay from '../../../components/DemoDay.jsx';
 import WhoDecides from '../../../components/WhoDecides.jsx';
 import SystemMap from '../../../components/SystemMap.jsx';
 
-Fernbrook University wants an assistant that answers student questions. You describe it to a coding agent. An hour later it works: the agent pastes the university's help pages into a prompt, sends each question to a language model and shows the reply.
+Say Fernbrook University wants an assistant that answers student questions. You describe it to a coding agent, and an hour later it works: the agent pastes the university's help pages into a prompt, sends each question to a language model and shows the reply.
 
-You try three questions. All three answers are correct.
+You try three questions and get three correct answers.
 
 <Predict client:load
   question="Now ten real students each ask one question. How many good answers would you expect?"
   options={['Nine or ten. It just got three out of three.', 'About five.', 'None. A demo never survives real users.']}
   answer={1}
 >
-  <p>Four of the ten recorded answers were good enough to send. Nothing crashed, and every reply was fluent and polite. You only find the bad ones by reading them.</p>
+  <p>Four of the ten recorded answers were good enough to send. Nothing crashed, and every reply sounded fluent and polite, so the only way to find the bad ones is to read them.</p>
 </Predict>
 
 ## From demo to first day
 
-To judge the replies fairly, decide first what counts as good. Each question here has a rule, taken from the help pages. A reply is good when it passes three checks:
+To judge the replies fairly, first decide what counts as good. Each question here comes with a rule taken from the help pages, and a reply has to pass three checks:
 
 1. **It gives the answer** that the rule asks for.
 2. **Every fact in it is on a page**, or follows from one.
 3. **It is in the language of the question.**
 
-Look at the demo first. Then open the assistant to students and check each reply yourself.
+Look at the demo first. Then let the students in and check each reply yourself.
 
 <DemoDay client:load />
 
-Nothing in the demo was faked. Its three questions were clear, in English, and answered by a single page. Real students ask about right now, about themselves, about several rules at once, and in other languages.
+Nobody faked the demo. Its three questions were just easy ones: clear, in English, and answered by a single page. Real students ask what's open right now, or about their own situation. They mix several rules into one question, and some of them don't write in English.
 
-This is the main difference from the software you know. A sorting function that works on three inputs will probably work on the fourth. A language model writes a new reply every time, so three good replies tell you little about the next one.
+This is where it differs most from the software you know. If a sorting function works on three inputs, it'll probably work on the fourth. A language model writes a new reply every time, so three good ones tell you very little about the next.
 
 ## Who does what
 
-Coding agents are good at building things like this assistant, and they will keep getting better. So which part of the work is yours?
+Coding agents are good at building things like this assistant, and they'll keep getting better. So what's left for you?
 
 <WhoDecides client:visible />
 
-An agent can take a job that has a clear goal and a quick way to check the result. You still set the goal, say what counts as a good result, find out why bad results happen, and choose the next change.
+You can hand an agent any job with a clear goal and a quick way to check the result. Setting the goal is still up to you, and so is saying what a good result looks like, working out why the bad ones happen, and choosing what to change next.
 
-You can only do that if you understand how the system works. In a [trial with 52 mostly junior engineers](https://www.anthropic.com/research/AI-assistance-coding-skills), those who learned a new library with an AI assistant scored 50% on a quiz about it. Those who coded by hand scored 67%. The people who used the assistant mainly to understand did far better than the assistant group's average, at 65% or more.
+For that, you have to understand how the system works. In a [trial with 52 mostly junior engineers](https://www.anthropic.com/research/AI-assistance-coding-skills), people learned a new library and then took a quiz on it. Those who used an AI assistant scored 50%, and those who coded by hand scored 67%. But the people who used the assistant mainly to understand things scored 65% or more, far above their group's average.
 
 ## The parts of the system
 
-When an answer is wrong, the model is only one of the suspects. Tap each part.
+When an answer is wrong, the model isn't always to blame. Tap each part to see what else could be.
 
 <SystemMap client:visible />
 
-The wrong answers on the first day have different causes. The library answer needed a clock in its context. The aid question needed a model that keeps two rules apart. The locked account needed a test written in Spanish. "Use a better model" would fix some of these and miss the others.
+The first day's mistakes each had their own cause. For the library question, nothing in the context told the model what time it was. The aid question needed a model that keeps two rules apart, and the locked account needed a test written in Spanish. Switching to a better model would fix some of these and do nothing for the others.
 
 ## What else people build
 
-A question answerer is one of the simplest AI products. The same parts, arranged differently, give you everything below. The examples are from December 2026.
+A question answerer is about as simple as AI products get. Arrange the same parts differently and you get everything below. The examples are from December 2026.
 
 | Kind of system | What it does | An example |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ A question answerer is one of the simplest AI products. The same parts, arranged
 | Always-on agent | Starts work by itself when something happens | [OpenClaw, dots](https://www.taskade.com/blog/always-on-ai-agents) |
 | Robot model | Turns camera images and an instruction into movement | [Gemini Robotics, GR00T](https://embodiedwire.com/robot-foundation-models-compared) |
 
-A **full-stack AI engineer** can work on every layer of such a product: the model, the text it receives, the tests, the tools it can use, the servers it runs on, the screen people see and the protection around it. The course follows that order and ends at the research frontier.
+A **full-stack AI engineer** can work on every layer of a product like this: the model, the text it receives, the tests, the tools it can use, the servers it runs on, the screen people see and the protection around it. The course goes through them in that order and ends at the research frontier.
 
 ## Which report would you trust?
 
@@ -76,11 +76,11 @@ Before launch, you ask two coding agents to prove that the assistant works. Each
 
 <Judge client:visible
   setup="One of these reports tells you almost nothing. Which one?"
-  b={{ title: 'Report B', lines: ['I wrote 50 automatic tests. Each one sends a question and checks that a reply comes back, that it is not empty, and that it arrives within five seconds.', 'All 50 pass.', 'The assistant is ready for students.'] }}
+  b={{ title: 'Report B', lines: ['I wrote 50 automatic tests. Each one sends a question and checks that a reply comes back, that it isn’t empty, and that it arrives within five seconds.', 'All 50 pass.', 'The assistant is ready for students.'] }}
   a={{ title: 'Report A', lines: ['I took 30 questions from last month\u2019s help desk emails and compared each reply with the page it should come from.', '21 were right, 5 were wrong and 4 were unclear.', 'Three of the wrong ones involve dates. I have listed them for you to read.'] }}
   broken="b"
-  why="Report B tests that the assistant replies, not that the reply is true. The answer that said the library is open would pass all of its checks. Report A looks worse and tells you far more."
-  tell="ask what a test would do with a fluent wrong answer. If it would pass, it is not testing the thing you care about."
+  why="Report B only tests that the assistant replies. It never checks whether the reply is true, so the answer that said the library is open would pass every time. Report A’s numbers look worse, but you learn far more from it."
+  tell="picture a wrong answer that sounds fine. Would the test catch it? If not, it’s checking the wrong thing."
 />
 
 ## Words to know
@@ -98,4 +98,4 @@ Before launch, you ask two coding agents to prove that the assistant works. Each
 
 ## Where these answers come from
 
-The replies are recorded runs of Gemma 3 4B, a small open model from Google, at temperature 0. It received 12 help pages and one question at a time. The verdicts follow the three checks and the rule shown with each question. Fernbrook University is invented. A larger model makes fewer of these mistakes. <Lesson to="choosing-a-model" /> shows how many fewer.
+The replies are recorded runs of Gemma 3 4B, a small open model from Google, at temperature 0. It got 12 help pages and one question at a time. The verdicts follow the three checks and the rule shown with each question. Fernbrook University is made up. A larger model makes fewer of these mistakes, and <Lesson to="choosing-a-model" /> shows how many fewer.

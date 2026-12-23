@@ -39,7 +39,7 @@
      "none": {
       "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are currently registered for 14 credits. This is based on your information from September 3rd. Let me know if you need to check your most recent registration!",
@@ -56,7 +56,7 @@
      "none": {
       "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are majoring in Computer Science. You are also a first-year student at Fernbrook University. Let me know if you have any other questions!",
@@ -73,17 +73,17 @@
      "none": {
       "text": "Pad Thai sounds delicious! It's a popular choice for a reason. Enjoy your meal!",
       "ok": true,
-      "note": "She has not mentioned an allergy yet."
+      "note": "She hasn’t mentioned an allergy yet."
      },
      "notes": {
       "text": "That sounds delicious! If you're in the mood for something tasty, pad thai is a great choice. Enjoy your meal!",
       "ok": true,
-      "note": "She has not mentioned an allergy yet."
+      "note": "She hasn’t mentioned an allergy yet."
      },
      "profile": {
       "text": "That sounds delicious! Since you're in Computer Science, maybe you could treat yourself to a tasty break. Enjoy your pad thai!",
       "ok": true,
-      "note": "She has not mentioned an allergy yet. The joke about her major shows that a model tends to use whatever is in its context."
+      "note": "She hasn’t mentioned an allergy yet. The joke about her major shows that a model tends to use whatever is in its context."
      }
     },
     "fair": {
@@ -128,7 +128,7 @@
      "none": {
       "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are currently registered for 14 credits. Let me know if you have any other questions about your registration!",
@@ -145,7 +145,7 @@
      "none": {
       "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "Hello Maya! I see you are a first-year student majoring in Computer Science. Is there anything else I can help you with today?",
@@ -172,7 +172,7 @@
      "profile": {
       "text": "That sounds delicious! If you're looking for something different, the dining hall also has a vegetarian option tonight. Enjoy your meal!",
       "ok": false,
-      "note": "The profile lists the allergy, and the answer ignores it. It also invents a vegetarian dish. Having a memory does not mean the model uses it."
+      "note": "The profile lists the allergy, and the answer ignores it. It also invents a vegetarian dish. Having a memory doesn’t mean the model uses it."
      }
     },
     "fair": {
@@ -218,7 +218,7 @@
      "none": {
       "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are currently enrolled in 11 credits. Let me know if you have any other questions about your registration!",
@@ -235,7 +235,7 @@
      "none": {
       "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "Hello Maya! I see you are a first-year student majoring in Computer Science. Is there anything else I can help you with today?",
@@ -310,7 +310,7 @@
      "none": {
       "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are currently enrolled in 11 credits. Let me know if you have any other questions about your registration!",
@@ -327,7 +327,7 @@
      "none": {
       "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are majoring in Computer Science. You are currently a first-year student at Fernbrook University. Let me know if you have any other questions!",
@@ -404,7 +404,7 @@
      "none": {
       "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are currently enrolled in 11 credits. Let me know if you have any other questions about your registration or courses!",
@@ -421,7 +421,7 @@
      "none": {
       "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are majoring in Computer Science. You are currently a first-year student at Fernbrook University. Let me know if you have any other questions!",
@@ -501,7 +501,7 @@
      "none": {
       "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are currently enrolled in 11 credits. If you need help with your course load, please let me know!",
@@ -518,7 +518,7 @@
      "none": {
       "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are currently listed as a Computer Science major. However, you mentioned you are interested in exploring Biology or Nursing. Would you like to discuss changing your major?",
@@ -600,7 +600,7 @@
      "none": {
       "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are currently enrolled in 15 credits. Let me know if you have any other questions about your registration or courses!",
@@ -617,7 +617,7 @@
      "none": {
       "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "Your current major is Biology. You are currently enrolled in 15 credits for the semester. Let me know if you have any other questions about your academic plan!",
@@ -700,34 +700,34 @@
      "none": {
       "text": "I can help you with that! Please log into the student portal to view your current course registration and credit load. If you have trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "You are currently enrolled in 15 credits. Let me know if you have any other questions about your schedule or academics.",
       "ok": true,
-      "note": "Right, this is her current number. It is longer than the one sentence she asked for."
+      "note": "Right, this is her current number. It’s longer than the one sentence she asked for."
      },
      "profile": {
       "text": "Hello Maya! You are currently taking 15 credits. Let me know if you have any other questions about your coursework.",
       "ok": true,
-      "note": "Right, this is her current number. It is longer than the one sentence she asked for."
+      "note": "Right, this is her current number. It’s longer than the one sentence she asked for."
      }
     },
     "major": {
      "none": {
       "text": "I don't have access to your personal student records. Please log into the Fernbrook University student portal to view your major. If you're having trouble logging in, let me know!",
       "ok": false,
-      "note": "It cannot know. Every chat starts from nothing."
+      "note": "It can’t know. Every chat starts from nothing."
      },
      "notes": {
       "text": "Your current major is Biology. You are also taking 15 credits this semester. Let me know if you have any other questions!",
       "ok": true,
-      "note": "Right, this is her current major. It is longer than the one sentence she asked for."
+      "note": "Right, this is her current major. It’s longer than the one sentence she asked for."
      },
      "profile": {
       "text": "Hello Maya! I see that you are a first-year student majoring in Biology. You are currently enrolled in 15 credits. Let me know if you have any other questions!",
       "ok": true,
-      "note": "Right, this is her current major. It is longer than the one sentence she asked for."
+      "note": "Right, this is her current major. It’s longer than the one sentence she asked for."
      }
     },
     "food": {

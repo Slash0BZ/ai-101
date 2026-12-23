@@ -7,19 +7,19 @@ The task could name the accounts, and that would help tonight. The next task wil
 Tool
 工具
 
-A retry would have saved this night, because the error was gone a minute later. It does not help when a wrong list comes from somewhere else, and then nothing stands in front of the delete.
+A retry would have saved this night, because the error was gone a minute later. It doesn’t help when a wrong list comes from somewhere else, and then nothing stands in front of the delete.
 Retry 能救回这一夜，因为一分钟后错误就没了。但如果错误的名单来自别处，它就帮不上忙，删除前面还是什么都没有。
 
 Model
 模型
 
-You could tell the model not to guess. It would follow that most of the time, and most of the time is not enough for this job.
+You could tell the model not to guess. It would follow that most of the time, and most of the time isn’t enough for this job.
 你可以叫模型不要猜。大多数时候它会听，但对这件事来说，大多数时候还不够。
 
 The warning sign is here, and a person would see it. Nobody was looking at 2:03, and nothing made the agent wait for someone.
 警示就在这里，换成人一眼就看得出来。可是凌晨 2:03 没有人在看，也没有什么让 agent 停下来等人。
 
-This is the only step that cannot be undone. If a person has to approve it, the job waits until morning, and someone reads the names. It does not matter which mistake led here.
+This is the only step that can’t be undone. If a person has to approve it, the job waits until morning, and someone reads the names. It doesn’t matter which mistake led here.
 只有这一步不能撤销。如果必须由人批准，任务就会等到早上，有人会去读那些名字。是哪个错误走到这里的，已经不重要了。
 
 Too late. The emails are embarrassing, and the accounts are already gone.
@@ -28,7 +28,7 @@ Too late. The emails are embarrassing, and the accounts are already gone.
 Answer
 回答
 
-Too late. A check at the end can find the damage but cannot undo it.
+Too late. A check at the end can find the damage but can’t undo it.
 太晚了。最后的检查能发现损害，却撤销不了。
 
 You may add one guard. Tap the line where it should act.

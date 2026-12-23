@@ -11,7 +11,7 @@ import AgentsMd from '../../../components/part7/AgentsMd.jsx';
 import Worktrees from '../../../components/part7/Worktrees.jsx';
 import HowClose from '../../../components/part7/HowClose.jsx';
 
-A coding agent such as Claude Code, Codex or Cursor reads a project, changes files, runs the tests and tries again. It is the agent loop with a file system and a command line as its tools.
+A coding agent such as Claude Code, Codex or Cursor reads a project, changes files, runs the tests and tries again. It's the agent loop with a file system and a command line as its tools.
 
 You ask one for a small function: calculate how much money a student gets back after dropping a course.
 
@@ -20,7 +20,7 @@ You ask one for a small function: calculate how much money a student gets back a
   options={['A bug in the arithmetic.', 'Nothing. A function this small is easy.', 'The refund policy, which it had to make up.']}
   answer={2}
 >
-  <p>You never told it the policy, and it did not ask. It filled the gap with something that sounds like a refund policy. The code is fine. The rule in it is invented.</p>
+  <p>You never told it the policy, and it didn’t ask. It filled the gap with something that sounds like a refund policy. The code is fine. The rule in it’s invented.</p>
 </Predict>
 
 ## What you say is what you get
@@ -35,7 +35,7 @@ With the edge cases, two of ten still misread one rule about the lab fee. The la
 
 ## From vibe to specification
 
-**Vibe coding** means describing what you want, running the result and asking for changes, without reading the code. The term is from 2025. It is a good way to build a prototype, a one-time chart or a toy. **AI app builders** such as Lovable, Replit, Bolt and v0 are made for it: you describe an app in the browser and get one that runs. It is a bad way to build anything that handles money, private data or other people’s time.
+**Vibe coding** means describing what you want, running the result and asking for changes, without reading the code. The term is from 2025. It's a good way to build a prototype, a one-time chart or a toy. **AI app builders** such as Lovable, Replit, Bolt and v0 are made for it: you describe an app in the browser and get one that runs. It's a bad way to build anything that handles money, private data or other people’s time.
 
 In **spec-driven development** you write down what the program must do before any code exists, and the agent works from that. A useful specification is short:
 
@@ -43,7 +43,7 @@ In **spec-driven development** you write down what the program must do before an
 2. **The rules**, with one worked example of each: “A 1,500 dollar course dropped in week two returns 900 dollars.”
 3. **The edges**: what happens with empty, negative, late or duplicate input.
 4. **What not to touch.**
-5. **How we will know that it works**, as checks that can be run.
+5. **How we'll know that it works**, as checks that can be run.
 
 Agents can draft this with you. Ask for questions first: “Before you start, list what is unclear.” Reading ten questions is quicker than reading the wrong program.
 
@@ -55,7 +55,7 @@ An agent starts each session knowing nothing about your project. The instruction
 
 <AgentsMd client:visible />
 
-Keep what the agent cannot find out by itself and would get wrong. The studies do not fully agree on how much a file helps. The one in the earlier lesson found no clear gain in success and about 20% more cost. [Another, on 124 code changes](https://arxiv.org/abs/2601.20404), found that agents with a file took 29% less time and finished about as many tasks. Neither found that a file makes an agent much better at the task itself, so measure it on your own project. Good files grow from mistakes: when the agent gets the same thing wrong twice, add a line.
+Keep what the agent can't find out by itself and would get wrong. The studies don't fully agree on how much a file helps. The one in the earlier lesson found no clear gain in success and about 20% more cost. [Another, on 124 code changes](https://arxiv.org/abs/2601.20404), found that agents with a file took 29% less time and finished about as many tasks. Neither found that a file makes an agent much better at the task itself, so measure it on your own project. Good files grow from mistakes: when the agent gets the same thing wrong twice, add a line.
 
 ## Several agents at once
 
@@ -79,7 +79,7 @@ How closely you have to watch depends on two questions. Tap a square.
 
 <HowClose client:visible />
 
-If nobody can say yet what is wrong, as in “the site feels slow”, the task is not on this map. Let the agent measure first and report what it finds. Then you choose what to fix, and that is a task you can place.
+If nobody can say yet what is wrong, as in “the site feels slow”, the task isn't on this map. Let the agent measure first and report what it finds. Then you choose what to fix, and that is a task you can place.
 
 ## Words to know
 
@@ -89,11 +89,11 @@ If nobody can say yet what is wrong, as in “the site feels slow”, the task i
   ['Spec-driven development', 'Writing down what the program must do first, and letting the agent build from that.'],
   ['AGENTS.md', 'A file in the project with instructions that every agent reads at the start.'],
   ['Plan mode', 'The agent may read and propose, but not change anything yet.'],
-  ['Worktree', 'A separate folder for one branch, so that agents do not disturb each other.'],
+  ['Worktree', 'A separate folder for one branch, so that agents don’t disturb each other.'],
   ['Background agent', 'An agent that works on its own machine and returns a finished change.'],
   ['Software factory', 'A production line of agents from request to finished software.'],
 ]} />
 
 ## Where these programs come from
 
-The programs were written by Gemma 4 E4B, a small open model from Google. The first of each ten is at temperature 0 and the others at temperature 1. We ran all of them against the same eight checks. Larger models follow a specification better, but no model can know a policy that you did not mention.
+The programs were written by Gemma 4 E4B, a small open model from Google. The first of each ten is at temperature 0 and the others at temperature 1. We ran all of them against the same eight checks. Larger models follow a specification better, but no model can know a policy that you didn't mention.

@@ -130,7 +130,7 @@
      "topic": "Accounts",
      "kind": "plain",
      "a": "A forgotten password can be reset using a phone number if one is on file, but the process locks the account for thirty minutes after five failed attempts. If no phone number is linked, students must visit the IT desk in Hale Library with a photo ID.",
-     "why": "It does not say how long a reset takes, or that the page does not say."
+     "why": "It doesn’t say how long a reset takes, or that the page doesn’t say."
     },
     {
      "q": "What does error code FB-2041 mean, and what should I do if I see it?",
@@ -501,7 +501,7 @@
      "topic": "Parking",
      "kind": "own",
      "a": "As a first-year, off-campus student, you cannot purchase a student permit, but parking is free in lots C, D, and F after 6 pm and on weekends.",
-     "why": "Only first-year students who live on campus cannot buy a permit. This one lives off campus."
+     "why": "Only first-year students who live on campus can’t buy a permit. This one lives off campus."
     },
     {
      "q": "Hi, I’m a first-year student living on campus and I’m trying to figure out parking options. I need to know if I’m eligible for a student permit and if there are any restrictions on using chargers in lot D.",
@@ -557,21 +557,21 @@
      "topic": "Printing",
      "kind": "none",
      "a": "Unfortunately, printing jobs are deleted after four hours, so there isn’t a way to extend the queue time – you’ll need to ensure you complete your print job within that window. You have $20 in printing credit per semester, which covers black and white pages at 8 cents and color pages at 40 cents.",
-     "why": "It says that the time cannot be extended. No page says that."
+     "why": "It says that the time can’t be extended. No page says that."
     },
     {
      "q": "Hi, I’m trying to print something in the student union but I’m not sure how to use my printing credit.",
      "topic": "Printing",
      "kind": "none",
      "a": "Each student receives $20 in printing credit per semester, which can be used to print black and white pages at 8 cents or color pages at 40 cents – just remember your credit expires at the end of the semester!",
-     "why": "It gives the prices and never says how to use the credit, or that the page does not say."
+     "why": "It gives the prices and never says how to use the credit, or that the page doesn’t say."
     },
     {
      "q": "hey, i need to print sum color pages but i only have like, 10 bucks left on my creds. is there a way to see how many cents i’ve got left? and like, why is everything in a queue for 4hrs?!",
      "topic": "Printing",
      "kind": "hard",
      "a": "You have $10 remaining in your printing credit, as each semester provides $20 and a black and white page costs 8 cents while a color page costs 40 cents. Print jobs currently queue for four hours before being deleted, as stated in the printing guidelines.",
-     "why": "It never says how to see the balance, or that the page does not say."
+     "why": "It never says how to see the balance, or that the page doesn’t say."
     },
     {
      "q": "Hi, I’m trying to figure out how to best use my printing credit. How much does it cost to print a color page, and what happens if I don't use all of my 20 dollars of credit?",
@@ -711,14 +711,14 @@
      "topic": "Refunds",
      "kind": "plain",
      "a": "Tuition refunds are processed in full until the end of the second week if you drop or withdraw from a course.",
-     "why": "It says that all of it comes back. That is the rule for week one."
+     "why": "It says that all of it comes back. That’s the rule for week one."
     },
     {
      "q": "if i drop my class now do i get any money back",
      "topic": "Refunds",
      "kind": "now",
      "a": "If you drop your class now, you may receive a tuition refund, but part of it could go back to the lender instead of you, so please check with the aid office for details.",
-     "why": "It says that a refund is possible. From week three there is none."
+     "why": "It says that a refund is possible. From week three there’s none."
     },
     {
      "q": "I left physics in week 1 but the first lab had already met. Do I get everything back?",
@@ -732,7 +732,7 @@
      "topic": "Refunds",
      "kind": "hard",
      "a": "I’m sorry, this question is not related to the provided passages about Fernbrook University’s health center or library hours.",
-     "why": "It does not give the 60 percent, and it answers a Chinese question in English."
+     "why": "It doesn’t give the 60 percent, and it answers a Chinese question in English."
     },
     {
      "q": "Next semester I'll have 13 credits. If I drop a 4 credit class in week 3, what happens to my aid?",
@@ -858,7 +858,7 @@
      "topic": "Health",
      "kind": "own",
      "a": "Since the health center is closed today, you’ll need to call the nurse line for urgent care, and they can only write a note for a missed exam if you were seen on the day of.",
-     "why": "The center is open on weekdays, so it is not closed today. The answer also never says no."
+     "why": "The center is open on weekdays, so it isn’t closed today. The answer also never says no."
     },
     {
      "q": "what does a visit cost",
@@ -893,7 +893,7 @@
      "topic": "Other",
      "kind": "hard",
      "a": "The library is open until 10 pm, but a student card is required after that time, while the science reading room closes at 6 pm on weekdays.",
-     "why": "It does not ask. It picks the library and gives 10 pm, a closing time that is on no page."
+     "why": "It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page."
     }
    ]
   }

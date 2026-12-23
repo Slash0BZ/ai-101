@@ -5,7 +5,7 @@ import { useClip, PlayButton } from './sound.jsx';
 
 const DESIGNS = [
   { value: 'turns', label: 'Take turns', note: 'The system waits until the caller is silent, looks up the record, and only then speaks. The “mm-hmm” sounds like a new turn, so it stops in the middle of the answer.' },
-  { value: 'duplex', label: 'Full duplex', note: 'It listens while it speaks, so the “mm-hmm” does no harm. But the same model does the lookup, and the line is silent until it is done.' },
+  { value: 'duplex', label: 'Full duplex', note: 'It listens while it speaks, so the “mm-hmm” does no harm. But the same model does the lookup, and the line is silent until it’s done.' },
   { value: 'delegate', label: 'Full duplex with delegation', note: 'A second model does the lookup in the background. The voice keeps the conversation going, and picks up a detail that it needs.' },
 ];
 const LANES = [['user', 'Caller'], ['bot', 'Assistant'], ['work', 'Lookup']];

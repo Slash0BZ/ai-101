@@ -11,7 +11,7 @@ import Rush from '../../../components/part9/Rush.jsx';
 import Guard from '../../../components/part9/Guard.jsx';
 import Tenants from '../../../components/part9/Tenants.jsx';
 
-Fernbrook's assistant works on your laptop. It is one web page. When a student sends a message, the page calls the model provider directly, using your secret key. A coding agent wrote it in ten minutes.
+Fernbrook's assistant works on your laptop. It's one web page. When a student sends a message, the page calls the model provider directly, using your secret key. A coding agent wrote it in ten minutes.
 
 <Predict client:load
   question="You put the page online as it is. What goes wrong first?"
@@ -48,16 +48,16 @@ Model providers limit how many requests or tokens you may send in a minute. This
 This is a simulation with simple rules, not a recording.
 
 - **Retry at once** feels natural and fails. All the refused calls come back together, hit the same limit, and many give up after three tries.
-- **Wait, then retry** spreads them out. Each wait is longer than the last, with a bit of chance so that they do not all return in the same second. This is called **exponential backoff with jitter**.
+- **Wait, then retry** spreads them out. Each wait is longer than the last, with a bit of chance so that they don't all return in the same second. This is called **exponential backoff with jitter**.
 - **A queue** wastes no calls, because it never sends more than the limit. It needs a page that can say "you are next".
 
-Limits also work in your favor. Give each student a limit of their own, and one person with a script cannot use up everyone's share.
+Limits also work in your favor. Give each student a limit of their own, and one person with a script can't use up everyone's share.
 
 ## When the provider is down
 
 Large providers fail for a few hours every few months. In the 90 days before 4 September 2026, ChatGPT was down for [about 8 hours and Claude for about 13](https://www.notebookcheck.net/ChatGPT-and-Claude-downtime-8-and-13-hours-in-the-past-90-days.1388355.0.html), by their own status pages. On 3 September [both had trouble on the same day](https://www.requesty.ai/blog/correlated-provider-outage-september-2026).
 
-A **model gateway** puts all model calls behind one door. When provider A fails, it sends the call to provider B. That is a **fallback**. The gateway is also the natural place for keys, budgets and token counts. [LiteLLM](https://github.com/BerriAI/litellm), [OpenRouter](https://openrouter.ai/) and [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) are examples.
+A **model gateway** puts all model calls behind one door. When provider A fails, it sends the call to provider B. That's a **fallback**. The gateway is also the natural place for keys, budgets and token counts. [LiteLLM](https://github.com/BerriAI/litellm), [OpenRouter](https://openrouter.ai/) and [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) are examples.
 
 A fallback can also be simpler than a second model. Showing the three best help pages without any generated answer is often good enough for an hour.
 
@@ -69,7 +69,7 @@ Try three ways to do it, and move the line for the two models.
 
 <Guard client:visible />
 
-The word list holds the student who has been hacked and passes the one who asks where Dana Whitfield lives. The smallest model holds nearly everything. The 4B model is far better, and still no position of the line is right for all 24 messages. Set the line at 50% and look at the message about a threat. It is held, and the student who wrote it needs an answer tonight.
+The word list holds the student who has been hacked and passes the one who asks where Dana Whitfield lives. The smallest model holds nearly everything. The 4B model is far better, and still no position of the line is right for all 24 messages. Set the line at 50% and look at the message about a threat. It's held, and the student who wrote it needs an answer tonight.
 
 Every guardrail makes two kinds of mistakes, and moving the line trades one for the other. Decide which one hurts more. Then give held messages somewhere to go, such as a person or a phone number.
 
@@ -93,7 +93,7 @@ This mistake is common. A developer who [read the code of more than 200 self-hos
 
 <Judge client:visible
   setup="Two coding agents set up a second provider. Which setup will let you down on the day you need it?"
-  a={{ title: 'Setup A', lines: ['Provider B is configured in the gateway. I blocked provider A for a minute and the call went to provider B.', 'It returned status 200 in 1.4 seconds.', 'If A fails, students will not notice.'] }}
+  a={{ title: 'Setup A', lines: ['Provider B is configured in the gateway. I blocked provider A for a minute and the call went to provider B.', 'It returned status 200 in 1.4 seconds.', 'If A fails, students won’t notice.'] }}
   b={{ title: 'Setup B', lines: ['I ran our 60 test questions through provider B with the same prompt. It got 41 right. Provider A gets 52.', 'After I changed the format instructions for B, it got 50.', 'The gateway now uses a separate prompt for B and alerts us when it switches.'] }}
   broken="a"
   why="Setup A proves that a reply comes back, not that the reply is good. A prompt that was tuned for one model often does worse on another. Setup B found that out before the students did."

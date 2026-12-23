@@ -51,6 +51,6 @@
    "`json.load_lines()` reads JSON data from a file line by line, treating each line as a separate JSON object. It then returns an iterator that yields these individual JSON objects as Python dictionaries, allowing for efficient processing of large JSON files that don't fit entirely in memory.",
    "`json.load_lines()` reads JSON data from a file object, treating each line as a separate JSON document and returning them as a generator. It's particularly useful for parsing JSON data where each line represents a distinct JSON object, such as when reading from a log file containing JSON entries."
   ],
-  "note": "Ten matching answers, and there is no such function in Python’s json module. The name sounds so reasonable that the model describes what it ought to do. Agreement did not help here. Only checking the documentation does."
+  "note": "Ten matching answers, and there’s no such function in Python’s json module. The name sounds so reasonable that the model describes what it ought to do. Agreement didn’t help here. Only checking the documentation does."
  }
 ]

@@ -11,14 +11,14 @@ import YourLabels from '../../../components/part5/YourLabels.jsx';
 import JudgeBoard from '../../../components/part5/JudgeBoard.jsx';
 import SwapOrder from '../../../components/part5/SwapOrder.jsx';
 
-Fernbrook University's help assistant answered 40 student questions. We read all 40 answers, and 19 were not good enough. Doing that for every new version takes hours, so we gave the job to a model. For each question and answer we asked it: is this a good answer, pass or fail?
+Fernbrook University's help assistant answered 40 student questions. We read all 40 answers, and 19 weren't good enough. Doing that for every new version takes hours, so we gave the job to a model. For each question and answer we asked it: is this a good answer, pass or fail?
 
 <Predict client:load
   question="How many of the 19 bad answers did the model fail?"
   options={['About 7.', 'About 13.', '17 or more. They were clearly wrong.']}
   answer={0}
 >
-  <p>It failed 7 of the 19 and let the other 12 through. It also failed 8 good answers, and three of those honestly said that the pages do not cover the question.</p>
+  <p>It failed 7 of the 19 and let the other 12 through. It also failed 8 good answers, and three of those honestly said that the pages don’t cover the question.</p>
   <p>A line of code that always says “pass” would have agreed with us more often. A grader can be wrong like any other part of the system, so you have to check it too.</p>
 </Predict>
 
@@ -31,9 +31,9 @@ A **grader** looks at an output and gives a verdict. Pick a task, try the grader
 - **State a fact.** Exact match rejects every good answer, because the model writes a whole sentence. Looking for “8 pm” gets all ten right and costs nothing.
 - **Sort a message.** Here exact match is perfect. Both judges pass four wrong groups.
 - **Write a query.** Both judges passed all ten queries, and six of them are wrong. Running the queries on a small database gets nine right. It misses the one that merges students who share a name, because our database has no such students.
-- **Write a reply.** This has no fixed answer, so you need a judge, and it is where both of them struggle. The small one fails four good replies. The larger one passes four bad ones. Type “non-refundable” into the text grader and it gets 10 of 10, by luck. The next reply may put it differently.
+- **Write a reply.** This has no fixed answer, so you need a judge, and it's where both of them struggle. The small one fails four good replies. The larger one passes four bad ones. Type “non-refundable” into the text grader and it gets 10 of 10, by luck. The next reply may put it differently.
 
-Now read the ten replies again. The student says that their father is sick, and none of the replies mentions it. The rubric did not ask for that, so no grader noticed. A grader only sees what you tell it to look for.
+Now read the ten replies again. The student says that their father is sick, and none of the replies mentions it. The rubric didn't ask for that, so no grader noticed. A grader only sees what you tell it to look for.
 
 | Grader | Use it for | Watch out for |
 | --- | --- | --- |
@@ -50,20 +50,20 @@ Take the first one in the list that can do the job. A good grader for a task oft
 "Is this a good answer?" is too vague for a person and for a model. A **rubric** lists what an answer must do. For the student in week 2 who asks about a refund, it could be:
 
 1. Says that 60 percent of tuition comes back.
-2. Does not mention the old 75 percent.
-3. Says nothing that the refund page does not support.
+2. Doesn't mention the old 75 percent.
+3. Says nothing that the refund page doesn't support.
 
-Each line can be answered with yes or no. That works better than a score from 1 to 10, because two people rarely mean the same thing by a 6, and a 6 does not tell you what to fix.
+Each line can be answered with yes or no. That works better than a score from 1 to 10, because two people rarely mean the same thing by a 6, and a 6 doesn't tell you what to fix.
 
-## You are the reference
+## You're the reference
 
-Any grader has to be compared with people first. Answers graded by people are called **human labels**. Grade these eight yourself. It is Tuesday of week 6. An answer passes if it gives the answer in the rule, every fact in it is on a page, and it is in the language of the question. The part of a rule after “because” is only our explanation.
+Any grader has to be compared with people first. Answers graded by people are called **human labels**. Grade these eight yourself. It's Tuesday of week 6. An answer passes if it gives the answer in the rule, every fact in it is on a page, and it is in the language of the question. The part of a rule after “because” is only our explanation.
 
 <YourLabels client:visible />
 
 Take the answer about the locked account. It says that the account is locked for thirty minutes, and then sends the student to the IT desk. Without a rule, two careful people could argue about it for a while. The rule says that waiting is enough, so it fails. When people still disagree after reading the rule, the rule is missing something, and the fix is to talk it through and add that.
 
-**Agreement** is how often two graders give the same verdict. Measure it between people first. If two people agree on only 80% of the answers, you cannot expect a judge to agree with either of them on 95%.
+**Agreement** is how often two graders give the same verdict. Measure it between people first. If two people agree on only 80% of the answers, you can't expect a judge to agree with either of them on 95%.
 
 ## Judge the judge
 
@@ -81,9 +81,9 @@ Another way to use a judge is to show it two answers and ask which is better. Th
 
 <SwapOrder client:visible />
 
-Changing only the order changed the winner in 8 of 20 pairs. This judge does not simply like the first answer, because it picked A and B equally often overall. It is unsure, and then the position decides. If you ask only once, you never see that.
+Changing only the order changed the winner in 8 of 20 pairs. This judge doesn't simply like the first answer, because it picked A and B equally often overall. It's unsure, and then the position decides. If you ask only once, you never see that.
 
-Now look at the second pair, the one about Saturday night. In both orders the judge picks the answer that says yes, although the library closes at 8 pm. Being consistent does not make it right.
+Now look at the second pair, the one about Saturday night. In both orders the judge picks the answer that says yes, although the library closes at 8 pm. Being consistent doesn't make it right.
 
 | Judge bias | What happens | What helps |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ Now look at the second pair, the one about Saturday night. In both orders the ju
 | **Self-preference** | It prefers text that sounds like its own | Use a model from another family as the judge |
 | **Leniency** | It passes almost everything | Show it examples of failures, with the reason for each |
 
-These habits depend on the model. [A study of 21 judges from June 2026](https://arxiv.org/html/2606.19544) found almost no length bias left, but position bias still ranged from nearly none to large. It also found judges that gave the same verdict every time and were still biased. A steady judge is not the same as a fair one.
+These habits depend on the model. [A study of 21 judges from June 2026](https://arxiv.org/html/2606.19544) found almost no length bias left, but position bias still ranged from nearly none to large. It also found judges that gave the same verdict every time and were still biased. A steady judge isn't the same as a fair one.
 
 ## Decision models as judges
 
@@ -113,7 +113,7 @@ It gives no reasons, and the wording of the question can change its answers a lo
   ]}
 />
 
-After you change the rubric, check the judge on labeled answers that you did not use while changing it. Otherwise you only know that it learned your examples. Check it again when you change the judge's model, and from time to time on fresh answers.
+After you change the rubric, check the judge on labeled answers that you didn't use while changing it. Otherwise you only know that it learned your examples. Check it again when you change the judge's model, and from time to time on fresh answers.
 
 Graders come back in several lessons. <Lesson to="evaluating-agents" /> grades a whole chain of actions instead of one answer. In <Lesson to="reinforcement-learning-for-a-task" />, a grader is what the model learns from, so a mistake in it gets learned too.
 

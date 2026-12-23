@@ -19,10 +19,10 @@ points
 Scores that system A, at 80%, and system B, at ${80 + gap}%, could get on ${n} tests
 在 ${n} 条测试上，系统 A（80%）和系统 B（${80 + gap}%）可能得到的分数
 
-<i class="p5-w" />Scores A could get. It is right 80% of the time
+<i class="p5-w" />Scores A could get. It’s right 80% of the time
 <i class="p5-w" />A 可能得到的分数，它的真实水平是 80%
 
-<i class="p5-b" />Scores B could get. It is right {80 + gap}% of the time
+<i class="p5-b" />Scores B could get. It’s right {80 + gap}% of the time
 <i class="p5-b" />B 可能得到的分数，它的真实水平是 {80 + gap}%
 
 B is better, and it scores higher in {show(r.win)} of comparisons. A scores higher in <strong>{show(r.lose)}</strong>, and {show(r.tie)} are ties.

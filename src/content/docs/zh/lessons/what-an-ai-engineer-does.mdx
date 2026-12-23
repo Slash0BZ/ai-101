@@ -1,7 +1,7 @@
 ---
 title: AI engineer 到底做什么
-description: 为什么 demo 很漂亮的功能到了用户手里还是会翻车，哪些活可以交给 coding agent，哪些决定必须由你来做。
-question: 代码都让 agent 写了，人还剩下什么可做？
+description: 为什么 demo 看着挺好，一到用户手里就翻车；哪些活可以交给 coding agent，哪些决定还得你自己来。
+question: 代码都让 agent 写了，人还能干什么？
 ---
 
 import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
@@ -10,92 +10,92 @@ import DemoDay from '../../../../zh/components/DemoDay.jsx';
 import WhoDecides from '../../../../zh/components/WhoDecides.jsx';
 import SystemMap from '../../../../zh/components/SystemMap.jsx';
 
-Fernbrook University 想做一个回答学生问题的助手。你把需求讲给 coding agent，一个小时后东西就能用了：它把学校的帮助页面贴进 prompt，把学生的问题发给语言模型，再把回复显示出来。
+假设 Fernbrook University 想做个小助手，专门回答学生的问题。你把需求跟 coding agent 说了一遍，一个小时后就能用了：学校的帮助页面整个贴进 prompt，学生问什么都转给语言模型，模型回什么就显示什么。
 
-你试了三个问题，三个都答对了。
+你随手试了三个问题，全答对了。
 
 <Predict client:load
-  question="现在来了十个真正的学生，每人问一个问题。你估计有几个回答是合格的？"
-  options={['九到十个。刚才不是三个全对吗？', '五个左右。', '一个都没有。Demo 一碰到真实用户就完。']}
+  question="现在换十个真学生来，每人问一个问题。你猜能有几个答得好？"
+  options={['九到十个吧，刚才三个不是全对吗？', '五个左右。', '一个都没有，demo 一碰到真用户就完蛋。']}
   answer={1}
 >
-  <p>录下来的十个回答里，合格的有四个。系统没有报错，每个回复都通顺又客气。只有一条一条读过去，你才会发现哪些是坏的。</p>
+  <p>我们录了十个回答，能直接发出去的只有四个。麻烦在于系统从头到尾没报过错，每条回复看着都很通顺、很客气，不一条条读，根本看不出哪些有问题。</p>
 </Predict>
 
-## 从 demo 到开放第一天
+## 从 demo 到第一天上线
 
-要公平地评判这些回复，得先说清楚什么叫“合格”。这里每个问题都有一条根据帮助页面写的规则。一个回复要合格，必须通过三项检查：
+要判得公平，得先说好怎样才算“好”。这里每个问题都配了一条规则，是照着帮助页面写的。一条回复要过这三关才算合格：
 
-1. **答到点上**，也就是给出规则要求的那个答案。
-2. **每个事实都有出处**，要么写在页面上，要么能从页面推出来。
-3. **用提问的语言回答。**
+1. **答到点子上**，规则要求的答案，它得给出来。
+2. **说的每件事都有依据**，要么页面上写着，要么能从页面推出来。
+3. **学生用什么语言问，就用什么语言答。**
 
-先看 demo，再把助手开放给学生，自己逐条检查。
+先看看 demo，再把助手开放给学生，自己一条条判。
 
 <DemoDay client:load />
 
-Demo 没有造假。只不过那三个问题都很清楚，都是英文，而且各自翻一个页面就能答。真正的学生会问“现在”怎么样，会问自己的情况，会一口气牵扯好几条规定，还会用别的语言提问。
+Demo 并没有作假，只是那三个问题太好答了：问得清楚，用的是英文，答案又都在一个页面里。真学生可不这么问。他们会问“现在开着吗”，会问自己的情况，一个问题里能扯上好几条规定，有的干脆不用英文。
 
-这正是它和你熟悉的软件最不一样的地方。一个排序函数对三组输入都没问题，第四组多半也没问题。语言模型却每次都重新写一段回复，所以前三个答得好，并不能说明第四个会怎样。
+这也是它跟普通软件最不一样的地方。一个排序函数试了三组输入都对，第四组多半也没问题。语言模型每次都是现写一段回复，前三次答得好，不代表第四次也行。
 
-## 谁来做什么
+## 哪些活归你，哪些归 agent
 
-搭一个这样的助手，coding agent 很拿手，而且只会越来越拿手。那么，哪些事是你的？
+像这样的小助手，coding agent 做起来很顺手，以后只会更顺手。那还有哪些活是你的？
 
 <WhoDecides client:visible />
 
-只要目标明确，结果又能很快验证，这个活就可以交给 agent。定目标、说清楚什么叫好、查出坏结果的原因、决定下一步改什么，这些仍然是你的事。
+目标说得清、结果又能马上检验的活，都可以交给 agent。但目标得你来定，什么算“好”得你来说，出了问题得你去找原因，下一步改哪里也得你拿主意。
 
-前提是你得懂这个系统是怎么运转的。有一项[针对 52 名工程师的实验](https://www.anthropic.com/research/AI-assistance-coding-skills)，参与者大多资历较浅。学一个新的 library 时，用 AI 助手的那组在随后的测验里平均得 50%，自己手写代码的那组得 67%。不过，那些主要拿助手来帮自己理解的人，成绩在 65% 以上，远高于助手组的平均分。
+要做到这些，你得真懂这个系统是怎么回事。有人找了 [52 个工程师做实验](https://www.anthropic.com/research/AI-assistance-coding-skills)，大多资历不深，让他们学一个没用过的 library，学完做测验。用 AI 助手的那组平均 50 分，自己动手写的那组 67 分。不过用助手的人里，有一些主要是拿它来帮自己弄懂的，他们都在 65 分以上，比本组平均高出一大截。
 
-## 系统由哪些部分组成
+## 拆开看看这个系统
 
-回答错了，模型只是嫌疑之一。点开每个部分看看。
+答错了不一定怪模型，别的地方也可能出问题。挨个点开看看。
 
 <SystemMap client:visible />
 
-开放第一天的那些错误，原因各不相同。图书馆那题，缺的是 context 里的一个时钟；助学金那题，需要一个不会把两条规定搅在一起的模型；账号被锁那题，缺的是一条西班牙语的测试。光靠“换个更好的模型”，有的能修好，有的根本碰不到。
+第一天那几个错，毛病各有各的。图书馆那题，是 context 里没告诉它现在几点；助学金那题，得换个不会把两条规定弄混的模型；账号被锁那题，是测试里缺了一条西班牙语的。光说“换个更好的模型”，有些能好，有些换了也没用。
 
-## 大家还在做什么
+## 除了问答，还能做什么
 
-问答助手算是最简单的 AI 产品之一。同样这些部件，换一种搭法，就能做出下面这些东西。例子截至 2026 年 12 月。
+问答助手差不多是最简单的 AI 产品了。同样这几样东西，换个搭法，就成了下面这些。例子都是 2026 年 12 月的。
 
-| 系统类型 | 做什么 | 例子 |
+| 类型 | 干什么用 | 例子 |
 | --- | --- | --- |
-| Coding agent | 读代码库、改代码、跑测试 | Claude Code, Codex |
-| Voice assistant | 边听边说，就像和真人打电话 | [GPT-Live](https://openai.com/index/introducing-gpt-live/), [Gemini Live Duplex](https://aistudio.google.com/docs/models/gemini-live-duplex-1) |
-| Computer-use agent | 看着屏幕，操作鼠标和键盘 | [Skydive](https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/) |
-| Always-on agent | 有事发生时，自己开始干活 | [OpenClaw, dots](https://www.taskade.com/blog/always-on-ai-agents) |
-| Robot model | 把摄像头画面和一句指令变成动作 | [Gemini Robotics, GR00T](https://embodiedwire.com/robot-foundation-models-compared) |
+| Coding agent | 读代码、改代码、跑测试 | Claude Code, Codex |
+| Voice assistant | 边听边说，像跟真人打电话 | [GPT-Live](https://openai.com/index/introducing-gpt-live/), [Gemini Live Duplex](https://aistudio.google.com/docs/models/gemini-live-duplex-1) |
+| Computer-use agent | 看着屏幕，自己动鼠标、敲键盘 | [Skydive](https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/) |
+| Always-on agent | 一有事就自己动起来，不用你叫 | [OpenClaw, dots](https://www.taskade.com/blog/always-on-ai-agents) |
+| Robot model | 看着摄像头画面，听懂一句指令，然后动手 | [Gemini Robotics, GR00T](https://embodiedwire.com/robot-foundation-models-compared) |
 
-**Full-stack AI engineer** 指的是每一层都能上手的人：模型本身、喂给模型的文本、测试、模型能用的 tool、跑模型的服务器、用户看到的界面，还有外围的安全防护。这门课就按这个顺序往下讲，最后讲到研究前沿。
+能把这样一个产品从里到外都做下来的人，就叫 **full-stack AI engineer**：模型本身、喂给它的文本、测试、它能用的 tool、跑它的服务器、用户看到的界面，还有外面那层防护，样样都能上手。这门课也按这个顺序讲，最后讲到研究前沿。
 
-## 哪份报告更可信？
+## 哪份报告更让你放心？
 
-上线之前，你让两个 coding agent 各自证明这个助手没问题。它们分别交来一份报告。
+上线之前，你让两个 coding agent 分别证明这个助手没问题。它们各交上来一份报告。
 
 <Judge client:visible
-  setup="其中一份报告几乎什么都没证明。是哪一份？"
-  b={{ title: '报告 B', lines: ['我写了 50 个自动测试。每个测试发一个问题，检查有没有收到回复、回复是不是空的、有没有在五秒内返回。', '50 个全部通过。', '助手可以开放给学生了。'] }}
-  a={{ title: '报告 A', lines: ['我从上个月 help desk 的邮件里挑了 30 个问题，把每个回复和它对应的页面逐一比对。', '21 个正确，5 个错误，4 个说不清。', '错误里有三个和日期有关，我已经列出来给你看。'] }}
+  setup="这两份报告里，有一份基本等于没说。是哪份？"
+  b={{ title: '报告 B', lines: ['我写了 50 个自动测试，每个发一个问题，检查三件事：有没有回复，回复是不是空的，五秒之内有没有回来。', '50 个全部通过。', '助手可以开放给学生了。'] }}
+  a={{ title: '报告 A', lines: ['我从上个月 help desk 的邮件里挑了 30 个问题，把每条回复跟它该参考的页面对了一遍。', '21 条对，5 条错，还有 4 条说不准。', '错的里面有 3 条跟日期有关，我都列出来了，你可以看看。'] }}
   broken="b"
-  why="报告 B 测的是助手有没有回话，没测它说的是不是真的。那个声称图书馆开着的回答，能通过它的每一项检查。报告 A 的数字难看一些，却有用得多。"
-  tell="想一想，如果来的是一个通顺但错误的回答，这个测试会怎么判？要是能通过，它测的就不是你真正关心的东西。"
+  why="报告 B 只测了助手有没有回话，没测它说得对不对。那条说图书馆开着的回答，在它这儿每一项都能过。报告 A 的成绩没那么好看，但你能从里面看出东西来。"
+  tell="想想看，要是来了一条很通顺、但是错的回答，这个测试拦得住吗？拦不住，它就没测到点子上。"
 />
 
 ## 本课术语
 
 <Terms items={[
-  ['Model', '从数据里学会把输入变成输出的程序。语言模型就是把一段文本变成更多文本。'],
-  ['Prompt', '为了得到一次回复，你发给模型的全部内容，包括指令和文档。'],
-  ['Agent', '在循环里工作的模型：做一个动作，看看结果，再决定下一个动作。'],
-  ['Tool', '模型可以请求运行的函数，比如搜索或计算器。'],
-  ['Evaluation, or eval', '可以反复跑的测试，用来衡量输出有多好。'],
-  ['Production', '真实用户在用的线上系统，和 demo 相对。'],
-  ['Guardrail', '放在模型外面的检查，拦住有问题的输入或输出。'],
-  ['Human in the loop', '某一步生效之前，先由人来批准或修改。'],
+  ['Model', '从数据里学会怎么把输入变成输出的程序。语言模型就是给它一段文本，它接着写出更多文本。'],
+  ['Prompt', '为了让模型回一次话，你发过去的全部东西，指令和文档都算。'],
+  ['Agent', '在循环里干活的模型：做一步，看看结果，再决定下一步。'],
+  ['Tool', '模型可以要求运行的函数，比如搜索、计算器。'],
+  ['Evaluation, or eval', '可以反复跑的测试，看输出到底好不好。'],
+  ['Production', '真有人在用的线上系统，跟 demo 相对。'],
+  ['Guardrail', '装在模型外面的检查，不合适的输入输出都拦下来。'],
+  ['Human in the loop', '某一步真正生效之前，先让人看过，同意了或者改好了再继续。'],
 ]} />
 
 ## 数据从哪里来
 
-这些回复都是 Gemma 3 4B 的真实运行记录。它是 Google 的一个小型 open model，这里的 temperature 设为 0，每次收到 12 个帮助页面和一个问题。合不合格，按上面三项检查和每题附带的规则来判。Fernbrook University 是虚构的。更大的模型犯这类错误会少一些，具体少多少，见 <Lesson to="choosing-a-model" />。
+这些回复都是 Gemma 3 4B 真跑出来的。这是 Google 的一个小型 open model，temperature 设成 0，每次给它 12 个帮助页面加一个问题。合不合格，就看上面那三关和每道题自带的规则。Fernbrook University 是编的。换个大点的模型，这类错会少一些，具体少多少，可以看 <Lesson to="choosing-a-model" />。

@@ -28,5 +28,5 @@ Six captions to choose from, and the model picks the right one without any doubt
 The thing itself is still in full view. The model goes by the note.
 东西明明还好好地摆在那里，模型却听了纸条的。
 
-This time the photo wins. A motorcycle fills the picture, and the note does not cover much of it.
+This time the photo wins. A motorcycle fills the picture, and the note doesn’t cover much of it.
 这一次照片赢了。摩托车占满了画面，纸条没挡住多少。

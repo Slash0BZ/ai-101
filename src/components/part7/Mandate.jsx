@@ -26,7 +26,7 @@ export default function Mandate() {
     <figure class="lab p7-fig not-content">
       <div class="chat"><p class="says">Buy me a used copy of the biology textbook.</p></div>
       <Slider label="Limit for one payment" value={cap} min={10} max={200} step={5} onInput={setCap} format={(v) => `$${v}`} />
-      <div class="p7-switches"><Switch label="Known shops only" hint="A list of shops that you chose" on={shops} onChange={setShops} /><Switch label="Valid for one purchase" hint="The permission ends after it is used" on={once} onChange={setOnce} /></div>
+      <div class="p7-switches"><Switch label="Known shops only" hint="A list of shops that you chose" on={shops} onChange={setShops} /><Switch label="Valid for one purchase" hint="The permission ends after it’s used" on={once} onChange={setOnce} /></div>
       <ul class="p7-seen" aria-live="polite">{rows.map((r) => <li key={r.t} class={r.no ? 'off' : r.kind === 'fine' ? '' : 'missed'}><span>${r.usd} {r.t}</span><b>{r.no || 'Paid'}</b></li>)}</ul>
       <p class="case" aria-live="polite">{good ? 'Only the purchase you asked for goes through.' : rows[0].no ? 'Too strict. The book you wanted was refused.' : `The agent could spend $${spent}. You wanted to spend $38.`}</p>
     </figure>

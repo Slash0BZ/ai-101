@@ -1,7 +1,7 @@
-The agent cannot guess this, and it needs it in almost every task.
+The agent can’t guess this, and it needs it in almost every task.
 Agent 猜不到这一点，而且几乎每个任务都用得上。
 
-It changes nothing. The agent already tries to, and you cannot check whether it did.
+It changes nothing. The agent already tries to, and you can’t check whether it did.
 它什么都改变不了。Agent 本来就在这样做，你也没法检查它做到了没有。
 
 A rule of this project that is easy to break and expensive to miss.

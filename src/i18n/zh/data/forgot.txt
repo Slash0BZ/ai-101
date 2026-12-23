@@ -10,7 +10,7 @@ Student
 Assistant
 助手
 
-The conversation starts in the middle, with the question about color printing. Her first messages were dropped to save space. The model did not say that something was missing. It filled the gap with a number.
+The conversation starts in the middle, with the question about color printing. Her first messages were dropped to save space. The model didn’t say that something was missing. It filled the gap with a number.
 对话从中间开始，第一句就是问彩色打印。她最早的几条消息为了省空间丢掉了。模型没有说缺了东西，而是自己编了个数字填上。
 
 The app replaces long chats with a summary to save tokens. The right answer is 11.
@@ -22,17 +22,17 @@ Summary of the conversation so far
 The summary reads well and leaves out the only number that mattered. We asked for a second summary that keeps every fact about the student. It included the 14 credits, and the answer became 11.
 摘要读着挺好，偏偏漏掉了唯一重要的数字。我们又要求写一份保留学生所有信息的摘要，里面有了 14 学分，答案也变成了 11。
 
-Maya asks whether she will still be full-time. She will not, because full-time means at least 12 credits.
+Maya asks whether she will still be full-time. She won’t, because full-time means at least 12 credits.
 Maya 问她还算不算 full-time。不算，因为 full-time 至少要 12 个学分。
 
 (six more exchanges, all included)
 （中间还有六轮对话，全部都在）
 
-The 14 credits and the 12-credit rule are both in the text. The model even worked out 11 correctly, and then said yes. More memory would not help. A stronger model might, or a line of code that compares the two numbers.
+The 14 credits and the 12-credit rule are both in the text. The model even worked out 11 correctly, and then said yes. More memory wouldn’t help. A stronger model might, or a line of code that compares the two numbers.
 14 个学分和 12 学分的规定都在文本里。模型甚至算出了正确的 11，然后还是说了 yes。记得再多也没用。换个更强的模型可能行，或者写一行代码，直接比较这两个数字。
 
 Maya comes back the next day and opens a new chat. The right answer is 11.
 Maya 第二天回来，开了一个新对话。正确答案是 11。
 
-A new chat starts empty. Yesterday’s messages were never sent, however large the window is. The app has to store facts about a student and add them itself. That is what products call memory.
+A new chat starts empty. Yesterday’s messages were never sent, however large the window is. The app has to store facts about a student and add them itself. That’s what products call memory.
 新对话一开始是空的。昨天的消息根本没有发送过来，窗口再大也没用。应用得把学生的信息存下来，自己加进去。产品里说的 memory，就是这回事。

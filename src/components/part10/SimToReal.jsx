@@ -28,7 +28,7 @@ export default function SimToReal() {
       </svg>
       <p class="legend"><span><i class="p10-k-main" />Pole stayed up for six seconds</span><span><i class="p10-k-range" />Strengths it trained on</span></p>
       <Slider label="The real robot’s motor" min={0} max={data.grid.length - 1} step={1} value={k} onInput={setK} format={(i) => `${data.grid[i].toFixed(2)}× normal`} />
-      <p aria-live="polite" class="p10-result"><strong>{Math.round(ok * 100)}% of tries succeed</strong> on this motor. {ok > 0.9 ? 'The skill carries over to it.' : inside ? 'It trained on motors like this one, but on so many others too that one simple controller could not suit them all.' : 'It never met a motor like this in simulation.'}</p>
+      <p aria-live="polite" class="p10-result"><strong>{Math.round(ok * 100)}% of tries succeed</strong> on this motor. {ok > 0.9 ? 'The skill carries over to it.' : inside ? 'It trained on motors like this one, but on so many others too that one simple controller couldn’t suit them all.' : 'It never met a motor like this in simulation.'}</p>
     </figure>
   );
 }

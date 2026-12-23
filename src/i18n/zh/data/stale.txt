@@ -4,7 +4,7 @@ We asked
 The question
 只有问题
 
-The model states a date that is three years old, and does not say that it is guessing.
+The model states a date that is three years old, and doesn’t say that it’s guessing.
 模型说出的日期是三年前的，也没说自己在猜。
 
 Plus the date
@@ -16,5 +16,5 @@ Now it puts today’s date on even older knowledge. The date told it that time h
 Plus a page
 加上页面
 
-One line from the right page fixes it. The model did not learn anything. It read.
+One line from the right page fixes it. The model didn’t learn anything. It read.
 正确页面里的一行字就解决了。模型什么也没学会，它只是读到了。

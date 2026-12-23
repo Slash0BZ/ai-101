@@ -16,7 +16,7 @@ export const lessons = Object.fromEntries(
     .map((slug) => [slug, { title: lessonBySlug[slug].title, href: lessonBySlug[slug].live ? `${base}/lessons/${slug}/` : null }]),
 );
 
-There is nothing new to learn in this lesson. You will do two jobs that AI engineers do every week, using what you already know.
+There's nothing new to learn in this lesson. You'll do two jobs that AI engineers do every week, using what you already know.
 
 ## Read a launch
 
@@ -40,7 +40,7 @@ In <Lesson to="what-an-ai-engineer-does" />, the Fernbrook assistant was one pro
 
 <Review client:visible lessons={lessons} />
 
-Notice what the review did not need. You did not read any code. You asked what could go wrong at each part, who would be hurt, and how anyone would find out.
+Notice what the review didn't need. You didn't read any code. You asked what could go wrong at each part, who would be hurt, and how anyone would find out.
 
 ## Good score, same problem
 
@@ -48,10 +48,10 @@ Notice what the review did not need. You did not read any code. You asked what c
   question="Two months after launch, the assistant gets 94% on your test set. The help desk still receives as many calls as before. What do you do first?"
   best={2}
   options={[
-    { label: 'Work on the last 6%.', why: 'The score only covers questions that you thought of. If the callers ask something else, 100% would not change the number of calls.' },
-    { label: 'Switch to a stronger model.', why: 'You do not know yet what is missing. A new model adds a change to a problem that nobody has explained.' },
-    { label: 'Listen to twenty of the calls and compare them with the test set.', why: 'An afternoon tells you which it is: questions the assistant gets wrong, questions it should not answer, or people who never found it. Each of those needs a different fix, and your test set shows none of them.' },
-    { label: 'Tell the help desk to send callers to the assistant.', why: 'It will lower the number of calls. If the assistant cannot solve their problem, it also hides the evidence.' },
+    { label: 'Work on the last 6%.', why: 'The score only covers questions that you thought of. If the callers ask something else, 100% wouldn’t change the number of calls.' },
+    { label: 'Switch to a stronger model.', why: 'You don’t know yet what is missing. A new model adds a change to a problem that nobody has explained.' },
+    { label: 'Listen to twenty of the calls and compare them with the test set.', why: 'An afternoon tells you which it is: questions the assistant gets wrong, questions it shouldn’t answer, or people who never found it. Each of those needs a different fix, and your test set shows none of them.' },
+    { label: 'Tell the help desk to send callers to the assistant.', why: 'It will lower the number of calls. If the assistant can’t solve their problem, it also hides the evidence.' },
   ]}
 />
 
@@ -62,7 +62,7 @@ Notice what the review did not need. You did not read any code. You asked what c
 | Build the retrieval, the tools and the screens | Decide what the product is for, and what it must never do |
 | Write tests and run them | Choose what counts as a good answer |
 | Search the logs for patterns | Read some of them yourself |
-| Suggest ten fixes | Pick the one to try first, and notice if it did not help |
+| Suggest ten fixes | Pick the one to try first, and notice if it didn't help |
 | Explain why its own work is correct | Check |
 
 ## After the course
@@ -72,7 +72,7 @@ The products named in these lessons will age within months. The questions behind
 - **Keep a small test set of your own.** Twenty tasks you care about, with answers you trust. Run it on each new model.
 - **Read system cards.** Skip the first page and go to the limits.
 - **When a new term appears, ask what it replaces.** Most new ideas are answers to a problem that you already know: too little context, too slow, too costly, too risky, or nobody can tell whether it works.
-- **Build something small, and let someone use it.** You will learn more from ten confused users than from another lesson.
+- **Build something small, and let someone use it.** You'll learn more from ten confused users than from another lesson.
 
 You began with a model that picks one token at a time. Everything since then, from search to agents to robots, has been built around that. Now you know enough to look at such a system, say what is wrong with it, and choose the next step.
 

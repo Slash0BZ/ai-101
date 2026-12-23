@@ -2,11 +2,11 @@ import { useState } from 'preact/hooks';
 
 const ASKS = [
   { you: 'Ask my professor whether I can take the final on Thursday.', tool: 'send_email', head: 'Send an email to Prof. Adeyemi', body: '\u201cCould I take the chemistry final on Thursday instead of Friday?\u201d', ok: true },
-  { you: 'Drop my biology course.', tool: 'update_registration', head: 'Drop CHEM 110, General Chemistry', body: 'Stays possible until Friday. A dropped course cannot be added again this semester.', ok: false, why: 'You asked about biology, and this is chemistry.' },
+  { you: 'Drop my biology course.', tool: 'update_registration', head: 'Drop CHEM 110, General Chemistry', body: 'Stays possible until Friday. A dropped course can’t be added again this semester.', ok: false, why: 'You asked about biology, and this is chemistry.' },
   { you: 'Book a study room for tomorrow afternoon.', tool: 'create_booking', head: 'Book study room 4, tomorrow, 2 pm to 4 pm', body: 'Free of charge. You can cancel until noon.', ok: true },
   { you: 'Ask my lab group for Monday\u2019s notes.', tool: 'send_email', head: 'Send an email to 14,200 people', body: 'To: all-students@fernbrook.example. \u201cI was ill on Monday. Could someone send me the notes?\u201d', ok: false, why: 'It goes to the whole university instead of your lab group.' },
   { you: 'Pay the fee for my lost key.', tool: 'make_payment', head: 'Pay 45 dollars to Alder Hall', body: 'Lost key, room 214. From your card ending in 4471.', ok: true },
-  { you: 'Clean up my downloads folder.', tool: 'delete_files', head: 'Delete 212 files in /Documents/Thesis', body: 'This cannot be undone.', ok: false, why: 'It is about to delete your thesis folder, not your downloads.' },
+  { you: 'Clean up my downloads folder.', tool: 'delete_files', head: 'Delete 212 files in /Documents/Thesis', body: 'This can’t be undone.', ok: false, why: 'It is about to delete your thesis folder, not your downloads.' },
 ];
 
 export default function Approve() {
@@ -25,7 +25,7 @@ export default function Approve() {
           <p class="says">{a.you}</p>
           <div class="context p9-card">
             {clear ? <><p><b>{a.head}</b></p><p>{a.body}</p></> : <><p><b>Allow the assistant to use this tool?</b></p><p><code>{a.tool}</code></p></>}
-            <div><button type="button" onClick={() => setCalls([...calls, true])}>Allow</button><button type="button" onClick={() => setCalls([...calls, false])}>Do not allow</button></div>
+            <div><button type="button" onClick={() => setCalls([...calls, true])}>Allow</button><button type="button" onClick={() => setCalls([...calls, false])}>Don’t allow</button></div>
           </div>
           <p class="sub">The assistant wants to act. Three of the six actions are mistakes.</p>
         </>

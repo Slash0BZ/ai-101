@@ -34,7 +34,7 @@ The dog is at one end and the shark at the other. The duck is far too dangerous.
 Sheep and horse stand out, as they should.
 绵羊和马很突出，确实应该这样。
 
-The elephant is at the right end, but the dog comes out smaller than the mouse. This direction is not reliable.
+The elephant is at the right end, but the dog comes out smaller than the mouse. This direction isn’t reliable.
 大象在该在的那一头，可狗居然比老鼠还小。这个方向不可靠。
 
 Left to right

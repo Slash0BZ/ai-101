@@ -1,7 +1,7 @@
 A fact
 一个事实
 
-It writes a list of quiz questions. “Paris” even turns up in one of them, and still it does not answer.
+It writes a list of quiz questions. “Paris” even turns up in one of them, and still it doesn’t answer.
 它写了一串问答题。其中一次连 “Paris” 都出现了，它还是没有回答。
 
 It answers at once, and then invents a misconception that nobody has. Post-training gives manners, not accuracy.

@@ -19,7 +19,7 @@ Maya 不是这么说的
 Saved, but ignored
 存了，但被忽略
 
-The model had it and did not use it
+The model had it and didn’t use it
 模型手里有，却没有用
 
 What went wrong

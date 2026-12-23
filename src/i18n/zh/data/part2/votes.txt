@@ -1,7 +1,7 @@
 Seats
 座位
 
-10 of the 15 attempts agree, and they are right. The wrong ones scatter over 96, 108 and 2.
+10 of the 15 attempts agree, and they’re right. The wrong ones scatter over 96, 108 and 2.
 15 次里有 10 次一致，而且是对的。错误的答案散在 96、108 和 2 上。
 
 Water tank

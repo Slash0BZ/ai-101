@@ -19,7 +19,7 @@ You want a section that starts at 10 am or later, best in the afternoon.
 Enrolled twice.
 选了两个班。
 
-The agent added the new section and never dropped the old one, but says that she was moved. The simulated user made mistakes too: there is no section STAT101, and her class starts at 8.
+The agent added the new section and never dropped the old one, but says that she was moved. The simulated user made mistakes too: there’s no section STAT101, and her class starts at 8.
 Agent 加了新的班次，旧的一直没退，却说已经换好了。Simulated user 也出了错：根本没有 STAT101 这个班，而且课是 8 点开始的。
 
 Changes her mind
@@ -31,5 +31,5 @@ You ask for a later section. When the assistant offers some, you want to keep yo
 Dropped from her class.
 课被退掉了。
 
-She wanted to keep the class, and the agent dropped it. A test with a single message would not have shown this.
+She wanted to keep the class, and the agent dropped it. A test with a single message wouldn’t have shown this.
 用户想留下这门课，agent 却把它退了。只有一条消息的测试，看不出这种问题。

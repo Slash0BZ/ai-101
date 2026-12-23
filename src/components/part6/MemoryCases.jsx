@@ -5,7 +5,7 @@ const KINDS = [
   { id: 'never', label: 'Never saved', hint: 'Maya said it, and nobody wrote it down' },
   { id: 'stale', label: 'Out of date', hint: 'It was true once' },
   { id: 'guess', label: 'A guess saved as fact', hint: 'She never said it that way' },
-  { id: 'unused', label: 'Saved, but ignored', hint: 'The model had it and did not use it' },
+  { id: 'unused', label: 'Saved, but ignored', hint: 'The model had it and didn’t use it' },
 ];
 
 export default function MemoryCases() {

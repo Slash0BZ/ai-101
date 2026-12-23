@@ -5,7 +5,7 @@ const KINDS = [
   { id: 'invention', label: 'Hallucination', hint: 'Details with nothing behind them' },
   { id: 'flattery', label: 'Sycophancy', hint: 'It bends toward your opinion' },
   { id: 'stale', label: 'Old knowledge', hint: 'True once, not any more' },
-  { id: 'uneven', label: 'Jagged skill', hint: 'An easy step it cannot do' },
+  { id: 'uneven', label: 'Jagged skill', hint: 'An easy step it can’t do' },
 ];
 
 export default function NameFailure() {

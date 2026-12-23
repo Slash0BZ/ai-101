@@ -1,41 +1,41 @@
 Write the code that sends a question and the campus pages to a model.
-写代码，把问题和学校页面一起发给模型。
+写代码，把问题和学校的页面一起发给模型。
 
 The goal is clear and the result can be tested. An agent does this in minutes.
-目标明确，结果也能测。Agent 几分钟就能做完。
+目标清楚，做没做对也测得出来，agent 几分钟就搞定了。
 
 Decide how bad a wrong refund amount would be.
-判断退费金额说错了，后果有多严重。
+想清楚退费金额要是说错了，后果有多严重。
 
-It depends on what the university owes its students. Nothing in the code says so.
-这取决于学校对学生负有什么责任，代码里找不到答案。
+That depends on what the university owes its students, and the code won’t tell you.
+这得看学校该对学生负多大责任，代码里可找不到答案。
 
 Run 200 test questions and put the results in a table.
-跑 200 个测试问题，把结果整理成表格。
+跑 200 道测试题，把结果整理成表格。
 
 Tedious, exact and easy to check. Hand it over.
-枯燥、精确、又容易核对，放心交出去。
+枯燥、要求准确、又好核对，放心交给它。
 
 Choose which questions the test must contain.
-决定测试集里必须有哪些问题。
+决定测试里必须有哪些问题。
 
-An agent can draft a list. You know which students, and which mistakes, it left out.
-Agent 可以先拟一份。但漏掉了哪些学生、哪些错误，只有你看得出来。
+An agent can draft a list. You’re the one who’ll notice which students, and which mistakes, it left out.
+Agent 可以先列个草稿，但漏了哪类学生、哪种错误，只有你看得出来。
 
 Rename a function that appears in 40 files.
 给一个出现在 40 个文件里的函数改名。
 
-Mechanical work. The tests tell you whether it went well.
-机械活。改得对不对，跑一遍测试就知道。
+Mechanical work, and the tests tell you whether it went well.
+纯体力活，改没改对，跑一遍测试就知道。
 
 Say whether 85% correct is good enough to launch.
-拍板 85% 的正确率够不够上线。
+拍板：85% 的正确率，够不够上线。
 
-The number is evidence. Accepting the other 15% is a decision, and someone has to own it.
-数字只是依据。接受剩下那 15% 的错误是一个决定，得有人为它负责。
+The number only informs the decision. Someone still has to decide that the other 15% is acceptable, and answer for it.
+数字只能给你参考。剩下那 15% 能不能接受，得有人来定，也得有人担着。
 
 Who should do each job?
-这些活分别该谁来做？
+这些活该交给谁？
 
 {done} of {JOBS.length}
 {done} / {JOBS.length}

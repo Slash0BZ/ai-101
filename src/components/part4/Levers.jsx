@@ -9,7 +9,7 @@ const LEVERS = [
   { id: 'trim', name: 'Send less', what: 'Drop pages and tools nobody uses: 6,000 tokens to read instead of 10,000.', price: 'Often improves the answers too. You need a test set, to notice if you cut something that mattered.' },
   { id: 'short', name: 'Ask for shorter answers', what: '200 tokens instead of 400.', price: 'Also cuts the wait, because writing is the slow part. Some users will miss the detail.' },
   { id: 'batch', name: 'Batch what can wait', what: 'A third of the traffic is nightly reports, sent through the batch API at half price.', price: 'No loss of quality, but results may take up to a day.' },
-  { id: 'route', name: 'Route easy requests to a small model', what: '60% of requests go to a model that costs a twentieth as much.', price: 'Some easy-looking requests are not easy. Measure the errors before and after.' },
+  { id: 'route', name: 'Route easy requests to a small model', what: '60% of requests go to a model that costs a twentieth as much.', price: 'Some easy-looking requests aren’t easy. Measure the errors before and after.' },
 ];
 
 function bill(on) {

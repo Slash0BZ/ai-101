@@ -75,7 +75,7 @@ export default function TokenLoop() {
       ) : (
         <div class="lab-foot">
           <button type="button" class="go" onClick={() => reset()}>Write another</button>
-          <p>Six tokens, six separate choices. The model gave this exact continuation a <strong>1 in {Math.round(1 / chance).toLocaleString('en-US')}</strong> chance.</p>
+          <p>That took six picks. The model gave this exact continuation a <strong>1 in {Math.round(1 / chance).toLocaleString('en-US')}</strong> chance.</p>
         </div>
       )}
     </figure>

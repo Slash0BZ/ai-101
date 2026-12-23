@@ -195,7 +195,7 @@
    ],
    "text": "The provided passages do not state which courses are taught by someone whose lab is in Keller Hall. The Rover Lab is in Keller Hall.",
    "ok": false,
-   "note": "The passage that links Ana Ruiz to the Rover Lab was not among the four, so the model could not connect the building to a course. It said so, which is better than guessing.",
+   "note": "The passage that links Ana Ruiz to the Rover Lab wasn’t among the four, so the model couldn’t connect the building to a course. It said so, which is better than guessing.",
    "rule": "Names CS 340 and CS 480, both taught by Ana Ruiz, who leads the Rover Lab."
   },
   {

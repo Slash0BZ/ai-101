@@ -11,40 +11,40 @@ import Temperature from '../../../components/Temperature.jsx';
 import Continuations from '../../../components/Continuations.jsx';
 import Diagnose from '../../../components/Diagnose.jsx';
 
-You ask a model for the capital of Canada. It says Ottawa. You ask again, with exactly the same words, and it says Montreal. Nobody changed anything in between.
+You ask a model for the capital of Canada, and it says Ottawa. You ask again, in exactly the same words, and it says Montreal. Nobody changed anything in between.
 
 <Predict client:load
   question="We asked one model for the capital of Canada 20 times. How many times did it say Ottawa?"
-  options={['All 20. A computer given the same input gives the same output.', 'About half.', 'Almost never. It does not know.']}
+  options={['All 20. A computer given the same input gives the same output.', 'About half.', 'Almost never. It doesn’t know.']}
   answer={1}
 >
-  <p>It said Ottawa 10 times. The other ten answers were Montreal, Vancouver, Kingston, Halifax and New York. The model did not forget anything between tries. It draws each answer by chance, and Ottawa had about a 45% share.</p>
-  <p>To see where those odds come from, write a sentence the way a model does.</p>
+  <p>It said Ottawa 10 times. The other ten answers were Montreal, Vancouver, Kingston, Halifax and New York. The model didn’t forget anything between tries. It draws each answer by chance, a bit like a raffle, and Ottawa held about 45% of the tickets.</p>
+  <p>To see where those odds come from, try writing a sentence the way a model does.</p>
 </Predict>
 
 ## Write a sentence as the model
 
-A language model does not produce a whole sentence at once. It does one small job, over and over: given the text so far, score what could come next. One pick is added, and the job starts again. A model that builds its output this way, each piece depending on the ones before, is called **autoregressive**.
+A language model doesn't write a whole sentence at once. It looks at the text so far, scores everything that could come next, adds one pick and starts over. That's all it does. A model that builds its output this way, with each piece depending on the ones before, is called **autoregressive**.
 
-The unit it picks is a **token**, which is a word or a piece of a word. The dot in front of a token below stands for a space.
+The unit it picks is a **token**, which is a word or a piece of a word. In the figure, a dot in front of a token stands for a space.
 
 <TokenLoop client:load />
 
-Three things are worth noticing.
+Play with it for a while and you'll notice a few things.
 
-- **Your pick changes everything after it.** Choose "man" and then undo it and choose "time". The next list is completely different, because the model rereads the whole text at every step.
-- **The model cannot erase.** Once a token is in the text, the model has to continue from it, even if it was a poor pick. A bad early token can spoil the whole answer.
-- **Any exact sentence is unlikely.** After six tokens the odds are already tiny. That is why two runs of the same prompt rarely match word for word.
+- **Your pick changes everything after it.** Choose "man", then undo it and choose "time". You get a completely different list, because the model rereads the whole text at every step.
+- **The model can't erase.** Once a token is in the text, the model has to carry on from it, even if it was a poor pick. One bad token early on can spoil the whole answer.
+- **Any exact sentence is unlikely.** After just six tokens the odds are already tiny, so two runs of the same prompt rarely match word for word.
 
 ## Turn the dial
 
-The model produces a raw score, called a **logit**, for every token it knows. A formula called **softmax** turns the scores into percentages. Then one token is drawn by chance, which is called **sampling**. **Temperature** controls how strongly the draw favors the leaders.
+The model gives every token it knows a raw score, called a **logit**. A formula called **softmax** turns the scores into percentages, and then one token is drawn by chance, which is called **sampling**. **Temperature** controls how strongly the draw favors the leaders.
 
 <Temperature client:visible />
 
-Try "Opposite of hot" first, then "Start a story", and move the temperature from low to high in each. When the model is confident, the dial does little. When many tokens are close, the dial matters a lot.
+Try "Opposite of hot" first, then "Start a story", and move the temperature from low to high in each. When the model is confident, the dial hardly does anything. When lots of tokens are close, it matters a lot.
 
-**Top-p** works differently. It removes the long tail. At 0.80, the model keeps only the leading tokens that together make up 80% of the odds, and the rest can never be drawn. **Top-k** is a simpler cousin that keeps a fixed number of leaders, such as 50.
+**Top-p** does something else: it cuts off the long tail. At 0.80, the model keeps only the leading tokens that together make up 80% of the odds, and the rest can never be drawn. **Top-k** is simpler and just keeps a fixed number of leaders, such as 50.
 
 This is softmax with temperature. Divide every score by the temperature, then turn the results into shares:
 
@@ -52,7 +52,7 @@ This is softmax with temperature. Divide every score by the temperature, then tu
   <math display="block"><mtext>share of a token</mtext><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mtext>score</mtext><mo>/</mo><mi>T</mi></mrow></msup><mrow><mtext>sum over all tokens</mtext></mrow></mfrac></math>
 </div>
 
-A small *T* stretches the gaps between scores, so the leader takes nearly everything. A large *T* shrinks the gaps, so the odds flatten.
+A small *T* stretches the gaps between scores, so the leader takes nearly everything. A large *T* shrinks them, and the odds even out.
 
 ### What it does to a paragraph
 
@@ -60,13 +60,13 @@ Each passage below is one recorded run from the same opening.
 
 <Continuations client:visible />
 
-At temperature zero the model always takes the top token, which is called **greedy decoding**. That makes it repeatable, not correct. As you can see, it can also go in circles.
+At temperature zero the model always takes the top token, which is called **greedy decoding**. You get the same text every time, but that doesn't make it correct, and as you can see, it can go in circles.
 
-Many of the newest models [no longer let you change the temperature](https://www.digitalapplied.com/blog/which-ai-models-still-accept-temperature). They still sample. The maker has chosen the setting for you.
+Many of the newest models [no longer let you change the temperature](https://www.digitalapplied.com/blog/which-ai-models-still-accept-temperature). They still sample, but the maker has picked the setting for you.
 
 ## Unlucky or wrong?
 
-A wrong answer has at least three possible explanations, and each needs a different fix. To find out which one you have, ask again or look at the scores.
+There are at least three reasons why an answer might be wrong, and each needs a different fix. To find out which one you have, ask again or look at the scores.
 
 <Diagnose client:visible />
 
@@ -76,14 +76,14 @@ A wrong answer has at least three possible explanations, and each needs a differ
 | The same wrong answer leads | Wrong belief | Put the right fact in front of the model, or change models |
 | Answers scatter with no leader | No idea | Give it a tool, or a model that can do the task |
 
-Setting the temperature to zero is a common false fix. If the model leans toward a wrong date, it now gives that wrong date every time. Five identical answers show that it is repeatable, not that it is right.
+People often set the temperature to zero and call it fixed. But if the model leans toward a wrong date, it'll now give you that wrong date every time. Five identical answers don't tell you that it's right.
 
 ## Not every model works this way
 
-Almost every chat model you have used writes one token at a time. There are two variations worth knowing now.
+Almost every chat model you've used writes one token at a time. There are two variations worth knowing about now.
 
-- A **reasoning model** runs the same loop, but writes a long stretch of working before the answer. You pay for those tokens too. <Lesson to="reasoning-models" /> looks at when that is worth it.
-- A **diffusion language model** starts with a whole passage of blanks and fills them in over several passes, so it can revise earlier words. Google and Inception both offer one, and you can watch one work in <Lesson to="model-designs-today" />. In [one test](https://www.comet.com/site/blog/diffusion-language-models/), Inception's Mercury 2 answered coding tasks about twice as fast as Claude Haiku 4.5, and passed 60% of the hard ones against 99%.
+- A **reasoning model** runs the same loop, but writes out a long stretch of working before it answers. You pay for those tokens too. <Lesson to="reasoning-models" /> looks at when that's worth it.
+- A **diffusion language model** starts with a whole passage of blanks and fills them in over several passes, so it can go back and change earlier words. Google and Inception both offer one, and you can watch one work in <Lesson to="model-designs-today" />. In [one test](https://www.comet.com/site/blog/diffusion-language-models/), Inception's Mercury 2 answered coding tasks about twice as fast as Claude Haiku 4.5, but passed only 60% of the hard ones, against 99%.
 
 ## Words to know
 
@@ -102,6 +102,6 @@ Almost every chat model you have used writes one token at a time. There are two 
 
 ## Where these numbers come from
 
-Every probability and passage on this page was recorded from GPT-2 Large, an open model that OpenAI released in 2019. It is small enough to run on a laptop and inspect in full, and it makes the mistakes this lesson needs. Most models in use today run the same loop with far better odds, and they are trained further to follow instructions. <Lesson to="post-training" /> covers how.
+Every probability and passage on this page was recorded from GPT-2 Large, an open model that OpenAI released in 2019. It's small enough to run on a laptop and look inside, and it happens to make the mistakes this lesson is about. Most models in use today run the same loop with far better odds, and they've had extra training in following instructions, which <Lesson to="post-training" /> covers.
 
 The questions were asked in a short question-and-answer format with two solved examples in front. The 20 repeated answers were drawn at temperature 1.

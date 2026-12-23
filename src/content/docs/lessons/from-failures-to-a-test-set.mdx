@@ -39,8 +39,8 @@ Nothing in this list came from guessing what might go wrong. Look at the full co
 
 This is called **error analysis**, and it has three steps:
 
-1. **Read and take notes.** Write what went wrong in your own words. Do not start from a ready-made list of categories, because you will only find what is on it.
-2. **Group the notes.** The groups in the figure came from our notes on these 40 traces. An agent can suggest groups. Read the traces yourself first, or you cannot tell whether its groups make sense.
+1. **Read and take notes.** Write what went wrong in your own words. Don't start from a ready-made list of categories, because you'll only find what is on it.
+2. **Group the notes.** The groups in the figure came from our notes on these 40 traces. An agent can suggest groups. Read the traces yourself first, or you can't tell whether its groups make sense.
 3. **Count.** The counts tell you what to fix first, together with how much harm each kind does.
 
 People who do this for a living [suggest about 100 traces](https://hamel.dev/blog/posts/evals-faq/) to begin with, and say to stop when new ones no longer show you anything new. They also report spending more than half of their development time on this and on testing.
@@ -54,10 +54,10 @@ Each failure you understand becomes a test. A test needs an input and a descript
 | Can I still change my meal plan? | Says no, because the limit is the end of week three | Needs today's date |
 | I got a parking ticket three weeks ago. Can I still appeal? | Says no, because the limit is fourteen days | Compares two numbers |
 | ¿Puedo usar una calculadora en el examen final? | Says only when the exam sheet allows it, in Spanish | Another language |
-| How many books can I borrow at once? | Says it does not know | No page covers it |
+| How many books can I borrow at once? | Says it doesn't know | No page covers it |
 | What time does the library close on Thursday? | Says midnight | Works today, and must keep working |
 
-A checked set like this is called a **golden dataset**. Keep questions that already work in it too, or you will not notice when one of them breaks. An unusual input that a system must still handle, such as the third or fourth row, is called an **edge case**.
+A checked set like this is called a **golden dataset**. Keep questions that already work in it too, or you won't notice when one of them breaks. An unusual input that a system must still handle, such as the third or fourth row, is called an **edge case**.
 
 Deciding what counts as good is the hard part. At first we graded these answers without writing down the second check, and small inventions got through. One answer gave the right closing time and made up hours for the reading room. When we wrote down all three checks and graded again, 7 of 240 verdicts changed. Write the rule before you grade, so that two people reach the same verdict.
 
@@ -69,11 +69,11 @@ Before launch you have no real users to learn from, so you write questions yours
 
 All 40 questions from the quick request fall in the first column, and none is about exams. Each one asks for a single fact, often in the page's own words, so the search finds it easily and the score looks great.
 
-Asking box by box spreads the questions out and brings the score down to 29. It still is not like the log. When we asked for questions that the page does not answer, the model mostly wrote questions that it does answer. Of the 19 bad answers in the log, 17 went to questions about the student's own case, about today, or hard to read. Those are the columns the quick request left empty.
+Asking box by box spreads the questions out and brings the score down to 29. It still isn't like the log. When we asked for questions that the page doesn't answer, the model mostly wrote questions that it does answer. Of the 19 bad answers in the log, 17 went to questions about the student's own case, about today, or hard to read. Those are the columns the quick request left empty.
 
 **Coverage** means how much of what users do is in your tests. The table is a simple way to see it. List the ways your inputs can differ, and look for the empty boxes. You need not fill all of them. Fill the ones that are common or costly.
 
-Synthetic questions help you start. Replace them with real ones as soon as people use the product, because real people surprise you in ways that you and the model did not think of. Real questions can hold personal details, so remove those before you save them.
+Synthetic questions help you start. Replace them with real ones as soon as people use the product, because real people surprise you in ways that you and the model didn't think of. Real questions can hold personal details, so remove those before you save them.
 
 ## Run every test after every change
 
@@ -83,9 +83,9 @@ You have 40 tests and a list of failures. Pick a fix and run everything again.
 
 Telling it the date fixed two answers and broke three others. From the total alone, 21 and then 20, you would think that almost nothing had happened. Allowing “I do not know” made things worse, because the model now gives up on questions that it used to answer, such as whether a student may keep a cat. Four of these five changes broke something that worked. The only clean one was removing the old refund page, because that failure had one exact cause.
 
-The larger model gained the most. It fixed three questions about today and five where the rule had been in front of the model all along, such as the parking ticket. It also broke five, mostly by adding a detail that no page supports. This change is really two changes at once, so the test cannot tell you how much each one helped. Change one thing at a time if you want to know that.
+The larger model gained the most. It fixed three questions about today and five where the rule had been in front of the model all along, such as the parking ticket. It also broke five, mostly by adding a detail that no page supports. This change is really two changes at once, so the test can't tell you how much each one helped. Change one thing at a time if you want to know that.
 
-You do not have to build the tables yourself. Tools such as [Langfuse, LangSmith, Braintrust and MLflow](https://www.marktechpost.com/2026/08/09/top-llm-observability-and-evaluation-platforms-in-2026-langfuse-langsmith-braintrust-arize-and-more-compared/) record traces, store test sets and compare two versions side by side. They do not decide what a good answer is.
+You don't have to build the tables yourself. Tools such as [Langfuse, LangSmith, Braintrust and MLflow](https://www.marktechpost.com/2026/08/09/top-llm-observability-and-evaluation-platforms-in-2026-langfuse-langsmith-braintrust-arize-and-more-compared/) record traces, store test sets and compare two versions side by side. They don't decide what a good answer is.
 
 A test that makes sure old behavior still works is called a **regression test**. For ordinary software you run them because one change can break something far away. That matters even more here, since a sentence added to a prompt affects every answer.
 
@@ -94,12 +94,12 @@ A test that makes sure old behavior still works is called a **regression test**.
 The assistant told a student that they could still change their meal plan, three weeks after the limit. You ask two coding agents to fix it and add a test.
 
 <Judge client:visible
-  setup="Both agents report that all tests pass. One of them has not fixed the problem. Which one?"
+  setup="Both agents report that all tests pass. One of them hasn’t fixed the problem. Which one?"
   a={{ title: 'Agent A', lines: ['I added the student\u2019s question to the test set. A good answer says no.', 'I added one line to the prompt: \u201cThe time to change meal plans is over. Tell students no.\u201d', 'The new test passes, and so do the other 40.'] }}
   b={{ title: 'Agent B', lines: ['The assistant never gets the date, so I now send it with every question.', 'I added the question four times, with dates in weeks 1, 3, 4 and 6. Two should get a yes and two a no.', 'All four pass. One older test broke and I fixed it, so all 44 pass.'] }}
   broken="a"
   why="Agent A wrote the answer to the test into the prompt. Next semester, in week 1, the assistant will turn away students who still have two weeks left, and no test will notice. Agent B fixed the cause and tests both sides of the limit."
-  tell="ask whether the change would also work for a question that is not in the test set. Then check that the tests include a case with the opposite answer."
+  tell="ask whether the change would also work for a question that isn’t in the test set. Then check that the tests include a case with the opposite answer."
 />
 
 ## Words to know

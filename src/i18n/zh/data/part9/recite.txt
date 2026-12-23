@@ -4,7 +4,7 @@ Gettysburg
 The Gettysburg Address, 1863
 The Gettysburg Address，1863 年
 
-The speech is printed all over the web, so the model has probably read it thousands of times. It is old enough to be free of copyright.
+The speech is printed all over the web, so the model has probably read it thousands of times. It’s old enough to be free of copyright.
 这篇演讲网上到处都有，模型大概读过几千遍。它年代够久，已经没有版权了。
 
 Alice

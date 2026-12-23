@@ -1,7 +1,7 @@
 An instruction file
 一个 instruction file
 
-This is the length of our own README. It is short, and it is sent with every request.
+This is the length of our own README. It’s short, and it’s sent with every request.
 这是我们自己的 README 的长度。它不长，但每次请求都会发。
 
 Five connected services

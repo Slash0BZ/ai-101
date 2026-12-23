@@ -4,7 +4,7 @@ import { Seg } from '../ui.jsx';
 const SHARED = [
   ['Agent A starts to rename a function in enroll.py.', 'enroll.py, half renamed', 'waiting', ''],
   ['Agent B opens the same file to add a waiting list.', 'enroll.py, half renamed', 'enroll.py, half renamed', ''],
-  ['Agent B runs the tests. They fail, because A is not finished.', 'enroll.py, half renamed', 'tests fail', 'B sees errors that it did not cause.'],
+  ['Agent B runs the tests. They fail, because A isn’t finished.', 'enroll.py, half renamed', 'tests fail', 'B sees errors that it didn’t cause.'],
   ['Agent B “fixes” the failure by undoing the rename.', 'rename undone', 'tests pass', 'B is happy. A’s work is gone.'],
   ['Agent A runs its tests and starts over.', 'back to the start', 'done', 'Two agents, and slower than one.'],
 ];

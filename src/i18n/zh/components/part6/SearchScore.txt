@@ -31,5 +31,5 @@ Missed
 Found it: {first.title}.
 找到了：{first.title}。
 
-First place went to “{first.title}”. The right passage, “{data.passages[q.gold].title}”, {q.rank[mid] ? `was number ${q.rank[mid]}` : 'was not on the list at all'}.
+First place went to “{first.title}”. The right passage, “{data.passages[q.gold].title}”, {q.rank[mid] ? `was number ${q.rank[mid]}` : 'wasn’t on the list at all'}.
 排第一的是 “{first.title}”。对的段落是 “{data.passages[q.gold].title}”，{q.rank[mid] ? `排在第 ${q.rank[mid]}` : '根本不在名单上'}。

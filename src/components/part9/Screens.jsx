@@ -32,7 +32,7 @@ export default function Screens() {
       <Seg label="View" options={[{ value: 'screen', label: 'What the student sees' }, { value: 'code', label: 'What the model wrote' }]} value={view} onChange={setView} />
       {view === 'screen' ? <div class="p9-screen" key={id}><Part id="root" parts={r.parts} onSend={setSent} /></div>
         : <pre class="p9-code" tabindex="0">{`[\n${r.parts.map((p) => `  ${JSON.stringify(p)}`).join(',\n')}\n]`}</pre>}
-      <p aria-live="polite">{sent ? <><strong>The app received the event “{sent}”.</strong> The app decides what to do with it. The model cannot run anything here.</> : r.note}</p>
+      <p aria-live="polite">{sent ? <><strong>The app received the event “{sent}”.</strong> The app decides what to do with it. The model can’t run anything here.</> : r.note}</p>
     </figure>
   );
 }

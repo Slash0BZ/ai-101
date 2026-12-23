@@ -22,7 +22,7 @@ In September, a student named Maya told Fernbrook's help assistant that she is t
   <p>The model reads the notes like any other text. If each note has a date, it picks the latest one. Without dates it has only the order of the lines to go by, and that order may be wrong. You can try this further down.</p>
 </Predict>
 
-Storing what a user says is the easy part. The hard parts are deciding what to keep, noticing when it is no longer true, and using it at the right moment.
+Storing what a user says is the easy part. The hard parts are deciding what to keep, noticing when it's no longer true, and using it at the right moment.
 
 ## Short-term and long-term
 
@@ -34,7 +34,7 @@ A model keeps nothing between calls. <Lesson to="tokens-and-the-context-window" 
 2. **Store.** The app saves it in a database or in plain files.
 3. **Read.** At the start of a later chat, the app puts the relevant part back into the context.
 
-So a model that “remembers” you has read a note about you a moment ago. Its weights did not change. Whether models should learn in their weights as well is the subject of <Lesson to="continual-learning" />.
+So a model that “remembers” you has read a note about you a moment ago. Its weights didn't change. Whether models should learn in their weights as well is the subject of <Lesson to="continual-learning" />.
 
 ## A year with Maya
 
@@ -44,11 +44,11 @@ Maya talks to Fernbrook's assistant eight times during the year. Move through th
 
 Look for three things:
 
-- **More is not better.** By March the notes have 16 lines, among them an old dentist appointment and the divorce of her roommate's parents. The profile has five.
+- **More isn't better.** By March the notes have 16 lines, among them an old dentist appointment and the divorce of her roommate's parents. The profile has five.
 - **A profile loses things.** In March, Maya asks for one-sentence answers. The model that rewrites the profile leaves that out, so no later chat can know it.
-- **Having a memory is not the same as using it.** On September 20 the profile lists her peanut allergy. Ask about the pad thai, and the answer never mentions it.
+- **Having a memory isn't the same as using it.** On September 20 the profile lists her peanut allergy. Ask about the pad thai, and the answer never mentions it.
 
-The third point matters for testing. When an answer is wrong, first look at what was stored and what was sent to the model. If the fact was there, better storage will not help. An allergy is also too important to leave to a model that may or may not notice it. An app should check it in code.
+The third point matters for testing. When an answer is wrong, first look at what was stored and what was sent to the model. If the fact was there, better storage won't help. An allergy is also too important to leave to a model that may or may not notice it. An app should check it in code.
 
 ## The same notes, in a different order
 
@@ -80,7 +80,7 @@ Most assistants combine a profile that is always sent with a search over old cha
 - **Claude** [saves memory by topic](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) while you chat. On paid plans it can also search old conversations, and it tidies its memory in the background.
 - **Agents** often keep memory as plain files. Anthropic's [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) lets the model read and edit files in a folder that the app controls. A person can open and correct them.
 
-The products let you see and delete what they keep. Have a look at your own. It is a quick way to understand what a model thinks is worth saving.
+The products let you see and delete what they keep. Have a look at your own. It's a quick way to understand what a model thinks is worth saving.
 
 ## Forgetting is a feature
 
@@ -113,7 +113,7 @@ Defenses that hold up:
 
 - **Limit the sources.** Learn from what the user says, not from pages, emails or tool results.
 - **Record where each memory came from,** so that a bad one can be traced and removed.
-- **Show the user** what was saved, at the moment it is saved.
+- **Show the user** what was saved, at the moment it's saved.
 - **Keep users apart with code.** One user's memory must never be readable in another user's chat.
 
 <Lesson to="prompt-injection-and-agent-security" /> goes further into hidden instructions.

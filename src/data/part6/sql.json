@@ -20,7 +20,7 @@
    "result": "0",
    "gold": "38",
    "ok": false,
-   "why": "Majors are stored as codes such as “CS”, so “Computer Science” matches nobody. The database did not complain. Zero was simply the count."
+   "why": "Majors are stored as codes such as “CS”, so “Computer Science” matches nobody. The database didn’t complain. Zero was simply the count."
   },
   {
    "id": "gpa",
@@ -30,7 +30,7 @@
    "result": "2.598",
    "gold": "2.598",
    "ok": true,
-   "why": "It looks complicated, but each part is needed. It turns letters into numbers and leaves out courses that are not finished."
+   "why": "It looks complicated, but each part is needed. It turns letters into numbers and leaves out courses that aren’t finished."
   },
   {
    "id": "withdraw",

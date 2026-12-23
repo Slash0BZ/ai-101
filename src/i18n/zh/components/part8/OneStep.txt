@@ -13,10 +13,10 @@ no change
 \u25bc less likely
 \u25bc 更少出现
 
-With no rule there is no reward, and the model learns nothing.
+With no rule there’s no reward, and the model learns nothing.
 没有规则就没有 reward，模型什么都学不到。
 
-<strong>Every reply scored the same.</strong> There is nothing to compare, so this group teaches nothing.
+<strong>Every reply scored the same.</strong> There’s nothing to compare, so this group teaches nothing.
 <strong>每个回复得分都一样。</strong> 没有什么可比，所以这一组什么都教不了。
 
 <strong>The group average is {mean.toFixed(2)}.</strong> Replies above it become more likely and replies below it less likely.

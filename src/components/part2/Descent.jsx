@@ -24,7 +24,7 @@ export default function Descent() {
     : flat && w > 0 ? 'It has settled in the shallow valley. Every small step from here leads uphill, so it stays, although a better valley exists.'
       : flat ? 'It has settled in the deep valley. This is the best this curve offers.'
         : path.length > 12 && Math.abs(path[path.length - 1] - path[path.length - 2]) > 0.8 ? 'It keeps jumping across the valley. The steps are too big to settle.'
-          : path.length === 1 ? 'The dot is one weight, and the height is the loss. Take a few steps, then start over with another step size.' : 'Each step goes downhill, and it is longer where the slope is steep.';
+          : path.length === 1 ? 'The dot is one weight, and the height is the loss. Take a few steps, then start over with another step size.' : 'Each step goes downhill, and it’s longer where the slope is steep.';
   return (
     <figure class="lab not-content">
       <svg class="p2-curve" viewBox="0 0 600 260" role="img" aria-label={`Loss curve. The weight is ${w.toFixed(2)} and the loss is ${f(w).toFixed(2)}`}>

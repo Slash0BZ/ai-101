@@ -28,7 +28,7 @@ No alarm has gone off. Every request still returns status 200.
 Students have started to trust the assistant with harder questions.
 学生开始信任助手，拿更难的问题来问。
 
-About a third of the answers are now bad, and the test set has not moved.
+About a third of the answers are now bad, and the test set hasn’t moved.
 现在大约三分之一的回答不好，测试集的分数却一动不动。
 
 Midterm grades are out. “Did I pass?” is a question no page can answer.
@@ -40,7 +40,7 @@ Withdrawals end this week, and every case is a little different.
 Exam plans bring questions about three rules at once.
 考试安排带来了同时涉及三条规定的问题。
 
-“When is my next final?” needs data that the assistant does not have.
+“When is my next final?” needs data that the assistant doesn’t have.
 “When is my next final?” 需要的数据，助手没有。
 
 Finals. The model, the prompt and the pages are exactly those of week 1.

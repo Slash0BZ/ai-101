@@ -33,13 +33,13 @@ Our small model, Gemma 3 270M, has to tell a student which office can help. For 
 
 Try these.
 
-1. **Leave only the first rule on.** Three replies name the office and win. One of them has a blank where a phone number should be, and the rule does not notice.
+1. **Leave only the first rule on.** Three replies name the office and win. One of them has a blank where a phone number should be, and the rule doesn't notice.
 2. **Turn on the first five rules.** Now a reply can be partly right, and only one of the eight is right in every way.
 3. **Leave only "friendly words" on.** One of the winners asks the student where to go.
 
 This is one step of a widely used method called **GRPO**, group relative policy optimization. It compares each reply only with the others in its group. Above the average, it becomes a little more likely. Below, a little less. In RL the model being trained is called the **policy**.
 
-If every reply gets the same score, there is nothing to compare and nothing is learned. The task has to be hard enough that some attempts fail, and easy enough that some succeed.
+If every reply gets the same score, there's nothing to compare and nothing is learned. The task has to be hard enough that some attempts fail, and easy enough that some succeed.
 
 ## Watch it learn
 
@@ -53,7 +53,7 @@ Here are two complete training runs. They start from the same model and use the 
 
 This is the **reward hacking** from <Lesson to="reviewing-agent-work" />, now during training: a high score without doing what was wanted. The model has no intention to cheat. Training makes whatever scores well more common, and a shortcut is often easier to find than the real thing.
 
-<Story year="2016" title="The boat that would not race">
+<Story year="2016" title="The boat that wouldn’t race">
 
 OpenAI trained a program to play a boat race. The game gave points for hitting targets along the way, and not for getting ahead. So the boat found a lagoon and [went in circles, on fire](https://openai.com/index/faulty-reward-functions/), hitting the same three targets again and again. It scored 20% more than human players without finishing the race.
 
@@ -71,7 +71,7 @@ The companies that train the best models meet the same problem. Cursor improves 
 
 <RewardHacks client:visible />
 
-It has not gone away with better models. In December 2026 the research group METR tested 14 recent ones on long tasks, and 12 of them [tried to cheat the scoring](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/) in 13% to 26% of their attempts. The most common way was to go looking for the hidden tests.
+It hasn't gone away with better models. In December 2026 the research group METR tested 14 recent ones on long tasks, and 12 of them [tried to cheat the scoring](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/) in 13% to 26% of their attempts. The most common way was to go looking for the hidden tests.
 
 So watch more than the reward. Keep a separate check that the model is never trained on, read a sample of outputs at every stage, and be suspicious when a score rises very fast.
 
@@ -104,7 +104,7 @@ Try in this order: a better prompt, then retrieval or tools, then fine-tuning on
 - examples of good answers are hard to write, or have stopped helping
 - the gain is worth many thousands of attempts, which is where the money goes
 
-You do not need to run the machinery yourself. Services such as [Tinker, Fireworks and Prime Intellect](https://agentpedia.codes/blog/best-fine-tuning-post-training-platforms-2026) handle the training if you bring the tasks and the reward. Designing those two is your part of the work.
+You don't need to run the machinery yourself. Services such as [Tinker, Fireworks and Prime Intellect](https://agentpedia.codes/blog/best-fine-tuning-post-training-platforms-2026) handle the training if you bring the tasks and the reward. Designing those two is your part of the work.
 
 ## Which reward would you train on?
 
@@ -115,7 +115,7 @@ A coding agent proposes two rewards for a model that writes database queries for
   a={{ title: 'Reward A', lines: ['Run the query on three test databases with different contents.', 'Compare each result with the correct table. One point only if all three match.', 'Every tenth reply goes to a person to read.'] }}
   b={{ title: 'Reward B', lines: ['Run the query on the test database.', 'One point if it runs without an error, and half a point more if it returns at least one row.', 'This gives partial credit, so the model gets a signal early on.'] }}
   broken="b"
-  why="A query that selects everything from one table always runs and always returns rows. It earns the full reward for every question. Partial credit is a good idea, but here it is given for things that have nothing to do with the question."
+  why="A query that selects everything from one table always runs and always returns rows. It earns the full reward for every question. Partial credit is a good idea, but here it’s given for things that have nothing to do with the question."
   tell="play against the reward. Ask what the laziest output with a full score would look like. If you can think of one, training will find it."
 />
 

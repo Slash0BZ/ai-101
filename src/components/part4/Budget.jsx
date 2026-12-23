@@ -15,7 +15,7 @@ export default function Budget() {
   return (
     <figure class="lab not-content">
       <div class="lab-top"><Seg label="Context window" options={[{ value: 200000, label: '200,000 tokens' }, { value: 1000000, label: '1 million tokens' }]} value={size} onChange={setSize} />
-        <p class="case" aria-live="polite">{over ? 'Does not fit' : used / size < 0.01 ? 'Less than 1% full' : `${Math.round((used / size) * 100)}% full`}</p></div>
+        <p class="case" aria-live="polite">{over ? 'Doesn’t fit' : used / size < 0.01 ? 'Less than 1% full' : `${Math.round((used / size) * 100)}% full`}</p></div>
       <div class={`p4-window ${over ? 'over' : ''}`} role="img" aria-label={`${n(used)} of ${n(size)} tokens used`}>
         {items.map((x) => <i key={x.id} class={x.id === last ? 'new' : ''} style={{ width: `${(x.tok / Math.max(size, used)) * 100}%` }} />)}
       </div>

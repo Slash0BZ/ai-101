@@ -15,7 +15,7 @@
  {
   "kind": "unused",
   "said": "“I’m allergic to peanuts.”",
-  "why": "The allergy is on the last line, and the answer does not mention it. The memory did its job and the model did not. For something this serious, let code check the menu.",
+  "why": "The allergy is on the last line, and the answer doesn’t mention it. The memory did its job and the model didn’t. For something this serious, let code check the menu.",
   "memory": [
    "Name: Maya",
    "Year: First year",
@@ -41,7 +41,7 @@
  {
   "kind": "never",
   "said": "“I’m allergic to peanuts.”",
-  "why": "The allergy is nowhere in the memory, so the model cannot know. Look at what gets written down. It is the same question as in the case with the vegetarian option, with a different cause and a different fix.",
+  "why": "The allergy is nowhere in the memory, so the model can’t know. Look at what gets written down. It’s the same question as in the case with the vegetarian option, with a different cause and a different fix.",
   "memory": [
    "Maya is in her second semester.",
    "Maya lives in Morrow Hall.",

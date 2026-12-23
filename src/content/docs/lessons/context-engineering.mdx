@@ -20,7 +20,7 @@ A coding agent works well for an hour. Then it edits a file you told it never to
   options={['Move to a model with a larger window.', 'Repeat the instruction in capital letters.', 'Look at what fills the 150,000 tokens, and remove what is no longer needed.']}
   answer={2}
 >
-  <p>The instruction fits in the window, so more room will not help. It is one line among old test logs, files that have changed since, and ideas that were dropped. When those are gone, the line stands out again.</p>
+  <p>The instruction fits in the window, so more room won’t help. It’s one line among old test logs, files that have changed since, and ideas that were dropped. When those are gone, the line stands out again.</p>
 </Predict>
 
 A prompt is something you write. The **context** is everything the model receives in one call, and most of it is put there by code: instructions, tool definitions, earlier messages, search results, files. **Context engineering** is deciding what goes in, in what form, and when it comes out again. An agent faces that decision at every step.
@@ -41,7 +41,7 @@ A **context budget** sets a limit for each kind of content, and says what is sho
 
 ## Where a fact sits
 
-A model does not read every part of a long text equally well. In [a well-known study from 2023](https://arxiv.org/abs/2307.03172), models found facts at the beginning and the end of a long text more reliably than facts in between. The effect is called **lost in the middle**.
+A model doesn't read every part of a long text equally well. In [a well-known study from 2023](https://arxiv.org/abs/2307.03172), models found facts at the beginning and the end of a long text more reliably than facts in between. The effect is called **lost in the middle**.
 
 We gave a small model a list of offices, one per line, and asked for one of them at a time.
 
@@ -49,11 +49,11 @@ We gave a small model a list of offices, one per line, and asked for one of them
 
 With 50 lines the model makes one mistake. With 450 it still finds every fact in the first and the last tenth, and most of the others are lost. The whole list takes about 5% of this model's window, so “it fits” says little about how well it will be read.
 
-The model never says that it could not find a line. It names an office, and in most cases that is the office of somebody else on the list.
+The model never says that it couldn't find a line. It names an office, and in most cases that is the office of somebody else on the list.
 
 Large models do much better. In late 2026, GPT-6 Astra found [96% of the facts hidden in texts of 512,000 to a million tokens](https://www.datacamp.com/blog/claude-fable-5-2-vs-gpt-6-astra). Working with what was found is harder. On [a test that asks questions across sets of long documents](https://benchlm.ai/benchmarks/lcr), the best models answer just under 90% correctly, and small ones about a third.
 
-So a **long context** is useful, and it is no reason to send everything. Put the documents first and the question last, and leave out what the question does not need.
+So a **long context** is useful, and it's no reason to send everything. Put the documents first and the question last, and leave out what the question doesn't need.
 
 ## Making a long conversation shorter
 
@@ -67,15 +67,15 @@ The two summaries were written by the same model from the same conversation. One
 
 Notice how the gaps show. With the plain summary, the model never said that something was missing. It gave a time for BIO 110 that appears nowhere, in the same tone as a correct answer.
 
-So when an agent shortens its own conversation, read the summary as if you had never seen the rest. If you could not continue the work from it, neither can the model.
+So when an agent shortens its own conversation, read the summary as if you had never seen the rest. If you couldn't continue the work from it, neither can the model.
 
 <Story year="2026" title="The inbox speed run">
 
 Summer Yue, a security researcher at Meta AI, asked an agent to go through an overfull inbox and only suggest what to delete. According to Yue, it [began to delete everything in a “speed run”](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox/) and ignored messages telling it to stop. Yue had to run to the computer to end it.
 
-The same agent had behaved well on a small test inbox. Yue’s explanation is that the real one was so large that it triggered compaction, and that the instruction not to act was lost in the summary. Reporters could not check the story independently.
+The same agent had behaved well on a small test inbox. Yue’s explanation is that the real one was so large that it triggered compaction, and that the instruction not to act was lost in the summary. Reporters couldn't check the story independently.
 
-If breaking a rule would be expensive, do not keep the rule only in the conversation. Take away the permission instead.
+If breaking a rule would be expensive, don't keep the rule only in the conversation. Take away the permission instead.
 
 </Story>
 
@@ -87,11 +87,11 @@ You can send everything that might be useful, or send a list of what exists and 
 
 <LoadPages client:visible />
 
-Eleven short pages are too few to save anything, and each way got one question wrong. With every page in front of it, the model misread the credits in the visa question. With only the titles, it opened the health center page for the gym question and answered from that. A model that chooses its own reading can choose badly, and it does not know what it did not open.
+Eleven short pages are too few to save anything, and each way got one question wrong. With every page in front of it, the model misread the credits in the visa question. With only the titles, it opened the health center page for the gym question and answered from that. A model that chooses its own reading can choose badly, and it doesn't know what it didn't open.
 
 Now move the slider. The full collection soon stops fitting, and the list of titles grows about ten times more slowly. With thousands of pages even the titles are too many, and the model needs a search instead. Part 6 of the course covers that.
 
-The same idea has several names. A tool search loads a tool's definition only when it is wanted. A skill is a folder of instructions of which the model first sees only the title. Both come up in <Lesson to="tools-mcp-and-skills" />.
+The same idea has several names. A tool search loads a tool's definition only when it's wanted. A skill is a folder of instructions of which the model first sees only the title. Both come up in <Lesson to="tools-mcp-and-skills" />.
 
 ## Instruction files
 
@@ -99,7 +99,7 @@ Coding agents read an **instruction file** at the start of every session, usuall
 
 <InstructionFile client:visible />
 
-More is not better here. In [a 2026 study of such files](https://arxiv.org/html/2602.11988), files written by a model did not raise the success rate of coding agents and made the work about 20% more expensive. Files written by developers helped a little, but not clearly. The agents did follow the instructions, so rules they could not have guessed are what the file is for.
+More isn't better here. In [a 2026 study of such files](https://arxiv.org/html/2602.11988), files written by a model didn't raise the success rate of coding agents and made the work about 20% more expensive. Files written by developers helped a little, but not clearly. The agents did follow the instructions, so rules they couldn't have guessed are what the file is for.
 
 ## Words to know
 
@@ -117,6 +117,6 @@ More is not better here. In [a 2026 study of such files](https://arxiv.org/html/
 
 ## Where these numbers come from
 
-The list, the conversation and the page collection were run with small open models, Gemma 3 4B and Qwen3.5 4B, at temperature 0. The names, Maya and Fernbrook are invented. In the conversation figure, an answer is right when it gives the right answer and says nothing that the conversation does not.
+The list, the conversation and the page collection were run with small open models, Gemma 3 4B and Qwen3.5 4B, at temperature 0. The names, Maya and Fernbrook are invented. In the conversation figure, an answer is right when it gives the right answer and says nothing that the conversation doesn't.
 
 The tokens of this website were counted with Qwen's tokenizer. The figure for five connected services comes from [Anthropic's post on tool use](https://www.anthropic.com/engineering/advanced-tool-use), and the pages of a report from [Claude's documentation](https://platform.claude.com/docs/en/build-with-claude/pdf-support). Prices and benchmark results are from December 2026.

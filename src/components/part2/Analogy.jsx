@@ -7,7 +7,7 @@ const NOTE = {
   king: ['Queen comes first, as promised.', 'The word closest to the result is king, the word we started from. The sum moved it a little toward queen, and not all the way.'],
   Paris: ['Tokyo. “Toyko” is there too, because the vectors were learned from news articles, typing errors included.', 'This one needs no help. Tokyo is first even when every word may answer.'],
   sushi: ['The direction from Japan to Germany leads from sushi to schnitzel.', 'Sushi itself is still a little closer.'],
-  doctor: ['This looks like a shocking prejudice, and it was often quoted as one.', 'The closest word is doctor. The demo was not allowed to say so. Nurse is still near, so there is a real bias in the vectors, but the demo made it look larger.'],
+  doctor: ['This looks like a shocking prejudice, and it was often quoted as one.', 'The closest word is doctor. The demo wasn’t allowed to say so. Nurse is still near, so there is a real bias in the vectors, but the demo made it look larger.'],
 };
 
 export default function Analogy() {

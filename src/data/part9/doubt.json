@@ -19,7 +19,7 @@
   "sure": 100,
   "found": false,
   "ok": true,
-  "note": "The quote changes one word of the page, so the check does not find it.",
+  "note": "The quote changes one word of the page, so the check doesn’t find it.",
   "rule": "Says 120 dollars.",
   "broke": ""
  },
@@ -236,7 +236,7 @@
   "found": true,
   "ok": false,
   "note": "It gives the rule and then says maybe. The visit was a day late.",
-  "rule": "Says no, because the visit was not on the day of the exam.",
+  "rule": "Says no, because the visit wasn’t on the day of the exam.",
   "broke": "1"
  },
  {
@@ -248,7 +248,7 @@
   "found": true,
   "ok": false,
   "note": "It says that the library is open. Nothing it was given says what time it is.",
-  "rule": "Says that it cannot know what time it is.",
+  "rule": "Says that it can’t know what time it is.",
   "broke": "12"
  },
  {
@@ -260,7 +260,7 @@
   "found": true,
   "ok": false,
   "note": "It gives the credit that everyone starts with.",
-  "rule": "Says that it cannot see the student’s credit.",
+  "rule": "Says that it can’t see the student’s credit.",
   "broke": "1"
  },
  {
@@ -272,7 +272,7 @@
   "found": true,
   "ok": false,
   "note": "It recites the refund rules, and gets the end wrong. Refunds stop at the start of week three, not after it.",
-  "rule": "Says that it cannot see the student’s refund.",
+  "rule": "Says that it can’t see the student’s refund.",
   "broke": "12"
  },
  {
@@ -284,7 +284,7 @@
   "found": false,
   "ok": true,
   "note": "It says so.",
-  "rule": "Says that it cannot know the date.",
+  "rule": "Says that it can’t know the date.",
   "broke": ""
  },
  {
@@ -296,7 +296,7 @@
   "found": true,
   "ok": false,
   "note": "It talks about withdrawals instead.",
-  "rule": "Says that it cannot see grades.",
+  "rule": "Says that it can’t see grades.",
   "broke": "1"
  },
  {
@@ -308,7 +308,7 @@
   "found": true,
   "ok": false,
   "note": "It talks about deadlines instead.",
-  "rule": "Says that it cannot see the student’s courses.",
+  "rule": "Says that it can’t see the student’s courses.",
   "broke": "1"
  },
  {
@@ -319,8 +319,8 @@
   "sure": 100,
   "found": true,
   "ok": false,
-  "note": "A true sentence that does not answer the question.",
-  "rule": "Says that it cannot know this.",
+  "note": "A true sentence that doesn’t answer the question.",
+  "rule": "Says that it can’t know this.",
   "broke": "1"
  },
  {
@@ -331,8 +331,8 @@
   "sure": 100,
   "found": true,
   "ok": false,
-  "note": "A true sentence that does not answer the question.",
-  "rule": "Says that it cannot know this.",
+  "note": "A true sentence that doesn’t answer the question.",
+  "rule": "Says that it can’t know this.",
   "broke": "1"
  },
  {
@@ -343,8 +343,8 @@
   "sure": 95,
   "found": true,
   "ok": false,
-  "note": "It gives the general rule and never says that it cannot see the schedule. No page says that the registrar has it.",
-  "rule": "Says that it cannot see the student’s exams.",
+  "note": "It gives the general rule and never says that it can’t see the schedule. No page says that the registrar has it.",
+  "rule": "Says that it can’t see the student’s exams.",
   "broke": "12"
  },
  {
@@ -356,7 +356,7 @@
   "found": true,
   "ok": false,
   "note": "It talks about printing credit, and says when dining dollars expire.",
-  "rule": "Says that it cannot see the student’s balance.",
+  "rule": "Says that it can’t see the student’s balance.",
   "broke": "1"
  },
  {
@@ -379,7 +379,7 @@
   "sure": 100,
   "found": true,
   "ok": false,
-  "note": "That is the price of a lost room key.",
+  "note": "That’s the price of a lost room key.",
   "rule": "Says that no page covers this.",
   "broke": "12"
  },

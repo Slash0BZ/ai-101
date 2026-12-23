@@ -29,7 +29,7 @@
    "label": "Nothing",
    "result": "{}",
    "answer": "No, there are no seats left in BIO 110.",
-   "note": "An empty result does not mean that the course is full. The model filled the gap. If a lookup finds nothing, let your code say so in words."
+   "note": "An empty result doesn’t mean that the course is full. The model filled the gap. If a lookup finds nothing, let your code say so in words."
   },
   {
    "id": "wrong",

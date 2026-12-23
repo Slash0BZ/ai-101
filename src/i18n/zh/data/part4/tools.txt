@@ -19,7 +19,7 @@ The model passes the error on. Nobody was told something false.
 Nothing
 什么都没有
 
-An empty result does not mean that the course is full. The model filled the gap. If a lookup finds nothing, let your code say so in words.
+An empty result doesn’t mean that the course is full. The model filled the gap. If a lookup finds nothing, let your code say so in words.
 结果为空，不代表课满了。是模型自己把空白填上了。查不到东西时，让你的代码用文字说清楚。
 
 Another course

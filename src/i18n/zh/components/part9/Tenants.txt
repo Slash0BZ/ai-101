@@ -19,5 +19,5 @@ What the model receives
 Fernbrook has no page about this.
 Fernbrook 没有关于这个的页面。
 
-<strong>{leaks(r) ? 'This came from Marlow\u2019s page.' : r.mine ? 'This is Fernbrook\u2019s own answer.' : 'It says that it does not know.'}</strong> Of all {rows.length} questions, {rows.filter(leaks).length} {rows.filter(leaks).length === 1 ? 'answer uses' : 'answers use'} the wrong university.
+<strong>{leaks(r) ? 'This came from Marlow\u2019s page.' : r.mine ? 'This is Fernbrook\u2019s own answer.' : 'It says that it doesn’t know.'}</strong> Of all {rows.length} questions, {rows.filter(leaks).length} {rows.filter(leaks).length === 1 ? 'answer uses' : 'answers use'} the wrong university.
 <strong>{leaks(r) ? '这来自 Marlow 的页面。' : r.mine ? '这是 Fernbrook 自己的答案。' : '它说自己不知道。'}</strong>全部 {rows.length} 个问题里，有 {rows.filter(leaks).length} 个回答用错了大学。

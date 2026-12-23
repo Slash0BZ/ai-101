@@ -9,14 +9,14 @@ import Lesson from '../../../components/Lesson.astro';
 import Clicks from '../../../components/part7/Clicks.jsx';
 import Gap from '../../../components/part7/Gap.jsx';
 
-Most software has no tool that an agent can call. It has buttons. In **computer use**, the model looks at the screen and works the mouse and the keyboard, just as you do. If it works only inside a web browser, it is called a **browser agent**.
+Most software has no tool that an agent can call. It has buttons. In **computer use**, the model looks at the screen and works the mouse and the keyboard, just as you do. If it works only inside a web browser, it's called a **browser agent**.
 
 <Predict client:load
   question="You ask it to press a button. What does the model actually produce?"
   options={['A movement of the mouse.', 'The name of the button, which the computer looks up.', 'Text, for example a pair of coordinates.']}
   answer={2}
 >
-  <p>The model writes something like “click at 884, 353”. Ordinary code moves the mouse there and clicks. It is a tool call like any other, and the tool is the whole computer.</p>
+  <p>The model writes something like “click at 884, 353”. Ordinary code moves the mouse there and clicks. It’s a tool call like any other, and the tool is the whole computer.</p>
 </Predict>
 
 ## Two ways to see a page
@@ -37,11 +37,11 @@ Each view has blind spots.
 | --- | --- | --- |
 | Works with | Anything that can be displayed | Pages and apps that describe themselves |
 | Typical mistake | Clicks a little beside the target, or on a similar button | Buttons without a name, or missing completely |
-| Cannot see | What is hidden or needs scrolling | Colors, pictures, maps and drawings |
+| Can't see | What is hidden or needs scrolling | Colors, pictures, maps and drawings |
 
 Many agents use both: the tree to find and press things, and the picture to check that the page looks right. It has a pleasant side effect. A site that works well for blind users also works well for agents.
 
-If a service offers an MCP server or a normal programming interface, use that first. It is faster, cheaper and does not break when a button moves. Computer use is for everything else.
+If a service offers an MCP server or a normal programming interface, use that first. It's faster, cheaper and doesn't break when a button moves. Computer use is for everything else.
 
 ## The screenshot loop
 
@@ -55,7 +55,7 @@ A slow loop is fine for filling in a form. It fails when something moves, when a
 
 ## Live control
 
-Newer systems do not wait for pictures. They receive a **live screen stream**, like a video call, while they act.
+Newer systems don't wait for pictures. They receive a **live screen stream**, like a video call, while they act.
 
 [**Skydive**](https://www.testingcatalog.com/openai-launches-skydive-for-real-time-computer-use-on-mac/), which OpenAI released for the Mac on December 14, 2026, combines this with **voice control**. It sees the desktop as video and hears you as a continuous sound stream. You can say “no, the other one” while the mouse is already moving. When you touch the mouse, you take over.
 
@@ -77,12 +77,12 @@ A computer-use agent also brings together everything that <Lesson to="prompt-inj
 
 ## How good is it?
 
-It is improving fast, and it is not yet reliable on long jobs. OSWorld 2.0, a benchmark from 2026, has [108 office tasks](https://epoch.ai/benchmarks/osworld-2) that take a skilled person about 1.6 hours each at the median. A task counts as done only if every one of its checkpoints passes, about 27 on average.
+It's improving fast, and it isn't yet reliable on long jobs. OSWorld 2.0, a benchmark from 2026, has [108 office tasks](https://epoch.ai/benchmarks/osworld-2) that take a skilled person about 1.6 hours each at the median. A task counts as done only if every one of its checkpoints passes, about 27 on average.
 
 Judge a demo with these questions:
 
 1. Was it one run, or many? What share succeeded?
-2. Did it work on a page that it had not seen before?
+2. Did it work on a page that it hadn't seen before?
 3. What did it do when an unexpected window opened?
 4. Who checked the result: the agent, or something else?
 

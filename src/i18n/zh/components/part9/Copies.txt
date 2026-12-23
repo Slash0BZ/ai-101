@@ -58,7 +58,7 @@ A fine-tuned model
 Trained on last month\u2019s conversations
 用上个月的对话训练的
 
-You cannot delete one message from trained weights. In practice you train again without it.
+You can’t delete one message from trained weights. In practice you train again without it.
 你没法从训练好的 weight 里删掉一条消息。实际的做法是去掉它，重新训练。
 
 Remove personal data before reusing messages

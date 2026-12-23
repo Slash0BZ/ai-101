@@ -64,12 +64,12 @@
   "finals|small|3": {
    "text": "I don’t know. The library is closed at 2 am during finals.",
    "ok": false,
-   "note": "Wrong. It said it did not know, then claimed the library is closed."
+   "note": "Wrong. It said it didn’t know, then claimed the library is closed."
   },
   "finals|small|4": {
    "text": "I don’t know.",
    "ok": false,
-   "note": "The answer is in passage 4, and the model did not use it."
+   "note": "The answer is in passage 4, and the model didn’t use it."
   },
   "finals|small|5": {
    "text": "No, the main library closes at midnight during finals.",

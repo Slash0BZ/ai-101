@@ -25,7 +25,7 @@ Type anything
 The text cut into tokens
 切成 token 的文本
 
-The tokenizer did not load. Refresh the page to try again.
+The tokenizer didn’t load. Refresh the page to try again.
 Tokenizer 没有加载成功，刷新页面再试一次。
 
 Loading the tokenizer

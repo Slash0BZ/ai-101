@@ -28,5 +28,5 @@ Kind of request
 Requests a day
 每天的请求数
 
-<strong>{wh >= 1000 ? `${(wh / 1000).toFixed(1)} kilowatt-hours` : `${f(wh)} watt-hours`} a day.</strong> That is the same energy as
+<strong>{wh >= 1000 ? `${(wh / 1000).toFixed(1)} kilowatt-hours` : `${f(wh)} watt-hours`} a day.</strong> That’s the same energy as
 <strong>每天 {wh >= 1000 ? `${(wh / 1000).toFixed(1)} 千瓦时` : `${f(wh)} 瓦时`}。</strong>同样多的能量相当于

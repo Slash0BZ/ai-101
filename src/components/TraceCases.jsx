@@ -16,7 +16,7 @@ const CASES = [
   { id: 'saturday|small|5', kind: 'model', truth: 'The library closes at 8 pm on Saturday.',
     why: 'The answer is right there in the third passage, and the model still said midnight. The hours are split across two passages, with other times in between. Whole sentences, fewer passages or a stronger model would all help.' },
   { id: 'dog|medium|3', kind: 'none', truth: 'No page covers dogs in lectures.',
-    why: 'Search always returns something, even when nothing fits. The model noticed that the passages do not answer the question and said so. That is what you want. The next step is to ask whether a page on animals should exist.' },
+    why: 'Search always returns something, even when nothing fits. The model noticed that the passages don’t answer the question and said so. That’s what you want. The next step is to ask whether a page on animals should exist.' },
 ];
 
 export default function TraceCases() {

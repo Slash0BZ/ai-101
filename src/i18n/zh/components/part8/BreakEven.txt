@@ -7,13 +7,13 @@ GPU 和每小时的价格
 Tokens a second when busy
 忙的时候每秒多少 token
 
-Share of the day it is busy
+Share of the day it’s busy
 一天里有多少时间在忙
 
 Your GPU: {money(own)}
 你的 GPU：{money(own)}
 
-{money(own)} per million tokens, or {money(hour * 730)} a month whether anyone uses it or not. {beaten.length === APIS.length ? 'At this load your GPU is cheaper than all four.' : beaten.length ? <>That is cheaper than <strong>{beaten.map((a) => a.name).join(' and ')}</strong>, if your model does the job as well.</> : 'All four hosted prices are lower.'}
+{money(own)} per million tokens, or {money(hour * 730)} a month whether anyone uses it or not. {beaten.length === APIS.length ? 'At this load your GPU is cheaper than all four.' : beaten.length ? <>That’s cheaper than <strong>{beaten.map((a) => a.name).join(' and ')}</strong>, if your model does the job as well.</> : 'All four hosted prices are lower.'}
 每百万 token {money(own)}，也就是不管有没有人用，每月都要 {money(hour * 730)}。{beaten.length === APIS.length ? '在这样的负载下，你的 GPU 比四家都便宜。' : beaten.length ? <>它比 <strong>{beaten.map((a) => a.name).join('和 ')}</strong> 便宜，前提是你的模型做得一样好。</> : '四家托管的价格都更低。'}
 
 Dollars per million tokens, on a scale where each step is ten times the last.

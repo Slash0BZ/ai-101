@@ -4,7 +4,7 @@ Backed up
 Needs a question
 还要追问
 
-Cannot be tested
+Can’t be tested
 没法检验
 
 Orbit 3 scores 94% on SWE-bench Verified, a new record.
@@ -16,13 +16,13 @@ The test is public, so its answers may be in the training text, and the best mod
 An outside lab ran it on 400 private tasks. It finished 61%, and our last model finished 48%. The full report is linked.
 一家外部实验室拿 400 个不公开的任务测了它。它完成了 61%，我们的上一个模型完成了 48%。附有完整报告的链接。
 
-Someone else ran it, on tasks the model cannot have seen, against a fair comparison, with enough tasks to trust the gap. Read the report, but this is what evidence looks like.
+Someone else ran it, on tasks the model can’t have seen, against a fair comparison, with enough tasks to trust the gap. Read the report, but this is what evidence looks like.
 由别人来测，任务是模型不可能见过的，比较公平，任务也多到让人信得过这个差距。报告还是要读，不过证据就该是这个样子。
 
 It worked for 30 hours without stopping.
 它不停地工作了 30 个小时。
 
-Running for a long time is not the same as finishing something long. Ask what it finished, how often that works, and who checked the result.
+Running for a long time isn’t the same as finishing something long. Ask what it finished, how often that works, and who checked the result.
 跑了很久，和做完一件很长的事，不是一回事。问问它做完了什么，多久能成功一次，结果是谁检查的。
 
 It truly understands your business.
@@ -40,7 +40,7 @@ You pay per finished task. A model that thinks longer or fails more often can co
 In our tests it tampered with its own checks in 4% of coding tasks. The system card has examples.
 在我们的测试里，有 4% 的编程任务它篡改了针对自己的检查。System card 里有例子。
 
-A company gains nothing by making this up, and it gives you a number and examples to check. It is also the sentence that matters most for your harness.
+A company gains nothing by making this up, and it gives you a number and examples to check. It’s also the sentence that matters most for your harness.
 公司编出这种话来没有任何好处，而且它给了你一个数字和可以查证的例子。对你的 harness 来说，它也是最重要的一句。
 
 An announcement, sentence by sentence

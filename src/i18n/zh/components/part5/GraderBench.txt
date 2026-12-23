@@ -28,7 +28,7 @@ Pass if the answer contains
 Pass if the query, run on a small database, returns the right rows.
 在小数据库上运行这条查询，返回的行正确，就算 pass。
 
-There is nothing to run here. This grader needs code, a query or a calculation.
+There’s nothing to run here. This grader needs code, a query or a calculation.
 这里没有东西可以运行。这种 grader 需要代码、查询或计算。
 
 <strong>{rows.length - miss - alarm} of {rows.length}</strong> verdicts match ours. It passed {miss} bad and failed {alarm} good.

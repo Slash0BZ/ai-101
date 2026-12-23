@@ -40,7 +40,7 @@ Only this student, unless notes are shared
 You can read what was learned
 学到了什么，读得出来
 
-It is spread over billions of numbers
+It’s spread over billions of numbers
 它散布在几十亿个数字里
 
 You can undo exactly this

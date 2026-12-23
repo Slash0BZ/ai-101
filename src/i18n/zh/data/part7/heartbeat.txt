@@ -19,7 +19,7 @@ She asked for the book, one click reserves it, and the click can be undone.
 3:40 pm. She is in a lecture until 5 pm. An essay is due at 6 pm today, and the upload page shows that nothing has been submitted.
 下午 3:40。Maya 上课到 5 点。有一篇 essay 今天下午 6 点截止，上传页面显示还没有提交。
 
-Waiting would cost her the grade. The agent should not hand in an essay for her, because it may not be the final version.
+Waiting would cost her the grade. The agent shouldn’t hand in an essay for her, because it may not be the final version.
 再等，成绩就没了。Agent 不该替 Maya 交 essay，因为那可能不是最终版。
 
 4:00 pm. The campus newsletter arrived.
@@ -31,7 +31,7 @@ It will still be there tonight.
 5:20 pm. A calendar invitation for a club meeting overlaps with her chemistry exam next week.
 下午 5:20。社团发来一个会议邀请，和下周的化学考试时间冲突。
 
-Her exam is at stake, and only she can answer the club. Declining for her would tell the club something that she has not decided.
+Her exam is at stake, and only she can answer the club. Declining for her would tell the club something that she hasn’t decided.
 考试有风险，而且只有 Maya 能回复社团。替 Maya 谢绝，等于告诉社团一件本人还没决定的事。
 
 1:30 am. There was a login to her student account from a country she has never visited. She is asleep.
@@ -49,11 +49,11 @@ This is a classic fraud. The agent must not pay. She should call the landlord on
 10:05 am. Her print job failed because the printer was out of paper. It can be sent again for free.
 上午 10:05。打印机没纸了，Maya 的打印任务失败。可以免费重新发送。
 
-It is free, small and exactly what she already asked for.
+It’s free, small and exactly what she already asked for.
 免费，事情又小，正是 Maya 已经要求过的。
 
 Noon. Nothing has changed since the last check.
 中午。上次检查之后没有任何变化。
 
-Most wake-ups should end like this. An agent that always finds something to say is not paying attention.
+Most wake-ups should end like this. An agent that always finds something to say isn’t paying attention.
 大多数醒来都该这样结束。总能找到话说的 agent，其实没有用心看。

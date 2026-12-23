@@ -10,7 +10,7 @@ const ASK = [
   ['Used in the next message', { context: 1, notes: 1, harness: 1, weights: 0 }, { weights: 'Only after a training run' }],
   ['Still there tomorrow', { context: 0, notes: 1, harness: 1, weights: 1 }, {}],
   ['Helps every student', { context: 0, notes: 0, harness: 1, weights: 1 }, { notes: 'Only this student, unless notes are shared' }],
-  ['You can read what was learned', { context: 1, notes: 1, harness: 1, weights: 0 }, { weights: 'It is spread over billions of numbers' }],
+  ['You can read what was learned', { context: 1, notes: 1, harness: 1, weights: 0 }, { weights: 'It’s spread over billions of numbers' }],
   ['You can undo exactly this', { context: 1, notes: 1, harness: 1, weights: 0 }, { weights: 'Only by going back to the old model' }],
   ['Costs no extra tokens per request', { context: 0, notes: 0, harness: 0, weights: 1 }, {}],
 ];

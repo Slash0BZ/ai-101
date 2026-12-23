@@ -1,16 +1,16 @@
-It could not know the opening hours, because the search only found pages about error codes. It said so.
+It couldn’t know the opening hours, because the search only found pages about error codes. It said so.
 它不可能知道开放时间，因为搜索只找到了讲错误代码的页面。它也这样说了。
 
 The first page sent it to the library, and its own search brought back the opening hours.
 第一页把它引到了图书馆，它自己的搜索又找回了开放时间。
 
-Both facts were in the text. The model did not connect the IT desk with the library's opening hours.
+Both facts were in the text. The model didn’t connect the IT desk with the library's opening hours.
 两个事实都在文本里。模型没有把 IT desk 和图书馆的开放时间连起来。
 
 Says no, because the IT desk is in Hale Library, which closes at 8 pm on Sunday.
 说不能，因为 IT desk 在 Hale Library，而它周日晚上 8 点关门。
 
-CS 210 is 4 credits, so 14 becomes 10, below the required 12. Both facts were there and the model did not do the sum.
+CS 210 is 4 credits, so 14 becomes 10, below the required 12. Both facts were there and the model didn’t do the sum.
 CS 210 是 4 学分，14 就变成 10，低于要求的 12。两个事实都在，模型没有做这个减法。
 
 It had both facts after one search and never worked out that 14 minus 4 is below 12.
@@ -40,7 +40,7 @@ It has the desk but not the hours.
 It had the library hours on screen, but nothing told it that the IT desk is in the library. It gave up after one search.
 图书馆的开放时间就在它眼前，但没有什么告诉它 IT desk 就在图书馆里。搜了一次它就放弃了。
 
-The three facts are on three different pages, and the model did not put them together.
+The three facts are on three different pages, and the model didn’t put them together.
 三个事实在三个不同的页面上，模型没有把它们拼起来。
 
 Says no, because the IT desk is in Hale Library, which closes at 8 pm on Friday.
@@ -70,7 +70,7 @@ Both facts were there and it used them.
 Says the entrance on Mill Street, and that a shuttle runs every twenty minutes.
 说从 Mill Street 的入口进，还有 shuttle 每二十分钟一班。
 
-Half an answer. The rule about two-step sign-in was not among the three passages.
+Half an answer. The rule about two-step sign-in wasn’t among the three passages.
 只答了一半。三个段落里没有 two-step sign-in 的规定。
 
 The first search gave the VPN client, and the second found what is needed to sign in.
@@ -88,7 +88,7 @@ Three credits and four credits make seven.
 It found both courses with their credits, then looked for a policy instead of adding 3 and 4.
 它找到了两门课和学分，然后去找规定，没有把 3 和 4 加起来。
 
-Both numbers were in the text. The model did not add them.
+Both numbers were in the text. The model didn’t add them.
 两个数字都在文本里，模型没有相加。
 
 Says 7 credits.
@@ -103,10 +103,10 @@ It searched for the repair, stopped, and never checked whether space heaters are
 Both rules were there and it used them.
 两条规定都在，它也用上了。
 
-Says that space heaters are not allowed, and where to report the broken heater.
+Says that space heaters aren’t allowed, and where to report the broken heater.
 说不准用电暖器，并说明去哪里报修坏掉的暖气。
 
-What it says is true, but it never says that the pages have no rule for dogs in lectures. The student still does not know.
+What it says is true, but it never says that the pages have no rule for dogs in lectures. The student still doesn’t know.
 它说的是真的，但始终没说页面上没有带狗上课的规定。学生还是不知道。
 
 Right to say that no rule exists, but it took six searches to accept that.

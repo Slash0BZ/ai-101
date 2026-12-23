@@ -4,7 +4,7 @@ Model
 Every message goes to the largest reasoning model, set to think as long as it can.
 每条消息都交给最大的 reasoning model，并且让它想多久都行。
 
-Most messages are easy, and a student who asks for opening hours should not wait a minute. Send easy ones to a small model and keep the large one for hard ones.
+Most messages are easy, and a student who asks for opening hours shouldn’t wait a minute. Send easy ones to a small model and keep the large one for hard ones.
 大多数消息都很简单，学生问个开放时间，不该等上一分钟。简单的交给小模型，大的留给难题。
 
 Knowledge
@@ -13,7 +13,7 @@ Knowledge
 Help pages are indexed again every night. Each answer links to the page it used, and old policies are left out.
 帮助页面每晚重新索引。每个回答都链接到所用的页面，旧政策不放进来。
 
-The pages are fresh, the archived refund policy cannot sneak in, and a reader can check the source.
+The pages are fresh, the archived refund policy can’t sneak in, and a reader can check the source.
 页面是新的，存档的旧退费政策混不进来，读的人也能核对出处。
 
 Database tool
@@ -55,7 +55,7 @@ The test set is good. The grader is unproven, and models tend to like their own 
 Release
 发布
 
-A new version goes to 5% of students for a day. It is rolled back if complaints or refund errors rise.
+A new version goes to 5% of students for a day. It’s rolled back if complaints or refund errors rise.
 新版本先给 5% 的学生用一天。投诉或退款错误增多，就退回旧版本。
 
 A small group first, a signal that matters, and a way back.

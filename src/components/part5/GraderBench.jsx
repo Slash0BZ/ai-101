@@ -30,7 +30,7 @@ export default function GraderBench() {
       {g === 'exact' && <p class="sub">{task.exact ? <>Pass if the whole answer is exactly: <code>{task.exact}</code></> : 'Pass if the whole answer is exactly the name of the right group.'}</p>}
       {g === 'has' && !task.has && <p class="sub">Pass if the name of the right group appears anywhere in the answer.</p>}
       {g === 'has' && task.has && <label class="field">Pass if the answer contains<input class="p5-input" type="text" value={typed} onInput={(e) => setText({ ...text, [t]: e.currentTarget.value })} /></label>}
-      {g === 'run' && <p class="sub">{usable ? 'Pass if the query, run on a small database, returns the right rows.' : 'There is nothing to run here. This grader needs code, a query or a calculation.'}</p>}
+      {g === 'run' && <p class="sub">{usable ? 'Pass if the query, run on a small database, returns the right rows.' : 'There’s nothing to run here. This grader needs code, a query or a calculation.'}</p>}
       {g.startsWith('judge') && <p class="sub">{task.judge}</p>}
       {usable && <p class="p5-score" aria-live="polite"><strong>{rows.length - miss - alarm} of {rows.length}</strong> verdicts match ours. It passed {miss} bad and failed {alarm} good.</p>}
       {usable && <table class="p5-verdicts"><thead><tr><th scope="col">Recorded answer</th><th scope="col">Ours</th><th scope="col">Grader</th></tr></thead>

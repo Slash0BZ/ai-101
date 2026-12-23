@@ -7,19 +7,19 @@ It lacks a fact. Hand it over.
 It lacks a habit. Practice.
 它缺一个习惯，让它练。
 
-The campus assistant does not know this week\u2019s dining menu.
+The campus assistant doesn’t know this week\u2019s dining menu.
 校园助手不知道食堂这周的菜单。
 
 Someone proposes to fine-tune the model on the menu every Monday.
 有人提议每周一用菜单 fine-tune 一次模型。
 
-The menu is a set of facts that change. Look it up and put it in the prompt. A tuned model would still mix in last week\u2019s menu, could not say where an answer came from, and would need new training every Monday.
+The menu is a set of facts that change. Look it up and put it in the prompt. A tuned model would still mix in last week\u2019s menu, couldn’t say where an answer came from, and would need new training every Monday.
 菜单是一组会变的事实，查出来放进 prompt 就好。调过的模型还是会混进上周的菜单，说不出答案的来源，而且每周一都得重新训练。
 
 A large model writes event announcements for the campus calendar.
 一个大模型为校园日历写活动通知。
 
-They are good, but twice as long as the calendar allows. Nobody has told the model about the limit.
+They’re good, but twice as long as the calendar allows. Nobody has told the model about the limit.
 写得不错，但长度是日历允许的两倍。没有人告诉过模型有这个限制。
 
 The model can write shorter text. It was never asked. Add the limit and one example of a good announcement, then look again.

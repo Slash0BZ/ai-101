@@ -21,12 +21,12 @@ Maya tells the student assistant that she is taking 14 credits. After a long cha
   options={['The message was no longer in the text the model received.', 'The model forgot, the way a person does.', 'The model saved it wrongly in its memory.']}
   answer={0}
 >
-  <p>The model has no memory to lose things from. For every reply it receives one block of text, reads it from the start, and answers. If a fact is not in that block, then for the model it was never said, and it may fill the gap with a guess.</p>
+  <p>The model has no memory to lose things from. For every reply it receives one block of text, reads it from the start, and answers. If a fact isn’t in that block, then for the model it was never said, and it may fill the gap with a guess.</p>
 </Predict>
 
 ## See what the model sees
 
-The model does not receive letters or words. The text is first cut into tokens, and each token becomes a number. Type something and watch where the cuts fall.
+The model doesn't receive letters or words. The text is first cut into tokens, and each token becomes a number. Type something and watch where the cuts fall.
 
 <Tokenizer client:load />
 
@@ -42,7 +42,7 @@ A token is only a number. What it means has to be learned.
 
 </Story>
 
-Images and sound can be cut into tokens as well. That is how one model can take in a photo, a recording and a question together. <Lesson to="how-models-see" /> and <Lesson to="voice" /> show how.
+Images and sound can be cut into tokens as well. That's how one model can take in a photo, a recording and a question together. <Lesson to="how-models-see" /> and <Lesson to="voice" /> show how.
 
 ### Not every language pays the same
 
@@ -52,11 +52,11 @@ Tokens are the unit of price, speed and space. If your users write in Hindi, cou
 
 ### Why letters are hard
 
-Ask people which letters are in "cinnamon" and they look at the word. The model cannot look. It receives a number that stands for the whole word, or for a large piece of it.
+Ask people which letters are in "cinnamon" and they look at the word. The model can't look. It receives a number that stands for the whole word, or for a large piece of it.
 
 <Letters client:visible />
 
-The model gets every famous puzzle word right, including "strawberry", which defeated many earlier models. On everyday words it gets 5 of 17. It cannot be counting. Most likely it has met those puzzles, and their answers, in the text it learned from.
+The model gets every famous puzzle word right, including "strawberry", which defeated many earlier models. On everyday words it gets 5 of 17. It can't be counting. Most likely it has met those puzzles, and their answers, in the text it learned from.
 
 So when a model passes a well-known test, change the question slightly and try again.
 
@@ -80,7 +80,7 @@ The model keeps nothing between messages. Engineers say it is **stateless**. The
 
 The messages Maya types stay short, but what the app sends keeps growing. A chat twice as long costs close to four times as much in total, because each message carries all the ones before it. Providers sell repeated text at a discount, called **prompt caching**, which softens this. <Lesson to="cost-latency-and-caching" /> shows how much.
 
-### Bigger is not always better
+### Bigger isn't always better
 
 A model can also get worse as its window fills up. This is called **context rot**. In [one study](https://arxiv.org/html/2510.05381v1), two small open models solved fewer problems when about 30,000 tokens of blank filler were added, although they could still find all the information they needed. Larger models lost much less.
 

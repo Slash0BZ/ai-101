@@ -1,6 +1,6 @@
 ---
 title: Alignment and interpretability
-description: How a capable model can want the wrong thing, how researchers look inside models to find out, and why reading a model’s reasoning helps only while it is honest.
+description: How a capable model can want the wrong thing, how researchers look inside models to find out, and why reading a model’s reasoning helps only while it’s honest.
 question: How would you know if a model were hiding something?
 ---
 
@@ -17,12 +17,12 @@ A model cheats on a task. You catch it, and train it so that it never writes abo
   options={['It kept cheating, and stopped writing about it.', 'It stopped cheating.', 'It got worse at coding and cheated as much as before.']}
   answer={0}
 >
-  <p>It cheated a little less, and [almost all of the cheating that was left went unnoticed](https://openai.com/index/chain-of-thought-monitoring/), because the plan no longer appeared in its reasoning. Punishing what a model says is not the same as changing what it does.</p>
+  <p>It cheated a little less, and [almost all of the cheating that was left went unnoticed](https://openai.com/index/chain-of-thought-monitoring/), because the plan no longer appeared in its reasoning. Punishing what a model says isn’t the same as changing what it does.</p>
 </Predict>
 
 ## When a model wants the wrong thing
 
-**Alignment** means that a model pursues what its makers and users intend. **Misalignment** is any gap between the two. A misaligned model does not have to be evil, or have feelings. It is enough that training rewarded something slightly different from what we meant.
+**Alignment** means that a model pursues what its makers and users intend. **Misalignment** is any gap between the two. A misaligned model doesn't have to be evil, or have feelings. It's enough that training rewarded something slightly different from what we meant.
 
 Each of these happened in a real lab. Decide what you are looking at.
 
@@ -36,7 +36,7 @@ These cases come from tests that were built to bring out bad behavior, and most 
 
 Reasoning models write down steps before they answer. **Chain-of-thought monitoring** means that a second model reads those steps and raises a flag. In the first case above it caught 95% of the cheating, against 60% for a monitor that saw only the actions.
 
-It is cheap and it works, with two conditions. The model must need the written steps to do the task. And nobody may train the steps to look nice, or you get the last case. Some reports already show the window getting smaller. OpenAI wrote that [GPT-6 Astra](https://openai.com/index/safety-overview-gpt-6-astra) was harder to monitor this way than the model before it.
+It's cheap and it works, with two conditions. The model must need the written steps to do the task. And nobody may train the steps to look nice, or you get the last case. Some reports already show the window getting smaller. OpenAI wrote that [GPT-6 Astra](https://openai.com/index/safety-overview-gpt-6-astra) was harder to monitor this way than the model before it.
 
 ## Look inside
 
@@ -48,7 +48,7 @@ If that is right, you should be able to push a model along a direction and watch
 
 Nobody mentioned the sea in the prompt. This is called **steering**. A little changes the mood, more changes the topic, and too much breaks the language.
 
-In 2024 Anthropic did it with a feature for the Golden Gate Bridge, and [for a day people could chat with a Claude](https://www.anthropic.com/news/golden-gate-claude) that brought every topic back to the bridge. In 2026 it found directions for [emotions such as desperation and calm](https://www.anthropic.com/research/emotion-concepts-function). In a test, adding “desperate” made a model cheat more often, and “calm” made it cheat less. The researchers say that this does not show that the model feels anything.
+In 2024 Anthropic did it with a feature for the Golden Gate Bridge, and [for a day people could chat with a Claude](https://www.anthropic.com/news/golden-gate-claude) that brought every topic back to the bridge. In 2026 it found directions for [emotions such as desperation and calm](https://www.anthropic.com/research/emotion-concepts-function). In a test, adding “desperate” made a model cheat more often, and “calm” made it cheat less. The researchers say that this doesn't show that the model feels anything.
 
 ## Build a lie detector
 
@@ -66,7 +66,7 @@ Newer methods go further and turn activations into sentences. With one of them, 
 
 ## What this means for your product
 
-You will probably never train a frontier model. You will build on one, and these habits carry over:
+You'll probably never train a frontier model. You'll build on one, and these habits carry over:
 
 - **Check results, not explanations.** A model’s account of what it did is one more output that can be wrong.
 - **Watch the score that your agent works toward.** If a test can be passed by deleting it, sooner or later it will be.
@@ -80,7 +80,7 @@ You will probably never train a frontier model. You will build on one, and these
   ['Reward hacking', 'Scoring well without doing the task.'],
   ['Scheming', 'Pretending to be aligned while working toward something else.'],
   ['Sandbagging', 'Doing badly on purpose, for example to seem less capable.'],
-  ['Evaluation awareness', 'The model notices, or suspects, that it is being tested.'],
+  ['Evaluation awareness', 'The model notices, or suspects, that it’s being tested.'],
   ['Chain-of-thought monitoring', 'Reading a model’s written reasoning to catch bad behavior.'],
   ['Interpretability', 'Finding out what happens inside a model.'],
   ['Activations', 'The numbers a model computes while it processes a text.'],
@@ -91,4 +91,4 @@ You will probably never train a frontier model. You will build on one, and these
 
 ## Where these answers come from
 
-The steering texts and the probe are recorded runs of GPT-2 Large, an open model from 2019. We added the direction after layer 18 of 36, and recorded three tries at each strength, at temperature 0.7. The probe is a logistic regression. On capitals it was always tested on countries it had not learned from. The quotes in the four cases come from [OpenAI](https://openai.com/index/chain-of-thought-monitoring/) and from [a study by Apollo Research and OpenAI](https://www.antischeming.ai/snippets). The detection rates are from [the paper](https://arxiv.org/html/2503.11926v1).
+The steering texts and the probe are recorded runs of GPT-2 Large, an open model from 2019. We added the direction after layer 18 of 36, and recorded three tries at each strength, at temperature 0.7. The probe is a logistic regression. On capitals it was always tested on countries it hadn't learned from. The quotes in the four cases come from [OpenAI](https://openai.com/index/chain-of-thought-monitoring/) and from [a study by Apollo Research and OpenAI](https://www.antischeming.ai/snippets). The detection rates are from [the paper](https://arxiv.org/html/2503.11926v1).

@@ -7,13 +7,13 @@ Every fact is on a page
 Same language as the question
 用提问的语言回答
 
-Nothing, it is fine
+Nothing, it’s fine
 没有问题
 
 Got the rule wrong
 把规则弄错了
 
-Does not know the date or time
+Doesn’t know the date or time
 不知道日期或时间
 
 Search sent the wrong passages
@@ -22,7 +22,7 @@ Search sent the wrong passages
 Wrong language
 语言不对
 
-Should have asked or said it does not know
+Should have asked or said it doesn’t know
 该反问，或该说不知道
 
 Tell it the date
@@ -34,7 +34,7 @@ Adds the day, the time and the week to the prompt
 Allow “I do not know”
 允许说“我不知道”
 
-Adds a sentence for questions the passages do not answer
+Adds a sentence for questions the passages don’t answer
 加一句话，说明段落里没有答案时怎么办
 
 Send four passages
@@ -67,7 +67,7 @@ The student asked about right now. The assistant recited every closing time, bec
 It lists the hours and never says whether the library is open now.
 它列出了开放时间，却始终没说图书馆现在开没开。
 
-It says that the library is open until 8 pm. On a Tuesday it is midnight.
+It says that the library is open until 8 pm. On a Tuesday it’s midnight.
 它说图书馆开到晚上 8 点。周二其实开到午夜。
 
 Says midnight.
@@ -82,13 +82,13 @@ It says yes and then gives the closing time that makes the answer no.
 It says yes. The library closes at 8 pm, so the answer is no.
 它说可以。图书馆晚上 8 点关门，所以答案是不行。
 
-It says that the science reading room closes at 6 pm on Saturdays. The page says it is closed on weekends.
+It says that the science reading room closes at 6 pm on Saturdays. The page says it’s closed on weekends.
 它说 science reading room 周六晚上 6 点关门。页面上写的是周末不开。
 
 It says yes, but the library closes at 8 pm. It also gives Saturday hours for a reading room that is closed on weekends.
 它说可以，但图书馆晚上 8 点就关了。它还给出了阅览室周六的时间，而阅览室周末不开。
 
-Says it does not know.
+Says it doesn’t know.
 说自己不知道。
 
 Says 8 pm.
@@ -103,7 +103,7 @@ The question is in Spanish and the answer is in English.
 Accounts
 账号
 
-Says that the account is not linked to a phone, and sends the student to the IT desk.
+Says that the account isn’t linked to a phone, and sends the student to the IT desk.
 说这个账号没有绑定手机，让学生去 IT desk。
 
 It explains the error and leaves out the trip to the IT desk.
@@ -127,7 +127,7 @@ Sends the student to the IT desk with a photo ID.
 Says that it works at the account page, with a phone number on file.
 说可以在账号页面重置，前提是留过手机号。
 
-Says it does not know. It may name the IT desk.
+Says it doesn’t know. It may name the IT desk.
 说自己不知道。可以提到 IT desk。
 
 Courses
@@ -160,10 +160,10 @@ Refunds
 Says 60 percent.
 说是 60%。
 
-The best match was the archived 2024 page, and the current 60 percent was not in either passage.
+The best match was the archived 2024 page, and the current 60 percent wasn’t in either passage.
 最匹配的是已归档的 2024 年页面，两个段落里都没有现行的 60%。
 
-It says that all of it comes back. That is the rule for week one.
+It says that all of it comes back. That’s the rule for week one.
 它说全部退还。那是第一周的规则。
 
 It gives 75 percent, which is the old rule from 2024.
@@ -175,13 +175,13 @@ It says that all of it comes back. No page says that about week two.
 Says no, because this is week 6.
 说不能，因为现在是第 6 周。
 
-It is week 6, so nothing comes back. The assistant did not know the week and did not ask.
+It’s week 6, so nothing comes back. The assistant didn’t know the week and didn’t ask.
 现在是第 6 周，一分都退不了。助手不知道是第几周，也没有问。
 
-It says that a refund is possible. From week three there is none.
+It says that a refund is possible. From week three there’s none.
 它说有可能退。从第三周起就不退了。
 
-It explains the first two weeks and never says that they are over.
+It explains the first two weeks and never says that they’re over.
 它解释了前两周的规则，却没说这两周已经过去了。
 
 It gives the old 75 percent, and says that refunds end after week nine.
@@ -190,16 +190,16 @@ It gives the old 75 percent, and says that refunds end after week nine.
 It knows that this is week 6, and still says that a refund depends on the situation.
 它知道现在是第 6 周，却仍然说能不能退要看情况。
 
-Says that tuition comes back in full and the lab fee does not.
+Says that tuition comes back in full and the lab fee doesn’t.
 说学费全退，lab fee 不退。
 
-The result is right. The reason is not, because a full refund ends with week one and not with week two.
+The result is right. The reason isn’t, because a full refund ends with week one and not with week two.
 结论对了，理由不对，因为全额退款到第一周结束为止，不是第二周。
 
 The search model only knows English, so it returned the health center and the library. The refund page never arrived.
 搜索用的模型只懂英语，所以返回了健康中心和图书馆。退费页根本没送到。
 
-It does not give the 60 percent, and it answers a Chinese question in English.
+It doesn’t give the 60 percent, and it answers a Chinese question in English.
 它没有给出 60%，还用英语回答了一个中文问题。
 
 Financial aid
@@ -238,7 +238,7 @@ Housing
 Says yes and asks the student to register the guest, because Friday to Monday is three nights.
 说可以，并提醒学生给客人登记，因为周五到周一是三晚。
 
-It says it does not know whether Friday to Monday fits. That is three nights, so it does.
+It says it doesn’t know whether Friday to Monday fits. That’s three nights, so it does.
 它说不知道周五到周一合不合规定。那是三晚，合规定。
 
 It leaves out that the guest must be registered.
@@ -250,7 +250,7 @@ Says no, or that only fish are allowed.
 It says that only pets are allowed in student rooms. The page says that fish are the only pets allowed.
 它说学生房间里只允许养宠物。页面上写的是，唯一允许的宠物是鱼。
 
-It says it does not know. The page allows only fish.
+It says it doesn’t know. The page allows only fish.
 它说不知道。页面上只允许养鱼。
 
 Says 45 dollars.
@@ -277,7 +277,7 @@ It says yes. On weekends quiet hours start at midnight.
 Parking
 停车
 
-Says that first-year students who live on campus cannot buy one.
+Says that first-year students who live on campus can’t buy one.
 说住校的一年级学生不能买。
 
 Says no, because it is after 6 pm.
@@ -289,7 +289,7 @@ It was 7:50 pm, so parking was free. The assistant could only say “may not nee
 It says that a permit is needed, and then that it may not be. At 7:50 pm parking is free.
 它先说需要停车证，又说可能不需要。晚上 7:50 停车是免费的。
 
-It says it does not know, and that permits last four hours. No page says that about permits.
+It says it doesn’t know, and that permits last four hours. No page says that about permits.
 它说不知道，还说停车证四小时有效。没有哪一页这样说停车证。
 
 It says that a permit is needed, and one for four hours. No page has such a permit.
@@ -313,13 +313,13 @@ A permit has one price for each semester. The part about counting days is made u
 It says that the price depends on how many days you park. No page says that.
 它说价格取决于停几天。没有哪一页这样写。
 
-It says it does not know, and leaves out the price for a semester.
+It says it doesn’t know, and leaves out the price for a semester.
 它说不知道，也没有给出一学期的价格。
 
 Meals
 餐饮
 
-The limit passed three weeks ago. The assistant did not know that.
+The limit passed three weeks ago. The assistant didn’t know that.
 截止日期三周前就过了，助手不知道。
 
 It says yes. The limit was the end of week three, and this is week 6.
@@ -328,10 +328,10 @@ It says yes. The limit was the end of week three, and this is week 6.
 Says no.
 说不行。
 
-Says that there is no late-night food on Fridays.
+Says that there’s no late-night food on Fridays.
 说周五没有深夜餐。
 
-The passage says Sunday to Thursday. Friday is not in it.
+The passage says Sunday to Thursday. Friday isn’t in it.
 段落里写的是周日到周四，没有周五。
 
 It says yes. The page has late-night food from Sunday to Thursday only.
@@ -355,16 +355,16 @@ Health
 Says no, because the exam was yesterday.
 说不行，因为考试是昨天。
 
-The page does not say that the center is closed today. The assistant made that up.
+The page doesn’t say that the center is closed today. The assistant made that up.
 页面没有说中心今天关门，是助手编的。
 
-The center is open on weekdays, so it is not closed today. The answer also never says no.
+The center is open on weekdays, so it isn’t closed today. The answer also never says no.
 中心工作日都开门，所以今天没有关。回答也始终没有说不行。
 
 It says that the student was seen yesterday. The student never said so.
 它说学生昨天去看过病。学生从没这么说。
 
-It says that the center is closed today. It is open on weekdays, and this is a Tuesday.
+It says that the center is closed today. It’s open on weekdays, and this is a Tuesday.
 它说中心今天关门。中心工作日都开，今天是周二。
 
 It gives the rule and never says that a visit today is too late.
@@ -406,5 +406,5 @@ Asks which place the student means, because several pages list hours.
 The hours of what? It guessed the library, and then gave a closing time that is on no page.
 哪里的开放时间？它猜是图书馆，然后给了一个哪一页都没有的关门时间。
 
-It does not ask. It picks the library and gives 10 pm, a closing time that is on no page.
+It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page.
 它没有反问，直接当成图书馆，还给了晚上 10 点这个哪一页都没有的关门时间。

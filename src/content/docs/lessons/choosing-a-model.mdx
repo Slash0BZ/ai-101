@@ -12,7 +12,7 @@ import Bill from '../../../components/Bill.jsx';
 
 There are thousands of models to choose from, and new ones arrive every week. The names change quickly. The kinds change slowly, so start there.
 
-Most of them are **foundation models**: large models trained once on a very broad collection of data and then used for many different tasks. If a model produces new text, pictures or sound, it is also called **generative AI**.
+Most of them are **foundation models**: large models trained once on a very broad collection of data and then used for many different tasks. If a model produces new text, pictures or sound, it's also called **generative AI**.
 
 ## The kinds of models
 
@@ -59,9 +59,9 @@ Decide first what is good enough for the task. Then find the smallest model that
 
 The bar depends on what a mistake costs. A message in the wrong group costs a colleague ten seconds. A wrong refund costs money and trust. For refunds, even 19 of 20 is risky. A better design lets the model find the week and the amounts in the student’s message, and lets ordinary code do the calculation.
 
-You can also use more than one model. **Routing** sends each request to the model that suits it. A **cascade** tries the small model first and passes on only the cases it is unsure about.
+You can also use more than one model. **Routing** sends each request to the model that suits it. A **cascade** tries the small model first and passes on only the cases it's unsure about.
 
-Size is a rough guide. A newer small model often beats an older large one, and many companies do not say how large their models are. Some large models are also cheaper to run than their size suggests. A **mixture of experts** uses only a fraction of its parameters for each token. <Lesson to="model-designs-today" /> explains how.
+Size is a rough guide. A newer small model often beats an older large one, and many companies don't say how large their models are. Some large models are also cheaper to run than their size suggests. A **mixture of experts** uses only a fraction of its parameters for each token. <Lesson to="model-designs-today" /> explains how.
 
 ## What it costs
 
@@ -87,14 +87,14 @@ Models also differ in who may hold them. With a **hosted** model you send text t
 
 <Lesson to="hosting" /> does the math for both. Two questions often settle it before that: whether the text may leave your organization, and whether there is enough traffic to keep a computer busy.
 
-“Open-weight” is not the same as open source. You get the trained parameters, but usually not the training data. The **license** says what you may do with them, and some licenses limit commercial use.
+“Open-weight” isn't the same as open source. You get the trained parameters, but usually not the training data. The **license** says what you may do with them, and some licenses limit commercial use.
 
 ## Whose advice would you take?
 
 The assistant needs a first step that sorts each message into one of six groups. You ask two coding agents to recommend a model.
 
 <Judge client:visible
-  setup="One recommendation rests on evidence that does not fit the job. Which one?"
+  setup="One recommendation rests on evidence that doesn’t fit the job. Which one?"
   a={{ title: 'Recommendation A', lines: ['I compared public leaderboards for reasoning, math and coding.', 'The largest model is first on all three, by a clear margin.', 'I recommend the largest model, because sorting will then be as accurate as possible.'] }}
   b={{ title: 'Recommendation B', lines: ['I took 200 real messages that staff had already sorted and ran three models on them.', 'The largest got 96% right, the middle one 95% and the smallest 81%.', 'I recommend the middle one, and a second look at the 10 messages it got wrong.'] }}
   broken="a"

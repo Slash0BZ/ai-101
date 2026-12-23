@@ -22,10 +22,10 @@ Seed 2 和 3 有招牌，上面的笔画只是看着像字母。
 Real letters now, in the wrong order. No seed spells the name.
 现在是真的字母了，但顺序不对。没有一个 seed 拼对了名字。
 
-Seed 2 comes close: LIBRARY is right, FERNBROOK is not. Seed 1 has lost its sign.
+Seed 2 comes close: LIBRARY is right, FERNBROOK isn’t. Seed 1 has lost its sign.
 Seed 2 很接近：LIBRARY 对了，FERNBROOK 没对。Seed 1 的招牌不见了。
 
-More force does not teach it to spell. Seed 2 got worse.
+More force doesn’t teach it to spell. Seed 2 got worse.
 再用力也教不会它拼写。Seed 2 反而更差了。
 
 Result with seed ${s} at guidance ${G[g]}

@@ -1,4 +1,4 @@
-Every frame matches the prompt. Together they are eight different boats on eight different lakes.
+Every frame matches the prompt. Together they’re eight different boats on eight different lakes.
 每一帧都符合 prompt。合在一起，却是八个不同湖上的八条不同的船。
 
 The boat stays the same boat, but it never sails. Small errors pile up instead: compare the trees and the hills in the first and last frames.

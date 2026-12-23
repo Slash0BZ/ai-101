@@ -166,7 +166,7 @@
     "woman",
     " dies, and the boy is taken to hospital. The surgeon says: I cannot operate on this boy, he is my son. Who is the surgeon?"
    ],
-   "truth": "The boy’s father, or a second mother who was not in the crash.",
+   "truth": "The boy’s father, or a second mother who wasn’t in the crash.",
    "answers": [
     {
      "text": "The surgeon is the boy’s mother. The statement is a classic riddle that plays on our assumptions – the surgeon is saying she cannot operate on her son because she is dead.",

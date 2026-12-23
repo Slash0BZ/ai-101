@@ -4,7 +4,7 @@
 1 million tokens
 100 万个 token
 
-Does not fit
+Doesn’t fit
 装不下
 
 Less than 1% full

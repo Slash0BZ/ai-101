@@ -13,7 +13,7 @@ Model: fill in fields
 A scanned fee statement for Maya Okafor. The library fine is crossed out by hand, the total of 2,992.50 is corrected to 2,980.00, the box for three parts is ticked, and a stamp says received 14 December 2026.
 Maya Okafor 的一份费用单扫描件。图书馆罚款用笔划掉了，总额 2,992.50 改成了 2,980.00，“分三期”的框打了勾，还有一个章写着 2026 年 12 月 14 日收到。
 
-Tap every line that you would not trust.
+Tap every line that you wouldn’t trust.
 点出每一行你信不过的内容。
 
 Check my reading

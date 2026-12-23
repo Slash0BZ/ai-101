@@ -27,7 +27,7 @@ export default function Pairs() {
     <figure class="lab not-content">
       <div class="lab-top">
         <div class="p2-nums" role="group" aria-label="Pair">{pairs.map((_, k) => <button type="button" key={k} aria-pressed={k === i} aria-label={`Pair ${k + 1}`} class={open.some((o) => o.i === k) ? 'done' : ''} onClick={() => go(k)}>{k + 1}</button>)}</div>
-        <p class="case">{open.length ? `You are off by ${off.toFixed(2)} on average` : 'How alike are these?'}</p>
+        <p class="case">{open.length ? `You’re off by ${off.toFixed(2)} on average` : 'How alike are these?'}</p>
       </div>
       <div class="p2-two">{[p.a, p.b].map((t, k) => (
         <div key={k}><p>{t}</p><svg viewBox="0 0 384 48" preserveAspectRatio="none" role="img" aria-label="Its 384 numbers, drawn as bars"><path d={strip(p.bars[k])} /></svg></div>

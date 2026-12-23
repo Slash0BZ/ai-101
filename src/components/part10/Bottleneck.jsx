@@ -32,7 +32,7 @@ export default function Bottleneck() {
         <Slider label="AI does the thinking and coding faster" min={0} max={UP.length - 1} step={1} value={a} onInput={setA} format={(v) => `${UP[v]}×`} />
         <Slider label="Tests run faster" min={1} max={10} step={1} value={b} onInput={setB} format={(v) => `${v}×`} />
       </div>
-      <p class="p10-result" aria-live="polite"><strong>Progress is {gain < 10 ? gain.toFixed(1) : Math.round(gain)}× faster.</strong> {UP[a] === 1 && b === 1 ? 'Move the first slider and compare the four fields.' : `However good the AI gets, this field cannot go past ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)}× while a test takes ${long(test)}.`}</p>
+      <p class="p10-result" aria-live="polite"><strong>Progress is {gain < 10 ? gain.toFixed(1) : Math.round(gain)}× faster.</strong> {UP[a] === 1 && b === 1 ? 'Move the first slider and compare the four fields.' : `However good the AI gets, this field can’t go past ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)}× while a test takes ${long(test)}.`}</p>
     </figure>
   );
 }

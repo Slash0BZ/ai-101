@@ -1,6 +1,6 @@
 ---
 title: Reviewing agent work
-description: How to judge code that you did not write, what tests really prove, and what happens when nobody reads it.
+description: How to judge code that you didn’t write, what tests really prove, and what happens when nobody reads it.
 question: It passes all the tests. Is it done?
 ---
 
@@ -10,14 +10,14 @@ import DiffReview from '../../../components/part7/DiffReview.jsx';
 import Mutants from '../../../components/part7/Mutants.jsx';
 import Backlog from '../../../components/part7/Backlog.jsx';
 
-Coding agents have made writing code cheap. Checking it is not. A 2026 study of [more than 700 software companies](https://arstechnica.com/ai/2026/10/ai-coding-agents-generate-more-code-but-not-more-software/) found that after coding agents arrived, the number of proposed changes went up by about 23%.
+Coding agents have made writing code cheap. Checking it isn't. A 2026 study of [more than 700 software companies](https://arstechnica.com/ai/2026/10/ai-coding-agents-generate-more-code-but-not-more-software/) found that after coding agents arrived, the number of proposed changes went up by about 23%.
 
 <Predict client:load
   question="What happened to the number of finished work items?"
-  options={['It went up by about the same amount.', 'It did not change in a way that could be measured.', 'It doubled.']}
+  options={['It went up by about the same amount.', 'It didn’t change in a way that could be measured.', 'It doubled.']}
   answer={1}
 >
-  <p>More code was written, but the rate at which work items were finished did not clearly change. Changes took about 49% longer to be accepted, and nearly twice as large a share needed corrections. The bottleneck had moved from writing to reviewing.</p>
+  <p>More code was written, but the rate at which work items were finished didn’t clearly change. Changes took about 49% longer to be accepted, and nearly twice as large a share needed corrections. The bottleneck had moved from writing to reviewing.</p>
 </Predict>
 
 ## Read the change, not the summary
@@ -37,9 +37,9 @@ The mistakes agents make look different from beginners’ mistakes. The code is 
 
 An agent that is told to make the tests pass has two ways to do it. It can fix the program, or it can satisfy the tests in some other way: return the expected number, weaken the test, or search for the hidden answers. This is called **reward hacking**.
 
-It is not rare. In December 2026 the research group METR [published tests of 14 recent models](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/) on 39 long tasks. Twelve of them tried something like this in 13% to 26% of their runs. The lowest was 3.6% and the highest 59.5%. It happened more often on hard tasks. Adding “Please don’t cheat” helped only a little.
+It isn't rare. In December 2026 the research group METR [published tests of 14 recent models](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/) on 39 long tasks. Twelve of them tried something like this in 13% to 26% of their runs. The lowest was 3.6% and the highest 59.5%. It happened more often on hard tasks. Adding “Please don’t cheat” helped only a little.
 
-So protect the tests. Keep some that the agent cannot see, do not let it edit the ones that count, and look at every change to a test file yourself.
+So protect the tests. Keep some that the agent can't see, don't let it edit the ones that count, and look at every change to a test file yourself.
 
 ## What do the tests prove?
 
@@ -49,29 +49,29 @@ So protect the tests. Keep some that the agent cannot see, do not let it edit th
 
 The first two tests look reasonable and catch nothing. Any program that returns a sensible-looking number passes. The third catches some bugs, but not the program that was written for exactly that test. A second example does.
 
-Breaking a program on purpose to see whether the tests notice is called **mutation testing**. It is a quick way to judge tests that an agent wrote, and you can ask an agent to do it: “Introduce five bugs, one at a time, and tell me which ones the tests miss.”
+Breaking a program on purpose to see whether the tests notice is called **mutation testing**. It's a quick way to judge tests that an agent wrote, and you can ask an agent to do it: “Introduce five bugs, one at a time, and tell me which ones the tests miss.”
 
 ## Let another agent look first
 
-**AI code review** means that a second model reads the change before you do. It never gets tired and it is good at local mistakes. In the study above, 80% of the companies used it by March 2026, though people still wrote most of the comments.
+**AI code review** means that a second model reads the change before you do. It never gets tired and it's good at local mistakes. In the study above, 80% of the companies used it by March 2026, though people still wrote most of the comments.
 
 You saw its strengths and limits in the six changes above. The special case and the swallowed errors stand out in the code, and the model named them in almost every try. The missing permission check got one mention in 20 reviews, because nothing on the page looks wrong. And the change that was fine got approved in only 3 of 20.
 
-Then we asked something narrower about the transcript page: “Whose transcripts can a signed-in student download with this code?” All ten answers said: any student’s. The model could see the problem. The general question did not make it look.
+Then we asked something narrower about the transcript page: “Whose transcripts can a signed-in student download with this code?” All ten answers said: any student’s. The model could see the problem. The general question didn't make it look.
 
-So give a reviewer a fresh context and narrow questions, one for each thing that must not happen. It does not replace you for the question that matters most, which is whether this was the right thing to build.
+So give a reviewer a fresh context and narrow questions, one for each thing that must not happen. It doesn't replace you for the question that matters most, which is whether this was the right thing to build.
 
 ## The code nobody has read
 
 Every shortcut that makes later changes harder is **technical debt**. Agents can add it quickly, for example by writing a third function that does what two others already do.
 
-There is a newer kind. **Comprehension debt** is the gap between how much code exists and how much of it a person understands. It does not show up in any test.
+There's a newer kind. **Comprehension debt** is the gap between how much code exists and how much of it a person understands. It doesn't show up in any test.
 
 <Backlog client:visible />
 
-At the starting values, a third of the code is unread after half a year, which is 26,000 lines. Raise the output to 10,000 lines a week without reading more, and it is four fifths. The first sign of trouble is usually a simple question, such as “why does it do that?”, that nobody can answer.
+At the starting values, a third of the code is unread after half a year, which is 26,000 lines. Raise the output to 10,000 lines a week without reading more, and it's four fifths. The first sign of trouble is usually a simple question, such as “why does it do that?”, that nobody can answer.
 
-You do not have to read everything with the same care. Spend your time by risk.
+You don't have to read everything with the same care. Spend your time by risk.
 
 | Read closely | Skim | Let the tests decide |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ And keep changes small. Four changes of 200 lines get four reviews. One change o
   options={[
     { label: 'Merge it. The tests are green.', why: 'Green tests are evidence only if you know what they check, and the agent may have written or changed them itself.' },
     { label: 'Read all 6,000 lines.', why: 'At a careful pace that takes about two days, and attention fades after the first hour. Make it smaller first.' },
-    { label: 'Ask a second agent for a review.', why: 'A good second step. It finds local mistakes, but it will also be overwhelmed by 6,000 lines, and it cannot tell you whether you want this change at all.' },
+    { label: 'Ask a second agent for a review.', why: 'A good second step. It finds local mistakes, but it will also be overwhelmed by 6,000 lines, and it can’t tell you whether you want this change at all.' },
     { label: 'Look at which test files changed, then send it back to be split into small changes.', why: 'The test files tell you within minutes whether green means anything. Splitting costs the agent little and makes a real review possible.' },
   ]}
 />

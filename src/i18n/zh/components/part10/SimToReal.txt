@@ -34,5 +34,5 @@ The real robot’s motor
 ${data.grid[i].toFixed(2)}× normal
 正常的 ${data.grid[i].toFixed(2)} 倍
 
-<strong>{Math.round(ok * 100)}% of tries succeed</strong> on this motor. {ok > 0.9 ? 'The skill carries over to it.' : inside ? 'It trained on motors like this one, but on so many others too that one simple controller could not suit them all.' : 'It never met a motor like this in simulation.'}
+<strong>{Math.round(ok * 100)}% of tries succeed</strong> on this motor. {ok > 0.9 ? 'The skill carries over to it.' : inside ? 'It trained on motors like this one, but on so many others too that one simple controller couldn’t suit them all.' : 'It never met a motor like this in simulation.'}
 <strong>{Math.round(ok * 100)}% 的尝试成功</strong>，用的是这个电机。{ok > 0.9 ? '学到的技能在它上面也管用。' : inside ? '它练过这样的电机，但也练了太多别的，一个简单的控制器没法全都照顾到。' : '它在模拟里从没碰到过这样的电机。'}

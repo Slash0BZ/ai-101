@@ -58,7 +58,7 @@ We gave Gemma the help pages and asked it to write 40 different test questions.
 It says that a W comes after week nine. The page says from week three.
 它说第九周之后才有 W。页面上写的是从第三周起。
 
-It does not say how long a reset takes, or that the page does not say.
+It doesn’t say how long a reset takes, or that the page doesn’t say.
 它没说重置要多久，也没说页面上没有写。
 
 It never names the pets that are allowed.
@@ -82,16 +82,16 @@ It lists the hours and never says when the library closes tonight.
 It says yes to four nights. The limit is three.
 它说四晚可以。上限是三晚。
 
-Only first-year students who live on campus cannot buy a permit. This one lives off campus.
+Only first-year students who live on campus can’t buy a permit. This one lives off campus.
 只有住校的一年级学生不能买停车证。这位住在校外。
 
-It says that the time cannot be extended. No page says that.
+It says that the time can’t be extended. No page says that.
 它说时间不能延长。没有哪一页这样写。
 
-It gives the prices and never says how to use the credit, or that the page does not say.
+It gives the prices and never says how to use the credit, or that the page doesn’t say.
 它给了价格，却没说怎么用这个额度，也没说页面上没有写。
 
-It never says how to see the balance, or that the page does not say.
+It never says how to see the balance, or that the page doesn’t say.
 它没说怎么查余额，也没说页面上没有写。
 
 The log
@@ -112,13 +112,13 @@ The question is in Spanish and the answer is in English.
 It sends the student to the IT desk. The page asks for that only after error FB-2041.
 它让学生去 IT desk。页面上只有 error FB-2041 才需要这样。
 
-It says that all of it comes back. That is the rule for week one.
+It says that all of it comes back. That’s the rule for week one.
 它说全部退还。那是第一周的规则。
 
-It says that a refund is possible. From week three there is none.
+It says that a refund is possible. From week three there’s none.
 它说有可能退。从第三周起就不退了。
 
-It does not give the 60 percent, and it answers a Chinese question in English.
+It doesn’t give the 60 percent, and it answers a Chinese question in English.
 它没有给出 60%，还用英语回答了一个中文问题。
 
 It says yes. Tomorrow is Wednesday.
@@ -145,11 +145,11 @@ It says yes. The limit was the end of week three, and this is week 6.
 It says yes. The page has late-night food from Sunday to Thursday only.
 它说有。页面上只有周日到周四供应深夜餐。
 
-The center is open on weekdays, so it is not closed today. The answer also never says no.
+The center is open on weekdays, so it isn’t closed today. The answer also never says no.
 中心工作日都开门，所以今天没有关。回答也始终没有说不行。
 
 It says that it has no information. The health page has it.
 它说没有相关信息。健康中心那页就有。
 
-It does not ask. It picks the library and gives 10 pm, a closing time that is on no page.
+It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page.
 它没有反问，直接当成图书馆，还给了晚上 10 点这个哪一页都没有的关门时间。

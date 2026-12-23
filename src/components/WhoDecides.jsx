@@ -2,11 +2,11 @@ import { useState } from 'preact/hooks';
 
 const JOBS = [
   { t: 'Write the code that sends a question and the campus pages to a model.', who: 'agent', why: 'The goal is clear and the result can be tested. An agent does this in minutes.' },
-  { t: 'Decide how bad a wrong refund amount would be.', who: 'you', why: 'It depends on what the university owes its students. Nothing in the code says so.' },
+  { t: 'Decide how bad a wrong refund amount would be.', who: 'you', why: 'That depends on what the university owes its students, and the code won’t tell you.' },
   { t: 'Run 200 test questions and put the results in a table.', who: 'agent', why: 'Tedious, exact and easy to check. Hand it over.' },
-  { t: 'Choose which questions the test must contain.', who: 'you', why: 'An agent can draft a list. You know which students, and which mistakes, it left out.' },
-  { t: 'Rename a function that appears in 40 files.', who: 'agent', why: 'Mechanical work. The tests tell you whether it went well.' },
-  { t: 'Say whether 85% correct is good enough to launch.', who: 'you', why: 'The number is evidence. Accepting the other 15% is a decision, and someone has to own it.' },
+  { t: 'Choose which questions the test must contain.', who: 'you', why: 'An agent can draft a list. You’re the one who’ll notice which students, and which mistakes, it left out.' },
+  { t: 'Rename a function that appears in 40 files.', who: 'agent', why: 'Mechanical work, and the tests tell you whether it went well.' },
+  { t: 'Say whether 85% correct is good enough to launch.', who: 'you', why: 'The number only informs the decision. Someone still has to decide that the other 15% is acceptable, and answer for it.' },
 ];
 
 export default function WhoDecides() {

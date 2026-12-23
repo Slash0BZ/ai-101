@@ -40,5 +40,5 @@ The caller said:
 2025, larger
 2025 年，大一些
 
-Yellow marks what differs from the caller’s words. Missing words are not marked, but they count as errors.
+Yellow marks what differs from the caller’s words. Missing words aren’t marked, but they count as errors.
 黄色标出和原话不同的地方。漏掉的词没有标出来，但也算错误。

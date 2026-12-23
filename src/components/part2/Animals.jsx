@@ -9,7 +9,7 @@ const NOTE = {
   sea: 'This direction works well. All four sea animals sit at one end.',
   danger: 'The dog is at one end and the shark at the other. The duck is far too dangerous.',
   farm: 'Sheep and horse stand out, as they should.',
-  size: 'The elephant is at the right end, but the dog comes out smaller than the mouse. This direction is not reliable.',
+  size: 'The elephant is at the right end, but the dog comes out smaller than the mouse. This direction isn’t reliable.',
 };
 
 const SPOTS = [];

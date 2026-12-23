@@ -2,10 +2,10 @@ The question
 问题
 
 A student types something, often short, vague or in another language.
-学生随手打几个字，往往很短、很含糊，也可能是别的语言。
+学生随手打的一句话，往往很短，说得也含糊，还可能不是英文。
 
 Do our tests look like what people really type?
-我们的测试，像不像真人会打出来的问题？
+我们的测试题，像不像真有人会这么问？
 
 Part 5, Know whether it works
 第 5 部分“怎么知道它真的管用”
@@ -14,10 +14,10 @@ The context
 Context
 
 The app gathers everything the model will read: instructions, campus pages and the earlier conversation.
-应用把模型要读的东西都凑齐：指令、学校页面，还有之前的对话。
+应用会把模型要读的东西都凑到一起：指令、学校的页面，还有前面聊过的内容。
 
 Was the answer in there, and was it current?
-答案在不在里面？是不是最新的？
+答案在里面吗？是不是最新的？
 
 Part 4, Steer the model, and Part 6, Give it knowledge
 第 4 部分“驾驭模型”和第 6 部分“给模型补充知识”
@@ -26,10 +26,10 @@ The model
 模型
 
 It reads that text and writes a reply, one token at a time.
-它读完这些文本，一个 token 一个 token 地写出回复。
+它把这些文本读完，再一个 token 一个 token 地写回复。
 
-Did it use what it was given, or fill a gap by guessing?
-它用上了给它的材料，还是靠猜把空缺填上了？
+Did it use what it was given, or guess to fill a gap?
+它是照着材料答的，还是材料里没有就自己猜了？
 
 Part 1, Meet the model, and Part 2, How models are built
 第 1 部分“初识模型”和第 2 部分“模型是怎么造出来的”
@@ -38,10 +38,10 @@ The actions
 动作
 
 Some systems let the model look things up or change them, such as dropping a course.
-有些系统允许模型去查东西，甚至改东西，比如帮学生退一门课。
+有些系统会让模型去查东西，甚至动手改，比如帮学生退掉一门课。
 
-What is it allowed to do, and can it be undone?
-它有权做什么？做了还能撤回吗？
+What is it allowed to do, and can that be undone?
+它能动什么？动错了还能改回来吗？
 
 Part 7, Agents
 第 7 部分“Agent”
@@ -50,10 +50,10 @@ The checks
 检查
 
 Tests before launch, and monitoring after it.
-上线前的测试，加上上线后的 monitoring。
+上线前要测试，上线后还要一直盯着，也就是 monitoring。
 
-How would we find out that it got worse?
-如果它变差了，我们怎么会知道？
+If it got worse, how would we find out?
+万一它变差了，我们怎么知道？
 
 Part 5, Know whether it works, and Part 9, Ship and protect
 第 5 部分“怎么知道它真的管用”和第 9 部分“上线与防护”

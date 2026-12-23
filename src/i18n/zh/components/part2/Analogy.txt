@@ -25,7 +25,7 @@ Sushi 自己还是更近一点。
 This looks like a shocking prejudice, and it was often quoted as one.
 看上去是很吓人的偏见，也常常有人拿它当例子。
 
-The closest word is doctor. The demo was not allowed to say so. Nurse is still near, so there is a real bias in the vectors, but the demo made it look larger.
+The closest word is doctor. The demo wasn’t allowed to say so. Nurse is still near, so there is a real bias in the vectors, but the demo made it look larger.
 最接近的词是 doctor，只是演示不许它这么答。Nurse 仍然很近，所以向量里确实有偏见，但演示把它放大了。
 
 Sum

@@ -10,13 +10,13 @@ waiting
 Agent B opens the same file to add a waiting list.
 Agent B 打开同一个文件，要加候补名单。
 
-Agent B runs the tests. They fail, because A is not finished.
+Agent B runs the tests. They fail, because A isn’t finished.
 Agent B 跑测试，没通过，因为 A 还没改完。
 
 tests fail
 测试失败
 
-B sees errors that it did not cause.
+B sees errors that it didn’t cause.
 B 看到的错误不是自己造成的。
 
 Agent B “fixes” the failure by undoing the rename.

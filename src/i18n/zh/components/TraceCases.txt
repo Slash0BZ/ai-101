@@ -40,7 +40,7 @@ The answer is right there in the third passage, and the model still said midnigh
 No page covers dogs in lectures.
 没有哪一页提到带狗上课。
 
-Search always returns something, even when nothing fits. The model noticed that the passages do not answer the question and said so. That is what you want. The next step is to ask whether a page on animals should exist.
+Search always returns something, even when nothing fits. The model noticed that the passages don’t answer the question and said so. That’s what you want. The next step is to ask whether a page on animals should exist.
 哪怕没有合适的，搜索也总会返回些什么。模型发现这些段落没有回答问题，并且说了出来。这正是你想要的。下一步该问的是，要不要写一页关于动物的规定。
 
 Case {n + 1} of {CASES.length}

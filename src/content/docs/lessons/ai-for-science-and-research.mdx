@@ -20,7 +20,7 @@ A few months earlier, someone had announced [the first problem solved by AI alon
   answer={0}
 >
   <p>Four. For nine more, it found that someone had already published a solution. By May, a newer system solved 9 of 353, for a few hundred dollars each.</p>
-  <p>That is a small share, and still remarkable, because each one had been open for decades. The hard part was to tell the four from the hundreds of answers that only looked right.</p>
+  <p>That’s a small share, and still remarkable, because each one had been open for decades. The hard part was to tell the four from the hundreds of answers that only looked right.</p>
 </Predict>
 
 ## Propose, check, keep
@@ -33,17 +33,17 @@ Here is a small version. The task is to fit 26 circles into a square so that the
 
 Most changes are thrown away, and the score still climbs. This page proposes changes at random and gets close to 2.5. AlphaEvolve let a language model rewrite the program that does the searching, and reached 2.636.
 
-Now switch to the checker with a bug, and run it again. It finds a “record” within a second, and the answer is worthless. The loop does not want what you want. It wants whatever the checker rewards, which you may know as **reward hacking**. The checker is where your judgment goes.
+Now switch to the checker with a bug, and run it again. It finds a “record” within a second, and the answer is worthless. The loop doesn't want what you want. It wants whatever the checker rewards, which you may know as **reward hacking**. The checker is where your judgment goes.
 
 ## Tests or proof
 
-Some claims cannot be settled by testing, however many tests you run.
+Some claims can't be settled by testing, however many tests you run.
 
 <PrimeTest client:visible />
 
-A **proof** covers every case at once. A **formal proof** is written in a language such as Lean, where a small, simple program checks every step. If it passes, no step is missing, and it does not matter whether a person, a model or a coin wrote it. That makes **AI mathematics** move quickly: the model can guess wildly, because the checker never gets tired.
+A **proof** covers every case at once. A **formal proof** is written in a language such as Lean, where a small, simple program checks every step. If it passes, no step is missing, and it doesn't matter whether a person, a model or a coin wrote it. That makes **AI mathematics** move quickly: the model can guess wildly, because the checker never gets tired.
 
-One thing is left for you. Lean checks that the proof matches the statement. It cannot check that the statement says what you meant. The same tools can prove things about software, and there too someone has to read the claim.
+One thing is left for you. Lean checks that the proof matches the statement. It can't check that the statement says what you meant. The same tools can prove things about software, and there too someone has to read the claim.
 
 ## How fast can you check?
 
@@ -51,7 +51,7 @@ This explains much of where AI helps science today. Pick a field, and make the A
 
 <Bottleneck client:visible />
 
-When a test takes minutes, faster thinking is nearly everything. When a test takes years, it is nearly nothing. This is called **Amdahl’s law**, and you can use it on any plan that promises to speed something up.
+When a test takes minutes, faster thinking is nearly everything. When a test takes years, it's nearly nothing. This is called **Amdahl’s law**, and you can use it on any plan that promises to speed something up.
 
 | Field | How an idea is checked | What AI has done |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ When a test takes minutes, faster thinking is nearly everything. When a test tak
 | Chemistry and biology | Mix it and measure, in days | A **self-driving lab**, where a model plans and robots pour. In one, [GPT-5 planned 36,000 reactions](https://openai.com/index/gpt-5-lowers-protein-synthesis-cost) and cut the cost of making a protein by 40% |
 | Medicine | Treat patients, over years | Designs candidates quickly. [Relatively few](https://spectrum.ieee.org/isomorphic-labs-ai-drug-discovery) have reached patients |
 
-AlphaFold is a good example of what a solved problem leaves open. It gives you the shape of a protein, and marks the parts it is unsure about. It does not tell you whether a drug will work.
+AlphaFold is a good example of what a solved problem leaves open. It gives you the shape of a protein, and marks the parts it's unsure about. It doesn't tell you whether a drug will work.
 
 ## AI that does research on AI
 
@@ -69,7 +69,7 @@ An **AI scientist** runs the whole chain: idea, code, experiment and paper. One 
 
 AI research is an easy target for this, because experiments are code. In March 2026 Andrej Karpathy published **autoresearch**, a short program that lets a coding agent edit one training script and run it, again and again. It ran [700 experiments in two days](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/) and kept 20 changes. Together they made training 11% faster.
 
-It is the circle figure with a language model in it: one file to change, one number to improve, and a time limit.
+It's the circle figure with a language model in it: one file to change, one number to improve, and a time limit.
 
 If AI gets good enough at this, each model could build a better one, which builds a better one still. That is **recursive self-improvement**. Anthropic, which has a reason to watch this closely, [wrote in 2026](https://www.anthropic.com/institute/recursive-self-improvement):
 
@@ -88,7 +88,7 @@ Researchers disagree about what comes next. The figure above gives you the quest
     { label: 'Read all 300 experiments.', why: 'Thorough, and a day of work. Nearly all of them were thrown away. Read the ones it kept, after you know that the gain is real.' },
     { label: 'Let it run for another night.', why: 'If the test can be gamed, more nights make it worse. Trust the checker first.' },
     { label: 'Run the final version on queries it never saw.', why: 'After 300 tries against one test set, some of the gain is luck and some may be a trick that only works there. Fresh queries take minutes and tell you how much is left.' },
-    { label: 'Ask the agent to explain why it works.', why: 'The explanation will sound good either way. It is worth reading once the gain has survived a fresh test.' },
+    { label: 'Ask the agent to explain why it works.', why: 'The explanation will sound good either way. It’s worth reading once the gain has survived a fresh test.' },
   ]}
 />
 

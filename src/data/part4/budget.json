@@ -3,7 +3,7 @@
   "id": "rules",
   "name": "An instruction file",
   "tok": 900,
-  "note": "This is the length of our own README. It is short, and it is sent with every request."
+  "note": "This is the length of our own README. It’s short, and it’s sent with every request."
  },
  {
   "id": "tools",

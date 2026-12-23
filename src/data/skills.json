@@ -53,7 +53,7 @@
   "task": "Put eight words that start with “th” in alphabetical order.",
   "right": 0,
   "sample": "theater, theory, thesis, theme, thermal, then, therapy, thirst",
-  "note": "The right order starts theater, theme, then. The first word was usually right. After that the model has to compare letters that it does not see."
+  "note": "The right order starts theater, theme, then. The first word was usually right. After that the model has to compare letters that it doesn’t see."
  },
  {
   "id": "bigger",

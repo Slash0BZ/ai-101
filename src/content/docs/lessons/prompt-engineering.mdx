@@ -18,10 +18,10 @@ Fernbrook University wants every student message sorted to one of six desks. A n
   options={['“You are an expert university administrator with 20 years of experience.”', '“Think carefully. This is very important.”', 'The rules that Fernbrook’s staff follow.']}
   answer={2}
 >
-  <p>The model already knows what universities are like. It cannot know that at Fernbrook every question about a fee goes to Money, even if it is about a room key. No choice of words can replace a fact that is missing.</p>
+  <p>The model already knows what universities are like. It can’t know that at Fernbrook every question about a fee goes to Money, even if it is about a room key. No choice of words can replace a fact that is missing.</p>
 </Predict>
 
-**Prompt engineering** is writing and testing the instructions a model receives. There are few magic words. Mostly it is saying what you would have to tell a capable stranger.
+**Prompt engineering** is writing and testing the instructions a model receives. There are few magic words. Mostly it's saying what you would have to tell a capable stranger.
 
 ## Which parts matter?
 
@@ -43,10 +43,10 @@ The text around the message is a **prompt template**. The app keeps it fixed and
 
 Each part does a different job:
 
-- **Rules** add what the model cannot know.
+- **Rules** add what the model can't know.
 - **Examples** show what is hard to describe, such as a tone, a format or where a line is drawn. Choose the unclear cases. Easy ones teach little.
 - **A format** lets a program read the answer. <Lesson to="structured-output-and-tool-calls" /> shows how to enforce one.
-- **A role** can set the tone. It does not add knowledge. In [a study of six models](https://arxiv.org/abs/2512.05858), “you are an expert” did not reliably make answers more accurate.
+- **A role** can set the tone. It doesn't add knowledge. In [a study of six models](https://arxiv.org/abs/2512.05858), “you are an expert” didn't reliably make answers more accurate.
 
 ## Who is speaking
 
@@ -54,11 +54,11 @@ A chat model receives a list of messages, and each one has a **role**. The **sys
 
 So what happens when two of them disagree? Models are trained to follow an **instruction hierarchy**. OpenAI [describes its order](https://openai.com/index/instruction-hierarchy-challenge) as system, then developer, then user, then tool. Text inside a document or a web page should count as information and not as an order.
 
-That is the intention. Here is what one small model did.
+That's the intention. Here is what one small model did.
 
 <WhoWins client:visible />
 
-Larger models follow the order much more reliably, because they are trained on many such conflicts. None of them is perfect. Use the system message to say what you want, and use code for what must never happen. <Lesson to="prompt-injection-and-agent-security" /> goes into the last case.
+Larger models follow the order much more reliably, because they're trained on many such conflicts. None of them is perfect. Use the system message to say what you want, and use code for what must never happen. <Lesson to="prompt-injection-and-agent-security" /> goes into the last case.
 
 ## One prompt or several
 
@@ -82,7 +82,7 @@ A program can do this too. In **prompt optimization**, a second model reads the 
 
 One edit fixed four of the five mistakes, and it took five more to fix the last one. Read the rules of the last round. The last line, “maintain the existing sorting”, tells the small model nothing. Nobody asked for it, but the score went up, so it stayed. An optimizer only looks at the score.
 
-This is why the yellow line matters. The final prompt is perfect on the messages the editor was correcting, and on 12 others it does no better than after the first edit. The first number says how well the prompt fits your examples. Only the second says how it will do tomorrow. When the first keeps rising and the second does not, the prompt is **overfitting**: it is learning your examples instead of the job. The same happens to models in training.
+This is why the yellow line matters. The final prompt is perfect on the messages the editor was correcting, and on 12 others it does no better than after the first edit. The first number says how well the prompt fits your examples. Only the second says how it will do tomorrow. When the first keeps rising and the second doesn't, the prompt is **overfitting**: it's learning your examples instead of the job. The same happens to models in training.
 
 Tools such as [DSPy and GEPA](https://arxiv.org/abs/2507.19457) work this way, with many more attempts and a cleverer search. They need the same two things you do: test cases, and a way to score them.
 

@@ -14,7 +14,7 @@ import Emerge from '../../../components/part2/Emerge.jsx';
 import Story from '../../../components/Story.astro';
 import Shannon from '../../../components/part2/Shannon.jsx';
 
-A new model starts with random weights and writes nonsense. Then it reads a very large amount of text, and after every small piece its weights are adjusted a little. This stage is called **pretraining**, and it is usually the longest and most expensive one.
+A new model starts with random weights and writes nonsense. Then it reads a very large amount of text, and after every small piece its weights are adjusted a little. This stage is called **pretraining**, and it's usually the longest and most expensive one.
 
 <Predict client:load
   question="DeepSeek-V4-Pro was pretrained on 33 trillion tokens. How long would a person need to read that much, day and night without a break?"
@@ -32,7 +32,7 @@ The score for a guess is the **loss**. It measures how surprised the model was b
 
 <Surprise client:visible />
 
-Words turn yellow when the model did not expect them. In the strange version, “volcano” and “soup” stand out in every size of model. Larger models are less surprised by most ordinary words.
+Words turn yellow when the model didn't expect them. In the strange version, “volcano” and “soup” stand out in every size of model. Larger models are less surprised by most ordinary words.
 
 <Story year="1951" title="The first player was a person">
 
@@ -46,7 +46,7 @@ You can do this because you know which letters follow each other, which words fi
 
 ## Rolling downhill
 
-For each weight, you can calculate whether a slightly higher or lower value would reduce the loss, and how strongly. That is the **gradient**, the slope at the point where the model stands. **Gradient descent** moves every weight a small step downhill and repeats this for the next piece of text.
+For each weight, you can calculate whether a slightly higher or lower value would reduce the loss, and how strongly. That's the **gradient**, the slope at the point where the model stands. **Gradient descent** moves every weight a small step downhill and repeats this for the next piece of text.
 
 Here it is for a single weight. Find a step size that reaches the deep valley.
 
@@ -64,15 +64,15 @@ These four rules are used in practice. Try to remove the junk and keep the good 
 
 <Filters client:visible />
 
-One combination keeps all four good pages and removes three junk pages. The rule about short lines is costly here, because it also removes the poem and the code. The page with false claims passes every rule. It is tidy text, and none of these rules can tell whether it is true.
+One combination keeps all four good pages and removes three junk pages. The rule about short lines is costly here, because it also removes the poem and the code. The page with false claims passes every rule. It's tidy text, and none of these rules can tell whether it is true.
 
 The limits are those of [FineWeb](https://arxiv.org/abs/2406.17557), an open collection of 15 trillion tokens from 96 snapshots of the web. Its makers tested every rule by training small models with and without it. They dropped one popular rule because it would have removed about 30% of the text. Afterwards they let a model rate pages for educational value and kept only 1.3 trillion tokens. Small models trained on that part did better on school-style tests, with 37% instead of 33% on one of them.
 
-Data has two more problems that you will meet as an engineer. If a test question was in the training text, a good score on it means little, which is called **contamination** and is covered in <Lesson to="can-you-trust-the-score" />. And much of the text belongs to someone, which is covered in <Lesson to="privacy-copyright-and-the-law" />.
+Data has two more problems that you'll meet as an engineer. If a test question was in the training text, a good score on it means little, which is called **contamination** and is covered in <Lesson to="can-you-trust-the-score" />. And much of the text belongs to someone, which is covered in <Lesson to="privacy-copyright-and-the-law" />.
 
 ## What you get: a base model
 
-The result of pretraining is a **base model**. It continues text. It does not answer questions or follow instructions, except by accident, because it has only learned what usually comes next. Asked for a recipe, it may write three more requests for recipes. <Lesson to="post-training" /> shows a real one next to its finished version.
+The result of pretraining is a **base model**. It continues text. It doesn't answer questions or follow instructions, except by accident, because it has only learned what usually comes next. Asked for a recipe, it may write three more requests for recipes. <Lesson to="post-training" /> shows a real one next to its finished version.
 
 ## Why bigger works
 
@@ -93,7 +93,7 @@ Three things have to grow together: the weights, the training text and the **com
 
 These are outside estimates by [Epoch AI](https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year), because companies rarely publish the numbers. The last one is quoted from [Our World in Data](https://ourworldindata.org/how-much-computation-data-and-parameters-go-into-todays-ai-models). The compute used for notable models has grown more than fourfold per year since 2010.
 
-The line also shows the limit. Every equal gain needs a multiplication of the cost. That is why companies now also spend heavily on the stages after pretraining, which are the next two lessons.
+The line also shows the limit. Every equal gain needs a multiplication of the cost. That's why companies now also spend heavily on the stages after pretraining, which are the next two lessons.
 
 ## Do new abilities appear suddenly?
 
@@ -105,7 +105,7 @@ Part of the effect comes from how we measure. Suppose a task needs several steps
 
 The skill at a single step improves evenly, while the score on the 20-step task stays near zero and then shoots up. [A 2023 study](https://arxiv.org/abs/2304.15004) found that many reported jumps disappear when partial progress is counted. For a product the jump is still real, because a customer needs the whole answer to be right. It does mean that a score of zero can hide a model that is nearly there.
 
-## The new model did not improve
+## The new model didn't improve
 
 <NextStep client:visible
   question="Your company pretrained a model on twice as much web text. The loss went down, but the model is no better at your customers’ questions. What do you check first?"
@@ -113,7 +113,7 @@ The skill at a single step improves evenly, while the score on the 20-step task 
   options={[
     { label: 'Train a larger model.', why: 'The most expensive option, and nothing so far says that size is the problem.' },
     { label: 'Check how your customers’ questions are scored.', why: 'A good second step. If only perfect answers count, real progress may not show yet.' },
-    { label: 'Look at what the extra text contains.', why: 'It is quick, and it often explains the result. If most of the new text is ads and copies, the model has become better at predicting ads and copies. The loss only says how well it predicts text like the text it was tested on.' },
+    { label: 'Look at what the extra text contains.', why: 'It’s quick, and it often explains the result. If most of the new text is ads and copies, the model has become better at predicting ads and copies. The loss only says how well it predicts text like the text it was tested on.' },
     { label: 'Raise the learning rate.', why: 'The loss went down as it should, so the training itself seems to have worked.' },
   ]}
 />
@@ -127,7 +127,7 @@ The skill at a single step improves evenly, while the score on the 20-step task 
   ['Learning rate', 'The size of those steps.'],
   ['Training data', 'The text a model learns from.'],
   ['Data filtering', 'Removing junk, copies and unwanted material before training.'],
-  ['Base model', 'The result of pretraining. It continues text and does not yet follow instructions.'],
+  ['Base model', 'The result of pretraining. It continues text and doesn’t yet follow instructions.'],
   ['Scaling laws', 'The regular way loss falls as size, data and compute grow.'],
   ['Compute', 'The number of calculations a training run uses.'],
   ['Emergent ability', 'A skill that seems to appear suddenly at a certain size.'],

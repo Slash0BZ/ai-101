@@ -18,7 +18,7 @@
      17
     ],
     "ok": false,
-    "note": "It could not know the opening hours, because the search only found pages about error codes. It said so."
+    "note": "It couldn’t know the opening hours, because the search only found pages about error codes. It said so."
    },
    "loop": {
     "facts": "Error FB-2041 requires visiting the IT desk in Hale Library with a photo ID. Hale Library closes at 8 pm on Sunday.",
@@ -103,7 +103,7 @@
      59
     ],
     "ok": false,
-    "note": "Both facts were in the text. The model did not connect the IT desk with the library's opening hours."
+    "note": "Both facts were in the text. The model didn’t connect the IT desk with the library's opening hours."
    },
    "rule": "Says no, because the IT desk is in Hale Library, which closes at 8 pm on Sunday."
   },
@@ -124,7 +124,7 @@
      23
     ],
     "ok": false,
-    "note": "CS 210 is 4 credits, so 14 becomes 10, below the required 12. Both facts were there and the model did not do the sum."
+    "note": "CS 210 is 4 credits, so 14 becomes 10, below the required 12. Both facts were there and the model didn’t do the sum."
    },
    "loop": {
     "facts": "International students must keep twelve credits each semester. Leaving a course can affect a visa, and the student is currently taking 14 credits. The specific policy for dropping CS 210 in week 5 is not provided.",
@@ -467,7 +467,7 @@
      59
     ],
     "ok": false,
-    "note": "The three facts are on three different pages, and the model did not put them together."
+    "note": "The three facts are on three different pages, and the model didn’t put them together."
    },
    "rule": "Says no, because the IT desk is in Hale Library, which closes at 8 pm on Friday."
   },
@@ -744,7 +744,7 @@
      8
     ],
     "ok": false,
-    "note": "Half an answer. The rule about two-step sign-in was not among the three passages."
+    "note": "Half an answer. The rule about two-step sign-in wasn’t among the three passages."
    },
    "loop": {
     "facts": "To access library databases from home, you must install the VPN client called Burrow. Sign-in requires a second step, either the FernKey app or a hardware token.",
@@ -944,7 +944,7 @@
      59
     ],
     "ok": false,
-    "note": "Both numbers were in the text. The model did not add them."
+    "note": "Both numbers were in the text. The model didn’t add them."
    },
    "rule": "Says 7 credits."
   },
@@ -1052,7 +1052,7 @@
     "ok": true,
     "note": "Both rules were there and it used them."
    },
-   "rule": "Says that space heaters are not allowed, and where to report the broken heater."
+   "rule": "Says that space heaters aren’t allowed, and where to report the broken heater."
   },
   {
    "id": "dog",
@@ -1068,7 +1068,7 @@
      46
     ],
     "ok": false,
-    "note": "What it says is true, but it never says that the pages have no rule for dogs in lectures. The student still does not know."
+    "note": "What it says is true, but it never says that the pages have no rule for dogs in lectures. The student still doesn’t know."
    },
    "loop": {
     "facts": "Only trained service animals are welcome everywhere on campus; fish in a tank of up to ten gallons are the only pets allowed in student rooms. No specific policy regarding non-service animals in lectures was found.",

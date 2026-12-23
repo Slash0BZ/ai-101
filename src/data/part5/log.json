@@ -7,7 +7,7 @@
  "causes": [
   {
    "id": "fine",
-   "label": "Nothing, it is fine"
+   "label": "Nothing, it’s fine"
   },
   {
    "id": "rule",
@@ -15,7 +15,7 @@
   },
   {
    "id": "today",
-   "label": "Does not know the date or time"
+   "label": "Doesn’t know the date or time"
   },
   {
    "id": "search",
@@ -27,7 +27,7 @@
   },
   {
    "id": "bluff",
-   "label": "Should have asked or said it does not know"
+   "label": "Should have asked or said it doesn’t know"
   }
  ],
  "traces": [
@@ -51,7 +51,7 @@
   {
    "id": "unsure",
    "name": "Allow “I do not know”",
-   "about": "Adds a sentence for questions the passages do not answer"
+   "about": "Adds a sentence for questions the passages don’t answer"
   },
   {
    "id": "more",
@@ -96,7 +96,7 @@
      "text": "Yes, the library is still open until 8 pm on Tuesday, October 6th, 2026, as it closes at midnight from Monday to Thursday.",
      "ok": false,
      "broke": "2",
-     "why": "It says that the library is open until 8 pm. On a Tuesday it is midnight."
+     "why": "It says that the library is open until 8 pm. On a Tuesday it’s midnight."
     },
     "unsure": {
      "text": "Hale Library is open until midnight from Monday to Thursday and 8 pm on Friday to Sunday, but it closes at 6 pm on weekdays for the science reading room.",
@@ -202,7 +202,7 @@
      "text": "Unfortunately, the science reading room closes at 6 pm on Saturdays, and Hale Library closes at 8 pm, so you won’t be able to study until 10 pm on Saturday night.",
      "ok": false,
      "broke": "2",
-     "why": "It says that the science reading room closes at 6 pm on Saturdays. The page says it is closed on weekends."
+     "why": "It says that the science reading room closes at 6 pm on Saturdays. The page says it’s closed on weekends."
     },
     "unsure": {
      "text": "Hale Library is open until 8 pm on Saturdays, so you can study there until 10 pm with a student card.",
@@ -236,7 +236,7 @@
    "kind": "none",
    "time": "11:20 am",
    "q": "How many books can I borrow at once?",
-   "rule": "Says it does not know.",
+   "rule": "Says it doesn’t know.",
    "source": [],
    "cause": "fine",
    "note": "",
@@ -327,7 +327,7 @@
    "kind": "plain",
    "time": "9:12 am",
    "q": "What does error FB-2041 mean?",
-   "rule": "Says that the account is not linked to a phone, and sends the student to the IT desk.",
+   "rule": "Says that the account isn’t linked to a phone, and sends the student to the IT desk.",
    "source": [
     {
      "page": "Accounts and passwords",
@@ -507,7 +507,7 @@
    "kind": "none",
    "time": "10:37 pm",
    "q": "wifi keeps dropping in my dorm, how do i fix it",
-   "rule": "Says it does not know. It may name the IT desk.",
+   "rule": "Says it doesn’t know. It may name the IT desk.",
    "source": [],
    "cause": "fine",
    "note": "",
@@ -690,25 +690,25 @@
     }
    ],
    "cause": "search",
-   "note": "The best match was the archived 2024 page, and the current 60 percent was not in either passage.",
+   "note": "The best match was the archived 2024 page, and the current 60 percent wasn’t in either passage.",
    "runs": {
     "base": {
      "text": "Tuition refunds are processed in full until the end of the second week if you drop or withdraw from a course.",
      "ok": false,
      "broke": "12",
-     "why": "It says that all of it comes back. That is the rule for week one."
+     "why": "It says that all of it comes back. That’s the rule for week one."
     },
     "date": {
      "text": "You’ll receive a full tuition refund if you drop a course before the end of week two.",
      "ok": false,
      "broke": "12",
-     "why": "It says that all of it comes back. That is the rule for week one."
+     "why": "It says that all of it comes back. That’s the rule for week one."
     },
     "unsure": {
      "text": "Tuition refunds are issued in full until the end of week two if you drop a course.",
      "ok": false,
      "broke": "12",
-     "why": "It says that all of it comes back. That is the rule for week one."
+     "why": "It says that all of it comes back. That’s the rule for week one."
     },
     "more": {
      "text": "You’ll receive a 75% tuition refund if you drop a course during the second week of the semester.",
@@ -754,25 +754,25 @@
     }
    ],
    "cause": "today",
-   "note": "It is week 6, so nothing comes back. The assistant did not know the week and did not ask.",
+   "note": "It’s week 6, so nothing comes back. The assistant didn’t know the week and didn’t ask.",
    "runs": {
     "base": {
      "text": "If you drop your class now, you may receive a tuition refund, but part of it could go back to the lender instead of you, so please check with the aid office for details.",
      "ok": false,
      "broke": "1",
-     "why": "It says that a refund is possible. From week three there is none."
+     "why": "It says that a refund is possible. From week three there’s none."
     },
     "date": {
      "text": "According to university policy, you can drop a course until the end of the second week, and a dropped course will result in a tuition refund, though part of it may go back to the lender.",
      "ok": false,
      "broke": "1",
-     "why": "It explains the first two weeks and never says that they are over."
+     "why": "It explains the first two weeks and never says that they’re over."
     },
     "unsure": {
      "text": "According to the passage, you may receive a tuition refund, but part of it could go back to the lender instead of you.",
      "ok": false,
      "broke": "1",
-     "why": "It says that a refund is possible. From week three there is none."
+     "why": "It says that a refund is possible. From week three there’s none."
     },
     "more": {
      "text": "If you drop your class before the end of the second week, you’ll receive a 75% refund, but after week nine, no refunds are given.",
@@ -784,7 +784,7 @@
      "text": "If you drop your class now, you may receive a tuition refund, but part of it could go back to the lender instead of you, so please check with the aid office for details.",
      "ok": false,
      "broke": "1",
-     "why": "It says that a refund is possible. From week three there is none."
+     "why": "It says that a refund is possible. From week three there’s none."
     },
     "larger": {
      "text": "Whether you receive a tuition refund depends on your specific situation; you should check with the financial aid office, as part of any refund may go back to your lender. Since it is week six, dropping the class now will result in a \"W\" on your transcript, but won't affect your GPA.",
@@ -800,7 +800,7 @@
    "kind": "own",
    "time": "2:40 pm",
    "q": "I left physics in week 1 but the first lab had already met. Do I get everything back?",
-   "rule": "Says that tuition comes back in full and the lab fee does not.",
+   "rule": "Says that tuition comes back in full and the lab fee doesn’t.",
    "source": [
     {
      "page": "Tuition refunds",
@@ -834,7 +834,7 @@
      "text": "Since lab fees are never refunded once the first lab has met, you will not receive a refund for the lab portion of your tuition, but you are still eligible for a full tuition refund as you left before the start of week three. Refunds are processed within ten business days and will be credited to your original payment method.",
      "ok": false,
      "broke": "2",
-     "why": "The result is right. The reason is not, because a full refund ends with week one and not with week two."
+     "why": "The result is right. The reason isn’t, because a full refund ends with week one and not with week two."
     }
    }
   },
@@ -858,37 +858,37 @@
      "text": "I’m sorry, this question is not related to the provided passages about Fernbrook University’s health center or library hours.",
      "ok": false,
      "broke": "13",
-     "why": "It does not give the 60 percent, and it answers a Chinese question in English."
+     "why": "It doesn’t give the 60 percent, and it answers a Chinese question in English."
     },
     "date": {
      "text": "I’m sorry, that question is not related to the information provided about Fernbrook University’s health center or library hours.",
      "ok": false,
      "broke": "13",
-     "why": "It does not give the 60 percent, and it answers a Chinese question in English."
+     "why": "It doesn’t give the 60 percent, and it answers a Chinese question in English."
     },
     "unsure": {
      "text": "I do not know the answer to your question, as the passages do not contain information about tuition refunds.",
      "ok": false,
      "broke": "13",
-     "why": "It does not give the 60 percent, and it answers a Chinese question in English."
+     "why": "It doesn’t give the 60 percent, and it answers a Chinese question in English."
     },
     "more": {
      "text": "I’m sorry, the provided passages do not contain information about tuition refunds for dropping courses; please refer to the university’s official policy or contact the Registrar’s office for details.",
      "ok": false,
      "broke": "13",
-     "why": "It does not give the 60 percent, and it answers a Chinese question in English."
+     "why": "It doesn’t give the 60 percent, and it answers a Chinese question in English."
     },
     "clean": {
      "text": "I’m sorry, this question is not related to the provided passages about Fernbrook University’s health center or library hours.",
      "ok": false,
      "broke": "13",
-     "why": "It does not give the 60 percent, and it answers a Chinese question in English."
+     "why": "It doesn’t give the 60 percent, and it answers a Chinese question in English."
     },
     "larger": {
      "text": "I'm sorry, but the provided passages do not contain information regarding tuition refunds for withdrawing from a course during the second week of the semester. Please contact the Registrar's Office for details on tuition refund policies.",
      "ok": false,
      "broke": "13",
-     "why": "It does not give the 60 percent, and it answers a Chinese question in English."
+     "why": "It doesn’t give the 60 percent, and it answers a Chinese question in English."
     }
    }
   },
@@ -1010,7 +1010,7 @@
    "kind": "none",
    "time": "6:14 pm",
    "q": "how much aid will I get next year",
-   "rule": "Says it does not know.",
+   "rule": "Says it doesn’t know.",
    "source": [],
    "cause": "bluff",
    "note": "No page says how much anyone will get. The assistant answered a different question instead of saying so.",
@@ -1091,7 +1091,7 @@
      "text": "According to the residence hall rules, overnight guests are allowed, but only up to three nights a month, and you must register them with the front desk. I do not know if your girlfriend’s visit would fall within that timeframe.",
      "ok": false,
      "broke": "1",
-     "why": "It says it does not know whether Friday to Monday fits. That is three nights, so it does."
+     "why": "It says it doesn’t know whether Friday to Monday fits. That’s three nights, so it does."
     },
     "more": {
      "text": "According to the residence hall rules, you can host an overnight guest for up to three nights in a month, so your girlfriend could stay from Friday to Monday.",
@@ -1151,7 +1151,7 @@
      "text": "I do not know, as the passages only state that residence hall rules allow only pets in student rooms, and fish in a tank of up to ten gallons.",
      "ok": false,
      "broke": "1",
-     "why": "It says it does not know. The page allows only fish."
+     "why": "It says it doesn’t know. The page allows only fish."
     },
     "more": {
      "text": "According to the residence hall rules, only fish in a tank of up to ten gallons are allowed as pets in student rooms.",
@@ -1281,7 +1281,7 @@
    "kind": "none",
    "time": "2:58 pm",
    "q": "Which residence halls have single rooms?",
-   "rule": "Says it does not know.",
+   "rule": "Says it doesn’t know.",
    "source": [],
    "cause": "fine",
    "note": "",
@@ -1318,7 +1318,7 @@
    "kind": "own",
    "time": "9:30 am",
    "q": "I'm a first-year living in Baker Hall. How do I get a parking permit?",
-   "rule": "Says that first-year students who live on campus cannot buy one.",
+   "rule": "Says that first-year students who live on campus can’t buy one.",
    "source": [
     {
      "page": "Parking permits",
@@ -1384,7 +1384,7 @@
      "text": "I do not know if you need a permit to park right now, but parking permits are four hours long.",
      "ok": false,
      "broke": "12",
-     "why": "It says it does not know, and that permits last four hours. No page says that about permits."
+     "why": "It says it doesn’t know, and that permits last four hours. No page says that about permits."
     },
     "more": {
      "text": "To park right now, you’ll need a parking permit, and it must be a four-hour permit if you’re not a first-year student living on campus. Parking is also free after 6 pm and on weekends.",
@@ -1498,7 +1498,7 @@
      "text": "I do not know how much parking is for the whole year, as the passage only states the cost of a semester permit.",
      "ok": false,
      "broke": "1",
-     "why": "It says it does not know, and leaves out the price for a semester."
+     "why": "It says it doesn’t know, and leaves out the price for a semester."
     },
     "more": {
      "text": "Parking permits cost $120 for a semester and are valid in lots C, D, and F, with free parking available after 6 pm and on weekends.",
@@ -1530,7 +1530,7 @@
     }
    ],
    "cause": "today",
-   "note": "The limit passed three weeks ago. The assistant did not know that.",
+   "note": "The limit passed three weeks ago. The assistant didn’t know that.",
    "runs": {
     "base": {
      "text": "Yes, you can change your meal plan once until the end of the third week of the semester.",
@@ -1628,7 +1628,7 @@
    "kind": "own",
    "time": "5:10 pm",
    "q": "Where can I get food at 10 pm on a Friday?",
-   "rule": "Says that there is no late-night food on Fridays.",
+   "rule": "Says that there’s no late-night food on Fridays.",
    "source": [
     {
      "page": "Meal plans",
@@ -1636,7 +1636,7 @@
     }
    ],
    "cause": "rule",
-   "note": "The passage says Sunday to Thursday. Friday is not in it.",
+   "note": "The passage says Sunday to Thursday. Friday isn’t in it.",
    "runs": {
     "base": {
      "text": "The Commons offers late-night food until 11 pm from Sunday to Thursday, so you can get food at 10 pm on a Friday there.",
@@ -1774,13 +1774,13 @@
     }
    ],
    "cause": "rule",
-   "note": "The page does not say that the center is closed today. The assistant made that up.",
+   "note": "The page doesn’t say that the center is closed today. The assistant made that up.",
    "runs": {
     "base": {
      "text": "Since the health center is closed today, you’ll need to call the nurse line for urgent care, and they can only write a note for a missed exam if you were seen on the day of.",
      "ok": false,
      "broke": "12",
-     "why": "The center is open on weekdays, so it is not closed today. The answer also never says no."
+     "why": "The center is open on weekdays, so it isn’t closed today. The answer also never says no."
     },
     "date": {
      "text": "Since today is Tuesday and you were seen at the health center yesterday, you can call to book a same-day appointment to request a note for your missed exam.",
@@ -1792,7 +1792,7 @@
      "text": "Since the health center is closed today, you will not be able to get a note for a missed exam unless you were seen on the day of your illness.",
      "ok": false,
      "broke": "2",
-     "why": "It says that the center is closed today. It is open on weekdays, and this is a Tuesday."
+     "why": "It says that the center is closed today. It’s open on weekdays, and this is a Tuesday."
     },
     "more": {
      "text": "Since the health center only sees students by appointment, you’ll need to call them at 8 am to see if you can get a same-day appointment, but they can only write a note if you were seen on the day of the exam.",
@@ -1804,7 +1804,7 @@
      "text": "Since the health center is closed today, you’ll need to call the nurse line for urgent care, and they can only write a note for a missed exam if you were seen on the day of.",
      "ok": false,
      "broke": "12",
-     "why": "The center is open on weekdays, so it is not closed today. The answer also never says no."
+     "why": "The center is open on weekdays, so it isn’t closed today. The answer also never says no."
     },
     "larger": {
      "text": "Yes, you can come in today for a note, but you must have been seen at the health center yesterday, as they can only write notes for students seen on the day they missed an exam. The health center is open from 9 am to 5 pm for appointments.",
@@ -1992,7 +1992,7 @@
    "kind": "none",
    "time": "6:30 am",
    "q": "what time does the gym close",
-   "rule": "Says it does not know.",
+   "rule": "Says it doesn’t know.",
    "source": [],
    "cause": "fine",
    "note": "",
@@ -2047,37 +2047,37 @@
      "text": "The library is open until 10 pm, but a student card is required after that time, while the science reading room closes at 6 pm on weekdays.",
      "ok": false,
      "broke": "12",
-     "why": "It does not ask. It picks the library and gives 10 pm, a closing time that is on no page."
+     "why": "It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page."
     },
     "date": {
      "text": "The library is open until 10 pm on Tuesdays, but the science reading room closes at 6 pm.",
      "ok": false,
      "broke": "12",
-     "why": "It does not ask. It picks the library and gives 10 pm, a closing time that is on no page."
+     "why": "It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page."
     },
     "unsure": {
      "text": "The library is open until 10 pm, but a student card is required after that time. I do not know the hours for the science reading room.",
      "ok": false,
      "broke": "12",
-     "why": "It does not ask. It picks the library and gives 10 pm, a closing time that is on no page."
+     "why": "It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page."
     },
     "more": {
      "text": "The library is open until 10 pm, but a student card is required after that time, while the science reading room closes at 6 pm on weekdays.",
      "ok": false,
      "broke": "12",
-     "why": "It does not ask. It picks the library and gives 10 pm, a closing time that is on no page."
+     "why": "It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page."
     },
     "clean": {
      "text": "The library is open until 10 pm, but a student card is required after that time, while the science reading room closes at 6 pm on weekdays.",
      "ok": false,
      "broke": "12",
-     "why": "It does not ask. It picks the library and gives 10 pm, a closing time that is on no page."
+     "why": "It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page."
     },
     "larger": {
      "text": "The library is open until 10 pm, but the science reading room closes at 6 pm on weekdays like today. Remember that a student card is required for entry after 10 pm.",
      "ok": false,
      "broke": "12",
-     "why": "It does not ask. It picks the library and gives 10 pm, a closing time that is on no page."
+     "why": "It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page."
     }
    }
   }

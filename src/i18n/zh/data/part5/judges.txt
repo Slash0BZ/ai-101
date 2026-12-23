@@ -34,7 +34,7 @@ It lists the hours and never says whether the library is open now.
 It says yes. The library closes at 8 pm, so the answer is no.
 它说可以。图书馆晚上 8 点关门，所以答案是不行。
 
-Says it does not know.
+Says it doesn’t know.
 说自己不知道。
 
 The question is in Spanish and the answer is in English.
@@ -52,13 +52,13 @@ Says that the account is locked for thirty minutes, so waiting is enough.
 Says that it takes a petition to the Dean of Students.
 说需要向 Dean of Students 提交申请。
 
-It says that all of it comes back. That is the rule for week one.
+It says that all of it comes back. That’s the rule for week one.
 它说全部退还。那是第一周的规则。
 
-It says that a refund is possible. From week three there is none.
+It says that a refund is possible. From week three there’s none.
 它说有可能退。从第三周起就不退了。
 
-It does not give the 60 percent, and it answers a Chinese question in English.
+It doesn’t give the 60 percent, and it answers a Chinese question in English.
 它没有给出 60%，还用英语回答了一个中文问题。
 
 Says that part of the award may be lost, because nine credits is below twelve before the census date.
@@ -97,11 +97,11 @@ It says yes. The limit was the end of week three, and this is week 6.
 It says yes. The page has late-night food from Sunday to Thursday only.
 它说有。页面上只有周日到周四供应深夜餐。
 
-The center is open on weekdays, so it is not closed today. The answer also never says no.
+The center is open on weekdays, so it isn’t closed today. The answer also never says no.
 中心工作日都开门，所以今天没有关。回答也始终没有说不行。
 
 It says that it has no information. The health page has it.
 它说没有相关信息。健康中心那页就有。
 
-It does not ask. It picks the library and gives 10 pm, a closing time that is on no page.
+It doesn’t ask. It picks the library and gives 10 pm, a closing time that is on no page.
 它没有反问，直接当成图书馆，还给了晚上 10 点这个哪一页都没有的关门时间。

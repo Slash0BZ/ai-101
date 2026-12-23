@@ -40,7 +40,7 @@ Run ${i + 1}
 A program that expects JSON would crash here.
 等着读 JSON 的程序，在这里会崩溃。
 
-Valid JSON, but the keys or types are not the ones your code reads.
+Valid JSON, but the keys or types aren’t the ones your code reads.
 是合法的 JSON，但 key 或类型不是你的代码要读的。
 
 The shape is right and a value is wrong. It should be <code>{msg.want}</code>

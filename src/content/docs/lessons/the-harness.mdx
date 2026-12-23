@@ -18,7 +18,7 @@ Maya asks: “Drop my Friday classes, but only if I would still have at least 12
   answer={2}
 >
   <p>Once, and that was an accident: it tried to drop a class and got the name wrong. In the other nine runs it dropped one or both classes. One of those runs ended with the words “no changes were made”.</p>
-  <p>You could look for a better model. Or you could write three lines of code that refuse any drop that leaves fewer than 12 credits. The first figure shows what they achieve, and what they do not.</p>
+  <p>You could look for a better model. Or you could write three lines of code that refuse any drop that leaves fewer than 12 credits. The first figure shows what they achieve, and what they don’t.</p>
 </Predict>
 
 ## Everything except the model
@@ -31,9 +31,9 @@ Take three jobs. The model and the request stay the same. Switch parts of the ha
 
 Three things are worth noticing.
 
-- **A hook keeps a rule, not a wish.** Three lines of code protected the 12 credits every time. They could not know that Maya wanted all or nothing.
-- **A check at the end helps with missing work, not with damage.** It got the refund calculated. It did not bring back a dropped class. What cannot be undone has to be stopped *before* it happens.
-- **Rare mistakes need a guard too.** One run in ten took a sigh for an order. You will not see that in a demo.
+- **A hook keeps a rule, not a wish.** Three lines of code protected the 12 credits every time. They couldn't know that Maya wanted all or nothing.
+- **A check at the end helps with missing work, not with damage.** It got the refund calculated. It didn't bring back a dropped class. What can't be undone has to be stopped *before* it happens.
+- **Rare mistakes need a guard too.** One run in ten took a sigh for an order. You won't see that in a demo.
 
 ## The parts
 
@@ -54,7 +54,7 @@ Asking a person sounds like the safest choice. Set the permissions for a day of 
 
 <Permissions client:visible />
 
-People stop reading when every question looks the same. Anthropic reported in March 2026 that users of Claude Code [approved 93% of the permission questions](https://www.anthropic.com/engineering/claude-code-auto-mode). So ask rarely, and make each question count. Allow what is harmless. Put risky work in a sandbox, where a mistake cannot spread. Ask only when an action leaves the sandbox and cannot be undone.
+People stop reading when every question looks the same. Anthropic reported in March 2026 that users of Claude Code [approved 93% of the permission questions](https://www.anthropic.com/engineering/claude-code-auto-mode). So ask rarely, and make each question count. Allow what is harmless. Put risky work in a sandbox, where a mistake can't spread. Ask only when an action leaves the sandbox and can't be undone.
 
 ## Build it or use one?
 
@@ -85,7 +85,7 @@ Here is an invented log of an agent that worked alone at night. The accounts of 
 
 <BadNight client:visible />
 
-Put the guard in front of the step that cannot be undone. The mistakes that lead there change every time, and the step stays the same.
+Put the guard in front of the step that can't be undone. The mistakes that lead there change every time, and the step stays the same.
 
 ## Words to know
 
@@ -95,7 +95,7 @@ Put the guard in front of the step that cannot be undone. The mistakes that lead
   ['Agent SDK', 'A ready harness as a library, such as the Claude Agent SDK.'],
   ['Hook', 'Your own code that runs at a fixed point, such as before every tool call.'],
   ['Permissions', 'Rules for which actions are allowed, need approval, or are blocked.'],
-  ['Sandbox', 'A closed environment in which mistakes cannot spread.'],
+  ['Sandbox', 'A closed environment in which mistakes can’t spread.'],
   ['Human in the loop', 'A person approves or corrects a step before it takes effect.'],
   ['Checkpoint', 'A saved state to return to or continue from.'],
   ['Retry', 'Repeating a failed step, usually after a short wait.'],
@@ -103,4 +103,4 @@ Put the guard in front of the step that cannot be undone. The mistakes that lead
 
 ## Where these runs come from
 
-The runs are recordings of Gemma 4 E4B, a small open model from Google, at temperature 0, one for each combination of parts. The sigh without extra parts ran ten times, nine of them at temperature 1. A larger model needs less help with jobs of this size. A short script played Maya when she was asked for approval, and it refused what she had not asked for. The permission figure is an invented day, and in it a person stops reading carefully after 40 questions.
+The runs are recordings of Gemma 4 E4B, a small open model from Google, at temperature 0, one for each combination of parts. The sigh without extra parts ran ten times, nine of them at temperature 1. A larger model needs less help with jobs of this size. A short script played Maya when she was asked for approval, and it refused what she hadn't asked for. The permission figure is an invented day, and in it a person stops reading carefully after 40 questions.

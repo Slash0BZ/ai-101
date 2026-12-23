@@ -1,6 +1,6 @@
 ---
 title: Robots and physical AI
-description: How a model turns camera images and an instruction into movement, why robots plan in short bursts, and what a robot video does not tell you.
+description: How a model turns camera images and an instruction into movement, why robots plan in short bursts, and what a robot video doesn’t tell you.
 question: What changes when a model has a body?
 ---
 
@@ -30,7 +30,7 @@ A **vision-language-action model**, or VLA, is a language model with two changes
 | Reads | Text, perhaps an image | Camera images, joint positions and an instruction such as “put the cup in the sink” |
 | Writes | The next token | The next movements: where each joint goes, and whether the hand closes |
 | Learns from | The internet | The internet, plus recordings of robots and people doing things |
-| When it is wrong | A bad sentence | A broken cup |
+| When it's wrong | A bad sentence | A broken cup |
 
 The trained model that decides what to do next is called a **policy**. Starting from a vision-language model helps a lot, because it already knows what a cup and a sink are. What it lacks is experience of moving.
 
@@ -38,7 +38,7 @@ A newer design starts from a video model instead, which has already learned how 
 
 ## Plan a little, move, look again
 
-The motors need a new command about 50 times a second. A large model cannot think that fast. So it writes a short run of movements at once, called an **action chunk**, and the robot plays them while the model looks again.
+The motors need a new command about 50 times a second. A large model can't think that fast. So it writes a short run of movements at once, called an **action chunk**, and the robot plays them while the model looks again.
 
 How long should a chunk be? The figure starts with one move per plan. Press Play, then change it.
 
@@ -53,24 +53,24 @@ There are two common ways out:
 
 ## Where the practice comes from
 
-There is no internet of movements to download. Robot companies collect practice in four ways, and each has a catch.
+There's no internet of movements to download. Robot companies collect practice in four ways, and each has a catch.
 
 | Source | How it works | The catch |
 | --- | --- | --- |
 | **Teleoperation** | A person steers the robot by remote control, and everything is recorded | Slow and expensive |
-| Video of people | Cameras on heads and hands record everyday work | Hands are not grippers, and forces are invisible |
+| Video of people | Cameras on heads and hands record everyday work | Hands aren't grippers, and forces are invisible |
 | Simulation | The robot practices in software, thousands of copies at once | The software is never quite like the world |
-| Other robots | One model learns from many kinds of body, called **cross-embodiment** training | What one arm can do, another cannot |
+| Other robots | One model learns from many kinds of body, called **cross-embodiment** training | What one arm can do, another can't |
 
 Going from simulation to a real robot is called **sim-to-real**. Here a small controller learned to balance a pole in simulation. Then we tried it on motors that were weaker or stronger than normal, as real motors are.
 
 <SimToReal client:visible />
 
-The first controller practiced with one exact motor. It never fails there, and fails as soon as the real one is a bit different. Practicing on varied motors helps, and this trick is called **domain randomization**. Too much variety hurts as well. The controller that saw everything became so careful for weak motors that it cannot run a normal one.
+The first controller practiced with one exact motor. It never fails there, and fails as soon as the real one is a bit different. Practicing on varied motors helps, and this trick is called **domain randomization**. Too much variety hurts as well. The controller that saw everything became so careful for weak motors that it can't run a normal one.
 
 ## Humanoids
 
-Most of the attention goes to **humanoid robots**, which are built like people so that they can work in places made for people. Few of them do paid work yet. [In October 2026](https://www.techrepublic.com/article/news-humanoid-robots-2027-real-world-deployment/), Agility’s Digit had moved more than 100,000 boxes in a warehouse in Georgia. Figure had finished a ten-month trial at a BMW factory. Tesla had started to build its Optimus and had not delivered one to a customer.
+Most of the attention goes to **humanoid robots**, which are built like people so that they can work in places made for people. Few of them do paid work yet. [In October 2026](https://www.techrepublic.com/article/news-humanoid-robots-2027-real-world-deployment/), Agility’s Digit had moved more than 100,000 boxes in a warehouse in Georgia. Figure had finished a ten-month trial at a BMW factory. Tesla had started to build its Optimus and hadn't delivered one to a customer.
 
 ## Cars are robots too
 
@@ -101,12 +101,12 @@ In 2024 Tesla’s humanoid robots mixed drinks and chatted with guests at a part
 </Story>
 
 <Judge client:visible
-  setup="Two teams report on the same skill, folding laundry. Which report should not convince you?"
+  setup="Two teams report on the same skill, folding laundry. Which report shouldn’t convince you?"
   a={{ title: 'Team A', lines: ['The robot folded shirts in six homes it had never been in.', 'It finished 41 of 60 tries without help. A person stepped in 19 times.', 'The video shows one full try, at normal speed, and one failure.'] }}
   b={{ title: 'Team B', lines: ['The robot folds a basket of laundry perfectly, start to finish.', 'The video has been watched four million times. A label says 8×.', 'The team says that it now works on “any fabric”.'] }}
   broken="b"
-  why="Team B shows that it worked at least once. It does not say how often, where, how fast, or whether anyone was steering. Team A’s robot fails almost one time in three, and Team A is the one you could plan with."
-  tell="a number of tries, a place the robot had not seen, and an honest count of how often a person helped."
+  why="Team B shows that it worked at least once. It doesn’t say how often, where, how fast, or whether anyone was steering. Team A’s robot fails almost one time in three, and Team A is the one you could plan with."
+  tell="a number of tries, a place the robot hadn’t seen, and an honest count of how often a person helped."
 />
 
 ## Words to know

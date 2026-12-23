@@ -36,14 +36,14 @@ Here are eight requests and three sets of tools that do the same things. Only th
 
 With vague names the model picked right in 44 of 80 tries. Clear names and descriptions made it 78. The functions behind them were identical.
 
-A crowd costs something again: 68 of 80. Almost all of the new mistakes are in one request. Asked to write to an email address, the model chose `chat_send_direct_message` ten times out of ten. The problem was not the number of tools. It was a second tool that sounds like the right one.
+A crowd costs something again: 68 of 80. Almost all of the new mistakes are in one request. Asked to write to an email address, the model chose `chat_send_direct_message` ten times out of ten. The problem wasn't the number of tools. It was a second tool that sounds like the right one.
 
 Good **tool design** follows from one question: could a new employee use this tool correctly with nothing but its description?
 
 - **Say what it does and when to use it.** “Search the campus help pages. Returns ids, not the text.”
-- **Name inputs so that they cannot be misread.** `student_email` is better than `user`.
+- **Name inputs so that they can't be misread.** `student_email` is better than `user`.
 - **Return what the next step needs**, and not much more. A thousand rows fill the context.
-- **Write errors that help.** “No page with this id. Use search_pages to find ids” gives the model a way forward. “Error 404” does not.
+- **Write errors that help.** “No page with this id. Use search_pages to find ids” gives the model a way forward. “Error 404” doesn't.
 - **Offer whole tasks.** One tool called `reschedule_meeting` beats three that must be called in the right order.
 
 ## One plug for everything: MCP
@@ -64,21 +64,21 @@ An **MCP server** sits in front of a service and says what it offers. An **MCP c
 
 The protocol grew up in 2026. The [version of July 28](https://blog.modelcontextprotocol.io/posts/2026-07-28/) made it stateless: every request carries all the information it needs, so any copy of a server can answer it. That makes servers easier to run for many users.
 
-MCP does not make a tool good, and it does not make a server trustworthy. Connecting one is like installing software.
+MCP doesn't make a tool good, and it doesn't make a server trustworthy. Connecting one is like installing software.
 
 ## Too many tools
 
-With a few servers connected, an agent can have hundreds of tools. Each definition is text, and it is sent with every call.
+With a few servers connected, an agent can have hundreds of tools. Each definition is text, and it's sent with every call.
 
 <ToolBudget client:visible />
 
 There are three common answers.
 
-**Tool search.** The agent starts with one tool that finds other tools. Definitions are loaded only when they are needed.
+**Tool search.** The agent starts with one tool that finds other tools. Definitions are loaded only when they're needed.
 
 **Code execution.** The model writes a short program that calls the tools, instead of asking for each call separately. Suppose it must add up the hours in 200 calendar events. With normal calls, all 200 events pass through the context. With code, the program reads them and only the total comes back. In an [example from Anthropic](https://www.anthropic.com/engineering/code-execution-with-mcp), this cut one job from about 150,000 tokens to 2,000.
 
-**Skills.** Often the agent does not lack a tool. It lacks know-how.
+**Skills.** Often the agent doesn't lack a tool. It lacks know-how.
 
 ## Skills
 
@@ -99,7 +99,7 @@ The agent always sees the first four lines. It opens the rest only when a reques
 
 ## Agents that talk to agents
 
-Sometimes the other side is not a tool but another company’s agent. A travel agent asks an airline’s agent to rebook a flight, and that takes a conversation. The **agent-to-agent protocol**, or A2A, covers this case. Each agent publishes a card that says what it can do and how to reach it, and tasks can run for a long time. Google started it in 2025, and in August 2026 it moved to the same foundation as MCP.
+Sometimes the other side isn't a tool but another company’s agent. A travel agent asks an airline’s agent to rebook a flight, and that takes a conversation. The **agent-to-agent protocol**, or A2A, covers this case. Each agent publishes a card that says what it can do and how to reach it, and tasks can run for a long time. Google started it in 2025, and in August 2026 it moved to the same foundation as MCP.
 
 As a rule of thumb, MCP connects an agent to things that do what they are told. A2A connects it to someone who decides for themselves.
 
@@ -115,8 +115,8 @@ Four agents each lack something. Decide what to add to each one.
   cases={[
     { text: 'The agent can open spreadsheets, but its monthly report never follows your layout.', kind: 'skill', why: 'It has the access and lacks the recipe. Write down the steps and include a good example.' },
     { text: 'The agent should see which rooms are free in the building system.', kind: 'tool', why: 'No instruction can give it live data. It needs a connection.' },
-    { text: 'It must find the three slowest pages in a log with 400,000 lines.', kind: 'code', why: 'The log does not fit in the context. A few lines of code read it all and return three rows.' },
-    { text: 'Your purchasing agent should negotiate a delivery date with a supplier’s agent.', kind: 'a2a', why: 'The other side has its own goals and may answer tomorrow. That is a conversation between two agents, not a function call.' },
+    { text: 'It must find the three slowest pages in a log with 400,000 lines.', kind: 'code', why: 'The log doesn’t fit in the context. A few lines of code read it all and return three rows.' },
+    { text: 'Your purchasing agent should negotiate a delivery date with a supplier’s agent.', kind: 'a2a', why: 'The other side has its own goals and may answer tomorrow. That’s a conversation between two agents, not a function call.' },
   ]}
 />
 
@@ -128,7 +128,7 @@ Four agents each lack something. Decide what to add to each one.
   ['MCP server and client', 'The server offers a service, and the client inside the app uses it.'],
   ['Resource', 'Data that an MCP server lets an app read.'],
   ['Skill', 'A folder of instructions that the agent opens when a task matches.'],
-  ['Tool search', 'Finding and loading tool definitions only when they are needed.'],
+  ['Tool search', 'Finding and loading tool definitions only when they’re needed.'],
   ['Code execution', 'The model writes a program that calls tools and handles the data.'],
   ['Agent-to-agent protocol (A2A)', 'A standard for agents of different owners to work together.'],
 ]} />

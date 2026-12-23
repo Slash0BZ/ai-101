@@ -26,7 +26,7 @@ export default function Constrained() {
       <div class="lab-foot">
         <button type="button" class="go" onClick={() => setI(i + 1)} disabled={end}>Next token</button>
         <button type="button" class="go" onClick={() => setI(next < 0 ? data.steps.length : next)} disabled={end}>{next < 0 ? 'Skip to the end' : 'Skip to the next veto'}</button>
-        {!end && <p aria-live="polite">{s.rank > 0 ? <>The first choice does not fit the schema, so <code>{vis(s.pick)}</code> is written instead.</> : 'The first choice fits the schema.'}</p>}
+        {!end && <p aria-live="polite">{s.rank > 0 ? <>The first choice doesn’t fit the schema, so <code>{vis(s.pick)}</code> is written instead.</> : 'The first choice fits the schema.'}</p>}
       </div>
     </figure>
   );

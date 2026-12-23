@@ -18,24 +18,24 @@ A teammate changed the help assistant's prompt. Yesterday it answered 44 of 60 t
 
 <Predict client:load
   question="How sure are you that the new version is better?"
-  options={['Very sure. Seven points is a clear gain.', 'I cannot tell. The same system could give both scores.', 'Fairly sure, but I would read the answers first.']}
+  options={['Very sure. Seven points is a clear gain.', 'I can’t tell. The same system could give both scores.', 'Fairly sure, but I would read the answers first.']}
   answer={1}
 >
   <p>These two scores really came from one system. We ran the same small model ten times on the same 60 questions and changed nothing. The lowest score was 44 and the highest 48.</p>
-  <p>Reading the answers is a good habit. It would not settle this, because a few answers flip between right and wrong from run to run.</p>
+  <p>Reading the answers is a good habit. It wouldn’t settle this, because a few answers flip between right and wrong from run to run.</p>
 </Predict>
 
 ## Noise
 
 <SameSystem client:visible />
 
-Differences that come from chance and not from a real change are called **noise**. Here it comes from sampling. The model draws each token at random from its probabilities, so 8 of the 60 answers came out right in some runs and wrong in others. Setting the temperature to 0 removes most of this kind. It does not make the score any more true, because it only repeats one of the possible results.
+Differences that come from chance and not from a real change are called **noise**. Here it comes from sampling. The model draws each token at random from its probabilities, so 8 of the 60 answers came out right in some runs and wrong in others. Setting the temperature to 0 removes most of this kind. It doesn't make the score any more true, because it only repeats one of the possible results.
 
 So run a test several times and report the average and the spread. Before you test a change, compare your system with itself. That tells you how large a difference has to be before it means anything.
 
 ## How many tests you need
 
-There is a second source of noise. Your tests are a small sample of everything users might ask, and another sample would give another score. The fewer tests, the more the choice of questions matters.
+There's a second source of noise. Your tests are a small sample of everything users might ask, and another sample would give another score. The fewer tests, the more the choice of questions matters.
 
 Here two systems are compared. We set how good each one really is, which you never know in practice. Yellow is better by the amount on the slider.
 
@@ -47,7 +47,7 @@ Here two systems are compared. We set how good each one really is, which you nev
 
 So the **sample size** you need depends on the difference you care about. To halve the uncertainty, you need four times as many tests.
 
-There is a cheaper trick. Run both systems on the same questions and look only at the ones where they disagree. If B fixed 9 answers and broke 1, that is good evidence. If it fixed 6 and broke 5, it is a coin toss, even though the score went up.
+There's a cheaper trick. Run both systems on the same questions and look only at the ones where they disagree. If B fixed 9 answers and broke 1, that is good evidence. If it fixed 6 and broke 5, it's a coin toss, even though the score went up.
 
 ## Three ways to compare two versions
 
@@ -57,7 +57,7 @@ There is a cheaper trick. Run both systems on the same questions and look only a
 | **A/B test** | Each real user gets one version at random, and you compare results | Which one works better in the product | Why, and it takes many users |
 | **Arena** | People see two anonymous answers and vote | Which one people like better | Whether the answer is true |
 
-Decide how long an A/B test will run before you start it. If you check every day and stop as soon as one version is ahead, you will often stop on noise.
+Decide how long an A/B test will run before you start it. If you check every day and stop as soon as one version is ahead, you'll often stop on noise.
 
 ## Benchmarks and leaderboards
 
@@ -71,15 +71,15 @@ A score also depends on the **setup**, which is everything around the model. In 
 
 ## Contamination
 
-Benchmark questions are published on the web, and models are trained on the web. When test questions end up in the training data, it is called **contamination**. The model may then remember an answer instead of working it out.
+Benchmark questions are published on the web, and models are trained on the web. When test questions end up in the training data, it's called **contamination**. The model may then remember an answer instead of working it out.
 
 You can see a mild form of it with famous puzzles. Read one, look at the answers, and then change one thing.
 
 <Puzzles client:visible />
 
-With the doors and the surgeon, the model gives the famous answer all ten times, even when the car is in plain sight and the mother has died. It recognized the puzzle and did not read this one. In the river puzzle it recites the right trips and miscounts them. Then it carries the goat back and forth although there is no wolf.
+With the doors and the surgeon, the model gives the famous answer all ten times, even when the car is in plain sight and the mother has died. It recognized the puzzle and didn't read this one. In the river puzzle it recites the right trips and miscounts them. Then it carries the goat back and forth although there's no wolf.
 
-It does not always happen. With the feathers, the model notices the second kilogram every time. So a high score on known questions does not tell you which kind of answer you got. To find out, change the questions and test again.
+It doesn't always happen. With the feathers, the model notices the second kilogram every time. So a high score on known questions doesn't tell you which kind of answer you got. To find out, change the questions and test again.
 
 This is why the best evidence comes from questions that nobody has published. Your own test set is one, as long as you keep it off the web.
 
@@ -108,7 +108,7 @@ Try it. These are recorded answers from two models. Vote the way you would in a 
 
 The long answers look thorough. They have headings, dates and names, and several of the names and dates are made up. Unless you check, you reward the look. In [137,000 votes on a French arena](https://arxiv.org/pdf/2610.01316), answers with more bold text and more words won more often. Arena offers a ranking with [style control](https://arena.ai/blog/style-control/), which tries to remove that effect.
 
-An arena measures what people prefer. That matters for a chat product. It is a poor way to pick a model for refunds.
+An arena measures what people prefer. That matters for a chat product. It's a poor way to pick a model for refunds.
 
 ## When the score becomes the goal
 
@@ -129,14 +129,14 @@ Your own team can do it by accident. If you adjust a prompt until all 40 tests p
 | How many versions were tried? | The best of 20 tries is partly luck |
 | Could the questions be in the training data? | Then it may measure memory |
 | What is the top score of others? | At 96%, everyone looks the same |
-| Does the task look like yours? | If not, it is only a reason to try the model |
+| Does the task look like yours? | If not, it's only a reason to try the model |
 
 <Judge client:visible
-  setup="Two teammates say their new prompt is better. One claim does not hold up. Which one?"
-  a={{ title: 'Claim A', lines: ['I changed one sentence and ran old and new on the same 50 tests.', 'The score went from 41 to 44. It fixed four answers and broke one.', 'That is weak evidence, so I ran both on 150 tests we had kept aside. There it fixed 14 and broke 3.'] }}
+  setup="Two teammates say their new prompt is better. One claim doesn’t hold up. Which one?"
+  a={{ title: 'Claim A', lines: ['I changed one sentence and ran old and new on the same 50 tests.', 'The score went from 41 to 44. It fixed four answers and broke one.', 'That’s weak evidence, so I ran both on 150 tests we had kept aside. There it fixed 14 and broke 3.'] }}
   b={{ title: 'Claim B', lines: ['I wrote 12 prompts and ran each on our 50 tests.', 'Most scored between 38 and 42. Number 7 scored 45, against 41 for the current one.', 'Number 7 is the winner, so I suggest we ship it.'] }}
   broken="b"
-  why="With 12 tries, one of them will score well by luck. Claim B has a bigger jump, and it is the weaker claim. To check it, run number 7 and the current prompt on tests that played no part in the choice."
+  why="With 12 tries, one of them will score well by luck. Claim B has a bigger jump, and it’s the weaker claim. To check it, run number 7 and the current prompt on tests that played no part in the choice."
   tell="ask how many things were tried, and whether the winner was tested again on fresh questions."
 />
 
@@ -158,6 +158,6 @@ Your own team can do it by accident. If you adjust a prompt until all 40 tests p
 
 ## Where these numbers come from
 
-The ten runs are Gemma 3 1B at temperature 1, on 60 of the short questions from <Lesson to="choosing-a-model" />, graded by a program. The puzzles were asked ten times each, of Gemma 3 4B at temperature 1. A reply is right when its conclusion is the right answer shown in the figure, and the reasoning is not graded. Other models will fail on other puzzles. In the battles, an answer is better by the facts when the other one says something false and it does not. There, Gemma 3 1B answered freely, up to a length limit, and Gemma 3 4B was told to use one to three sentences. The two systems in the sample size figure are calculated and not recorded.
+The ten runs are Gemma 3 1B at temperature 1, on 60 of the short questions from <Lesson to="choosing-a-model" />, graded by a program. The puzzles were asked ten times each, of Gemma 3 4B at temperature 1. A reply is right when its conclusion is the right answer shown in the figure, and the reasoning isn't graded. Other models will fail on other puzzles. In the battles, an answer is better by the facts when the other one says something false and it doesn't. There, Gemma 3 1B answered freely, up to a length limit, and Gemma 3 4B was told to use one to three sentences. The two systems in the sample size figure are calculated and not recorded.
 
 The benchmark scores were read in December 2026: [SWE-bench Verified](https://leaderboard.steel.dev/leaderboards/swe-bench-verified/) and [why OpenAI stopped using it](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), [GPQA Diamond](https://www.benchleader.com/benchmarks/gpqa_diamond), [Humanity’s Last Exam](https://www.benchleader.com/benchmarks/hle) and [ARC-AGI-3](https://arcprize.org/leaderboard). The older points come from the papers and launch posts of the time. Most scores are reported by the companies themselves. The photo of Clever Hans is from the 1911 English edition of Pfungst’s book and is in the public domain in the United States.

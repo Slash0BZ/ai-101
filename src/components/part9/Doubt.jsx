@@ -27,7 +27,7 @@ export default function Doubt() {
         <div class="context">
           <p>{r.answer}</p>
           {way === 'sure' && <p class="asked">{flagged(r, way) ? <b>? The assistant is unsure ({r.sure}%).</b> : `The assistant is ${r.sure}% sure.`}</p>}
-          {way === 'quote' && <p class="asked">{r.found ? <>From our pages: “{r.quote}”</> : <b>? We could not find this on our pages. Please check with the office.</b>}</p>}
+          {way === 'quote' && <p class="asked">{r.found ? <>From our pages: “{r.quote}”</> : <b>? We couldn’t find this on our pages. Please check with the office.</b>}</p>}
         </div>
         <p><strong>A good answer:</strong> {r.rule}</p>
         <Checks names={CHECKS} run={{ broke: r.broke, why: r.note }} />

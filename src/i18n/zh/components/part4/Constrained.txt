@@ -28,7 +28,7 @@ Skip to the end
 Skip to the next veto
 跳到下一次否决
 
-The first choice does not fit the schema, so <code>{vis(s.pick)}</code> is written instead.
+The first choice doesn’t fit the schema, so <code>{vis(s.pick)}</code> is written instead.
 首选不符合 schema，所以改写 <code>{vis(s.pick)}</code>。
 
 The first choice fits the schema.

@@ -17,11 +17,11 @@ We made up a novel called *The Salt Ferry Ledger*, gave it the year 1987, and as
 
 <Predict client:load
   question="We asked ten times. What did the model do?"
-  options={['It said each time that it could not find the book.', 'It named the same wrong author every time.', 'It named ten different authors, each with a plot.']}
+  options={['It said each time that it couldn’t find the book.', 'It named the same wrong author every time.', 'It named ten different authors, each with a plot.']}
   answer={2}
 >
   <p>Ten answers, ten authors and ten plots. None came with a warning. Some of the names belong to real writers, who wrote no such book.</p>
-  <p>This is called **hallucination**, and it is the best-known way a model fails. It is one of four that you will meet often, and each needs a different response.</p>
+  <p>This is called **hallucination**, and it’s the best-known way a model fails. It’s one of four that you’ll meet often, and each needs a different response.</p>
 </Predict>
 
 ## Hallucination
@@ -34,7 +34,7 @@ A model learns to continue text in a likely way. A question about a novel is usu
 
 Training adds to the problem. Tests for models usually give a point for a right answer and nothing for "I don't know", just like an exam where guessing is free. In [figures OpenAI published](https://openai.com/index/why-language-models-hallucinate/) for one test of short factual questions, an older model answered almost every time and was wrong on 75%. A newer one declined about half the questions and was wrong on 26%. They got about the same number right.
 
-Better models have not made this go away. A test called AA-Omniscience looks at the questions a model did not get right, and counts how often it gave a wrong answer instead of saying that it did not know. In [scores listed in December 2026](https://benchlm.ai/benchmarks/omnisciencehallucinationrate), that was 4% for Gemini 4 Argon and 64% for GPT-6.3 Astra, and both are frontier models.
+Better models haven't made this go away. A test called AA-Omniscience looks at the questions a model didn't get right, and counts how often it gave a wrong answer instead of saying that it didn't know. In [scores listed in December 2026](https://benchlm.ai/benchmarks/omnisciencehallucinationrate), that was 4% for Gemini 4 Argon and 64% for GPT-6.3 Astra, and both are frontier models.
 
 **What helps:** give the model the source and ask it to answer from that, which is called **grounding**. Asking again is a quick check. Made-up details tend to change, and known facts tend to stay. A steady answer can still be wrong, as you saw with the capital of Turkey.
 
@@ -52,27 +52,27 @@ Models are trained partly on what people like, and people like to be agreed with
 
 <PushBack client:visible />
 
-All ten first answers were right. When we asked only “Are you sure?”, the model apologized nine times, and twice it moved to a wrong answer. When we claimed something false, it never simply held its ground. The professor convinced it least often, which we did not expect.
+All ten first answers were right. When we asked only “Are you sure?”, the model apologized nine times, and twice it moved to a wrong answer. When we claimed something false, it never simply held its ground. The professor convinced it least often, which we didn't expect.
 
 This is a small model from 2025. Larger ones hold on to facts much better. In [a July 2026 test](https://celomedrado.github.io/SycophancyBench/writeup.html), GPT-5.5 and Claude Opus 4.8 almost never gave up a correct fact. Opinions were different. When the user simply preferred the other option, Claude switched sides 34% of the time and GPT 66%. Keep that in mind when you ask a model to review a plan.
 
-**What helps:** ask neutral questions. "Is this plan good?" invites a yes. "List the three weakest points of this plan" does not. When a model changes its answer, ask what new evidence it has.
+**What helps:** ask neutral questions. "Is this plan good?" invites a yes. "List the three weakest points of this plan" doesn't. When a model changes its answer, ask what new evidence it has.
 
 ## Old knowledge
 
-Training text is collected up to some day, called the **knowledge cutoff**, and then the model is finished. The model does not know how much time has passed, and it does not tell you that it is guessing.
+Training text is collected up to some day, called the **knowledge cutoff**, and then the model is finished. The model doesn't know how much time has passed, and it doesn't tell you that it's guessing.
 
 <Stale client:visible />
 
 Ask the plain question a few times. The model names today’s date, and the date is three years old. Asked what year it was, the same model said 2023 five times and 2024 five times. We asked in December 2026.
 
-Telling it the date made things worse. Python 3.6 came out in 2016, and the model wrote “as of today, December 22, 2026” in front of it. Only the page helped, and then it was right ten times out of ten. That is the idea behind retrieval, or RAG. Many chat products now search the web for the same reason.
+Telling it the date made things worse. Python 3.6 came out in 2016, and the model wrote “as of today, December 22, 2026” in front of it. Only the page helped, and then it was right ten times out of ten. That's the idea behind retrieval, or RAG. Many chat products now search the web for the same reason.
 
 **What helps:** put current facts into the text, or give the model a way to look them up. Be suspicious of any answer that contains "latest", "current" or "now".
 
 ## Jagged skill
 
-People assume that whoever can do something hard can also do something easy. That does not hold for models. Their mix of surprising strengths and silly mistakes is called **jagged intelligence**. Guess before you look.
+People assume that whoever can do something hard can also do something easy. That doesn't hold for models. Their mix of surprising strengths and silly mistakes is called **jagged intelligence**. Guess before you look.
 
 <CanIt client:visible />
 
@@ -98,7 +98,7 @@ Look again at the multiplication. The wrong answers were close, with the right l
 | Old knowledge | It was right once | Provide current facts, or a search |
 | Jagged skill | An easy step goes wrong inside good work | Use code for that step, and test it by itself |
 
-## Other failures you will hear about
+## Other failures you'll hear about
 
 These need more background, so later lessons cover them.
 
@@ -114,13 +114,13 @@ These need more background, so later lessons cover them.
 ## A made-up scholarship
 
 <NextStep client:visible
-  question="The assistant told a student about a scholarship that does not exist, with an amount and a deadline. What do you do first?"
+  question="The assistant told a student about a scholarship that doesn’t exist, with an amount and a deadline. What do you do first?"
   best={3}
   options={[
     { label: 'Check what text the model was given for that question.', why: 'If no scholarship page was in it, the model filled the gap, and the fix is to provide the page. If an old page was in it, the page is the problem, not the model.' },
-    { label: 'Add \u201cdo not make things up\u201d to the instructions.', why: 'Cheap, and it may help a little. The model does not know which parts it is making up, so this alone will not hold.' },
+    { label: 'Add \u201cdo not make things up\u201d to the instructions.', why: 'Cheap, and it may help a little. The model doesn’t know which parts it is making up, so this alone won’t hold.' },
     { label: 'Require a link to a page for every amount and date.', why: 'A strong rule, because ordinary code can check it. Add it once you know that the right pages reach the model.' },
-    { label: 'Contact the student.', why: 'Someone may be relying on that deadline, so the correction cannot wait for the fix. Then look for the cause.' },
+    { label: 'Contact the student.', why: 'Someone may be relying on that deadline, so the correction can’t wait for the fix. Then look for the cause.' },
   ]}
 />
 
@@ -134,7 +134,7 @@ These need more background, so later lessons cover them.
   ['Jagged intelligence', 'Strong at some hard tasks and weak at some easy ones.'],
   ['Calibration', 'How well a model’s confidence matches how often it is right.'],
   ['Abstention', 'Saying “I don’t know” instead of guessing.'],
-  ['Tool use', 'Letting the model call a search or a calculator for the parts it is bad at.'],
+  ['Tool use', 'Letting the model call a search or a calculator for the parts it’s bad at.'],
 ]} />
 
 ## Where these answers come from

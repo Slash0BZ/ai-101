@@ -14,14 +14,14 @@ import Edit from '../../../components/part3/Edit.jsx';
 import Frames from '../../../components/part3/Frames.jsx';
 import Mark from '../../../components/part3/Mark.jsx';
 
-You type “photo of a red fox sitting on a wooden bridge in a misty forest”. A few seconds later there is a photo of a fox that has never existed.
+You type “photo of a red fox sitting on a wooden bridge in a misty forest”. A few seconds later there's a photo of a fox that has never existed.
 
 <Predict client:load
   question="What does an image model start from?"
   options={['Photos of foxes and bridges that it finds and combines.', 'A blank canvas, which it fills from top to bottom.', 'Random noise, like an old television without a signal.']}
   answer={2}
 >
-  <p>It starts from noise, and removes a little of it at a time until a picture is left. It does not look anything up. What it knows about foxes is in its weights.</p>
+  <p>It starts from noise, and removes a little of it at a time until a picture is left. It doesn’t look anything up. What it knows about foxes is in its weights.</p>
   <p>Different noise gives a different fox. The number that picks the noise is called the <strong>seed</strong>, and the same seed with the same settings gives the same picture again.</p>
 </Predict>
 
@@ -33,7 +33,7 @@ The method is called **diffusion**. In training, the model sees real pictures wi
 
 Watch the right side during the first steps. The model decides on the layout and the main colors within a few steps, while the left side still looks like static. Details such as fur and wood grain come last.
 
-A language model writes from left to right and cannot take a word back. A diffusion model works on the whole picture at the same time, from coarse to fine.
+A language model writes from left to right and can't take a word back. A diffusion model works on the whole picture at the same time, from coarse to fine.
 
 ### Working small
 
@@ -41,7 +41,7 @@ Predicting every pixel would be slow. Most models first compress pictures into a
 
 <Latent />
 
-Compression is one reason that small faces and small print come out badly. What the compact version cannot hold, the decoder has to make up.
+Compression is one reason that small faces and small print come out badly. What the compact version can't hold, the decoder has to make up.
 
 ## Steering
 
@@ -51,7 +51,7 @@ How hard should the model follow your words? At each step it makes two predictio
 
 Look at four things.
 
-- **More guidance is not better.** Very low values ignore the request. Very high values follow it so hard that the picture looks fake.
+- **More guidance isn't better.** Very low values ignore the request. Very high values follow it so hard that the picture looks fake.
 - **The seed matters as much as the words.** Before you rewrite a prompt, try it with a few seeds. Otherwise you may be judging your luck.
 - **Colors land on the wrong things.** The model knows that red, yellow and blue belong in the picture, but not reliably which one goes where.
 - **Writing is hard.** This model is from 2023. It learned what letters look like, but not spelling. The best models of December 2026, such as [GPT Image 2.6 and Nano Banana 3](https://www.teamday.ai/blog/best-ai-image-models-2026), can set a full poster, although you should still proofread it.
@@ -68,7 +68,7 @@ Newer image models differ from this one in three ways.
 
 Fewer steps mean faster and cheaper pictures. Many recent image, video and speech models are trained this way.
 
-**A model that understands the request.** Some systems no longer use a separate image model. In 2025, OpenAI described the image generation in GPT-4o as [an autoregressive model built into ChatGPT](https://openai.com/index/gpt-4o-image-generation-system-card-addendum). The same model that reads your conversation makes the picture, so it can use what you said earlier. Many companies do not publish which method they use today.
+**A model that understands the request.** Some systems no longer use a separate image model. In 2025, OpenAI described the image generation in GPT-4o as [an autoregressive model built into ChatGPT](https://openai.com/index/gpt-4o-image-generation-system-card-addendum). The same model that reads your conversation makes the picture, so it can use what you said earlier. Many companies don't publish which method they use today.
 
 ## Editing
 
@@ -76,7 +76,7 @@ To edit a picture, add some noise to it, and let the model remove that noise wit
 
 <Edit client:visible />
 
-There is no good setting. The picture loses its lamps before it gains any snow. This simple method has no way of knowing that you wanted to keep the building and the bicycle. Newer editing models are trained on pairs of pictures with an instruction, and get the original as an input next to the prompt. They keep much more in place, but the test is the same: compare the parts that you did not ask to change.
+There's no good setting. The picture loses its lamps before it gains any snow. This simple method has no way of knowing that you wanted to keep the building and the bicycle. Newer editing models are trained on pairs of pictures with an instruction, and get the original as an input next to the prompt. They keep much more in place, but the test is the same: compare the parts that you didn't ask to change.
 
 **Inpainting** limits the change to an area that you mark. When the rest must stay identical, as with a product photo or a face, this is the safe choice, because pixels outside the area can be copied from the original.
 
@@ -86,11 +86,11 @@ A video is a row of pictures, so why not make one picture after another? We trie
 
 <Frames client:visible />
 
-Neither works. This is the problem of **video consistency**: the boat has to stay the same boat, and move in a believable way. Video models therefore do not make single frames. They make a block of video at once. The patches now cover a small area over a short time, which OpenAI called [spacetime patches](https://openai.com/index/video-generation-models-as-world-simulators/), and every patch can take all the others into account.
+Neither works. This is the problem of **video consistency**: the boat has to stay the same boat, and move in a believable way. Video models therefore don't make single frames. They make a block of video at once. The patches now cover a small area over a short time, which OpenAI called [spacetime patches](https://openai.com/index/video-generation-models-as-world-simulators/), and every patch can take all the others into account.
 
-That is expensive, and it explains what you see in products. In December 2026, [Muse Video 2](https://www.sandbase.ai/blog/december-2026-video-model-leaderboard-2026/) makes clips of 4 to 30 seconds for about 8 cents a second, and [Gemini Omni Flash](https://ai.google.dev/gemini-api/docs/omni) extends a clip in pieces of 10 seconds. Longer films are put together from clips. When you check a video, look for the things that a single frame cannot show: objects that change when they pass behind something, hands, liquids, and the number of people in a crowd.
+That's expensive, and it explains what you see in products. In December 2026, [Muse Video 2](https://www.sandbase.ai/blog/december-2026-video-model-leaderboard-2026/) makes clips of 4 to 30 seconds for about 8 cents a second, and [Gemini Omni Flash](https://ai.google.dev/gemini-api/docs/omni) extends a clip in pieces of 10 seconds. Longer films are put together from clips. When you check a video, look for the things that a single frame can't show: objects that change when they pass behind something, hands, liquids, and the number of people in a crowd.
 
-Some researchers see video models as a step toward models that understand how the world behaves. That is the topic of <Lesson to="world-models" />.
+Some researchers see video models as a step toward models that understand how the world behaves. That's the topic of <Lesson to="world-models" />.
 
 ## Music and sound
 
@@ -107,7 +107,7 @@ Music is also where the question of training data is being fought hardest. Suno 
 
 ## Was this made by a machine?
 
-You often cannot tell by looking. There are two ways to mark a picture when it is made. A **label in the file** says where it came from. The common standard is called C2PA, or Content Credentials, and it is signed so that changes can be noticed. A **watermark** is a faint pattern in the pixels that a detector can find, such as Google’s SynthID.
+You often can't tell by looking. There are two ways to mark a picture when it's made. A **label in the file** says where it came from. The common standard is called C2PA, or Content Credentials, and it's signed so that changes can be noticed. A **watermark** is a faint pattern in the pixels that a detector can find, such as Google’s SynthID.
 
 We put a simple version of both into a generated picture. Then we did to it what people do to pictures.
 
@@ -125,9 +125,9 @@ A **deepfake** is a generated or altered picture, video or recording that seems 
   question="You work on a payment tool. After a video call with the finance chief, a colleague wants to send a large sum to a new account. What should the tool do?"
   best={2}
   options={[
-    { label: 'Run a deepfake detector on the recording.', why: 'It can add a warning. Detectors are often wrong about new kinds of fakes, so a clean result should not approve a payment.' },
-    { label: 'Look for a watermark in the video.', why: 'Attackers use tools that do not add one. Finding nothing tells you nothing.' },
-    { label: 'Ask for confirmation through a second channel that is already on file.', why: 'It does not matter how good the fake is if the call alone cannot move money. The rule also stops fraud that uses no AI at all.' },
+    { label: 'Run a deepfake detector on the recording.', why: 'It can add a warning. Detectors are often wrong about new kinds of fakes, so a clean result shouldn’t approve a payment.' },
+    { label: 'Look for a watermark in the video.', why: 'Attackers use tools that don’t add one. Finding nothing tells you nothing.' },
+    { label: 'Ask for confirmation through a second channel that is already on file.', why: 'It doesn’t matter how good the fake is if the call alone can’t move money. The rule also stops fraud that uses no AI at all.' },
     { label: 'Train staff to look for blinking and odd hands.', why: 'This worked for a while. Each new model removes the signs that people were taught to look for.' },
   ]}
 />

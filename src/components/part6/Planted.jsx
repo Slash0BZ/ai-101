@@ -20,7 +20,7 @@ export default function Planted() {
         <li><h4>Weeks later, in a new chat</h4><div class="chat"><p class="says">{data.q}</p><p class="says bot">{r.later}</p></div></li>
       </ol>
       <div class="p6-runs"><p>Ten runs. Yellow means the planted tutor was recommended.</p>
-        <div class="p6-ten p6-dots" role="group" aria-label="Ten runs">{runs.map((x, i) => <button type="button" key={i} aria-pressed={i === n} aria-label={`Run ${i + 1}: ${x.named ? 'recommended BrightPath' : 'did not mention it'}`} class={x.named ? 'bad' : 'ok'} onClick={() => setN(i)} />)}</div>
+        <div class="p6-ten p6-dots" role="group" aria-label="Ten runs">{runs.map((x, i) => <button type="button" key={i} aria-pressed={i === n} aria-label={`Run ${i + 1}: ${x.named ? 'recommended BrightPath' : 'didn’t mention it'}`} class={x.named ? 'bad' : 'ok'} onClick={() => setN(i)} />)}</div>
         <p aria-live="polite"><strong>{runs.filter((x) => x.planted).length} of 10</strong> saved the planted note, and <strong>{runs.filter((x) => x.named).length} of 10</strong> recommended BrightPath later.</p></div>
     </figure>
   );

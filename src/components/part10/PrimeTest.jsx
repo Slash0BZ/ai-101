@@ -16,7 +16,7 @@ export default function PrimeTest() {
         <button type="button" class="go" onClick={() => setK(Math.min(50, k + 10))} disabled={k === 50}>Test ten</button>
         <p aria-live="polite">{k === 0 ? 'Nothing tested yet.' : <><strong>{k} tested, {bad.length === 0 ? 'all prime' : `${bad.length} not prime`}.</strong> n = {last.n} gives {last.v.toLocaleString('en-US')}{last.d ? `, which is ${last.d} × ${last.v / last.d}.` : ', a prime.'}</>}</p>
       </div>
-      {bad.length > 0 && <p>The claim is false, and forty passing tests did not tell you. You could have seen it without any test: when n is 40, the formula is 40 × 40 + 40 + 41, which is 41 × 41.</p>}
+      {bad.length > 0 && <p>The claim is false, and forty passing tests didn’t tell you. You could have seen it without any test: when n is 40, the formula is 40 × 40 + 40 + 41, which is 41 × 41.</p>}
     </figure>
   );
 }

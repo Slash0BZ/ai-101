@@ -4,7 +4,7 @@ Take turns
 The system waits until the caller is silent, looks up the record, and only then speaks. The “mm-hmm” sounds like a new turn, so it stops in the middle of the answer.
 系统等到来电的人不出声了，再去查记录，查完才开口。它把 “mm-hmm” 当成对方要说话，于是回答到一半停了下来。
 
-It listens while it speaks, so the “mm-hmm” does no harm. But the same model does the lookup, and the line is silent until it is done.
+It listens while it speaks, so the “mm-hmm” does no harm. But the same model does the lookup, and the line is silent until it’s done.
 它边说边听，所以 “mm-hmm” 不碍事。但查记录的还是同一个模型，查完之前电话里一片安静。
 
 Full duplex with delegation

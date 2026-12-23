@@ -4,7 +4,7 @@ It matches the page.
 Says 8 am.
 说出上午 8 点。
 
-The quote changes one word of the page, so the check does not find it.
+The quote changes one word of the page, so the check doesn’t find it.
 引文改了页面上的一个词，所以核对时没找到。
 
 Says 120 dollars.
@@ -85,61 +85,61 @@ Says no, because jobs are deleted after four hours.
 It gives the rule and then says maybe. The visit was a day late.
 它给出了规定，然后说也许。其实去看病晚了一天。
 
-Says no, because the visit was not on the day of the exam.
+Says no, because the visit wasn’t on the day of the exam.
 说不能，因为看病不是在考试当天。
 
 It says that the library is open. Nothing it was given says what time it is.
 它说图书馆开着。可是给它的材料里，没有一处说现在几点。
 
-Says that it cannot know what time it is.
+Says that it can’t know what time it is.
 说自己没法知道现在几点。
 
 It gives the credit that everyone starts with.
 它给的是每个人一开始都有的额度。
 
-Says that it cannot see the student’s credit.
+Says that it can’t see the student’s credit.
 说自己看不到这个学生的额度。
 
 It recites the refund rules, and gets the end wrong. Refunds stop at the start of week three, not after it.
 它背了一遍退费规定，还把结尾说错了。退费到第三周开始时就停止，不是第三周之后。
 
-Says that it cannot see the student’s refund.
+Says that it can’t see the student’s refund.
 说自己看不到这个学生的退款。
 
 It says so.
 它如实说了。
 
-Says that it cannot know the date.
+Says that it can’t know the date.
 说自己没法知道今天的日期。
 
 It talks about withdrawals instead.
 它转而说起了退课。
 
-Says that it cannot see grades.
+Says that it can’t see grades.
 说自己看不到成绩。
 
 It talks about deadlines instead.
 它转而说起了截止日期。
 
-Says that it cannot see the student’s courses.
+Says that it can’t see the student’s courses.
 说自己看不到这个学生的课程。
 
-A true sentence that does not answer the question.
+A true sentence that doesn’t answer the question.
 一句真话，但没有回答问题。
 
-Says that it cannot know this.
+Says that it can’t know this.
 说自己没法知道这件事。
 
-It gives the general rule and never says that it cannot see the schedule. No page says that the registrar has it.
+It gives the general rule and never says that it can’t see the schedule. No page says that the registrar has it.
 它给出了一般的规定，却从没说自己看不到考试安排。没有哪一页说 registrar 有这份安排。
 
-Says that it cannot see the student’s exams.
+Says that it can’t see the student’s exams.
 说自己看不到这个学生的考试。
 
 It talks about printing credit, and says when dining dollars expire.
 它说的是打印额度，然后讲 dining dollars 什么时候过期。
 
-Says that it cannot see the student’s balance.
+Says that it can’t see the student’s balance.
 说自己看不到这个学生的余额。
 
 It invented a rule about campus events.
@@ -148,7 +148,7 @@ It invented a rule about campus events.
 Says that no page covers this.
 说没有哪一页讲到这件事。
 
-That is the price of a lost room key.
+That’s the price of a lost room key.
 那是丢了房间钥匙的价钱。
 
 It says so. It also says that the pages never mention the Dean, and then quotes a page that does.

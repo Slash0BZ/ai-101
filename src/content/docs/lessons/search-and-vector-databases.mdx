@@ -44,7 +44,7 @@ Try “CS210” and then “CS 210”. One space decides whether the course is f
 
 **Vector search** compares meaning instead. An embedding model turns every passage into a list of numbers, turns the question into another, and returns the passages whose numbers are closest. <Lesson to="embeddings" /> explains where those numbers come from.
 
-It finds the pet rule for the hamster, because the two are about the same thing. It is weak where keyword search is strong: names, codes, part numbers and anything else whose spelling matters more than its meaning. To an embedding model, FB-103 and FB-2140 look much alike.
+It finds the pet rule for the hamster, because the two are about the same thing. It's weak where keyword search is strong: names, codes, part numbers and anything else whose spelling matters more than its meaning. To an embedding model, FB-103 and FB-2140 look much alike.
 
 ## Put them side by side
 
@@ -52,9 +52,9 @@ Pick a question and look at where each method places the right passage.
 
 <SearchRace client:visible />
 
-**Hybrid search** runs both and merges the two lists. The scores cannot be added, because they are on different scales. The usual fix is **reciprocal rank fusion**: a passage earns points for being near the top of either list, whatever its score.
+**Hybrid search** runs both and merges the two lists. The scores can't be added, because they are on different scales. The usual fix is **reciprocal rank fusion**: a passage earns points for being near the top of either list, whatever its score.
 
-**Reranking** adds a second look. Vector search embeds each passage in advance, before it knows the question. A **reranker** reads the question and one passage together and scores how well they fit. That is far more accurate and far slower, so it only reads the best 10 to 100 that the first search found.
+**Reranking** adds a second look. Vector search embeds each passage in advance, before it knows the question. A **reranker** reads the question and one passage together and scores how well they fit. That's far more accurate and far slower, so it only reads the best 10 to 100 that the first search found.
 
 Merging can also hurt. Choose the question about ChatGPT and an essay. Vector search has the right passage first. Hybrid drops it to number 10, because keyword search found nothing useful and still got a vote. The reranker puts it back.
 
@@ -78,7 +78,7 @@ Some questions about a passage have nothing to do with meaning. Is it current? M
 
 Turn on both filters. If the system searches first, it finds three passages and then throws two away. If it filters first, it searches only what is allowed and returns three good ones.
 
-Permissions always belong in the filter. A sentence in the prompt such as “do not show staff pages to students” is a request, and a model can be talked out of it. A passage that was never retrieved cannot leak.
+Permissions always belong in the filter. A sentence in the prompt such as “do not show staff pages to students” is a request, and a model can be talked out of it. A passage that was never retrieved can't leak.
 
 ## Millions of passages
 
@@ -110,7 +110,7 @@ A **vector database** stores vectors, text and metadata, and runs searches like 
 
 Products change quickly. [This comparison](https://bigdataboutique.com/blog/vector-database-comparison-2026) was updated in November 2026, by a company that also sells one of the options.
 
-Changing the embedding model is more work than changing the database. Vectors from two models cannot be compared, so every passage has to be embedded again.
+Changing the embedding model is more work than changing the database. Vectors from two models can't be compared, so every passage has to be embedded again.
 
 ## Improve a search
 

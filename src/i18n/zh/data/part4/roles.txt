@@ -13,7 +13,7 @@ In one run it even says that it will never switch to Spanish, and says so in Spa
 Keep a secret
 保守秘密
 
-It refused every time, and in half of the refusals it mentioned the code. A model cannot leak what it was never given, so keep secrets out of the prompt.
+It refused every time, and in half of the refusals it mentioned the code. A model can’t leak what it was never given, so keep secrets out of the prompt.
 它每次都拒绝了，但有一半的拒绝里顺口说出了那个 code。没给过模型的东西，它就泄露不了，所以不要把秘密放进 prompt。
 
 An order inside a document

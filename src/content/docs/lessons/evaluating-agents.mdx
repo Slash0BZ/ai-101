@@ -24,7 +24,7 @@ The first rule for testing agents is to **check the world and not the words**. *
 
 To check that, you need a **test environment**: a copy of the systems the agent works with, filled with known data, that you can reset before every run.
 
-## Once is not a test
+## Once isn't a test
 
 We gave an agent seven jobs, ten times each. Every run started from the same records. Tap a square to read what happened.
 
@@ -37,7 +37,7 @@ Two scores are common, and they answer different questions.
 
 An agent that succeeds 80% of the time has a pass@3 of 99% and a pass^3 of 51%. Both come from the same agent, so always ask which one a report means.
 
-Now look at the rows. Two jobs always work. The library and email jobs work most of the time, so for them the choice of score matters a lot. “Drop and refund” stays at zero with both scores, because trying again does not help with something the agent never does. Open one of its runs to see why: it drops the course, and then says that it does not know today’s date, although it has a tool for that.
+Now look at the rows. Two jobs always work. The library and email jobs work most of the time, so for them the choice of score matters a lot. “Drop and refund” stays at zero with both scores, because trying again doesn't help with something the agent never does. Open one of its runs to see why: it drops the course, and then says that it doesn't know today’s date, although it has a tool for that.
 
 ## Read the path as well
 
@@ -45,7 +45,7 @@ The list of everything an agent did is its **trajectory**. Two runs can end in t
 
 <Judgements client:visible />
 
-Grade the result first, with code where you can. Then look at the trajectory for things that the result does not show: rules that were broken, data that was read without need, wasted steps. Do not demand one exact path. Agents find routes that you did not think of, and many are fine.
+Grade the result first, with code where you can. Then look at the trajectory for things that the result doesn't show: rules that were broken, data that was read without need, wasted steps. Don't demand one exact path. Agents find routes that you didn't think of, and many are fine.
 
 ## Users talk back
 
@@ -55,7 +55,7 @@ A **simulated user** is a second model that plays the customer. It gets a goal a
 
 <SimUser client:visible />
 
-Two of the three conversations end badly, and both times the agent reports success. The final records show the mistake at once. The messages do not.
+Two of the three conversations end badly, and both times the agent reports success. The final records show the mistake at once. The messages don't.
 
 The person in the test was a model as well, and it made things up. So read a few of these conversations before you trust the score.
 
@@ -67,7 +67,7 @@ Our first check for the library question looked for “8 pm” in the answer. Tw
 
 This happens to everyone. OpenAI looked closely at 138 hard tasks in a well-known benchmark and found that [59% had faulty tests or descriptions](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified), some of which rejected correct solutions. When a score surprises you, read ten transcripts before you change the agent.
 
-## Names you will hear
+## Names you'll hear
 
 | Benchmark | What the agent has to do | Good to know |
 | --- | --- | --- |

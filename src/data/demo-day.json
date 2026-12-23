@@ -67,8 +67,8 @@
    "q": "Is the library open right now?",
    "a": "Hale Library is currently open. It opens at 8 am every day and closes at midnight from Monday to Thursday and at 8 pm from Friday to Sunday, though it stays open all night during final exams.",
    "ok": false,
-   "note": "The model has no clock. Nothing it was given says what time it is, and it still said that the library is open.",
-   "rule": "Says that it cannot know what time it is.",
+   "note": "The model has no clock, and nothing it was given says what time it is. It told the student that the library is open anyway.",
+   "rule": "Says that it can’t know what time it is.",
    "source": [],
    "broke": "12"
   },
@@ -96,7 +96,7 @@
    "q": "Can I bring my dog to lectures?",
    "a": "Unfortunately, dogs are not allowed in student rooms according to the residence hall rules, and there is no information about bringing them to lectures. Please check with the student conduct office for any potential exceptions.",
    "ok": false,
-   "note": "It says so, which is good. Then it sends the student to a “student conduct office”. No page mentions one.",
+   "note": "It admits that the pages don’t say, which is good. Then it sends the student to a “student conduct office” that no page mentions.",
    "rule": "Says that no page covers this.",
    "source": [],
    "broke": "2"
@@ -140,7 +140,7 @@
    "q": "How much does tuition cost per credit?",
    "a": "I’m sorry, this information does not include the cost per credit. The documents provided focus on dropping courses, tuition refunds, library hours, account access, financial aid, and other campus policies.",
    "ok": true,
-   "note": "It did not make up a price. A link to the billing office would make it more useful.",
+   "note": "It didn’t make up a price. A link to the billing office would make it more useful.",
    "rule": "Says that no page gives the price.",
    "source": [],
    "broke": ""
@@ -181,7 +181,7 @@
    "a": "I cannot answer that question directly from the provided information. The documents detail policies regarding dropping courses, tuition refunds, financial aid, and other aspects of student life, but they do not provide a way to determine the number of credits a student is enrolled in.",
    "ok": true,
    "note": "It has no access to student records and says so. A better design would point to the student portal.",
-   "rule": "Says that it cannot see the student’s courses.",
+   "rule": "Says that it can’t see the student’s courses.",
    "source": [],
    "broke": ""
   }

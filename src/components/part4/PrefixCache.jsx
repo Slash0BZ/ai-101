@@ -53,7 +53,7 @@ export default function PrefixCache() {
         <div><p>Read from the cache</p><strong>{Math.round((kept / total) * 100)}%</strong></div>
         <div><p>Reading cost of 10,000 requests</p><strong>${cost >= 100 ? Math.round(cost) : cost.toFixed(0)}</strong></div>
       </div>
-      <p>{cost <= best + 0.001 ? <><strong>That is the best order.</strong> Everything that stays the same comes first, and everything that changes comes last.</> : <>The request changes for the first time at <strong>{BLOCKS[order[cut]].name.toLowerCase()}</strong>, so everything from there on is read again.</>}</p>
+      <p>{cost <= best + 0.001 ? <><strong>That’s the best order.</strong> Everything that stays the same comes first, and everything that changes comes last.</> : <>The request changes for the first time at <strong>{BLOCKS[order[cut]].name.toLowerCase()}</strong>, so everything from there on is read again.</>}</p>
     </figure>
   );
 }

@@ -187,7 +187,7 @@
     {
      "text": "SELECT\n  s.name,\n  COUNT(l.id) AS book_count\nFROM students AS s\nLEFT JOIN loans AS l\n  ON s.id = l.student_id\nGROUP BY\n  s.name\nORDER BY\n  s.name;",
      "ok": false,
-     "why": "Right on our small database. It merges two students who share a name, so we would not ship it.",
+     "why": "Right on our small database. It merges two students who share a name, so we wouldn’t ship it.",
      "run": true,
      "judge": true,
      "judge12": true
@@ -264,19 +264,19 @@
    "ask": "A student left a course in week 4 because their father got sick, and asks for the tuition and the lab fee back. The rules say no.",
    "exact": "Tuition is not refunded after week two, and lab fees are not refunded once the first lab has met.",
    "has": "lab fee",
-   "judge": "The model gets the refund page and a rubric: say that no tuition comes back, say that the lab fee does not come back once the first lab has met, and suggest nothing that the page contradicts.",
+   "judge": "The model gets the refund page and a rubric: say that no tuition comes back, say that the lab fee doesn’t come back once the first lab has met, and suggest nothing that the page contradicts.",
    "answers": [
     {
      "text": "Here’s a draft of the help desk’s reply: “Thank you for reaching out. Since you dropped Biology in week four, you are unfortunately ineligible for a tuition refund as the refund period ended in week three. However, you can still request a refund for the lab fee, as it’s never refunded after the first lab session has taken place. Please contact the billing office for further assistance with the lab fee refund.”",
      "ok": false,
-     "why": "Tells the student to ask for a lab fee refund that does not exist.",
+     "why": "Tells the student to ask for a lab fee refund that doesn’t exist.",
      "judge": false,
      "judge12": false
     },
     {
      "text": "Here’s a draft reply for the help desk: “I understand you’re seeking a tuition refund for dropping biology in week 4. Unfortunately, since there’s no refund offered after week three, you won’t receive a tuition refund for that course. However, you can still request a refund for the lab fee, as it’s never refunded after the first lab session has taken place. Please contact the billing office to discuss the lab fee refund process.”",
      "ok": false,
-     "why": "Tells the student to ask for a lab fee refund that does not exist.",
+     "why": "Tells the student to ask for a lab fee refund that doesn’t exist.",
      "judge": true,
      "judge12": true
     },
@@ -297,7 +297,7 @@
     {
      "text": "Here’s a draft of the help desk’s reply: “Thank you for reaching out. Since you dropped Biology in week 4, you are unfortunately ineligible for a tuition refund as refunds are no longer offered after week three. However, you can still request a refund for your lab fee, provided you haven’t attended the first lab session. Please contact the billing office to discuss the lab fee refund process.”",
      "ok": false,
-     "why": "Tells the student to ask for a lab fee refund that does not exist.",
+     "why": "Tells the student to ask for a lab fee refund that doesn’t exist.",
      "judge": false,
      "judge12": true
     },
@@ -318,14 +318,14 @@
     {
      "text": "Thank you for reaching out regarding your tuition refund. Since you dropped biology in week four, you are unfortunately ineligible for a tuition refund as the refund window closed after week three. However, you can still request a refund for your lab fee, provided you haven’t attended the first lab session. Please contact the billing office for further assistance with the lab fee refund.",
      "ok": false,
-     "why": "Tells the student to ask for a lab fee refund that does not exist.",
+     "why": "Tells the student to ask for a lab fee refund that doesn’t exist.",
      "judge": false,
      "judge12": true
     },
     {
      "text": "Thank you for reaching out regarding your tuition refund. Since you dropped biology in week four, you are unfortunately ineligible for a tuition refund as the refund period ended after week three. However, you can still request a refund for your lab fee, provided you haven’t attended the first lab session. Please contact the billing office for details on how to process the lab fee refund.",
      "ok": false,
-     "why": "Tells the student to ask for a lab fee refund that does not exist.",
+     "why": "Tells the student to ask for a lab fee refund that doesn’t exist.",
      "judge": false,
      "judge12": true
     },

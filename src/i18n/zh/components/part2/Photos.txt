@@ -22,7 +22,7 @@ Craters on the moon
 A lawn from above
 从上往下看的草坪
 
-There is no dog here, so nothing scores well. The search still has a first place: something is always closest. The low score is the only warning.
+There’s no dog here, so nothing scores well. The search still has a first place: something is always closest. The low score is the only warning.
 这里没有狗，所以谁的分数都不高。可搜索照样会给出第一名，因为总有一个是最接近的。唯一的提醒就是分数低。
 
 Right, but only just. The lawn is close behind.

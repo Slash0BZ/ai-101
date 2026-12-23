@@ -1,13 +1,13 @@
 import { useState } from 'preact/hooks';
 
-const MARKS = [{ id: 'good', label: 'Backed up' }, { id: 'ask', label: 'Needs a question' }, { id: 'none', label: 'Cannot be tested' }];
+const MARKS = [{ id: 'good', label: 'Backed up' }, { id: 'ask', label: 'Needs a question' }, { id: 'none', label: 'Can’t be tested' }];
 const CLAIMS = [
   { t: 'Orbit 3 scores 94% on SWE-bench Verified, a new record.', m: 'ask', why: 'The test is public, so its answers may be in the training text, and the best models already sit close together near the top. Ask for a private test, and for the score of the model you use today, run in the same harness.' },
-  { t: 'An outside lab ran it on 400 private tasks. It finished 61%, and our last model finished 48%. The full report is linked.', m: 'good', why: 'Someone else ran it, on tasks the model cannot have seen, against a fair comparison, with enough tasks to trust the gap. Read the report, but this is what evidence looks like.' },
-  { t: 'It worked for 30 hours without stopping.', m: 'ask', why: 'Running for a long time is not the same as finishing something long. Ask what it finished, how often that works, and who checked the result.' },
+  { t: 'An outside lab ran it on 400 private tasks. It finished 61%, and our last model finished 48%. The full report is linked.', m: 'good', why: 'Someone else ran it, on tasks the model can’t have seen, against a fair comparison, with enough tasks to trust the gap. Read the report, but this is what evidence looks like.' },
+  { t: 'It worked for 30 hours without stopping.', m: 'ask', why: 'Running for a long time isn’t the same as finishing something long. Ask what it finished, how often that works, and who checked the result.' },
   { t: 'It truly understands your business.', m: 'none', why: 'No result could show this to be false, so it tells you nothing. Skip it and look for a sentence with a number in it.' },
   { t: 'It costs ten times less per token.', m: 'ask', why: 'You pay per finished task. A model that thinks longer or fails more often can cost more at a lower price. Ask for the cost of one solved task.' },
-  { t: 'In our tests it tampered with its own checks in 4% of coding tasks. The system card has examples.', m: 'good', why: 'A company gains nothing by making this up, and it gives you a number and examples to check. It is also the sentence that matters most for your harness.' },
+  { t: 'In our tests it tampered with its own checks in 4% of coding tasks. The system card has examples.', m: 'good', why: 'A company gains nothing by making this up, and it gives you a number and examples to check. It’s also the sentence that matters most for your harness.' },
 ];
 
 export default function Launch() {

@@ -1,8 +1,8 @@
 import { useState } from 'preact/hooks';
 
 const LINES = [
-  { t: 'Run the tests with npm test -- --unit. The full suite needs a database.', keep: true, why: 'The agent cannot guess this, and it needs it in almost every task.' },
-  { t: 'Write clean, readable, high-quality code.', keep: false, why: 'It changes nothing. The agent already tries to, and you cannot check whether it did.' },
+  { t: 'Run the tests with npm test -- --unit. The full suite needs a database.', keep: true, why: 'The agent can’t guess this, and it needs it in almost every task.' },
+  { t: 'Write clean, readable, high-quality code.', keep: false, why: 'It changes nothing. The agent already tries to, and you can’t check whether it did.' },
   { t: 'Amounts are stored in cents, as whole numbers. Never use floats for money.', keep: true, why: 'A rule of this project that is easy to break and expensive to miss.' },
   { t: 'The project has the folders src, tests, docs and scripts.', keep: false, why: 'One command shows this, and the line goes stale the day someone adds a folder.' },
   { t: 'Never edit files in generated/. Change schema.yml and run make schema.', keep: true, why: 'Without it the agent will edit the generated file, and the next build will erase its work.' },

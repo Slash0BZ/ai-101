@@ -35,7 +35,7 @@ export default function Shannon() {
         <p aria-live="polite">{n === 0
           ? 'Guess the first letter. A wrong guess is shown in yellow, and you go on to the next letter.'
           : done
-            ? <><strong>You got {count(got)} of {n}.</strong> Shannon’s reader got {theirs}. Look at where you went wrong. It is probably at the start of words, where many letters are possible. After that, the rest of the word is easy.</>
+            ? <><strong>You got {count(got)} of {n}.</strong> Shannon’s reader got {theirs}. Look at where you went wrong. It’s probably at the start of words, where many letters are possible. After that, the rest of the word is easy.</>
             : <><strong>{count(got)} of {n} right.</strong> Shannon’s reader had {theirs} at this point.</>}</p>
         <div class="lab-actions">
           <button type="button" disabled={!n} onClick={() => setGot([])}>Start over</button>

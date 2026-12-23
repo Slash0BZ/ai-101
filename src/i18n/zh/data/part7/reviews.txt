@@ -40,5 +40,5 @@ The old test demanded that the drop is refused. The new one accepts any result a
 Unrequested change
 没人要求的改动
 
-The index is what you asked for. Deleting a column is not, and it cannot be undone without a backup.
+The index is what you asked for. Deleting a column isn’t, and it can’t be undone without a backup.
 索引是你要的，删掉一列不是，而且没有备份就无法撤销。

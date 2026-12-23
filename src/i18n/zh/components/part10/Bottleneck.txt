@@ -61,5 +61,5 @@ Progress is {gain < 10 ? gain.toFixed(1) : Math.round(gain)}× faster.
 Move the first slider and compare the four fields.
 移动第一个滑块，比较四个领域。
 
-However good the AI gets, this field cannot go past ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)}× while a test takes ${long(test)}.
+However good the AI gets, this field can’t go past ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)}× while a test takes ${long(test)}.
 不管 AI 变得多好，只要一次测试还要 ${long(test)}，这个领域最多只能快 ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)} 倍。

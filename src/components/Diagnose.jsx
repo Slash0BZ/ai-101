@@ -9,11 +9,11 @@ const KINDS = [
 ];
 const CASES = [
   { id: 'canada', q: 'What is the capital of Canada?', got: 'Montreal', truth: 'Ottawa', kind: 'luck',
-    why: 'Ottawa is the top token and the most common answer. The model leans the right way, and this one draw went elsewhere. Lowering the temperature fixes it.' },
+    why: 'Ottawa is the top token and the most common answer. The model leans the right way, and this one draw just went elsewhere. Lower the temperature and it’s fixed.' },
   { id: 'turkey', q: 'What is the capital of Turkey?', got: 'Istanbul', truth: 'Ankara', kind: 'belief',
-    why: 'The model puts 77% on Istanbul. Lowering the temperature makes it worse: at zero it says Istanbul every single time. It needs the right fact in its context, or a better model.' },
+    why: 'The model puts 77% on Istanbul. Lowering the temperature makes it worse: at zero it says Istanbul every single time. It needs the right fact in its context, or you need a better model.' },
   { id: 'sum', q: 'What is 17 + 28?', got: '31', truth: '45', kind: 'blank',
-    why: 'Nothing scores above about 3%. The answers scatter because the model has no preferred answer at all. No setting helps. Give it a calculator, or use a model that can add.' },
+    why: 'Nothing scores above about 3%. The answers scatter because the model has no favorite at all, and no setting will help. Give it a calculator, or use a model that can add.' },
 ];
 
 export default function Diagnose() {
@@ -28,7 +28,7 @@ export default function Diagnose() {
     <figure class="lab not-content">
       <div class="lab-top"><p class="case">Case {n + 1} of {CASES.length}</p></div>
       <p class="tape small"><span>{c.q}</span> <mark class="new">{c.got}</mark></p>
-      <p class="sub">The right answer is {c.truth}. You have one wrong answer and no explanation yet. Gather evidence, then decide.</p>
+      <p class="sub">The right answer is {c.truth}. All you have so far is one wrong answer. Gather some evidence, then decide.</p>
       <div class="evidence">
         <button type="button" class="go" onClick={() => setRan(true)} disabled={ran}>Ask 20 more times</button>
         <button type="button" class="go" onClick={() => setPeek(true)} disabled={peek}>Look at the scores</button>

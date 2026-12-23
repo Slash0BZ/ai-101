@@ -27,7 +27,7 @@ export default function BreakEven() {
       <Seg label="GPU and price per hour" options={GPUS} value={hour} onChange={setHour} />
       <div class="sliders">
         <Slider label="Tokens a second when busy" min={200} max={10000} step={20} value={speed} onInput={setSpeed} format={(v) => v.toLocaleString('en-US')} />
-        <Slider label="Share of the day it is busy" min={2} max={100} step={1} value={busy} onInput={setBusy} format={(v) => `${v}%`} />
+        <Slider label="Share of the day it’s busy" min={2} max={100} step={1} value={busy} onInput={setBusy} format={(v) => `${v}%`} />
       </div>
       <div class="p8-scale">
         <div class="p8-over"><span class="p8-own" style={{ left: `${Math.max(0, Math.min(100, at(own)))}%` }}><b>Your GPU: {money(own)}</b></span></div>
@@ -36,7 +36,7 @@ export default function BreakEven() {
         ))}
         <div class="p8-axis">{[0.1, 1, 10, 100].map((p) => <small key={p} style={{ left: `${at(p)}%` }}>{p < 1 ? '$0.10' : `$${p}`}</small>)}</div>
       </div>
-      <p aria-live="polite">{money(own)} per million tokens, or {money(hour * 730)} a month whether anyone uses it or not. {beaten.length === APIS.length ? 'At this load your GPU is cheaper than all four.' : beaten.length ? <>That is cheaper than <strong>{beaten.map((a) => a.name).join(' and ')}</strong>, if your model does the job as well.</> : 'All four hosted prices are lower.'}</p>
+      <p aria-live="polite">{money(own)} per million tokens, or {money(hour * 730)} a month whether anyone uses it or not. {beaten.length === APIS.length ? 'At this load your GPU is cheaper than all four.' : beaten.length ? <>That’s cheaper than <strong>{beaten.map((a) => a.name).join(' and ')}</strong>, if your model does the job as well.</> : 'All four hosted prices are lower.'}</p>
       <figcaption>Dollars per million tokens, on a scale where each step is ten times the last.</figcaption>
     </figure>
   );

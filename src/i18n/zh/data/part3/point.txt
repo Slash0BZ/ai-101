@@ -10,5 +10,5 @@ Right. It compared three plants and chose the smallest.
 There are no scissors in the picture. Asked to find some, the model put a box around the sunglasses.
 图里没有剪刀。让它去找，它就把框画在了墨镜上。
 
-It found one white cup with milk in it. Is it the only one? You have to look for yourself, because the model does not say what it left out.
+It found one white cup with milk in it. Is it the only one? You have to look for yourself, because the model doesn’t say what it left out.
 它找到了一个装着牛奶的白杯子。只有这一个吗？你得自己看，因为模型不会说它漏了什么。

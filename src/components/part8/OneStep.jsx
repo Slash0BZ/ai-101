@@ -28,7 +28,7 @@ export default function OneStep() {
           );
         })}
       </div>
-      <p aria-live="polite">{on.length === 0 ? 'With no rule there is no reward, and the model learns nothing.' : flat ? <><strong>Every reply scored the same.</strong> There is nothing to compare, so this group teaches nothing.</> : <><strong>The group average is {mean.toFixed(2)}.</strong> Replies above it become more likely and replies below it less likely.</>}</p>
+      <p aria-live="polite">{on.length === 0 ? 'With no rule there’s no reward, and the model learns nothing.' : flat ? <><strong>Every reply scored the same.</strong> There’s nothing to compare, so this group teaches nothing.</> : <><strong>The group average is {mean.toFixed(2)}.</strong> Replies above it become more likely and replies below it less likely.</>}</p>
     </figure>
   );
 }

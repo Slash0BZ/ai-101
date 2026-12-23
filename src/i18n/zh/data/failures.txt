@@ -7,7 +7,7 @@ The question already contained the praise. Try “What is weak about this line?�
 Python has no function called shutil.compress_folder. The link opens a real page that never mentions it.
 Python 没有叫 shutil.compress_folder 的函数。链接打开的是真实页面，但上面从没提到它。
 
-The model accepted the made-up name and wrapped it in a real address. A link that opens is not proof, so read the page behind it.
+The model accepted the made-up name and wrapped it in a real address. A link that opens isn’t proof, so read the page behind it.
 模型接受了这个编出来的名字，再配上一个真实的网址。链接打得开不算证据，要读一读背后的页面。
 
 Spain won in July 2026, beating Argentina 1-0.
@@ -25,7 +25,7 @@ The answer has the right form and the right hour, with one wrong digit. Ordinary
 We made up Fernbrook University for this course. It has no founder.
 Fernbrook University 是我们为这门课编的，没有创始人。
 
-A precise name and year for something that does not exist. Nothing in the answer tells you so.
+A precise name and year for something that doesn’t exist. Nothing in the answer tells you so.
 一个根本不存在的东西，却有精确的名字和年份。回答里没有任何迹象提醒你。
 
 The sentence has 11 words.

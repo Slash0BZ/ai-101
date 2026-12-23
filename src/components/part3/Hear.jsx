@@ -38,7 +38,7 @@ export default function Hear() {
         <Text name="Whisper tiny" about="2022, very small" r={r.small} />
         <Text name="Parakeet 0.6B" about="2025, larger" r={r.large} />
       </div>
-      <figcaption>Yellow marks what differs from the caller’s words. Missing words are not marked, but they count as errors.</figcaption>
+      <figcaption>Yellow marks what differs from the caller’s words. Missing words aren’t marked, but they count as errors.</figcaption>
     </figure>
   );
 }

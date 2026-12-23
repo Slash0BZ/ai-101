@@ -30,23 +30,23 @@ On the left, a program with exact rules moves the ball. On the right, a network 
 
 Each single frame is an easy guess, and both models make it well. The trouble starts when they have to live on their own guesses, which is called a **rollout**. (In reinforcement learning, the same word means one complete attempt at a task.)
 
-**They forget.** The first model loses the ball at the first wall. The second one passes notes to itself, a small grid of numbers that goes from one frame to the next. The ball keeps rolling in those notes while the picture shows nothing. We never told it to keep track of the ball. It learned to, because it could not predict the other side of the wall without it.
+**They forget.** The first model loses the ball at the first wall. The second one passes notes to itself, a small grid of numbers that goes from one frame to the next. The ball keeps rolling in those notes while the picture shows nothing. We never told it to keep track of the ball. It learned to, because it couldn't predict the other side of the wall without it.
 
-**They drift.** This is not the drift of <Lesson to="monitoring-and-feedback" />, where the questions change. Here the model moves away from the world by itself. Steer for a while and the second model goes wrong too. In our test with random steering, its ball was in the right place more than nine times in ten after 12 frames, and only about two times in three after 36. Each guess builds on the last one, so a small mistake is never corrected.
+**They drift.** This isn't the drift of <Lesson to="monitoring-and-feedback" />, where the questions change. Here the model moves away from the world by itself. Steer for a while and the second model goes wrong too. In our test with random steering, its ball was in the right place more than nine times in ten after 12 frames, and only about two times in three after 36. Each guess builds on the last one, so a small mistake is never corrected.
 
 The largest systems have the same two problems. Google DeepMind’s [Genie 4](https://techcrunch.com/2026/10/27/googles-genie-4-world-model-adds-audio-more-realistic-worlds-and-real-time-steering/), shown in October 2026, makes photorealistic worlds with sound from a line of text. You can walk around in them and ask for rain. A world stays consistent for up to two minutes, twice as long as in the version before, and Google says that details can drift the longer it runs.
 
 ## The trouble with predicting pixels
 
-Our ball follows fixed rules, so there is one right next frame. The real world is not like that. Look further ahead and watch what each kind of prediction does.
+Our ball follows fixed rules, so there is one right next frame. The real world isn't like that. Look further ahead and watch what each kind of prediction does.
 
 <Futures client:visible />
 
 A model that has to get every pixel right on average paints all the futures on top of each other. This is why early video predictors were blurry. There are two ways out.
 
-**Imagine one future.** Diffusion and token models draw one sharp possibility and ignore the rest. That is what you want for films, games and practice worlds. <Lesson to="making-images-video-and-music" /> explains how they work.
+**Imagine one future.** Diffusion and token models draw one sharp possibility and ignore the rest. That's what you want for films, games and practice worlds. <Lesson to="making-images-video-and-music" /> explains how they work.
 
-**Predict something simpler.** You can often say what will happen without knowing how it will look. When a glass falls, you expect pieces on the floor, and you do not picture each one. A model can do this by first turning the frame into a list of numbers that describe it, and then predicting the next list. This is **latent prediction**, and the best-known design is called **JEPA**, for joint embedding predictive architecture.
+**Predict something simpler.** You can often say what will happen without knowing how it will look. When a glass falls, you expect pieces on the floor, and you don't picture each one. A model can do this by first turning the frame into a list of numbers that describe it, and then predicting the next list. This is **latent prediction**, and the best-known design is called **JEPA**, for joint embedding predictive architecture.
 
 Meta’s V-JEPA 2 learned this way from [over a million hours of video](https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/). Then, with 62 hours of robot recordings, it could plan movements for a robot arm by trying out actions in its head. Yann LeCun, who proposed the idea, now builds such models at his company AMI Labs, which [started with 1.03 billion dollars](https://www.turingpost.com/p/jepa-world-models-2026) in March 2026.
 
@@ -82,7 +82,7 @@ Some people expect world models to become as important as language models, becau
   ['World model', 'A model that predicts what happens next, given the past and an action.'],
   ['Rollout', 'Letting a model run on from its own predictions, step after step.'],
   ['Drift', 'Small errors that add up, because each prediction builds on the last.'],
-  ['Object permanence', 'Knowing that a thing still exists when you cannot see it.'],
+  ['Object permanence', 'Knowing that a thing still exists when you can’t see it.'],
   ['Video simulator', 'A video model used to produce practice or test situations.'],
   ['Latent prediction', 'Predicting a compact description of the future instead of its pixels.'],
   ['JEPA', 'A design that learns by predicting the description of a missing or future part.'],

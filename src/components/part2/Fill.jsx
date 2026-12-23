@@ -24,7 +24,7 @@ export default function Fill() {
         {' '}{t.after.trim()}
       </p>
       <Slider label="Pass" min={0} max={frames.length} step={1} value={k} onInput={setK} format={(v) => `${v} of ${frames.length}`} />
-      <p>{done ? (n === '1' ? 'All nine words were chosen at the same moment, so none of them could take the others into account.' : n === '3' ? 'Better, but words that were fixed together still clash.' : 'With nine passes, each word could react to the ones before it. Notice that the sentence was not filled in from left to right.') : k === 0 ? 'Nine blanks. The text on both sides is already known, which a left-to-right model could not use.' : 'White words are fixed. Outlined words are guesses that can still change.'}</p>
+      <p>{done ? (n === '1' ? 'All nine words were chosen at the same moment, so none of them could take the others into account.' : n === '3' ? 'Better, but words that were fixed together still clash.' : 'With nine passes, each word could react to the ones before it. Notice that the sentence wasn’t filled in from left to right.') : k === 0 ? 'Nine blanks. The text on both sides is already known, which a left-to-right model couldn’t use.' : 'White words are fixed. Outlined words are guesses that can still change.'}</p>
     </figure>
   );
 }

@@ -22,7 +22,7 @@ Status
 Time
 耗时
 
-Four requests, no errors. One was slow. Were the answers any good? This view cannot tell you.
+Four requests, no errors. One was slow. Were the answers any good? This view can’t tell you.
 四个请求，没有错误，有一个慢。回答好不好呢？这个视图说不出来。
 
 Request ${i + 1}

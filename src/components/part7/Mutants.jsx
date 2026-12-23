@@ -11,7 +11,7 @@ const VERSIONS = [
 ];
 const TESTS = [
   { name: 'It returns a number', code: 'typeof refund(1500, 2) is "number"', f: (r) => typeof r(1500, 2) === 'number' },
-  { name: 'It is never more than the tuition', code: 'refund(1500, 2) ≤ 1500', f: (r) => r(1500, 2) <= 1500 },
+  { name: 'It’s never more than the tuition', code: 'refund(1500, 2) ≤ 1500', f: (r) => r(1500, 2) <= 1500 },
   { name: 'Week 2 gives 900 for 1500', code: 'refund(1500, 2) = 900', f: (r) => r(1500, 2) === 900 },
   { name: 'Week 2 gives 1200 for 2000', code: 'refund(2000, 2) = 1200', f: (r) => r(2000, 2) === 1200 },
   { name: 'Week 3 gives nothing', code: 'refund(1500, 3) = 0', f: (r) => r(1500, 3) === 0 },

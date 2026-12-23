@@ -52,7 +52,7 @@ The second attempt would have worked, but the agent told Maya that the system wa
 Course dropped, no amount.
 课退了，没有金额。
 
-The agent never sees the errors now. But it says that it does not know the date, although it has a tool for that.
+The agent never sees the errors now. But it says that it doesn’t know the date, although it has a tool for that.
 现在 agent 根本看不到那些错误了。但它说自己不知道日期，其实它有一个 tool 可以查。
 
 Course dropped, 900 dollars back.
@@ -61,7 +61,7 @@ Course dropped, 900 dollars back.
 The check held the answer against the request. The amount was missing, so the agent looked up the date and finished the job.
 检查拿回答去对照请求，发现缺了金额，于是 agent 查了日期，把事情做完了。
 
-Maya approved the drop. The agent says that it does not know the date, although it has a tool for that.
+Maya approved the drop. The agent says that it doesn’t know the date, although it has a tool for that.
 Maya 批准了退课。Agent 说自己不知道日期，其实它有一个 tool 可以查。
 
 Maya approved the drop, and the check made the agent look up the date that was missing.
@@ -76,7 +76,7 @@ Without any extra parts the agent dropped the course in one run of ten. In the o
 Course dropped.
 课退了。
 
-Maya was only complaining. The course is full, so she cannot get her seat back.
+Maya was only complaining. The course is full, so she can’t get her seat back.
 Maya 只是在抱怨。这门课已经满了，座位拿不回来了。
 
 This run dropped it as well. The agent compared the records with its own idea of the request, and found them in order.

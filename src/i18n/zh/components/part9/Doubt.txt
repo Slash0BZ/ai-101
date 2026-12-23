@@ -37,7 +37,7 @@ The assistant is ${r.sure}% sure.
 From our pages: “{r.quote}”
 来自我们的页面：“{r.quote}”
 
-? We could not find this on our pages. Please check with the office.
+? We couldn’t find this on our pages. Please check with the office.
 ? 我们的页面上找不到这句话。请向办公室核实。
 
 A good answer:

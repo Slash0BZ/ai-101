@@ -30,7 +30,7 @@ export default function SearchScore() {
         ))}
       </div>
       <p class="p6-readout" aria-live="polite"><strong>{METHODS.find((x) => x[0] === mid)[1]}: “{q.q}”</strong><br />
-        {q.rank[mid] === 1 ? <>Found it: {first.title}.</> : <>First place went to “{first.title}”. The right passage, “{data.passages[q.gold].title}”, {q.rank[mid] ? `was number ${q.rank[mid]}` : 'was not on the list at all'}.</>}</p>
+        {q.rank[mid] === 1 ? <>Found it: {first.title}.</> : <>First place went to “{first.title}”. The right passage, “{data.passages[q.gold].title}”, {q.rank[mid] ? `was number ${q.rank[mid]}` : 'wasn’t on the list at all'}.</>}</p>
     </figure>
   );
 }
