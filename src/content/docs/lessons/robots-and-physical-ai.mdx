@@ -8,6 +8,8 @@ import { Predict, Judge, Terms } from '../../../components/ui.jsx';
 import Lesson from '../../../components/Lesson.astro';
 import ActionChunk from '../../../components/part10/ActionChunk.jsx';
 import SimToReal from '../../../components/part10/SimToReal.jsx';
+import Story from '../../../components/Story.astro';
+import turk from '../../../data/part10/mechanical-turk.jpg';
 
 A chatbot that needs two seconds to think is a bit slow. A robot that needs two seconds to think has already knocked over the cup.
 
@@ -85,6 +87,19 @@ Robot videos are easy to misread, because we assume that whatever can do the har
 - **How many tries?** One good take can hide twenty bad ones. Ask for a success rate.
 - **Is this kitchen new?** Many models work well in rooms and with objects they trained on. A new home is a different test.
 
+<Story year="1770" title="The chess machine with a person inside">
+
+<figure>
+  <img src={turk.src} width={turk.width} height={turk.height} alt="Engraving of a wooden cabinet cut open. A figure in a turban leans over the top. Inside, next to a row of gears, a person sits at a small chessboard by candlelight." loading="lazy" />
+  <figcaption>An engraving from 1789 by Joseph Racknitz, who tried to work out how the trick was done</figcaption>
+</figure>
+
+The Mechanical Turk played chess against Napoleon and Benjamin Franklin. Before each show, the audience was allowed to look at the gears inside. [A chess master was hiding in the cabinet](https://en.wikipedia.org/wiki/Mechanical_Turk), on a seat that slid out of sight.
+
+In 2024 Tesla’s humanoid robots mixed drinks and chatted with guests at a party. [People were steering many of them from a distance](https://techcrunch.com/2024/10/14/tesla-optimus-bots-were-controlled-by-humans-during-the-we-robot-event), according to news reports, and one robot admitted that it was “assisted by a human”.
+
+</Story>
+
 <Judge client:visible
   setup="Two teams report on the same skill, folding laundry. Which report should not convince you?"
   a={{ title: 'Team A', lines: ['The robot folded shirts in six homes it had never been in.', 'It finished 41 of 60 tries without help. A person stepped in 19 times.', 'The video shows one full try, at normal speed, and one failure.'] }}
@@ -111,4 +126,4 @@ Robot videos are easy to misread, because we assume that whatever can do the har
 
 ## Where these numbers come from
 
-The cup figure is a small simulation that runs on this page, with 50 moves a second. The pole figure shows a recorded experiment: for each range we trained five simple controllers in a simulated cart, with a delay of 0.16 seconds, and tested each one 40 times per motor strength. Robots in products use far larger models, and the same trade-offs. The two laundry teams are invented.
+The cup figure is a small simulation that runs on this page, with 50 moves a second. The pole figure shows a recorded experiment: for each range we trained five simple controllers in a simulated cart, with a delay of 0.16 seconds, and tested each one 40 times per motor strength. Robots in products use far larger models, and the same trade-offs. The two laundry teams are invented. The engraving is from Racknitz’s book of 1789 and is in the public domain.

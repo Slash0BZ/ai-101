@@ -8,6 +8,8 @@ import { Predict, Judge, Terms } from '../../../../zh/components/ui.jsx';
 import Lesson from '../../../../components/Lesson.astro';
 import ActionChunk from '../../../../zh/components/part10/ActionChunk.jsx';
 import SimToReal from '../../../../zh/components/part10/SimToReal.jsx';
+import Story from '../../../../components/Story.astro';
+import turk from '../../../../data/part10/mechanical-turk.jpg';
 
 Chatbot 想两秒钟，只是有点慢。机器人想两秒钟，杯子已经被它打翻了。
 
@@ -85,6 +87,19 @@ Chatbot 想两秒钟，只是有点慢。机器人想两秒钟，杯子已经被
 - **试了几次？** 一次漂亮的成功，背后可能有二十次失败。问成功率。
 - **这是没去过的厨房吗？** 很多模型在训练过的房间里、对训练过的东西表现不错。换一个新的家，就是另一种考验。
 
+<Story year="1770" title="肚子里藏着人的下棋机器">
+
+<figure>
+  <img src={turk.src} width={turk.width} height={turk.height} alt="版画：一个剖开的木柜，柜子上方是一个戴头巾的人偶。柜子里除了一排齿轮，还坐着一个人，在烛光下对着一个小棋盘。" loading="lazy" />
+  <figcaption>1789 年的版画，作者 Joseph Racknitz 想弄明白这个把戏是怎么做到的</figcaption>
+</figure>
+
+Mechanical Turk 跟拿破仑和 Benjamin Franklin 都下过棋。每次表演之前，观众可以看里面的齿轮。其实[柜子里藏着一位国际象棋高手](https://en.wikipedia.org/wiki/Mechanical_Turk)，坐在一个能滑到看不见的地方去的座位上。
+
+2024 年，Tesla 的 humanoid robot 在一场派对上给客人调酒、陪客人聊天。据媒体报道，[其中很多是有人在远处操控的](https://techcrunch.com/2024/10/14/tesla-optimus-bots-were-controlled-by-humans-during-the-we-robot-event)，有一台还承认自己 “assisted by a human”。
+
+</Story>
+
 <Judge client:visible
   setup="两个团队报告的是同一项技能：叠衣服。哪份报告不该说服你？"
   a={{ title: '团队 A', lines: ['机器人在六个从没去过的家里叠衬衫。', '60 次里有 41 次不用帮忙就完成了，有 19 次由人出手。', '视频以正常速度展示了一次完整的尝试，还有一次失败。'] }}
@@ -111,4 +126,4 @@ Chatbot 想两秒钟，只是有点慢。机器人想两秒钟，杯子已经被
 
 ## 数据从哪里来
 
-杯子那张图是在这个页面上运行的一个小模拟，每秒 50 个动作。杆子那张图展示的是一个记录下来的实验：每种训练范围，我们都在模拟的小车上训练了五个简单的控制器，延迟 0.16 秒，每种电机强度各测 40 次。产品里的机器人用的模型大得多，要做的取舍是一样的。两个叠衣服的团队是虚构的。
+杯子那张图是在这个页面上运行的一个小模拟，每秒 50 个动作。杆子那张图展示的是一个记录下来的实验：每种训练范围，我们都在模拟的小车上训练了五个简单的控制器，延迟 0.16 秒，每种电机强度各测 40 次。产品里的机器人用的模型大得多，要做的取舍是一样的。两个叠衣服的团队是虚构的。版画出自 Racknitz 1789 年的书，已进入公有领域。
