@@ -1,23 +1,23 @@
 Lines the agents add in a week
-Agent 每周新增多少行
+Agent 每周写多少行
 
 Hours a week you spend reading them
-你每周花几小时读代码
+你每周花几个小时读
 
 After half a year ${all} lines exist and ${known} have been read
-半年之后共有 ${all} 行，其中读过 ${known} 行
+半年以后，一共有 ${all} 行，读过的有 ${known} 行
 
 Today
 今天
 
 Half a year later
-半年之后
+半年以后
 
 <b>{all.toLocaleString('en-US')}</b>lines written
-<b>{all.toLocaleString('en-US')}</b>行写了出来
+<b>{all.toLocaleString('en-US')}</b>行，一共写了这么多
 
 <b><i class="p7-key ok" /> {known.toLocaleString('en-US')}</b>lines a person has read
-<b><i class="p7-key ok" /> {known.toLocaleString('en-US')}</b>行有人读过
+<b><i class="p7-key ok" /> {known.toLocaleString('en-US')}</b>行，有人读过
 
 <b><i class="p7-key bad" /> {Math.round((1 - known / all) * 100)}%</b>that nobody has read
-<b><i class="p7-key bad" /> {Math.round((1 - known / all) * 100)}%</b>没有人读过
+<b><i class="p7-key bad" /> {Math.round((1 - known / all) * 100)}%</b>没人读过

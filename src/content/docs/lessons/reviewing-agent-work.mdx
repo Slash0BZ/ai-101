@@ -10,7 +10,7 @@ import DiffReview from '../../../components/part7/DiffReview.jsx';
 import Mutants from '../../../components/part7/Mutants.jsx';
 import Backlog from '../../../components/part7/Backlog.jsx';
 
-Coding agents have made writing code cheap. Checking it isn't. A 2026 study of [more than 700 software companies](https://arstechnica.com/ai/2026/10/ai-coding-agents-generate-more-code-but-not-more-software/) found that after coding agents arrived, the number of proposed changes went up by about 23%.
+Coding agents have made code cheap to write, but it still takes as much work to check. A 2026 study of [more than 700 software companies](https://arstechnica.com/ai/2026/10/ai-coding-agents-generate-more-code-but-not-more-software/) found that after coding agents arrived, the number of proposed changes went up by about 23%.
 
 <Predict client:load
   question="What happened to the number of finished work items?"
@@ -43,7 +43,7 @@ So protect the tests. Keep some that the agent can't see, don't let it edit the 
 
 ## What do the tests prove?
 
-“All tests pass” says nothing until you know what the tests check. Below are five versions of the refund program. One is correct and four are wrong. Turn tests on until every wrong one is caught.
+When someone says “all tests pass”, ask what the tests check. Below are five versions of the refund program. One is correct and four are wrong. Turn tests on until every wrong one is caught.
 
 <Mutants client:visible />
 
@@ -79,7 +79,7 @@ You don't have to read everything with the same care. Spend your time by risk.
 | Database changes and deletions | Internal tools | Generated files |
 | Anything that is hard to undo | Tests for simple code | Library updates with good tests |
 
-And keep changes small. Four changes of 200 lines get four reviews. One change of 800 lines gets one tired “looks good”.
+Keep changes small, too. People read four changes of 200 lines carefully, one after another. For one change of 800 lines, they get tired halfway and write “looks good”.
 
 ## Monday morning
 

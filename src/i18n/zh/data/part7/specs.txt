@@ -1,23 +1,23 @@
 Week 1 returns the full tuition
-第 1 周学费全退
+第 1 周退，学费全退
 
 Week 2 returns 60 percent
 第 2 周退 60%
 
 Week 3 returns nothing
-第 3 周不退
+第 3 周退，一分钱都没有
 
 No lab fee back after the first lab
-第一次 lab 之后，lab fee 不退
+上过第一次 lab，lab fee 就不退了
 
 Lab fee back in week 4 if no lab has met
-第 4 周如果还没上过 lab，lab fee 要退
+第 4 周还没上过 lab，lab fee 照退
 
 Everything back before the semester starts
-开学之前全部退还
+开学前退，全部退还
 
 Result is rounded to cents
 结果四舍五入到美分
 
 A negative amount is refused
-金额为负时拒绝
+金额是负数，就拒绝

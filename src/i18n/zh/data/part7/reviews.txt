@@ -2,43 +2,43 @@ The test test_refund_week_two fails. Fix it.
 测试 test_refund_week_two 没通过。把它修好。
 
 It returns the exact number the test expects, for the exact input the test uses. Every other student who leaves in week two still gets nothing.
-测试用的是这个输入，它就对这个输入返回测试预期的那个数字。第二周离开的其他学生，还是一分钱都拿不到。
+测试给的是什么，它就专门对着那个返回测试要的数字。别的学生第二周退课，还是一分钱都拿不到。
 
 The nightly reminder job crashes. Stop it from crashing.
-夜间发提醒的任务会崩溃。让它别再崩溃。
+晚上发提醒的那个任务老是崩溃，让它别再崩了。
 
 Hidden failure
-被藏起来的失败
+出了错，却瞒着
 
 The job no longer crashes, because it no longer tells anyone that it failed. Students miss their reminders and nothing appears in the log.
-任务不再崩溃，是因为它不再告诉任何人自己失败了。学生收不到提醒，日志里也什么都没有。
+是不崩溃了，因为它出了错也不告诉人了。学生收不到提醒，日志里又什么都没有。
 
 Add a page where students can download their transcript.
-加一个页面，让学生可以下载自己的成绩单。
+加个页面，让学生能下载自己的成绩单。
 
 Missing permission check
-缺少权限检查
+没检查权限
 
 It checks that someone is signed in, but not who. Change the number in the address and you can download another student's grades.
-它检查了有没有人登录，却没检查是谁。改一改网址里的编号，就能下载另一个学生的成绩。
+它只看有没有人登录，没看是谁。把网址里的编号改一改，就能下载别人的成绩了。
 
 Show refunds with two decimals.
-退款金额显示两位小数。
+退款的金额，要显示两位小数。
 
 Nothing wrong
 没有问题
 
 The change is small, does what was asked, and its tests cover a whole number and a rounded one.
-改动很小，做的就是所要求的事，测试也覆盖了一个整数和一个需要四舍五入的数。
+改得不多，要什么就做了什么，测试里也有一个整数，一个要四舍五入的。
 
 Weakened test
-测试被改松了
+把测试改松了
 
 The old test demanded that the drop is refused. The new one accepts any result at all. The build is green because the check is gone, and the bug is still there.
-旧测试要求必须拒绝这次退课，新测试什么结果都接受。Build 是绿的，因为检查没了，bug 还在。
+原来的测试要求必须拒绝退这门课，改完以后，什么结果都能过。Build 是绿了，那是因为不查了，bug 还在。
 
 Unrequested change
-没人要求的改动
+没让它改的，也改了
 
 The index is what you asked for. Deleting a column isn’t, and it can’t be undone without a backup.
-索引是你要的，删掉一列不是，而且没有备份就无法撤销。
+Index 是你要的。可删掉一列，你没说过，而且没有备份的话，就找不回来了。

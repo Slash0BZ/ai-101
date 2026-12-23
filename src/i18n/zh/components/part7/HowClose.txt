@@ -11,43 +11,43 @@ No
 不能
 
 Update a date library in 60 files. The tests cover all of them.
-在 60 个文件里升级一个日期库。测试覆盖了全部文件。
+有 60 个文件要升级一个日期库，测试全都覆盖到了。
 
 Hand it over and review the pull request. The goal is clear, the work is dull, and the tests decide whether it worked.
-交出去，再 review 它的 pull request。目标清楚，工作枯燥，行不行由测试说了算。
+放手让它做，做完你 review 一下 pull request。要做什么很清楚，活又枯燥，做得对不对，跑一下测试就知道。
 
 Plan first, small pieces
-先计划，一小块一小块来
+先定计划，一块一块来
 
 Move all payments to a new provider.
-把所有付款换到新的 provider。
+所有付款都换到一个新的 provider。
 
 Agree on the plan, then let the agent do one piece at a time. Run the tests after each piece, and keep a way back.
-先商定计划，再让 agent 一次做一块。每做完一块就跑测试，并留好退路。
+先把计划谈好，再让 agent 一次做一块。每做完一块就跑测试，还要留条退路。
 
 A page that shows your friends’ birthdays as fireworks.
-一个用烟花显示朋友生日的页面。
+做个页面，朋友过生日就放烟花。
 
 Describe, run, adjust. If it’s wrong you’ll see it, and nobody gets hurt. Reading the code would cost more than the page is worth.
-描述，运行，调整。错了你会看到，谁也不会受伤。读代码花的功夫，比这个页面还值钱。
+说一说，跑一跑，再改一改。错了你一眼就看得到，也没人吃亏。为这么个页面去读代码，不值得。
 
 Plan first, read every line
-先计划，每一行都读
+先定计划，每一行都读
 
 Change who may open a student’s health record.
-修改谁可以打开学生的健康记录。
+改一改谁能看学生的健康记录。
 
 Stay close. The program can run perfectly and still show a record to the wrong person. Somebody who knows the rules has to read the whole change.
-紧紧盯住。程序可以运行得很完美，却仍然把记录给错的人看。必须有懂规则的人把整个改动读一遍。
+盯紧一点。程序可能跑得好好的，却把记录给不该看的人看了。得有个懂规矩的人，把改动从头到尾读一遍。
 
 Way of working, by the cost of a mistake and by whether tests can find it
-工作方式，按出错的代价和测试能不能发现来分
+按出了错有多严重、测试查不查得出来，来选怎么做
 
 What would a mistake cost?
-出错的代价有多大？
+出了错有多严重？
 
 Can a test tell whether it is right?
-测试能不能判断对错？
+对不对，测试查得出来吗？
 
 For example:
 比如：

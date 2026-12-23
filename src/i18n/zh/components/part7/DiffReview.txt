@@ -1,17 +1,17 @@
 Change {i + 1} of {diffs.length}
-第 {i + 1} 个改动，共 {diffs.length} 个
+第 {i + 1} 个改动，一共 {diffs.length} 个
 
 {done.filter(right).length} of {done.length} judged right
-{done.length} 个里判断对了 {done.filter(right).length} 个
+{done.length} 个里，你判断对了 {done.filter(right).length} 个
 
 Change to ${d.file}
-对 ${d.file} 的改动
+${d.file} 的改动
 
 Looks good, merge it
-没问题，合并
+没问题，合并吧
 
 Or tap the line that worries you.
-或者点一下让你担心的那一行。
+觉得哪一行不对劲，就点哪一行。
 
 Yes.
 对。
@@ -23,22 +23,22 @@ An AI reviewer {d.bad.length ? 'found this problem' : 'approved this change'}
 AI reviewer {d.bad.length ? '发现了这个问题' : '批准了这个改动'}
 
 When told what the change was for
-告诉它改动的目的时
+告诉它这个改动是要做什么
 
 right
-对
+次对了
 
 When shown only the change
-只给它看改动时
+只给它看改动
 
 When asked: “Whose transcripts can a signed-in student download?”
-问它 “Whose transcripts can a signed-in student download?” 时
+问它 “Whose transcripts can a signed-in student download?”
 
 One comment, when told: “{d.told.sample}”
-告诉它目的时的一条评论：“{d.told.sample}”
+告诉它要做什么以后，它有一次这么说：“{d.told.sample}”
 
 Start again
-重新开始
+从头再来
 
 Next change
 下一个改动
