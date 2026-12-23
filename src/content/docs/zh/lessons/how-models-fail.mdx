@@ -11,6 +11,7 @@ import AskAgain from '../../../../zh/components/AskAgain.jsx';
 import PushBack from '../../../../zh/components/PushBack.jsx';
 import Stale from '../../../../zh/components/Stale.jsx';
 import NameFailure from '../../../../zh/components/NameFailure.jsx';
+import Story from '../../../../components/Story.astro';
 
 我们编了一本小说，叫 *The Salt Ferry Ledger*，说它是 1987 年出版的，然后问模型作者是谁。据我们所知，世上没有这本书。
 
@@ -36,6 +37,14 @@ Hallucination 就是编出一个细节，还当成事实说出来。再问一遍
 模型变强了，这个问题也没有消失。有个测试叫 AA-Omniscience，专门看模型没答对的那些题，统计其中有多少是给了错误答案，而没有承认自己不知道。[2026 年 12 月列出的成绩](https://benchlm.ai/benchmarks/omnisciencehallucinationrate)里，Gemini 4 Argon 是 4%，GPT-6.3 Astra 是 64%，两个都是 frontier model。
 
 **怎么办：** 把资料给模型，让它根据资料回答，这叫 **grounding**。再问一遍也是个快速的检查，因为编出来的细节往往会变，真正知道的事实往往不变。不过，答案稳定也可能是错的，前面土耳其首都那个例子就是这样。
+
+<Story year="2023" title="六个不存在的判例">
+
+纽约的两位律师向法院交了一份文件，里面引用的判决有六个谁也找不到，因为都是 ChatGPT 编的。其中一位律师还专门问过它，这些案子是不是真的。它回答说，这些案子 [“indeed exist”](https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.)，在法律数据库里都查得到。法官[罚了两位律师和律所 5,000 美元](https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF)。
+
+他们不是没核实，只是问的正好是编故事的那一位。核实要另找来源。
+
+</Story>
 
 ## Sycophancy
 

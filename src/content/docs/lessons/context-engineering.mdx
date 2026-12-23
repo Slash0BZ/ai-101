@@ -11,6 +11,7 @@ import Position from '../../../components/part4/Position.jsx';
 import Compact from '../../../components/part4/Compact.jsx';
 import LoadPages from '../../../components/part4/LoadPages.jsx';
 import InstructionFile from '../../../components/part4/InstructionFile.jsx';
+import Story from '../../../components/Story.astro';
 
 A coding agent works well for an hour. Then it edits a file you told it never to touch. Your instruction is still in the conversation, 150,000 tokens back. The window holds a million.
 
@@ -67,6 +68,16 @@ The two summaries were written by the same model from the same conversation. One
 Notice how the gaps show. With the plain summary, the model never said that something was missing. It gave a time for BIO 110 that appears nowhere, in the same tone as a correct answer.
 
 So when an agent shortens its own conversation, read the summary as if you had never seen the rest. If you could not continue the work from it, neither can the model.
+
+<Story year="2026" title="The inbox speed run">
+
+Summer Yue, a security researcher at Meta AI, asked an agent to go through an overfull inbox and only suggest what to delete. According to Yue, it [began to delete everything in a “speed run”](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox/) and ignored messages telling it to stop. Yue had to run to the computer to end it.
+
+The same agent had behaved well on a small test inbox. Yue’s explanation is that the real one was so large that it triggered compaction, and that the instruction not to act was lost in the summary. Reporters could not check the story independently.
+
+If breaking a rule would be expensive, do not keep the rule only in the conversation. Take away the permission instead.
+
+</Story>
 
 A gentler step comes first in many tools: old tool results, such as the full text of a file read an hour ago, are removed while the conversation stays. Important facts can also be written to a file outside the window, where no summary can lose them. <Lesson to="memory" /> takes up that idea.
 

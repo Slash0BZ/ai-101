@@ -10,6 +10,7 @@ Put these in `recordings/models/`, next to the ones from the main README.
 | --- | --- | --- |
 | `gpt2-small.h5`, `gpt2-medium.h5`, `gpt2-large.h5`, `gpt2-xl.h5` | GPT-2 in four sizes | `s3.amazonaws.com/models.huggingface.co/bert/` |
 | `clip-vit-b-32.pt` | CLIP ViT-B/32, trained on LAION-400M | open_clip release `v0.2-weights` on GitHub |
+| `word2vec-google-news-300.gz` | The word vectors that Google published in 2013 | `gensim-data` release `word2vec-google-news-300` on GitHub |
 | `roberta/` | RoBERTa-large | `s3.amazonaws.com/models.huggingface.co/bert/` |
 | `gemma3-1b-pt/`, `gemma3-1b-it/`, `gemma3-tokenizer.model` | Gemma 3 1B before and after post-training | `storage.googleapis.com/gemma-data/` |
 | `gemma3-1b.gguf`, `gemma3-4b.gguf` | Gemma 3, instruction tuned, Q4_K_M | Docker Hub `ai/gemma3` |
@@ -26,6 +27,7 @@ mkdir -p ../out/part2
 M=../models O=../out/part2
 
 python record_embeddings.py                                       # lesson 6
+python record_analogy.py                                          # lesson 6, king - man + woman
 python record_attention.py                                        # lesson 7
 for s in small medium large xl; do python record_loss.py $s; done # lesson 8
 

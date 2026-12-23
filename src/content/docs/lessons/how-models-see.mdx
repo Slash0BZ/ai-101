@@ -11,6 +11,8 @@ import CanSee from '../../../components/part3/CanSee.jsx';
 import Form from '../../../components/part3/Form.jsx';
 import Point from '../../../components/part3/Point.jsx';
 import Film from '../../../components/part3/Film.jsx';
+import Story from '../../../components/Story.astro';
+import Note from '../../../components/part3/Note.jsx';
 
 A student sends the assistant a photo of the timetable on the wall and asks which room Chemistry 120 is in. The assistant answers “Hale 214”. That room is on the timetable, one line above the right one.
 
@@ -56,6 +58,16 @@ As in <Lesson to="how-models-fail" />, the skill is uneven, and your own sense o
 These results have a date. In a [well-known study](https://arxiv.org/abs/2407.06581) from 2024, the best models of the time often failed to count how many times two lines cross. Clocks moved even faster. On a harder test with unusual clock faces, the best model read [50% of the clocks](https://www.humai.blog/the-ai-paradox-of-2026-gold-medals-at-the-math-olympiad-coin-flips-at-the-clock-face/) in March 2026. By December, the best one reached [88%, and people average 91%](https://clockbench.ai/).
 
 So a list of things that models cannot see goes out of date within months. Keep a small set of your own pictures, and run it again when the model changes.
+
+<Story year="2021" title="The apple that became an iPod">
+
+OpenAI stuck a note with the word “iPod” on an apple, and its model CLIP [was almost certain that it saw an iPod](https://uk.finance.yahoo.com/news/typographic-attack-pen-paper-fool-175629107.html). We tried the same with an open copy of CLIP, which you met in <Lesson to="embeddings" />. It has to choose one of six captions for each photo.
+
+<Note client:visible />
+
+To a model, words in a picture are part of the picture. Someone can use that on purpose, and write orders for your agent on a sign or in a screenshot. <Lesson to="prompt-injection-and-agent-security" /> is about that.
+
+</Story>
 
 ## Reading documents
 
@@ -123,4 +135,4 @@ The registry receives 3,000 scanned forms a month. Two coding agents each report
 
 ## Where these answers come from
 
-Every model answer on this page is a recorded run of Qwen3.5 4B, an open vision-language model from 2026, at temperature 0. It joins four small patches of 16 × 16 pixels into one token, so the squares in the first figure are 32 pixels wide. The pictures in the second figure were sent at 384 × 384 pixels. The classic OCR text comes from Tesseract. We drew the timetable, the test pictures, the form and the street. The desk was made with an image model. Eight pictures per task are enough to see a pattern, and too few to rank models. Maya Okafor and Fernbrook University are invented.
+Every model answer on this page is a recorded run of Qwen3.5 4B, an open vision-language model from 2026, at temperature 0. It joins four small patches of 16 × 16 pixels into one token, so the squares in the first figure are 32 pixels wide. The pictures in the second figure were sent at 384 × 384 pixels. The classic OCR text comes from Tesseract. We drew the timetable, the test pictures, the form and the street. The desk was made with an image model. Eight pictures per task are enough to see a pattern, and too few to rank models. Maya Okafor and Fernbrook University are invented. The notes on the photos were added by a script, and the scores come from the open copy of CLIP (ViT-B/32) used in <Lesson to="embeddings" />.

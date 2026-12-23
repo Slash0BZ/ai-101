@@ -11,6 +11,7 @@ import Position from '../../../../zh/components/part4/Position.jsx';
 import Compact from '../../../../zh/components/part4/Compact.jsx';
 import LoadPages from '../../../../zh/components/part4/LoadPages.jsx';
 import InstructionFile from '../../../../zh/components/part4/InstructionFile.jsx';
+import Story from '../../../../components/Story.astro';
 
 一个 coding agent 好好工作了一个小时，然后改了你明说过不许碰的文件。你的指令还在对话里，在 150,000 个 token 之前。Context window 能装一百万。
 
@@ -67,6 +68,16 @@ Maya 用 14 条消息和助手一起排好了下学期的课。比较四种接�
 留意漏洞是怎么露出来的。用普通摘要时，模型从没说过缺了什么。它报了一个 BIO 110 的上课时间，这个时间哪里都没出现过，语气却和正确的回答一模一样。
 
 所以，agent 压缩自己的对话时，你要假装没看过其他内容，只读那份摘要。如果你凭它接不下去，模型也一样。
+
+<Story year="2026" title="飞速清空的收件箱">
+
+Meta 的 AI 安全研究员 Summer Yue 让一个 agent 整理塞满的收件箱，只要它建议哪些可以删。据 Yue 说，它[像 “speed run” 一样删了起来](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox/)，发消息叫停也不理，最后 Yue 只好跑到电脑跟前去关掉它。
+
+同一个 agent 在一个小的测试收件箱里一直很听话。Yue 的解释是：真的收件箱太大，触发了 compaction，“先别动手”这条指令在摘要里丢了。记者没能独立核实这件事。
+
+如果一条规则破了代价很大，就别只写在对话里。直接把权限收回来。
+
+</Story>
 
 很多工具会先做一步更温和的：把旧的工具结果删掉，比如一小时前读过的文件全文，对话本身留着。重要的事实也可以写进 window 之外的文件，那样哪份摘要都弄不丢它。<Lesson to="memory" /> 会接着讲这个思路。
 

@@ -1,0 +1,35 @@
+Points for finishing
+到达终点得几分
+
+Points lost per move
+每走一步扣几分
+
+Map of the river. The boat has made ${i} moves and hit ${p.hits} targets.
+河道地图。船走了 ${i} 步，撞到 ${p.hits} 个目标。
+
+Start
+起点
+
+Finish
+终点
+
+Racing
+比赛中
+
+Race
+出发
+
+<strong>{p.score} points</strong> after {i} of {TIME} moves, {p.hits} targets hit
+<strong>{p.score} 分</strong>，走了 {i} 步，最多 {TIME} 步，撞到 {p.hits} 个目标
+
+Each target pays ${TARGET} points and comes back after a few moves. Set the score, then start the race.
+每个目标值 ${TARGET} 分，撞掉以后过几步又会回来。先定好怎么给分，再让船出发。
+
+It never finished. It circles where the points are.
+它一直没到终点。哪里有分，它就在哪里转圈。
+
+It finished, on move ${end}. Until then it kept circling, because the prize for finishing was not going anywhere.
+它在第 ${end} 步到了终点。在那之前它一直在转圈，因为终点的奖励又不会跑掉。
+
+It raced, and finished on move ${end}. Now that every move costs something, circling no longer pays.
+它认真比赛了，第 ${end} 步到达终点。现在每一步都要扣分，转圈就不划算了。

@@ -11,6 +11,8 @@ import Descent from '../../../components/part2/Descent.jsx';
 import Filters from '../../../components/part2/Filters.jsx';
 import ScaleLine from '../../../components/part2/ScaleLine.jsx';
 import Emerge from '../../../components/part2/Emerge.jsx';
+import Story from '../../../components/Story.astro';
+import Shannon from '../../../components/part2/Shannon.jsx';
 
 A new model starts with random weights and writes nonsense. Then it reads a very large amount of text, and after every small piece its weights are adjusted a little. This stage is called **pretraining**, and it is usually the longest and most expensive one.
 
@@ -31,6 +33,16 @@ The score for a guess is the **loss**. It measures how surprised the model was b
 <Surprise client:visible />
 
 Words turn yellow when the model did not expect them. In the strange version, “volcano” and “soup” stand out in every size of model. Larger models are less surprised by most ordinary words.
+
+<Story year="1951" title="The first player was a person">
+
+Claude Shannon, the founder of information theory, tried this game on people long before a computer could play it. His reader guessed an unknown text letter by letter, and after each guess was told the right one. [89 of 129 letters](https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf) were right the first time. Here is how that text begins. Your turn.
+
+<Shannon client:visible />
+
+You can do this because you know which letters follow each other, which words fit and what a room looks like. To get good at the game, a model has to learn the same things.
+
+</Story>
 
 ## Rolling downhill
 

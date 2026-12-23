@@ -11,6 +11,8 @@ import Descent from '../../../../zh/components/part2/Descent.jsx';
 import Filters from '../../../../zh/components/part2/Filters.jsx';
 import ScaleLine from '../../../../zh/components/part2/ScaleLine.jsx';
 import Emerge from '../../../../zh/components/part2/Emerge.jsx';
+import Story from '../../../../components/Story.astro';
+import Shannon from '../../../../zh/components/part2/Shannon.jsx';
 
 新模型的 weight 一开始都是随机的，写出来的全是胡话。然后它开始读数量极大的文本，每读一小段，weight 就微调一次。这个阶段叫 **pretraining**，通常是最长、最贵的一步。
 
@@ -31,6 +33,16 @@ import Emerge from '../../../../zh/components/part2/Emerge.jsx';
 <Surprise client:visible />
 
 模型没料到的词会变黄。在那个离奇的版本里，不管多大的模型，“volcano” 和 “soup” 都很扎眼。换成大多数普通的词，模型越大，越不容易觉得意外。
+
+<Story year="1951" title="第一个玩家是人">
+
+早在计算机会玩这个游戏之前，信息论的创始人 Claude Shannon 就拿它考过人。他让人一个字母一个字母地猜一段没见过的英文，每猜一次，就告诉对方正确的是什么。[129 个字母里有 89 个](https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf)一次就猜对了。下面就是那段文字的开头，你来试试。
+
+<Shannon client:visible />
+
+你猜得出来，是因为你知道哪些字母常连在一起、哪些词放得进去、一个房间大概是什么样子。模型要玩好这个游戏，也得学会这些。
+
+</Story>
 
 ## 往坡下走
 

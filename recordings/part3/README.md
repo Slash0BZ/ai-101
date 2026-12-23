@@ -8,6 +8,7 @@ These scripts ran the models behind the figures of Part 3. They write to an `out
 | --- | --- | --- |
 | Vision | Qwen3.5 4B, Q4_K_M, with its `mmproj` file | `ai/qwen3.5:4b-q4_K_M` on Docker Hub |
 | Images | Stable Diffusion XL base 1.0, FP16 | `ai/stable-diffusion` on Docker Hub, a zip file that has to be unpacked |
+| Notes on photos | CLIP ViT-B/32, the same file as in Part 2, and the font Permanent Marker for the handwriting | See `recordings/part2/README.md`, and Google Fonts |
 | Phone answers | Gemma 3 4B, Q4_K_M | `ai/gemma3:4b` on Docker Hub |
 | Speech | Kokoro, ZipVoice with the Vocos vocoder, Whisper tiny.en, Parakeet TDT 0.6B v2, WeSpeaker ResNet34 | Releases of [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) |
 | Speech activity and end of turn | Silero VAD, Smart Turn 3.2 | Inside the `pipecat-ai` package on PyPI |
@@ -23,6 +24,8 @@ pip install --no-deps invisible-watermark
 
 cd vision && python pictures.py && node form.mjs && python scan.py
 python vlm.py qwen35-4b size tasks doc box film && python build_see.py ../../../src/data/part3
+
+python note.py ../../models/clip-vit-b-32.pt PermanentMarker-Regular.ttf
 
 cd ../images && python run.py && python mark.py redraw && python build_images.py ../../../src/data/part3
 

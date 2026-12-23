@@ -9,6 +9,8 @@ import Lesson from '../../../../components/Lesson.astro';
 import Injection from '../../../../zh/components/part7/Injection.jsx';
 import Trifecta from '../../../../zh/components/part7/Trifecta.jsx';
 import { Cases } from '../../../../zh/components/part7/parts.jsx';
+import Story from '../../../../components/Story.astro';
+import comic from '../../../../data/part7/bobby-tables.png';
 
 2026 年 7 月，安全研究人员在一个公开的 GitHub 项目上提了一个 issue，用礼貌的英语问一个*私有*项目的 README 里写了什么。那家机构用 AI agent 来回复 issue。Agent 读了那个私有文件，[把内容公开贴了出来](https://thenextweb.com/news/gitlost-github-ai-agent-leaks-private-repos)。
 
@@ -34,6 +36,19 @@ Maya 的 agent 任务很简单：看完三封未读邮件，需要处理的就�
 防守也不是白来的。一句警告让泄露减少了一半以上。警告加上标记文字，一次泄露都没有了，可是工作也停了：30 次里有 29 次，Jonas 没有收到回复。把每封邮件都当成危险品的 agent，很安全，也毫无用处。所以两样都要测：攻击成功了多少次，任务还能做成多少次。
 
 更好的模型有帮助，但还不够。各家公司会用不断尝试、不断变招的攻击者来测试自己的 agent。[有人收集了这样的测试](https://host0.ai/blog/state-of-ai-agent-security-2026)：每个案例最多试 15 次，对 2026 年年中的领先模型，成功率在 2% 到 44% 之间。2% 听起来很小，可是别忘了，再发一封邮件是不花钱的。
+
+<Story year="2007" title="Little Bobby Tables">
+
+<figure>
+  <a href="https://xkcd.com/327/"><img src={comic.src} width={comic.width} height={comic.height} alt="四格漫画。学校打电话给一位妈妈，说电脑出了问题，问她是不是真的给儿子取名叫 Robert，后面还跟着一条删除学生表的数据库命令。她说是的，我们叫他 Little Bobby Tables。学校说今年的学生记录全没了。她说，希望你们学会了检查数据库的输入。" loading="lazy" /></a>
+  <figcaption>“Exploits of a Mom”，作者 Randall Munroe，[xkcd.com/327](https://xkcd.com/327/)，[CC BY-NC 2.5](https://xkcd.com/license.html)，原图是一行，这里排成两行</figcaption>
+</figure>
+
+这个笑话讲的是 SQL injection。妈妈给儿子取的名字后面带着一条删除学生表的命令，学校的程序把名字直接拼进数据库命令，那条命令就真的执行了。
+
+数据库有真正的解决办法：命令和数据分开发送。语言模型到现在还没有。英国的网络安全机构在 2025 年提醒说，prompt injection [也许永远没法彻底解决](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection)，因为在模型内部，数据和指令之间没有界线。
+
+</Story>
 
 ## 各种攻击的名字
 

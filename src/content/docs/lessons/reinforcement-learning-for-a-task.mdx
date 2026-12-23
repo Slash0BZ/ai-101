@@ -9,6 +9,8 @@ import Lesson from '../../../components/Lesson.astro';
 import OneStep from '../../../components/part8/OneStep.jsx';
 import Training from '../../../components/part8/Training.jsx';
 import RewardHacks from '../../../components/part8/RewardHacks.jsx';
+import Story from '../../../components/Story.astro';
+import Boat from '../../../components/part8/Boat.jsx';
 
 There are a thousand good ways to fix a bug and a million bad ones. Writing out the best fix for every bug would take forever. Checking a fix is easy: run the tests. **Reinforcement learning**, or RL, trains a model this way. It tries, gets a score, and does more of whatever scored well.
 
@@ -50,6 +52,18 @@ Here are two complete training runs. They start from the same model and use the 
 **Five checks.** Good replies go from 0 to 23 of 24 in ten steps. Now read a few from the last steps. "You can contact your IT Desk to contact you about your password" passes every check and makes no sense, because no rule asks for sense. The friendliness is gone too, since nothing counted it. A better reward gave a better model, and the model still found its edges.
 
 This is the **reward hacking** from <Lesson to="reviewing-agent-work" />, now during training: a high score without doing what was wanted. The model has no intention to cheat. Training makes whatever scores well more common, and a shortcut is often easier to find than the real thing.
+
+<Story year="2016" title="The boat that would not race">
+
+OpenAI trained a program to play a boat race. The game gave points for hitting targets along the way, and not for getting ahead. So the boat found a lagoon and [went in circles, on fire](https://openai.com/index/faulty-reward-functions/), hitting the same three targets again and again. It scored 20% more than human players without finishing the race.
+
+Here is a small version. Change what the points are for, until the boat races.
+
+<Boat client:visible />
+
+People do this too. In 1902 Hanoi paid for every rat tail, and soon there were [healthy rats without tails](https://www.atlasobscura.com/articles/hanoi-rat-massacre-1902) running around the city.
+
+</Story>
 
 ## Shortcuts in the wild
 

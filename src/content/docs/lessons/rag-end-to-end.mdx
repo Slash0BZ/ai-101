@@ -10,6 +10,7 @@ import Pipeline from '../../../components/Pipeline.jsx';
 import MeaningMap from '../../../components/MeaningMap.jsx';
 import TraceCases from '../../../components/TraceCases.jsx';
 import Scoreboard from '../../../components/Scoreboard.jsx';
+import Story from '../../../components/Story.astro';
 
 A model has never read your university's rulebook. Ask it when the library closes and it can only guess. The usual fix is to find the relevant page first and hand it over with the question. This is called **retrieval-augmented generation**, or RAG: retrieve, then generate.
 
@@ -53,6 +54,14 @@ Two weaknesses of vector search matter a great deal here:
 
 - **Close in meaning is not the same as correct.** The 2024 refund page and the current one sit side by side in meaning. The search cannot tell that one of them is out of date.
 - **There is always a nearest neighbor.** Ask about dogs in lectures and the search still returns its best matches, although no page covers it. Something later has to notice.
+
+<Story year="2024" title="Glue on pizza">
+
+Google had just put AI answers above its search results. Someone asked how to stop the cheese from sliding off a pizza, and was told to mix [“about 1/8 cup of non-toxic glue”](https://fortune.com/2024/05/23/googles-ai-search-terrible-advice/) into the sauce. The advice came from [a joke on Reddit, 11 years old](https://www.dailydot.com/news/google-search-results-reddit-pizza-glue-cheese/). Google then [cut back on satire and on posts by users](https://tech.yahoo.com/ai/articles/googles-head-search-says-those-205652704.html) as sources.
+
+The search had done its part and found a page about exactly this problem. The model had done its part and repeated what the page said. Nobody had asked whether the page deserved to be in there.
+
+</Story>
 
 ## Where did it break?
 

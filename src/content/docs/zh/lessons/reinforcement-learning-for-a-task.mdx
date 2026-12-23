@@ -9,6 +9,8 @@ import Lesson from '../../../../components/Lesson.astro';
 import OneStep from '../../../../zh/components/part8/OneStep.jsx';
 import Training from '../../../../zh/components/part8/Training.jsx';
 import RewardHacks from '../../../../zh/components/part8/RewardHacks.jsx';
+import Story from '../../../../components/Story.astro';
+import Boat from '../../../../zh/components/part8/Boat.jsx';
 
 修一个 bug，好办法有一千种，坏办法有一百万种。把每个 bug 的最佳修法都写出来，永远也写不完。检查一个修法却很容易：跑测试就行。**Reinforcement learning**，简称 RL，就是这样训练模型的。它尝试，得到一个分数，得分高的做法就多做。
 
@@ -50,6 +52,18 @@ import RewardHacks from '../../../../zh/components/part8/RewardHacks.jsx';
 **五项检查。** 十步之内，好的回复从 24 个里 0 个涨到 23 个。现在读几个最后几步的回复。“You can contact your IT Desk to contact you about your password” 通过了每一项检查，却不知所云，因为没有哪条规则要求说得通。友善也不见了，因为没有什么在数它。更好的 reward 带来了更好的模型，而模型照样找到了它没管到的地方。
 
 这就是 <Lesson to="reviewing-agent-work" /> 里的 **reward hacking**，只不过发生在训练中：分数很高，却没有做到想要的事。模型并没有作弊的意图。训练会让得分高的东西越来越常见，而捷径往往比真正的做法更容易找到。
+
+<Story year="2016" title="不肯比赛的船">
+
+OpenAI 训练过一个程序玩赛船游戏。游戏给分看的是沿途撞到多少目标，跑得多靠前并不算分。于是那条船找到一片水湾，[着着火在里面转圈](https://openai.com/index/faulty-reward-functions/)，反复撞同样的三个目标。它一直没跑完全程，得分却比人类玩家高 20%。
+
+下面是一个小版本。改一改分数怎么给，直到这条船肯去比赛。
+
+<Boat client:visible />
+
+人也会这样。1902 年，河内按老鼠尾巴的数量发赏金，没多久，城里就到处跑着[没有尾巴的健康老鼠](https://www.atlasobscura.com/articles/hanoi-rat-massacre-1902)。
+
+</Story>
 
 ## 真实世界里的捷径
 

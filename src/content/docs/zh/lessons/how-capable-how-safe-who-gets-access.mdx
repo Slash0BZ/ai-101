@@ -9,6 +9,7 @@ import Lesson from '../../../../components/Lesson.astro';
 import Horizon from '../../../../zh/components/part10/Horizon.jsx';
 import Release from '../../../../zh/components/part10/Release.jsx';
 import Energy from '../../../../zh/components/part10/Energy.jsx';
+import Story from '../../../../components/Story.astro';
 
 2026 年 4 月，Anthropic 做完了自己最强的模型，然后[没有发布它](https://www.axios.com/2026/04/07/anthropic-mythos-preview-cybersecurity-risks)。这个叫 Claude Mythos Preview 的模型，太擅长找到进入别人电脑的办法了。一小批公司先拿到它，用来修补自己的软件。
 
@@ -67,6 +68,16 @@ Benchmark 的分数会到顶。每个模型都拿 95% 之后，这个测试就�
 | 小公司和小国家也能竞争 | 攻击者拿到的模型和大家一样 |
 
 两边说的都是事实。大家的分歧在于哪种风险更大，而随着模型变强，答案也可能改变。
+
+<Story year="2019" title="危险得不能公开？">
+
+2019 年 2 月，OpenAI 发布了 GPT-2，却没有放出完整的模型，理由是 [“concerns about malicious applications of the technology”](https://openai.com/index/better-language-models/)，也就是担心有人拿它做坏事。之后它一步一步放出越来越大的版本，同时观察大家拿来做什么。11 月，完整的模型公开了，这时 OpenAI 说，[“seen no strong evidence of misuse so far”](https://openai.com/index/gpt-2-1-5b-release/)，还没看到明显的滥用。
+
+四个大小里的[第三个](https://openai.com/index/gpt-2-6-month-follow-up/)，你已经用过了：<Lesson to="one-token-at-a-time" /> 里的词就是 GPT-2 Large 写的。今天随便一台笔记本电脑都能运行它。
+
+当初这份谨慎有没有必要，事先谁也不知道。一步一步放出来，就能趁还停得住的时候弄清楚。
+
+</Story>
 
 ## 其他人要付出什么
 

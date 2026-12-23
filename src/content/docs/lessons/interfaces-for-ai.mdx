@@ -10,6 +10,7 @@ import Stream from '../../../components/part9/Stream.jsx';
 import Doubt from '../../../components/part9/Doubt.jsx';
 import Approve from '../../../components/part9/Approve.jsx';
 import Screens from '../../../components/part9/Screens.jsx';
+import Story from '../../../components/Story.astro';
 
 A chat window is the easiest interface to build, so it is where most AI products start. It is slow to read, it hides doubt, and it makes every answer look equally good. Each part of this lesson fixes one of those problems.
 
@@ -48,6 +49,16 @@ Here are all 40. Choose how the screen shows doubt, and tap a square to see what
 **Showing the quote** is what helps. Choose “Check the quote” and look at the question that is open first, about the meal plan. The answer begins with yes, and the sentence below it says "until the end of the third week". Anyone who reads both sees the problem in seconds. That is the job of a **citation**: it makes checking cheap. A link to a ten-page document does not.
 
 Plain words of doubt work too. In [an experiment with 404 people](https://www.arxiv.org/abs/2405.00623), answers that began with "I'm not sure, but" made readers rely less on the assistant and get more questions right. This only works when the doubt is real. A warning under every answer is soon ignored.
+
+<Story year="1966" title="Please leave the room">
+
+ELIZA was one of the first chatbots. It looked for keywords and turned what you typed into a question. “You are very helpful” became “What makes you think I am very helpful?” It did little more than that.
+
+Joseph Weizenbaum, who built it at MIT, was alarmed by how seriously people took it. His own secretary reportedly [asked him to leave the room](https://en.wikipedia.org/wiki/ELIZA), so that she could have a real conversation with it.
+
+People trust a machine that talks well, even a very simple one. So the screen has to show them where to be careful.
+
+</Story>
 
 ## Let people approve what matters
 

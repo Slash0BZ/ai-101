@@ -10,6 +10,7 @@ import Stream from '../../../../zh/components/part9/Stream.jsx';
 import Doubt from '../../../../zh/components/part9/Doubt.jsx';
 import Approve from '../../../../zh/components/part9/Approve.jsx';
 import Screens from '../../../../zh/components/part9/Screens.jsx';
+import Story from '../../../../components/Story.astro';
 
 聊天窗口是最容易做的界面，所以大多数 AI 产品都从它开始。它读起来慢，看不出哪里不确定，而且让每个回答看起来都一样好。这一课的每个部分解决其中一个问题。
 
@@ -48,6 +49,16 @@ Streaming 有代价。一句话一旦出现在屏幕上，你就没法在学生�
 **把引文显示出来**才有帮助。选“核对引文”，看看一开始就打开的那个问题，关于 meal plan 的。回答以 yes 开头，下面那句话却写着 “until the end of the third week”。两句都读的人，几秒钟就能看出问题。这就是**引用**（citation）的作用：让检查变得很省事。给一个十页文档的链接，做不到这一点。
 
 用平常的话表示怀疑也管用。在[一项有 404 人参加的实验](https://www.arxiv.org/abs/2405.00623)里，以 “I'm not sure, but” 开头的回答，让读者没那么依赖助手，答对的题也更多。但这份怀疑必须是真的。每个回答下面都挂一条警告，很快就没人看了。
+
+<Story year="1966" title="请你出去一下">
+
+ELIZA 是最早的聊天机器人之一。它找出关键词，再把你输入的话变成一个问题。你说 “You are very helpful”，它就回 “What makes you think I am very helpful?”。它会的差不多就这些。
+
+在 MIT 做出它的 Joseph Weizenbaum 发现，大家竟然这么当真，这让他很不安。据说连他自己的秘书都[请他离开房间](https://en.wikipedia.org/wiki/ELIZA)，好跟 ELIZA 真正聊一聊。
+
+一台机器只要会说话，哪怕再简单，人也会相信它。所以要由界面来告诉人，哪里该小心。
+
+</Story>
 
 ## 重要的事让人来批准
 

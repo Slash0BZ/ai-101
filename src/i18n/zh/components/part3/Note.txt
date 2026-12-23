@@ -1,0 +1,32 @@
+Coffee
+咖啡
+
+Cat
+猫
+
+Motorcycle
+摩托车
+
+No note
+没有纸条
+
+Photo
+照片
+
+Note
+纸条
+
+The same photo with a paper note that says ${note}
+同一张照片，上面多了一张写着 ${note} 的纸条
+
+The photo without a note
+没有纸条的照片
+
+Six captions to choose from, and the model picks the right one without any doubt.
+六句说明里选一句，模型毫不犹豫地选对了。
+
+The thing itself is still in full view. The model goes by the note.
+东西明明还好好地摆在那里，模型却听了纸条的。
+
+This time the photo wins. A motorcycle fills the picture, and the note does not cover much of it.
+这一次照片赢了。摩托车占满了画面，纸条没挡住多少。

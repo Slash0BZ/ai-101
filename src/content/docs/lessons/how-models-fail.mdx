@@ -11,6 +11,7 @@ import AskAgain from '../../../components/AskAgain.jsx';
 import PushBack from '../../../components/PushBack.jsx';
 import Stale from '../../../components/Stale.jsx';
 import NameFailure from '../../../components/NameFailure.jsx';
+import Story from '../../../components/Story.astro';
 
 We made up a novel called *The Salt Ferry Ledger*, gave it the year 1987, and asked a model who wrote it. No such book exists, as far as we can find.
 
@@ -36,6 +37,14 @@ Training adds to the problem. Tests for models usually give a point for a right 
 Better models have not made this go away. A test called AA-Omniscience looks at the questions a model did not get right, and counts how often it gave a wrong answer instead of saying that it did not know. In [scores listed in December 2026](https://benchlm.ai/benchmarks/omnisciencehallucinationrate), that was 4% for Gemini 4 Argon and 64% for GPT-6.3 Astra, and both are frontier models.
 
 **What helps:** give the model the source and ask it to answer from that, which is called **grounding**. Asking again is a quick check. Made-up details tend to change, and known facts tend to stay. A steady answer can still be wrong, as you saw with the capital of Turkey.
+
+<Story year="2023" title="Six cases that never happened">
+
+Two New York lawyers filed a brief in court, and nobody could find six of the decisions it cited. ChatGPT had made them up. One of the lawyers had even asked it whether the cases were real. It answered that they [“indeed exist”](https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.) and can be found in legal databases. The judge [fined the lawyers and their firm $5,000](https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF).
+
+They did check, but they asked the one who had made it up. A check has to come from somewhere else.
+
+</Story>
 
 ## Sycophancy
 

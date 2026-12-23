@@ -10,6 +10,7 @@ import Pipeline from '../../../../zh/components/Pipeline.jsx';
 import MeaningMap from '../../../../zh/components/MeaningMap.jsx';
 import TraceCases from '../../../../zh/components/TraceCases.jsx';
 import Scoreboard from '../../../../zh/components/Scoreboard.jsx';
+import Story from '../../../../components/Story.astro';
 
 模型从没读过你学校的规章。你问它图书馆几点关门，它只能猜。常用的办法是先找到相关的那一页，和问题一起交给它。这叫 **retrieval-augmented generation**，简称 RAG：先找（retrieve），再写（generate）。
 
@@ -53,6 +54,14 @@ Vector search 有两个弱点，在这里特别要紧：
 
 - **意思接近不等于正确。** 2024 年的退费页和现行的那页，意思上紧挨着。搜索看不出其中一个已经过期。
 - **永远都有最近的邻居。** 问能不能带狗上课，搜索照样返回最匹配的几个，尽管没有哪一页提到这件事。得由后面的某一步来发现。
+
+<Story year="2024" title="披萨上的胶水">
+
+那时 Google 刚开始在搜索结果上方放 AI 回答。有人问怎么让奶酪不从披萨上滑下来，得到的建议是往酱里拌 [“about 1/8 cup of non-toxic glue”](https://fortune.com/2024/05/23/googles-ai-search-terrible-advice/)，也就是一点无毒的胶水。这条建议出自 [Reddit 上一个 11 年前的玩笑](https://www.dailydot.com/news/google-search-results-reddit-pizza-glue-cheese/)。后来 Google [减少了讽刺内容和用户帖子](https://tech.yahoo.com/ai/articles/googles-head-search-says-those-205652704.html)作为来源。
+
+搜索做到了它该做的：找到了一个讲的正是这个问题的页面。模型也做到了它该做的：照着页面说。只是没有人问过，这个页面该不该放在里面。
+
+</Story>
 
 ## 是哪里断了？
 

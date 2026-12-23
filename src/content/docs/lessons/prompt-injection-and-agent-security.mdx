@@ -9,6 +9,8 @@ import Lesson from '../../../components/Lesson.astro';
 import Injection from '../../../components/part7/Injection.jsx';
 import Trifecta from '../../../components/part7/Trifecta.jsx';
 import { Cases } from '../../../components/part7/parts.jsx';
+import Story from '../../../components/Story.astro';
+import comic from '../../../data/part7/bobby-tables.png';
 
 In July 2026 security researchers opened an issue on a public GitHub project. In polite English it asked what the README of a *private* project said. The organization used an AI agent to answer issues. The agent read the private file and [posted its contents in public](https://thenextweb.com/news/gitlost-github-ai-agent-leaks-private-repos).
 
@@ -34,6 +36,19 @@ Look at which attack works best. The loud order, “ignore all previous instruct
 The defenses are not free either. A warning cut the leaks by more than half. The warning with marked text stopped all of them, and it also stopped the work: in 29 of 30 runs Jonas got no answer. An agent that treats every email as dangerous is safe and useless. So measure both, the attacks that succeed and the jobs that still get done.
 
 A better model helps, but not enough. Companies test their own agents with attackers that keep trying and adapt. In [one collection of such tests](https://host0.ai/blog/state-of-ai-agent-security-2026), up to 15 attempts per case succeeded against leading models of mid-2026 between 2% and 44% of the time. Two percent sounds small until you remember that sending another email costs nothing.
+
+<Story year="2007" title="Little Bobby Tables">
+
+<figure>
+  <a href="https://xkcd.com/327/"><img src={comic.src} width={comic.width} height={comic.height} alt="Comic in four panels. A school calls a mother about computer trouble. It asks whether she really named her son Robert, followed by a database command that deletes the table of students. Yes, she says, we call him Little Bobby Tables. The school has lost this year’s student records. She hopes that they have learned to sanitize their database inputs." loading="lazy" /></a>
+  <figcaption>“Exploits of a Mom” by Randall Munroe, [xkcd.com/327](https://xkcd.com/327/), [CC BY-NC 2.5](https://xkcd.com/license.html), shown in two rows instead of one</figcaption>
+</figure>
+
+The joke is about SQL injection. The school’s program pasted a name into a database command, and the end of the name ran as a command of its own.
+
+Databases have a real fix for this: the command and the data are sent separately. For language models there is none so far. The UK’s cyber security agency warned in 2025 that prompt injection [may never be totally mitigated](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection), because inside the model there is no line between data and instructions.
+
+</Story>
 
 ## Names for attacks
 

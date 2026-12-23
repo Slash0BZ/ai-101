@@ -10,6 +10,8 @@ import Pairs from '../../../../zh/components/part2/Pairs.jsx';
 import Angle from '../../../../zh/components/part2/Angle.jsx';
 import Animals from '../../../../zh/components/part2/Animals.jsx';
 import Photos from '../../../../zh/components/part2/Photos.jsx';
+import Story from '../../../../components/Story.astro';
+import Analogy from '../../../../zh/components/part2/Analogy.jsx';
 
 学生输入 “My laptop won't start”，帮助页面的标题是 “The computer is not turning on”。两句话没有一个关键词相同，好的搜索却照样能找到这个页面。
 
@@ -52,6 +54,16 @@ import Photos from '../../../../zh/components/part2/Photos.jsx';
 <Animals client:visible />
 
 我们只给了模型动物的名字。鲨鱼危险、住在海里，这些都是它从文本里学到的。有些方向很清晰，有些很混乱，所以在依赖某个方向之前，先拿你知道答案的例子检查一下。
+
+<Story year="2013" title="King 减 man 加 woman">
+
+这是整个领域最有名的一道算式：拿 “king” 的向量减去 “man”，加上 “woman”，最接近的词是 [“queen”](https://arxiv.org/abs/1301.3781)。它出自 Google 的一套词向量 word2vec。我们用同一套向量重算了一遍。先看演示的样子，再让所有的词都显示出来。
+
+<Analogy client:visible />
+
+[常用的代码会先去掉你输入的那几个词](https://www.arxiv.org/pdf/1905.09866)，再给出答案，而介绍这些例子的人很少提到这一点。方向确实带有意思。但演示看起来太完美时，要问一句：它有什么没让你看到？
+
+</Story>
 
 ## 把图片放进同一个空间
 
@@ -105,4 +117,4 @@ import Photos from '../../../../zh/components/part2/Photos.jsx';
 
 ## 数据从哪里来
 
-句子的分数和动物分布图来自 all-MiniLM-L6-v2，一个小型的开源 embedding 模型，<Lesson to="rag-end-to-end" /> 里也会用到。它很适合观察 embedding 的特点，新的模型更好。照片的分数来自 CLIP 的一个开源版本（ViT-B/32）。照片是 scikit-image 这个 library 自带的，可以自由使用。诊所是虚构的，它的百分比也是。
+句子的分数和动物分布图来自 all-MiniLM-L6-v2，一个小型的开源 embedding 模型，<Lesson to="rag-end-to-end" /> 里也会用到。它很适合观察 embedding 的特点，新的模型更好。照片的分数来自 CLIP 的一个开源版本（ViT-B/32）。照片是 scikit-image 这个 library 自带的，可以自由使用。诊所是虚构的，它的百分比也是。词的加减用的是 Google 2013 年公布的向量，用新闻文章训练，只取最常见的 400,000 个词。

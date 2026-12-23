@@ -10,6 +10,8 @@ import Pairs from '../../../components/part2/Pairs.jsx';
 import Angle from '../../../components/part2/Angle.jsx';
 import Animals from '../../../components/part2/Animals.jsx';
 import Photos from '../../../components/part2/Photos.jsx';
+import Story from '../../../components/Story.astro';
+import Analogy from '../../../components/part2/Analogy.jsx';
 
 A student types “My laptop won't start”. The help page is called “The computer is not turning on”. The two share no important word, yet a good search finds the page.
 
@@ -52,6 +54,16 @@ If every text has a position, then all texts together form a **semantic space**,
 <Animals client:visible />
 
 We gave the model only the names. That sharks are dangerous and live in the sea was learned from text. Some directions are clean and others are muddled, so check a direction on known cases before you rely on it.
+
+<Story year="2013" title="King minus man plus woman">
+
+This is the most famous sum in the field. Take the vector of “king”, subtract “man” and add “woman”, and the closest word is [“queen”](https://arxiv.org/abs/1301.3781). It came with word2vec, a set of word vectors from Google. We ran it again with the same vectors. Look at the demo first, and then show every word.
+
+<Analogy client:visible />
+
+The [usual code removes the words you put in](https://www.arxiv.org/pdf/1905.09866) before it answers, and the famous examples rarely mention it. Directions do carry meaning. When a demo looks perfect, ask what it was not allowed to show.
+
+</Story>
 
 ## Pictures in the same space
 
@@ -105,4 +117,4 @@ A clinic receives hundreds of messages a day, and many are repeats. Two coding a
 
 ## Where these numbers come from
 
-The sentence scores and the animal map come from all-MiniLM-L6-v2, a small open embedding model that is also used in <Lesson to="rag-end-to-end" />. It is good for seeing how embeddings behave, and newer models are better. The photo scores come from an open copy of CLIP (ViT-B/32). The photos ship with the scikit-image library and are free to reuse. The clinic is invented, and so are its percentages.
+The sentence scores and the animal map come from all-MiniLM-L6-v2, a small open embedding model that is also used in <Lesson to="rag-end-to-end" />. It is good for seeing how embeddings behave, and newer models are better. The photo scores come from an open copy of CLIP (ViT-B/32). The photos ship with the scikit-image library and are free to reuse. The clinic is invented, and so are its percentages. The word sums use the vectors that Google published in 2013, trained on news articles, with the 400,000 most frequent words.

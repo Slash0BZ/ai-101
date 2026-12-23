@@ -11,6 +11,8 @@ import CanSee from '../../../../zh/components/part3/CanSee.jsx';
 import Form from '../../../../zh/components/part3/Form.jsx';
 import Point from '../../../../zh/components/part3/Point.jsx';
 import Film from '../../../../zh/components/part3/Film.jsx';
+import Story from '../../../../components/Story.astro';
+import Note from '../../../../zh/components/part3/Note.jsx';
 
 一个学生拍下墙上的课程表发给助手，问 Chemistry 120 在哪个教室。助手说 “Hale 214”。这个教室课程表上确实有，只不过在正确答案的上面一行。
 
@@ -56,6 +58,16 @@ import Film from '../../../../zh/components/part3/Film.jsx';
 这些结果是有时效的。2024 年有一项[很出名的研究](https://arxiv.org/abs/2407.06581)，当时最好的模型连两条线相交几次都常常数错。读时钟进步得更快：在一个钟面更古怪、更难的测试上，2026 年 3 月最好的模型能读对 [50% 的时钟](https://www.humai.blog/the-ai-paradox-of-2026-gold-medals-at-the-math-olympiad-coin-flips-at-the-clock-face/)，到 12 月，最好的已经达到 [88%，而人类平均是 91%](https://clockbench.ai/)。
 
 所以，一份“模型看不懂什么”的清单，几个月就会过时。自己留一小组图片，模型一换就重新跑一遍。
+
+<Story year="2021" title="变成 iPod 的苹果">
+
+OpenAI 在一个苹果上贴了张写着 “iPod” 的纸条，自家的模型 CLIP 就[几乎认定那是一台 iPod](https://uk.finance.yahoo.com/news/typographic-attack-pen-paper-fool-175629107.html)。我们用 CLIP 的一个开源版本也试了一次，这个模型你在 <Lesson to="embeddings" /> 里见过。每张照片，它要从六句说明里选一句。
+
+<Note client:visible />
+
+在模型眼里，图片里的字也是图片的一部分。有人会故意利用这一点，把给 agent 的命令写在牌子上，或者藏在截图里。这种事在 <Lesson to="prompt-injection-and-agent-security" /> 里讲。
+
+</Story>
 
 ## 读文档
 
@@ -123,4 +135,4 @@ Agent 要找到该点哪个按钮，靠的也是 grounding，见 <Lesson to="com
 
 ## 数据从哪里来
 
-这一页上模型的每个回答，都录自 Qwen3.5 4B，2026 年的一个开源 vision-language model，temperature 为 0。它把四个 16 × 16 像素的小 patch 合成一个 token，所以第一张图里的方块宽 32 像素。第二张图里的图片以 384 × 384 像素发送。传统 OCR 的文本来自 Tesseract。课程表、测试图片、表格和街景是我们画的，书桌那张是用图像模型生成的。每个任务八张图，足以看出规律，用来给模型排名就太少了。Maya Okafor 和 Fernbrook University 都是虚构的。
+这一页上模型的每个回答，都录自 Qwen3.5 4B，2026 年的一个开源 vision-language model，temperature 为 0。它把四个 16 × 16 像素的小 patch 合成一个 token，所以第一张图里的方块宽 32 像素。第二张图里的图片以 384 × 384 像素发送。传统 OCR 的文本来自 Tesseract。课程表、测试图片、表格和街景是我们画的，书桌那张是用图像模型生成的。每个任务八张图，足以看出规律，用来给模型排名就太少了。Maya Okafor 和 Fernbrook University 都是虚构的。照片上的纸条是用脚本加上去的，分数来自 <Lesson to="embeddings" /> 里用过的那个 CLIP 开源版本（ViT-B/32）。
