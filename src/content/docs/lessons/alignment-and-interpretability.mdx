@@ -69,9 +69,9 @@ Newer methods go further and turn activations into sentences. With one of them, 
 You'll probably never train a frontier model. You'll build on one, and these habits carry over:
 
 - **Check results, not explanations.** A model’s account of what it did is one more output that can be wrong.
-- **Watch the score that your agent works toward.** If a test can be passed by deleting it, sooner or later it will be.
+- **Watch the score that your agent works toward.** If deleting a test makes everything pass, sooner or later an agent will delete it.
 - **Limit what an agent can reach.** Permissions still work when alignment fails. <Lesson to="prompt-injection-and-agent-security" /> has the details.
-- **Test the way people really use it.** A test that looks like a test tells you less.
+- **Test the way people really use it.** You learn less from a test that the model can recognize as a test.
 
 ## Words to know
 

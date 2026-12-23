@@ -1,7 +1,7 @@
 ---
-title: 能力多强、多安全、谁能用
-description: 怎么看那张最有名的 AI 进展图，公司怎样测试危险并决定发布，以及 AI 对能源和工作意味着什么。
-question: 一个模型能不能安全发布，由谁决定？凭什么证据？
+title: 有多强，有多安全，谁能用
+description: 那张最有名的 AI 进展图该怎么看？公司怎么测它危不危险，又凭什么决定发不发布？对用电、对找工作，又有什么影响？
+question: 模型安不安全，能不能发布，谁说了算？凭的是什么？
 ---
 
 import { Predict, Terms } from '../../../../zh/components/ui.jsx';
@@ -11,112 +11,112 @@ import Release from '../../../../zh/components/part10/Release.jsx';
 import Energy from '../../../../zh/components/part10/Energy.jsx';
 import Story from '../../../../components/Story.astro';
 
-2026 年 4 月，Anthropic 做完了自己最强的模型，然后[没有发布它](https://www.axios.com/2026/04/07/anthropic-mythos-preview-cybersecurity-risks)。这个叫 Claude Mythos Preview 的模型，太擅长找到进入别人电脑的办法了。一小批公司先拿到它，用来修补自己的软件。
+2026 年 4 月，Anthropic 做出了自己最强的模型，却[没有发布](https://www.axios.com/2026/04/07/anthropic-mythos-preview-cybersecurity-risks)。这个模型叫 Claude Mythos Preview，太会找漏洞，太容易就能进到别人的电脑里去。所以先只给了一小批公司，让他们把自己的软件补好。
 
-这一课讲的是，这样的事大家是怎么知道的，以及接下来会怎样。
+可是模型有多危险，大家是怎么知道的？知道了以后又怎么办？这一课就讲这个。
 
 <Predict client:load
-  question="一张图说，某个模型的 time horizon 是 12 小时。这是什么意思？"
-  options={['它可以不用人管，连续工作 12 小时。', '人类专家要做 12 小时的任务，它大约有一半的时候能成功。', '人 12 小时能做的事，它都能做。']}
+  question="有张图上说，某个模型的 time horizon 是 12 小时。这是什么意思？"
+  options={['没人管它，它也能连着干 12 小时。', '有些事，专家要做 12 小时，它差不多有一半的时候做得成。', '人 12 小时能做的事，它全都会。']}
   answer={1}
 >
-  <p>12 小时说的是人要花多久，模型也许只要二十分钟。而且每两次里，它仍然有一次会失败。</p>
+  <p>12 小时说的是人要花多久，模型自己可能二十分钟就做完了。而且两次里头，它还是有一次做不成。</p>
 </Predict>
 
-## 能力多强？
+## 有多强？
 
-Benchmark 的分数会到顶。每个模型都拿 95% 之后，这个测试就说明不了什么了。研究机构 [METR](https://metr.org/time-horizons/) 测的是一种没有顶的东西：**time horizon**。它收集任务，大多是软件方面的，估计专家做每一个要多久，再找出任务长到什么程度，模型只有一半的时候能成功。
+Benchmark 做着做着就满分了，大家都是 95% 的时候，就分不出高低了。有个研究机构叫 [METR](https://metr.org/time-horizons/)，它量的东西没有满分，叫 **time horizon**。它找来很多要做的事，大多是写软件，先估一估专家做每件要多久，再看看事情长到什么程度，模型就只有一半的时候做得成。
 
 <Horizon client:visible />
 
-两个开关都试试。在普通刻度上，好几年什么都没发生，然后一下子全来了。在 **log scale** 上，每往上一格都是乘以一个倍数，同样的点几乎落在一条直线上。稳定地翻倍，看起来就是这样。按照 [METR 2026 年 11 月的更新](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)，time horizon 大约每三个半月翻一倍。
+两个开关都试试。用普通刻度看，好几年都没什么动静，突然一下就上去了。换成 **log scale**，往上一格就是乘一次，这些点差不多就排成一条直线了，每隔一阵就翻一倍，看起来就是这样。照 [METR 2026 年 11 月说的](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)，差不多三个半月就翻一倍。
 
-然后把成功率改成 80%。对 Claude Opus 4.6 来说，12 小时变成了 70 分钟。如果你打算让一个 agent 自己待着干活，第二个数字更接近你需要的，而且就算这样，它五次里还会失败一次。
+再把成功率换成 80% 看看。Claude Opus 4.6 本来是 12 小时，一下只剩 70 分钟。要是你打算让 agent 自己干，没人看着，那该看的是后面这个数，就算这样，五次里还有一次做不成。
 
-拿这张图去说服别人之前，先了解它的局限：
+想拿这张图去说服别人，先知道它有哪些不足：
 
-- **任务都很规整。** 它们说得清清楚楚，可以由程序打分。大多数工作两样都不占。
-- **最上面很模糊。** 对最强的那些模型来说，测试里的长任务太少。看看那条黄线有多长。
-- **判断力落在后面。** 同一份更新里，在靠品味的任务上，比如设计一个好的测试，模型不如人。
+- **题目都很整齐。** 要做什么说得很清楚，做得对不对，程序就能判。平常的工作，大多不是这样。
+- **最上面不太准。** 很长的题目太少了，不够拿来考最强的那几个模型。你看那条黄线，拉得有多长。
+- **拿主意还不行。** 同一份报告里说，有些事要靠眼光，比如设计一个好的测试，模型还是不如人。
 
-## 多安全？
+## 有多安全？
 
-公司也会测试谁都不想要的能力。**Dangerous capability test** 问的是，一个模型会不会帮人制造生物武器、闯进计算机网络，或者在开发者没有察觉的情况下跟他们作对。
+有些本事，谁都不希望它有，公司也得测一测。会不会帮人做生物武器？会不会闯进别人的网络？会不会背着做它的人搞鬼，还没人发现？这种测试叫 **dangerous capability test**。
 
-各大开发者都发布了自己的 **safety framework**，这是事先定好的计划：如果模型能做到这个，我们就必须先有那个防护。Anthropic 的叫 [Responsible Scaling Policy](https://anthropic.com/news/responsible-scaling-policy-v3)，OpenAI 的叫 Preparedness Framework。2026 年 9 月，OpenAI 的 [GPT-6 Astra](https://openai.com/index/safety-overview-gpt-6-astra) 成为第一个在网络攻击方面达到这个框架最高一级 Critical 的模型。
+几家大公司都公开了自己的 **safety framework**，就是事先说好：模型要是到了这个程度，就得先有那样的防护，才能往下走。Anthropic 的叫 [Responsible Scaling Policy](https://anthropic.com/news/responsible-scaling-policy-v3)，OpenAI 的叫 Preparedness Framework。2026 年 9 月，OpenAI 的 [GPT-6 Astra](https://openai.com/index/safety-overview-gpt-6-astra) 在网络攻击这一项上，到了最高的一级 Critical，还是头一个。
 
-结果写在 **system card** 里，那是随新模型一起发布的一份长报告，也是整场发布里最有用的文件。小一些的模型通常附一份更短的 **model card**。读的时候要找：模型在哪些测试上表现不好，测试是谁做的，以及作者说有哪些事他们没能弄清楚。
+测出来怎么样，都写在 **system card** 里，新模型一出，就跟着一份，很长。整个发布，最值得看的就是它。小一点的模型，一般只有一份短的，叫 **model card**。读的时候看看：哪些测试它做得不好，是谁来测的，还有哪些事，他们自己也说没弄清楚。
 
-这些框架有两个弱点。想卖模型的公司，也是决定它过没过关的公司。而且界线很难测量，Anthropic 自己在 2026 年就写道，它常常不确定一个模型有没有越线。一种应对是独立的测试机构，比如 METR 和英国的 AI Security Institute。另一种是法律，见 <Lesson to="privacy-copyright-and-the-law" />。
+不过这种办法有两个毛病。一个是，想卖模型的公司，自己来判自己过没过。另一个是，那条线很难量，Anthropic 自己 2026 年就写过，模型有没有越线，他们也常常说不准。所以才要有外面的人来测，比如 METR，还有英国的 AI Security Institute。再就是靠法律，<Lesson to="privacy-copyright-and-the-law" /> 讲过。
 
 ## 谁能用？
 
-发布不再只是“发”或“不发”。来做四个决定。
+现在早就不只是发，或者不发了。下面有四个决定，你来做做看。
 
 <Release client:visible />
 
-**Restricted release** 只把完整的模型交给审查过的人。2026 年，这成了常规做法。[Claude Fable 5.2 和 Claude Mythos 5.2](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) 底下是同一个模型。Fable 谁都可以用，它的过滤器会拦下有风险的请求。Mythos 的过滤器少一些，给审查过的安全和生物团队用。OpenAI 对 Astra 的网络攻防能力[也是差不多的做法](https://axios.com/2026/09/01/openai-astras-cyber-critical)。
+完整的模型，只给审查过的人用，这叫 **restricted release**，到了 2026 年，已经很平常了。[Claude Fable 5.2 和 Claude Mythos 5.2](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)，其实是同一个模型。Fable 谁都能用，有风险的请求，filter 会拦掉。Mythos 的 filter 少一些，只给审查过的安全团队和生物团队用。OpenAI 对 Astra 的网络攻防能力，[也是差不多的做法](https://axios.com/2026/09/01/openai-astras-cyber-critical)。
 
-做产品的话，这件事迟早也会影响到你。用户问了一个正当的安全问题，过滤器可能拦下它，或者把它转给一个弱一些的模型，你的产品得有礼貌地应付这种情况。
+你做产品，早晚也会碰到。用户正正经经问个安全问题，filter 可能就给拦了，或者转给一个弱一点的模型，这时候，你的产品得好好跟人家说。
 
-**Open-weight debate** 争论的，是那些没法限制的模型，因为谁都可以下载。2026 年 5 月，最好的开源模型比最好的闭源模型大约[落后四个月](https://epoch.ai/data-insights/open-closed-eci-gap)。
+可有的模型是管不住的，因为谁都能下载，该不该这么放出来，就是大家在吵的 **open-weight debate**。2026 年 5 月，最好的 open model 比最好的 closed model，大概只[晚了四个月](https://epoch.ai/data-insights/open-closed-eci-gap)。
 
-| 支持公开 weight | 反对 |
+| 赞成公开 weight | 反对 |
 | --- | --- |
-| 谁都可以研究和检查这个模型 | 安全训练可以被去掉 |
-| 没有哪家公司能断你的服务，或者看你的数据 | 犯了错，收不回来 |
-| 小公司和小国家也能竞争 | 攻击者拿到的模型和大家一样 |
+| 谁都可以拿来研究，拿来检查 | 做好的安全训练，可以给去掉 |
+| 没有哪家公司能不让你用，或者偷看你的数据 | 放出去才发现不对，也收不回来了 |
+| 小公司、小国家也能比一比 | 想搞破坏的人，拿到的跟大家一样 |
 
-两边说的都是事实。大家的分歧在于哪种风险更大，而随着模型变强，答案也可能改变。
+两边说得都没错，吵的是哪边的风险更大。模型越来越强，答案也可能会变。
 
-<Story year="2019" title="危险得不能公开？">
+<Story year="2019" title="太危险，不能放出来？">
 
-2019 年 2 月，OpenAI 发布了 GPT-2，却没有放出完整的模型，理由是 [“concerns about malicious applications of the technology”](https://openai.com/index/better-language-models/)，也就是担心有人拿它做坏事。之后它一步一步放出越来越大的版本，同时观察大家拿来做什么。11 月，完整的模型公开了，这时 OpenAI 说，[“seen no strong evidence of misuse so far”](https://openai.com/index/gpt-2-1-5b-release/)，还没看到明显的滥用。
+2019 年 2 月，OpenAI 宣布做出了 GPT-2，却没把完整的放出来，说是 [“concerns about malicious applications of the technology”](https://openai.com/index/better-language-models/)，怕有人拿去做坏事。后来就一次放一个大一点的，看看大家拿来做什么，再放下一个。到了 11 月，完整的也放出来了，那时候 OpenAI 说，[“seen no strong evidence of misuse so far”](https://openai.com/index/gpt-2-1-5b-release/)，还没看到有人乱用的明显证据。
 
-四个大小里的[第三个](https://openai.com/index/gpt-2-6-month-follow-up/)，你已经用过了：<Lesson to="one-token-at-a-time" /> 里的词就是 GPT-2 Large 写的。今天随便一台笔记本电脑都能运行它。
+一共四个大小，[第三个](https://openai.com/index/gpt-2-6-month-follow-up/)你早就用过了：<Lesson to="one-token-at-a-time" /> 里的那些词，就是 GPT-2 Large 写的。现在随便一台笔记本都跑得动。
 
-当初这份谨慎有没有必要，事先谁也不知道。一步一步放出来，就能趁还停得住的时候弄清楚。
+当时有没有必要这么小心，谁也不知道。一步一步地放，好处就是可以边走边看，发现不对，还来得及停。
 
 </Story>
 
-## 其他人要付出什么
+## 对别人有什么影响
 
-训练和运行模型需要芯片、厂房和电。2025 年，数据中心用掉了全世界约 1.5% 的电，国际能源署[预计 2030 年约为 3%](https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use)。这包括它们做的一切，不只是 AI。
+训练模型，跑模型，要有芯片，要有机房，还要用电。2025 年，全世界的电，大概有 1.5% 是数据中心用掉的，国际能源署[估计 2030 年会到 3% 左右](https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use)。这是数据中心全部的用电，不只是 AI。
 
-那你自己的那一份呢？主要取决于你让它做什么，而不是问了多少次。
+那你自己用了多少呢？问了几次倒没那么要紧，要看你让它做什么。
 
 <Energy client:visible />
 
-跟洗一次热水澡比，一百个简短的问题几乎不算什么。让 agent 带着长长的 reasoning 跑一百次，就是另一回事了。当地的情况也要看，因为一个数据中心就可能让一个小镇的电网和供水吃紧。
+问一百个简短的问题，跟洗个热水澡比，几乎不算什么。可要是让 agent 想很久，再跑上一百次，就不一样了。还要看在什么地方，一个小镇要是来了个数据中心，电和水都可能不够用。
 
-## 工作
+## 找工作呢？
 
-目前最好的证据是关于年轻人的。在美国，22 到 25 岁、从事最容易受 AI 影响的职业的人，2026 年 6 月的就业[低了约 19%](https://digitaleconomy.stanford.edu/news/canariesaug26/)，比较的对象是假如它跟受影响较小的职业走势一样会是多少。有经验的人没有这样的差距，而且变化主要来自招人变少。
+到现在为止，说得最清楚的是年轻人。在美国，有些职业最容易受 AI 影响，2026 年 6 月，做这些工作的 22 到 25 岁的人，比照着影响小的职业来算，[少了大概 19%](https://digitaleconomy.stanford.edu/news/canariesaug26/)。有经验的人就没有这个差距。会少，主要是因为公司招人招得少了。
 
-作者提醒，这并不证明原因就是 AI。这个趋势有一部分更早就开始了，把教育程度考虑进去，差距也会缩小。不过它和这门课的想法相符：过去交给新人的任务，正是 agent 最先接手的；靠做这些任务练出来的判断力，得换一种方式去学。
+做研究的人也说了，这不能证明就是 AI 造成的。有一部分更早就开始了，要是把学历也算进去，差距也没那么大。不过跟这门课想的倒是一样：从前新人一开始做的那些事，现在 agent 先做了。以前是做着做着，就知道什么对、什么不对，现在得换个办法来学。
 
 ## 那 AGI 呢？
 
-**AGI** 是 artificial general intelligence 的缩写，它没有公认的定义。对有些人来说，它是一个能把大多数有偿工作做得和人一样好的系统。对另一些人来说，凡是人能学会的，它都得学得会。按第一种，有人说已经很近了。按第二种，还缺什么，见 <Lesson to="continual-learning" />。
+**AGI** 是 artificial general intelligence 的缩写，到底算什么，没有一个大家都认的说法。有人说，大多数领工资的工作，它都做得跟人一样好，就算。也有人说，凡是人学得会的，它都要学得会，才算。照第一种，有人觉得已经不远了。照第二种，还差什么，<Lesson to="continual-learning" /> 里讲过。
 
-**Superintelligence** 走得更远，指的是几乎在所有事情上都远超人类的系统。
+**Superintelligence** 说的就更厉害了，差不多什么事，都比人强得多。
 
-有人说 AGI 已经来了，或者永远不会来，就问问用的是哪个定义，以及什么样的结果会让人改变看法。然后去看看，这个系统在你的任务上能做到什么。
+有人说 AGI 已经来了，也有人说永远不会来。你就问他们，说的是哪一种，要看到什么结果，才会改主意？问完了，再去看看，你手上的事，它到底做不做得了。
 
 ## 本课术语
 
 <Terms items={[
-  ['Time horizon', '在给定的成功率下，模型能完成多长的任务，长度按人花的时间算。'],
-  ['Log scale', '每一格都乘以一个倍数的刻度。稳定的翻倍会变成一条直线。'],
-  ['Dangerous capability test', '测试一个模型会不会帮人造成严重的伤害。'],
-  ['Safety framework', '公司事先定好的计划：有哪些能力，就需要哪些防护。'],
-  ['System card', '随模型一起发布的报告，讲它的能力、风险和测试。'],
-  ['Restricted release', '只把完整的模型交给审查过的人。'],
-  ['Open-weight debate', '关于强大的模型该不该让人自由下载的争论。'],
-  ['Compute', '训练或运行模型所用的算力，也是大多数公司最缺的资源。'],
-  ['AGI', 'Artificial general intelligence。每次都要问清楚定义。'],
+  ['Time horizon', '成功率定好了，模型做得成多长的事，长短是按人要花多久来算。'],
+  ['Log scale', '一种刻度，往上一格就是乘一次。每隔一阵翻一倍，看起来就是条直线。'],
+  ['Dangerous capability test', '测一测，模型会不会帮人造成很严重的伤害。'],
+  ['Safety framework', '公司事先说好的，模型有了哪种本事，就得先有哪种防护。'],
+  ['System card', '跟新模型一起出的报告，写着它会什么，有什么风险，怎么测的。'],
+  ['Restricted release', '完整的模型，只给审查过的人用。'],
+  ['Open-weight debate', '很强的模型，该不该让人随便下载，大家还在吵。'],
+  ['Compute', '训练模型、跑模型用的算力，大多数公司最缺的就是它。'],
+  ['AGI', 'Artificial general intelligence。每次听到，都问一句，说的是哪一种。'],
 ]} />
 
 ## 数据从哪里来
 
-图里是 [METR 公布的](https://metr.org/assets/benchmark_results_1_1.yaml) 16 个模型的结果，用的是它的测试的 1.1 版。更新的模型用的是更新的测试，没法放在同一张图上。每次请求的能耗来自 [Our World in Data](https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use)，它引用的数字是：简短的问题 0.3 瓦时，简单的 agent 请求 1.1 瓦时，带 reasoning 的 50 瓦时。这些是 2025 和 2026 年的估计。那几项比较是我们按常见电器算的。四个发布决定是为这一课写的，第三和第四个没有公认的答案。
+图里有 16 个模型，都是 [METR 自己公布的结果](https://metr.org/assets/benchmark_results_1_1.yaml)，用的是 1.1 版的测试。更新的模型用了更新的测试，没法放在一张图上。每次请求用多少电，来自 [Our World in Data](https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use)：简短的问题 0.3 瓦时，简单的 agent 1.1 瓦时，带 reasoning 的 50 瓦时，都是 2025 和 2026 年估出来的。相当于用多久电器，是我们按常见的电器算的。四个决定是专门给这一课写的，第三个和第四个，本来就没有一致的答案。

@@ -35,10 +35,10 @@ Success rate
 成功率
 
 Succeeds half the time
-一半的时候成功
+一半的时候做得成
 
 Succeeds 80%
-80% 成功
+80% 的时候做得成
 
 Scale
 刻度
@@ -53,7 +53,7 @@ Time horizon of 16 models by release date
 16 个模型的 time horizon，按发布日期排列
 
 <strong>{m.name}, {new Date(m.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}.</strong> It {p === 'p50' ? 'succeeds half the time' : 'succeeds 80% of the time'} on tasks that take a human expert about <strong>{say(m[p])}</strong>.{p === 'p50' && ` METR puts the true value between ${say(m.lo)} and ${say(m.hi)}.`}
-<strong>{m.name}，{new Date(m.date).toLocaleDateString('zh-CN', { month: 'long', year: 'numeric', timeZone: 'UTC' })}。</strong>人类专家大约要做 <strong>{say(m[p])}</strong>的任务，它{p === 'p50' ? '有一半的时候能成功' : '有 80% 的时候能成功'}。{p === 'p50' && `METR 认为真实的数值在 ${say(m.lo)}到 ${say(m.hi)}之间。`}
+<strong>{m.name}，{new Date(m.date).toLocaleDateString('zh-CN', { month: 'long', year: 'numeric', timeZone: 'UTC' })}。</strong>专家大概要做 <strong>{say(m[p])}</strong>的事，它{p === 'p50' ? '有一半的时候做得成' : '有 80% 的时候做得成'}。{p === 'p50' && `METR 估计，真正的数字在 ${say(m.lo)}到 ${say(m.hi)}之间。`}
 
 Previous
 上一个

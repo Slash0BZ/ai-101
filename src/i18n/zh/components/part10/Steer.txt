@@ -1,11 +1,11 @@
 Ocean
-海洋
+海
 
 Wedding
 婚礼
 
 Direction
-方向
+往哪个方向推
 
 Another try
 再来一次
@@ -14,7 +14,7 @@ Opening
 开头
 
 How much “${NAMES[topic].toLowerCase()}” to add
-加多少“${NAMES[topic].toLowerCase()}”
+“${NAMES[topic].toLowerCase()}”加多少
 
 none
 不加

@@ -5,19 +5,19 @@ Simple agent
 简单的 agent
 
 Agent with long reasoning
-带长 reasoning 的 agent
+想很久的 agent
 
 hours of a laptop
-小时，笔记本电脑使用
+小时，笔记本电脑能用这么久
 
 liters of water boiled
-升水烧开
+升水，够把这么多水烧开
 
 miles in an electric car
-英里，电动车行驶
+英里，电动车能跑这么远
 
 days of a refrigerator
-天，冰箱运转
+天，冰箱能开这么久
 
 under 0.01
 不到 0.01
@@ -26,7 +26,7 @@ Kind of request
 哪种请求
 
 Requests a day
-每天的请求数
+一天问几次
 
 <strong>{wh >= 1000 ? `${(wh / 1000).toFixed(1)} kilowatt-hours` : `${f(wh)} watt-hours`} a day.</strong> That’s the same energy as
-<strong>每天 {wh >= 1000 ? `${(wh / 1000).toFixed(1)} 千瓦时` : `${f(wh)} 瓦时`}。</strong>同样多的能量相当于
+<strong>一天 {wh >= 1000 ? `${(wh / 1000).toFixed(1)} 千瓦时` : `${f(wh)} 瓦时`}。</strong>这么多电，相当于
