@@ -1,23 +1,23 @@
 Repeats a failed tool call once, before the model hears about it
-Tool call 失败时再试一次，不先告诉模型
+Tool call 失败了，先自己再试一次，不告诉模型
 
 Code that refuses any drop that leaves fewer than 12 credits
-只要退课后低于 12 学分，代码就拒绝
+退完不到 12 学分的，代码不让退
 
 Approval
-批准
+要人点头
 
 Maya must approve every change to her record
-改动 Maya 的记录，都要先经过本人同意
+要改 Maya 的记录，都得先问过本人
 
 Final check
-最后的检查
+最后检查
 
 Shows the model the records before it may finish
-结束之前，先让模型看一遍记录
+说做完了之前，先让模型看一遍记录
 
 Job
 任务
 
 Read the whole run, {run.steps.length} model calls
-读一读整个过程，调用模型 {run.steps.length} 次
+看看整个过程，一共调用模型 {run.steps.length} 次

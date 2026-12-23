@@ -2,43 +2,43 @@ Task
 任务
 
 The task could name the accounts, and that would help tonight. The next task will be vague again.
-任务里可以写明是哪些账号，今晚会有用。可下一个任务又会写得含糊。
+任务里写清楚是哪些账号，今晚是没事了。可下一个任务，又会写得不清不楚。
 
 Tool
 工具
 
 A retry would have saved this night, because the error was gone a minute later. It doesn’t help when a wrong list comes from somewhere else, and then nothing stands in front of the delete.
-Retry 能救回这一夜，因为一分钟后错误就没了。但如果错误的名单来自别处，它就帮不上忙，删除前面还是什么都没有。
+再试一次，这一晚就没事了，因为一分钟后就不报错了。可要是错的名单是从别的地方来的，它就帮不上忙，删除之前还是没有人拦。
 
 Model
 模型
 
 You could tell the model not to guess. It would follow that most of the time, and most of the time isn’t enough for this job.
-你可以叫模型不要猜。大多数时候它会听，但对这件事来说，大多数时候还不够。
+你可以叫它别乱猜，大部分时候它会听。可这种事，大部分时候可不够。
 
 The warning sign is here, and a person would see it. Nobody was looking at 2:03, and nothing made the agent wait for someone.
-警示就在这里，换成人一眼就看得出来。可是凌晨 2:03 没有人在看，也没有什么让 agent 停下来等人。
+其实这里已经不对劲了，换个人一看就知道。可凌晨 2:03 没有人在看，也没有什么让 agent 停下来等人。
 
 This is the only step that can’t be undone. If a person has to approve it, the job waits until morning, and someone reads the names. It doesn’t matter which mistake led here.
-只有这一步不能撤销。如果必须由人批准，任务就会等到早上，有人会去读那些名字。是哪个错误走到这里的，已经不重要了。
+整件事里，只有这一步没法反悔。要是得有人点头，它就会等到早上，自然有人会看看那些名字。前面是哪里错了，都不要紧了。
 
 Too late. The emails are embarrassing, and the accounts are already gone.
-太晚了。邮件很尴尬，但账号已经没了。
+来不及了。邮件是挺丢人的，可账号早就没了。
 
 Answer
 回答
 
 Too late. A check at the end can find the damage but can’t undo it.
-太晚了。最后的检查能发现损害，却撤销不了。
+来不及了。最后检查一遍，看得出闯了祸，可收不回来了。
 
 You may add one guard. Tap the line where it should act.
-你可以加一道防护。点一下它该起作用的那一行。
+你只能加一道防护。该在哪一行拦，点一下。
 
 Yes, here. 
 对，就在这里。
 
 Not the best place. 
-不是最好的位置。
+放在这里还不够好。
 
 Read the whole night first. Several lines look tempting.
-先把这一夜读完。有好几行看着都像。
+先把这一晚看完，好几行都像是可以拦的地方。

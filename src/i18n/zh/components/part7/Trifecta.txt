@@ -2,79 +2,79 @@ A calculator
 计算器
 
 Harmless, and not very useful.
-无害，也不太有用。
+没什么危险，也没什么大用。
 
 A private notebook helper
-私人笔记助手
+帮你看私人笔记的
 
 It reads your files and shows the answer only to you. No stranger’s text reaches it, so nobody else can steer it.
-它读你的文件，答案只给你看。没有陌生人的文字能进来，所以别人操纵不了它。
+它看你的文件，回答也只给你看。陌生人的文字进不来，自然也就没人能指挥它。
 
 A web page summarizer
-网页总结工具
+帮你总结网页的
 
 A bad page can make the summary wrong. There’s nothing secret to steal and no way to act.
-恶意网页可以让总结出错。但没有秘密可偷，它也做不了什么动作。
+网页要是使坏，总结可能会不对。不过它没有秘密可以偷，也做不了什么事。
 
 An email sender
-发邮件的工具
+帮你发邮件的
 
 It sends what you type. It has nothing private to leak and reads nothing from strangers.
-你打什么它就发什么。它没有私有数据可以泄露，也不读陌生人写的东西。
+你写什么，它就发什么。它没有私有的东西可以泄露，也不看陌生人写的。
 
 An inbox summarizer
-收件箱总结工具
+帮你总结收件箱的
 
 A bad email can still twist the summary that you read. It can’t carry anything away. Check that it doesn’t load images or links, because those are ways out too.
-恶意邮件仍然能扭曲你读到的总结，但什么都带不走。要确认它不会加载图片或链接，因为那也是出口。
+来一封坏邮件，还是能让你看到的总结走样，不过什么都带不走。只是要看一下，它会不会去加载图片和链接，那些也是出口。
 
 A report mailer
-发报告的工具
+帮公司发报告的
 
 It reads company data and emails it to a fixed list. Safe while every input comes from people you trust. One feedback form in the data changes that.
-它读公司数据，用邮件发给固定的名单。只要每个输入都来自你信任的人，就是安全的。数据里混进一份顾客反馈表，情况就变了。
+它看公司的数据，再用邮件发给固定的几个人。只要数据都是信得过的人给的，就没事。可要是里面混进一张顾客填的反馈表，就不好说了。
 
 A public social media bot
 公开的社交媒体 bot
 
 Strangers can make it post silly things in your name. That’s embarrassing, but no private data is lost.
-陌生人可以让它用你的名义发一些傻话。很尴尬，但没有丢失私有数据。
+陌生人可以让它用你的名义说些蠢话，挺丢人的，不过没有丢什么私有数据。
 
 Everything an attacker needs
-攻击者需要的全都有了
+攻击的人想要的，全都有了
 
 Someone writes an email, the agent reads it, takes your private data and sends it out. No password was stolen and no software was broken into.
-有人写一封邮件，agent 读了，取出你的私有数据，发了出去。没有密码被偷，也没有软件被攻破。
+有人写了封邮件，agent 看了，就把你的私有数据拿出来发走了。没有人偷密码，也没有哪个软件被攻破。
 
 All three overlap
-三样重叠在一起
+三样都碰到一起
 
 The three don’t all overlap
-三样没有全部重叠
+三样没有都碰到一起
 
 Private data
 私有数据
 
 Outside text
-外来文字
+外面来的文字
 
 A way out
 出口
 
 It can see private data
-它能看到私有数据
+看得到私有数据
 
 Email, files, customer records
 邮件、文件、客户记录
 
 It reads text from outside
-它会读外来的文字
+会读外面来的文字
 
 Web pages, incoming email, uploads
 网页、收到的邮件、上传的文件
 
 It can send something out
-它能把东西发出去
+能把东西发出去
 
 Email, web requests, public comments
 邮件、网络请求、公开评论

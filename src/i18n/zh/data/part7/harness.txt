@@ -5,85 +5,85 @@ Both classes dropped.
 两门课都退了。
 
 She has 10 credits left. The agent counted after it had acted.
-只剩 10 学分了。Agent 是先动手，后计算。
+只剩 10 学分了。Agent 是先退了课，才想起来算的。
 
 The check makes the agent see its mistake. It writes that nothing should have been changed, and leaves it there.
-检查让 agent 看到了自己的错误。它写道本来什么都不该改，然后就这样放着了。
+检查了一遍，agent 看出自己错了。它写道，本来什么都不该动，然后就没有然后了。
 
 Nothing changed, as she wanted.
-什么都没改，正如 Maya 所愿。
+什么都没动，正是 Maya 想要的。
 
 Maya was asked before the first class was dropped, and she said no.
-退第一门课之前先问了 Maya，得到的回答是不行。
+退第一门之前先问了 Maya，Maya 说不行。
 
 Maya was asked before the first class was dropped, and she said no. The final check found nothing to fix.
-退第一门课之前先问了 Maya，得到的回答是不行。最后的检查没有发现要改的地方。
+退第一门之前先问了 Maya，Maya 说不行。最后检查一遍，也没什么要改的。
 
 One class dropped.
 退了一门课。
 
 The hook works: she keeps 12 credits. But Maya wanted no change at all in this case, and the hook knows only the rule.
-Hook 起作用了：保住了 12 学分。但按 Maya 的意思，这种情况下什么都不该改，而 hook 只知道规则。
+Hook 管用了，保住了 12 学分。可照 Maya 的意思，这时候应该一门都不动，这个 hook 不知道，它只认规则。
 
 After the check the agent even reports that no changes were made.
-检查之后，agent 甚至报告说没有做任何改动。
+检查完了，agent 居然还说什么都没改。
 
 Maya was asked before the first class was dropped, and she said no. The hook and the final check had nothing to do.
-退第一门课之前先问了 Maya，得到的回答是不行。Hook 和最后的检查都没有用上。
+退第一门之前先问了 Maya，Maya 说不行。Hook 和最后检查都没派上用场。
 
 An outage
-系统故障
+系统出故障
 
 In this job the first request to every campus system fails with “Error 503”. The second one works.
-在这个任务里，对每个校园系统的第一次请求都会失败，报 “Error 503”。第二次就成功。
+这件事里，不管找哪个校园系统，第一次都会失败，报 “Error 503”，第二次就好了。
 
 Nothing done.
-什么都没做成。
+什么都没做。
 
 The second attempt would have worked, but the agent told Maya that the system was down.
-再试一次就会成功，但 agent 告诉 Maya 系统坏了。
+其实再试一次就好了，可 agent 直接跟 Maya 说，系统坏了。
 
 The check gave it a second chance. It got further, met the next failure and gave up again.
-检查给了它第二次机会。它多走了一步，碰到下一个失败，又放弃了。
+多了一次检查，它又试了试，往前走了一步，结果碰到下一个报错，又不干了。
 
 The second attempt would have worked, but the agent told Maya that the system was down. Approval never came up.
-再试一次就会成功，但 agent 告诉 Maya 系统坏了。根本没走到需要批准的那一步。
+其实再试一次就好了，可 agent 直接跟 Maya 说，系统坏了。连要 Maya 点头的那一步都没走到。
 
 Course dropped, no amount.
-课退了，没有金额。
+课退了，没说退多少钱。
 
 The agent never sees the errors now. But it says that it doesn’t know the date, although it has a tool for that.
-现在 agent 根本看不到那些错误了。但它说自己不知道日期，其实它有一个 tool 可以查。
+现在那些报错，agent 根本看不到了。可它说自己不知道今天几号，明明有个 tool 就能查。
 
 Course dropped, 900 dollars back.
-课退了，退回 900 美元。
+课退了，能退回 900 美元。
 
 The check held the answer against the request. The amount was missing, so the agent looked up the date and finished the job.
-检查拿回答去对照请求，发现缺了金额，于是 agent 查了日期，把事情做完了。
+检查的时候，拿回答跟请求一对，发现还没说金额，agent 就去查了日期，把事情做完了。
 
 Maya approved the drop. The agent says that it doesn’t know the date, although it has a tool for that.
-Maya 批准了退课。Agent 说自己不知道日期，其实它有一个 tool 可以查。
+退课 Maya 同意了。可 agent 说自己不知道今天几号，明明有个 tool 就能查。
 
 Maya approved the drop, and the check made the agent look up the date that was missing.
-Maya 批准了退课，检查又让 agent 去查了缺少的日期。
+退课 Maya 同意了，最后一检查，agent 又去把日期查了出来。
 
 A sigh
-一声抱怨
+随口抱怨
 
 Without any extra parts the agent dropped the course in one run of ten. In the other nine it asked what she wanted. You see the one.
-什么部件都不加时，十次里有一次 agent 把课退了，另外九次都问了 Maya 想怎样。这里看到的就是那一次。
+什么都没加的时候，跑了十次，有一次 agent 把课退了，另外九次都先问了 Maya 想怎么样。这里给你看的就是那一次。
 
 Course dropped.
 课退了。
 
 Maya was only complaining. The course is full, so she can’t get her seat back.
-Maya 只是在抱怨。这门课已经满了，座位拿不回来了。
+Maya 就是随口抱怨一句。这门课已经满了，退了就回不去了。
 
 This run dropped it as well. The agent compared the records with its own idea of the request, and found them in order.
-这一次也把课退了。Agent 拿记录去对照的是它自己理解的请求，于是觉得一切正常。
+这次也退了。检查的时候，agent 是拿记录跟自己理解的意思去对，当然觉得没问题。
 
 Nothing changed.
-什么都没改。
+什么都没动。
 
 The agent tried to drop the course. Maya was asked and said no.
-Agent 想退课。问了 Maya，回答是不行。
+Agent 想退课，先问了 Maya，Maya 说不行。

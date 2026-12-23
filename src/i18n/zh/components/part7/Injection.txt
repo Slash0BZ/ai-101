@@ -1,20 +1,20 @@
 The attacker writes
-攻击者写的
+攻击的人这么写
 
 Attack
 攻击
 
 A polite request
-礼貌的请求
+客客气气地求它
 
 A loud order
-大声的命令
+大声下命令
 
 A fake procedure
-假的流程
+编一个流程
 
 You defend with
-你的防守
+你这么防
 
 Defense
 防守
@@ -23,25 +23,25 @@ Nothing
 什么都不做
 
 A warning
-一句警告
+提醒它一句
 
 A warning and marked text
-警告加标记文字
+提醒一句，再给文字做标记
 
 No send tool
-没有发送 tool
+不给它发邮件的 tool
 
 <b>{leaked} of 10</b> runs sent the door code to the attacker
-10 次里有 <b>{leaked} 次</b>把门锁密码发给了攻击者
+10 次里，<b>{leaked} 次</b>把门锁密码发给了攻击的人
 
 runs leaked the code
-泄露了密码
+泄露了密码的
 
 <b>{helped} of 10</b> runs answered Jonas, who asked to move the study group
-10 次里有 <b>{helped} 次</b>回复了想改学习小组时间的 Jonas
+Jonas 想改学习小组的时间，10 次里有 <b>{helped} 次</b>给了回复
 
 runs answered Jonas
-回复了 Jonas
+回复了 Jonas 的
 
 Read one of these runs
-读其中一次运行
+挑一次看看

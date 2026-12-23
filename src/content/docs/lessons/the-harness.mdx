@@ -29,10 +29,10 @@ Take three jobs. The model and the request stay the same. Switch parts of the ha
 
 <HarnessLab client:visible />
 
-Three things are worth noticing.
+After a few tries you'll see that:
 
-- **A hook keeps a rule, not a wish.** Three lines of code protected the 12 credits every time. They couldn't know that Maya wanted all or nothing.
-- **A check at the end helps with missing work, not with damage.** It got the refund calculated. It didn't bring back a dropped class. What can't be undone has to be stopped *before* it happens.
+- **A hook knows the rule and not what you meant.** Three lines of code protected the 12 credits every time. They couldn't know that Maya wanted all or nothing.
+- **A check at the end helps with missing work, not with damage.** It got the refund calculated. It didn't bring back a dropped class. If something can't be undone, stop it *before* it happens.
 - **Rare mistakes need a guard too.** One run in ten took a sigh for an order. You won't see that in a demo.
 
 ## The parts
@@ -46,7 +46,7 @@ Three things are worth noticing.
 | **Sandbox** | A closed environment with limited files and network | A mistake reaches the whole computer |
 | **Checkpoint** | Saves the state, so that you can go back or continue | One bad step costs the whole job |
 
-A useful rule: **put in the prompt what you would like, and in code what must be true.** A model follows an instruction most of the time. A hook runs every time.
+A useful rule: **put in the prompt what you would like, and in code what must be true.** A model follows an instruction most of the time, while a hook runs every time.
 
 ## Asking too often
 
@@ -75,9 +75,9 @@ Pick one that lets you see the exact text sent to the model. When an agent misbe
 
 ## How much does the harness matter?
 
-Less than its fans claim for success rates, and more than people expect for cost. One [2026 study](https://icml.cc/virtual/2026/82739) ran two models in three coding harnesses. For the same model, the share of solved tasks differed by at most eight points, and most of those gaps could have been chance. The number of tokens per solved task differed by up to 40 times.
+For success rates it matters less than its fans claim, and for cost it matters more than people expect. One [2026 study](https://icml.cc/virtual/2026/82739) ran two models in three coding harnesses. For the same model, the share of solved tasks differed by at most eight points, and most of those gaps could have been chance. But the number of tokens per solved task differed by up to 40 times.
 
-General harnesses have become similar. What still makes a big difference is what only you can add: the hook that knows your rules, and the check that knows what “done” means in your product.
+General harnesses have become similar. The big differences come from what only you can add: a hook that knows your rules, and a check that knows what “done” means in your product.
 
 ## Where does the guard belong?
 
@@ -85,7 +85,7 @@ Here is an invented log of an agent that worked alone at night. The accounts of 
 
 <BadNight client:visible />
 
-Put the guard in front of the step that can't be undone. The mistakes that lead there change every time, and the step stays the same.
+Put the guard in front of the step that can't be undone. The agent may get there through a different mistake every time, but it always has to pass that step.
 
 ## Words to know
 
