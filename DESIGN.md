@@ -22,7 +22,7 @@ The course prepares these students to become great AI engineers. Coding agents w
 6. **Teach core knowledge only.** Cut anything an AI engineer may not need.
 7. **Avoid anything over-engineered or that feels AI-written.** This applies to the lesson plan and to the lessons. Use the field's standard terms, and do not push every lesson through the same template. The text should be clear, easy to follow and sound like a person wrote it, in both languages.
 8. **Make it look good and make it interactive.** Layouts and visualizations are there to build intuition and understanding.
-9. **Publish it as static pages** from this repository. Each part goes live when it is ready.
+9. **Publish it as static pages** from this repository. The course is free. (The xkcd comic in the agent security lesson may only be used on that condition.) Each part goes live when it is ready.
 10. **Favor no single AI provider.** Take examples from several.
 11. **Offer the whole course in Chinese too.** It is for Chinese American readers who are fluent in English and read faster in Chinese. Technical terms stay in English. The rest says the same thing in native Chinese and is not a plain translation.
 
