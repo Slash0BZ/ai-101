@@ -8,19 +8,19 @@ Training a model
 训练模型
 
 the training run finishes
-训练完成
+训练跑完
 
 Chemistry
 化学
 
 the samples are made and measured
-样品做好并测量
+样品做好、测完
 
 A new medicine
-一种新药
+做一种新药
 
 patients are treated and followed
-病人接受治疗并随访
+病人治完，再观察一段时间
 
 ${Math.max(1, Math.round(h * 60))} min
 ${Math.max(1, Math.round(h * 60))} 分钟
@@ -44,22 +44,22 @@ Now
 现在
 
 <i class="p10-k-goal2" />Thinking, coding and writing
-<i class="p10-k-goal2" />思考、写代码、写作
+<i class="p10-k-goal2" />动脑子、写代码、写东西
 
 <i class="p10-k-main" />Waiting until {f.unit}
-<i class="p10-k-main" />等到{f.unit}
+<i class="p10-k-main" />等着{f.unit}
 
 AI does the thinking and coding faster
-AI 让思考和写代码快多少倍
+AI 想事情、写代码，有原来的几倍快
 
 Tests run faster
-测试快多少倍
+测试，有原来的几倍快
 
 Progress is {gain < 10 ? gain.toFixed(1) : Math.round(gain)}× faster.
-进展快了 {gain < 10 ? gain.toFixed(1) : Math.round(gain)} 倍。
+整个下来，是原来的 {gain < 10 ? gain.toFixed(1) : Math.round(gain)} 倍快。
 
 Move the first slider and compare the four fields.
-移动第一个滑块，比较四个领域。
+拉一拉第一个滑块，四个领域比比看。
 
 However good the AI gets, this field can’t go past ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)}× while a test takes ${long(test)}.
-不管 AI 变得多好，只要一次测试还要 ${long(test)}，这个领域最多只能快 ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)} 倍。
+只要测一次还得 ${long(test)}，AI 再厉害，这个领域最多也就是原来的 ${(before / test) < 10 ? (before / test).toFixed(1) : Math.round(before / test)} 倍快。

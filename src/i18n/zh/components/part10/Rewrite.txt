@@ -1,47 +1,47 @@
 The new facts
-新事实
+新教的事
 
 Asked with the words it was trained on
-用训练时的原话来问
+照训练时的原话来问
 
 The new facts, asked differently
-新事实，换个问法
+新教的事，换个问法
 
 Same facts, new sentences
-同样的事实，新的句子
+还是那几件事，句子不一样
 
 Similar old facts
-相似的旧事实
+差不多的旧事
 
 Other mascots, another library
-别的吉祥物，另一座图书馆
+别的吉祥物，别的图书馆
 
 Unrelated old facts
-不相关的旧事实
+不相干的旧事
 
 A capital, a painting, a founder
-一个首都、一幅画、一位创办人
+一个首都，一幅画，一个创办人
 
 Training text
-训练用的文字
+拿什么来训练
 
 New facts only
-只有新事实
+只有新的事
 
 Plus ${data.some.length} old facts
-加 ${data.some.length} 个旧事实
+再加 ${data.some.length} 件旧的
 
 Plus ${data.more.length} old facts
-加 ${data.more.length} 个旧事实
+再加 ${data.more.length} 件旧的
 
 Training steps
-训练步数
+训练了几步
 
 {right(id)} of {snap[id].length}
 {right(id)} / {snap[id].length}
 
 How many questions it completes correctly. Tap a row to read what it writes.
-有几个问题续写对了。点一行，读读模型写的内容。
+有几个接着写对了。点一行，看看它写的是什么。
 
  (wrong)
 （错）
