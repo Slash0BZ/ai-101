@@ -1,23 +1,23 @@
 Text
-文字
+写什么
 
 Tokens the small model guesses ahead
-小模型往前猜几个 token
+小模型一次往前猜几个 token
 
 <i class="p8-w" />guessed and accepted
-<i class="p8-w" />猜对，被接受
+<i class="p8-w" />猜对了，留下
 
 <i class="p8-miss" />first wrong guess
 <i class="p8-miss" />第一个猜错的
 
 <i class="new" />written by the large model
-<i class="new" />大模型写的
+<i class="new" />大模型自己写的
 
 The large model ran {rounds.length} times to write {n} tokens.
-大模型跑了 {rounds.length} 次，写出 {n} 个 token。
+写 {n} 个 token，大模型只跑了 {rounds.length} 次。
 
 ${kept} of the ${n} came from the small model, and the text is exactly the same.
-${n} 个里有 ${kept} 个来自小模型，而文字一模一样。
+${n} 个里有 ${kept} 个是小模型猜出来的，写出来的字一个都没变。
 
 Without guesses it runs once for every token.
-不猜的话，每个 token 都要跑一次。
+不猜的话，写一个 token 就得跑一次。

@@ -5,16 +5,16 @@ Without
 没有
 
 Tokens written
-已写的 token
+写了几个 token
 
 ${total(on)} tokens processed after ${step} steps
-${step} 步之后处理了 ${total(on)} 个 token
+走了 ${step} 步，一共算了 ${total(on)} 个 token
 
 <i class="new" />processed in this step
-<i class="new" />这一步处理的
+<i class="new" />这一步要算的
 
 <i class="p8-kept" />read from the cache
-<i class="p8-kept" />从 cache 里读的
+<i class="p8-kept" />从 cache 里拿的
 
 <strong>{total(on)} tokens processed</strong> to write {step}. {on ? `Without the cache it would be ${total(false)}.` : `With the cache it would be ${total(true)}.`} We timed the real thing with a {speed.kv.prompt}-token prompt and {speed.kv.write} tokens written: {speed.kv.on} seconds with the cache and {speed.kv.off} without.
-<strong>写 {step} 个 token，处理了 {total(on)} 个。</strong>{on ? `没有 cache 的话是 ${total(false)} 个。` : `有 cache 的话是 ${total(true)} 个。`}我们实测过：prompt 是 {speed.kv.prompt} 个 token，写 {speed.kv.write} 个。有 cache 用了 {speed.kv.on} 秒，没有则是 {speed.kv.off} 秒。
+<strong>写 {step} 个 token，一共算了 {total(on)} 个。</strong>{on ? `要是没有 cache，得算 ${total(false)} 个。` : `要是有 cache，只要算 ${total(true)} 个。`}真的模型我们也测过：prompt 有 {speed.kv.prompt} 个 token，写 {speed.kv.write} 个。有 cache 花了 {speed.kv.on} 秒，没有就要 {speed.kv.off} 秒。

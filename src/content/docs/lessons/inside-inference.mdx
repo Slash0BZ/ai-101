@@ -50,7 +50,7 @@ During decode, the computer fetches all the weights to write a single token. It 
 
 The total output of a server is its **throughput**. The wait of one person is **latency**. Batching raises the first and makes each person wait longer, and the operator chooses the balance. It's the main reason why a shared service can be so much cheaper than a machine of your own.
 
-Requests don't arrive together, and they don't end together. Compare two ways to fill the places in a batch. Each block is one request, and its width is the number of tokens it writes.
+Requests don't arrive together, and they don't end together either. Compare two ways to fill the places in a batch. Each block is one request, and its width is the number of tokens it writes.
 
 <Batching client:visible />
 
@@ -89,7 +89,7 @@ You'll rarely build any of it. A **serving engine** is the program that loads a 
 | **TensorRT-LLM** | NVIDIA's own, tuned for its GPUs |
 | **llama.cpp**, and Ollama built on it | Laptops and small machines, with models in a file format called GGUF. We used it for this lesson. |
 
-Your part is to choose settings, measure and notice when a number can't be right.
+You still have to choose settings, measure, and notice when a number can't be right.
 
 ## Would you ship it?
 

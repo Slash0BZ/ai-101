@@ -1,5 +1,5 @@
 Rewrite code
-改写代码
+改代码
 
 Explain
 解释

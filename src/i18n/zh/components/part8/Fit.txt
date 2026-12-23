@@ -2,13 +2,13 @@
 117B，sparse
 
 gpt-oss-120b, a mixture of experts
-gpt-oss-120b，一个 mixture of experts
+gpt-oss-120b，是 mixture of experts
 
 671B, sparse
 671B，sparse
 
 DeepSeek-V3.2, a mixture of experts
-DeepSeek-V3.2，一个 mixture of experts
+DeepSeek-V3.2，是 mixture of experts
 
 Phone
 手机
@@ -44,16 +44,16 @@ ${b}-bit
 ${b} bit
 
 Context per user
-每个用户的 context
+每个人的 context 多长
 
 ${v},000 tokens
 ${v},000 个 token
 
 Users at once
-同时在线的用户
+几个人一起用
 
 <strong>{m.name} needs {gb(need)} GB:</strong> {gb(weights)} GB of weights and {gb(cache)} GB of KV cache.
-<strong>{m.name} 需要 {gb(need)} GB：</strong>weight 占 {gb(weights)} GB，KV cache 占 {gb(cache)} GB。
+<strong>{m.name} 一共要 {gb(need)} GB：</strong>weight 占 {gb(weights)} GB，KV cache 占 {gb(cache)} GB。
 
 {d.about}, {d.gb.toLocaleString('en-US')} GB
 {d.about}，{d.gb.toLocaleString('en-US')} GB
@@ -62,19 +62,19 @@ Fits
 放得下
 
 up to ${speed >= 100 ? (Math.round(speed / 10) * 10).toLocaleString('en-US') : speed >= 10 ? Math.round(speed) : speed.toFixed(1)} tokens a second
-每秒最多 ${speed >= 100 ? (Math.round(speed / 10) * 10).toLocaleString('en-US') : speed >= 10 ? Math.round(speed) : speed.toFixed(1)} 个 token
+每秒最多写 ${speed >= 100 ? (Math.round(speed / 10) * 10).toLocaleString('en-US') : speed >= 10 ? Math.round(speed) : speed.toFixed(1)} 个 token
 
 split over all eight
-分到全部八块上
+八块分着放
 
 {'\u2715'} Too big
 {'\u2715'} 放不下
 
 just over the free memory
-只比空闲内存多一点
+就差一点点
 
 needs ${(need / room).toFixed(1)} times the room
-需要的空间是现有的 ${(need / room).toFixed(1)} 倍
+要现在的 ${(need / room).toFixed(1)} 倍才放得下
 
 <i class="p8-w" />weights
 <i class="p8-w" />weight

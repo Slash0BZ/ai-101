@@ -1,20 +1,20 @@
 Every GPU holds a full copy of the model and answers different requests. Four GPUs serve four times the traffic. The model must fit on one GPU, and a single answer comes no faster.
-每块 GPU 都有一份完整的模型，各自回答不同的请求。四块 GPU 能应付四倍的流量。模型必须在一块 GPU 上放得下，单个回答也不会更快。
+每块 GPU 上都放一整个模型，各答各的请求。四块 GPU，就能接四倍的请求。不过一块 GPU 得放得下整个模型，而且单看一个回答，也没有变快。
 
 Every layer is cut into slices, and all four GPUs work on the same token together. The model can be four times larger and each answer comes faster. The GPUs swap results at every layer, so they need a very fast link between them.
-每一层都切成小片，四块 GPU 一起处理同一个 token。模型可以大四倍，每个回答也更快。GPU 在每一层都要交换结果，所以它们之间需要非常快的连接。
+把每一层都切成小片，四块 GPU 一起算同一个 token。模型可以大四倍，每个回答也更快。不过每算一层，它们都要交换一次结果，所以 GPU 之间的连接一定要非常快。
 
 Each GPU holds a block of layers and passes its result on, like an assembly line. The model can be four times larger and the links can be slower. One answer comes no faster, because it still visits the GPUs one after another.
-每块 GPU 负责几层，算完把结果往下传，像一条装配线。模型可以大四倍，连接慢一点也行。单个回答不会更快，因为它还是要一块接一块地走完所有 GPU。
+每块 GPU 管几层，算完了传给下一块，跟流水线一样。模型可以大四倍，连接慢一点也没关系。单看一个回答，也没有变快，因为它还是得一块一块地走完。
 
 Way to split
-拆分的办法
+怎么拆
 
 request ${g + 1}
 请求 ${g + 1}
 
 a quarter of every layer
-每一层的四分之一
+每层的四分之一
 
 layers ${g * 2 + 1} and ${g * 2 + 2}
 第 ${g * 2 + 1} 和 ${g * 2 + 2} 层

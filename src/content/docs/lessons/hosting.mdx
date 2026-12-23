@@ -31,7 +31,7 @@ A model is a file of numbers, and something has to multiply them. That can be a 
 | **TPU** | Google's own chip, built only for AI. Amazon's Trainium and Microsoft's Maia are the same idea. | Rented in the cloud |
 | **NPU** | A small, low-power AI chip inside a phone or laptop. | In your pocket |
 
-A GPU's own memory is called **video memory**, or VRAM. For speed, the whole model should fit there. On many laptops and phones the processor and the GPU share one pool instead, which is called unified memory.
+A GPU's own memory is called **video memory**, or VRAM. For speed, the whole model should fit there. Many laptops and phones have one pool of memory that the processor and the GPU share, which is called unified memory.
 
 Most models are written in **PyTorch**, a Python library, and reach NVIDIA's GPUs through a layer called **CUDA**. Other chips need their own layer, which is one reason why switching chips takes work.
 
@@ -57,7 +57,7 @@ The largest open models are far beyond one chip. [Kimi K3.1 Pro](https://www.mor
 
 <Split client:visible />
 
-Large deployments combine them. A model may be cut into tensor slices across the 8 GPUs of one server, laid out as a pipeline across several servers, and then copied many times to handle the traffic.
+Large deployments combine them. They may cut a model into tensor slices across the 8 GPUs of one server, run several servers as a pipeline, and then copy the whole thing many times to handle the traffic.
 
 ## Rent tokens or rent the machine?
 

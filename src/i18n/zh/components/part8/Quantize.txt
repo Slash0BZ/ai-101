@@ -5,22 +5,22 @@ ${y.bits}-bit
 ${y.bits} bit
 
 ${weights.length} real weights rounded to ${steps ?? 'no'} levels
-${weights.length} 个真实的 weight，${steps ? `四舍五入到 ${steps} 种取值` : '没有四舍五入'}
+${weights.length} 个真的 weight，${steps ? `四舍五入到 ${steps} 种数值` : '没有四舍五入'}
 
 Top: 32 real weights from the model. Bottom: the same weights after rounding{steps ? ` to ${steps} possible values` : ', which at 16 bits changes nothing you could see'}.
-上面：模型里 32 个真实的 weight。下面：同样的 weight 四舍五入之后{steps ? `，只剩 ${steps} 种可能的取值` : '。16 bit 时看不出任何变化'}。
+上面是模型里 32 个真的 weight，下面是四舍五入以后的{steps ? `，只剩下 ${steps} 种数值` : '。16 bit 的话，看不出有什么不一样'}。
 
 ${Math.round((v.gb / base.gb) * 100)}% of the 16-bit file
-是 16 bit 文件的 ${Math.round((v.gb / base.gb) * 100)}%
+只有 16 bit 文件的 ${Math.round((v.gb / base.gb) * 100)}%
 
 the full file
-完整的文件
+整个文件
 
 <strong>{v.score} of {data.total}</strong>right answers
-<strong>{v.score} / {data.total}</strong>答对
+<strong>{v.score} / {data.total}</strong>答对了
 
 Try a question
-试一个问题
+挑一个问题看看
 
 (no answer)
 （没有回答）
