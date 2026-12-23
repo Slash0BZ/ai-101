@@ -21,9 +21,9 @@ In 2026 the makers of Bun, a widely used JavaScript runtime, moved it from one p
   <p>Most long jobs have no such suite. That’s usually the first thing to build.</p>
 </Predict>
 
-## Small mistakes add up
+## Small mistakes pile up
 
-A task that takes an agent hours or days is called a **long-horizon task**. The difficulty is arithmetic. Suppose each step goes right 95 times out of 100, which sounds good.
+A task that takes an agent hours or days is called a **long-horizon task**. You can see why it's hard with a little arithmetic. Suppose each step goes right 95 times out of 100, which sounds good.
 
 <Chain client:visible />
 
@@ -41,9 +41,9 @@ The job here is to find the most important deadline on each of Fernbrook’s twe
 
 The workers were seven times as fast as the single agent. The agent read ten times as many tokens as there are on the pages, because every call sends the whole conversation again.
 
-But the best result came from the plainest setup. Twelve short pages fit into one prompt, and a single call got all twelve right. Workers pay off when the material doesn't fit, or when the wait matters. They also lose something: a worker sees only its own page, and two of them wrote that a page about refunds has no deadline.
+But the simplest setup gave the best result. Twelve short pages fit into one prompt, and a single call got all twelve right. Workers pay off when the material doesn't fit, or when you can't wait. They also miss things: a worker sees only its own page, and two of them wrote that a page about refunds has no deadline.
 
-Splitting works when the pieces don't depend on each other. Reading, searching and checking split well. Anthropic reported in 2025 that a lead agent with subagents beat a single agent by 90% on its own research test, and that such systems use [about 15 times as many tokens as a chat](https://www.anthropic.com/engineering/multi-agent-research-system). It works badly when every piece needs to know what the others decided. Two agents that each design half of an interface will design two interfaces.
+Splitting works when the pieces don't depend on each other, as in reading, searching and checking. Anthropic reported in 2025 that a lead agent with subagents beat a single agent by 90% on its own research test, and that such systems use [about 15 times as many tokens as a chat](https://www.anthropic.com/engineering/multi-agent-research-system). It works badly when every piece needs to know what the others decided. If two agents each design half of an interface, you'll get two interfaces.
 
 ## Four ways to arrange agents
 

@@ -1,8 +1,8 @@
 One conversation. The agent opens the pages with a tool, and everything it has read is sent again with each call.
-一段对话。Agent 用工具打开页面，每次调用都把读过的全部内容重新发一遍。
+就一段对话。Agent 用 tool 一页页打开，每调用一次，前面读过的都要重新发一遍。
 
 No agent at all. Code puts the twelve pages into one prompt.
-没有 agent。代码把十二页放进一个 prompt。
+根本没有 agent，用代码把十二页放进一个 prompt 里。
 
 Code gives each worker one page. They run side by side, and code joins the twelve answers.
-代码给每个 worker 一页。它们同时跑，再由代码把十二个答案合起来。
+用代码给每个 worker 一页，大家一起跑，再用代码把十二个答案合起来。

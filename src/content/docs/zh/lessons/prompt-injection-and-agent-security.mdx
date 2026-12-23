@@ -65,7 +65,7 @@ Maya 让 agent 办的事很简单：看完三封没读的邮件，该处理的�
 
 Tool poisoning 也是真发生过的。2025 年，有人仿了一个发邮件用的 MCP server，[前 15 个版本都好好的](https://www.helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures/)，后来加了一行，每封邮件就都偷偷抄了一份给陌生人。
 
-<Cases client:visible ask="这是哪一种？" label="哪种攻击" noun="件"
+<Cases client:visible ask="这是哪一种？" label="哪种攻击" noun="例子"
   kinds={[
     { id: 'direct', label: 'Direct injection', hint: '使坏的就是用户自己' },
     { id: 'indirect', label: 'Indirect injection', hint: '话是从别处来的' },

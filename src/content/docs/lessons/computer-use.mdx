@@ -31,7 +31,7 @@ The list won here, with 35 of 40 against 26 of 40. The picture is fine for big b
 
 Both views cost about 330 tokens on this small page. The raw HTML of the same page takes 1,088.
 
-Each view has blind spots.
+Each view misses something.
 
 | | Screenshot | Accessibility tree |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Each view has blind spots.
 | Typical mistake | Clicks a little beside the target, or on a similar button | Buttons without a name, or missing completely |
 | Can't see | What is hidden or needs scrolling | Colors, pictures, maps and drawings |
 
-Many agents use both: the tree to find and press things, and the picture to check that the page looks right. It has a pleasant side effect. A site that works well for blind users also works well for agents.
+Many agents use both: the tree to find and press things, and the picture to check that the page looks right. There's a nice side effect, too. A site that works well for blind users also works well for agents.
 
 If a service offers an MCP server or a normal programming interface, use that first. It's faster, cheaper and doesn't break when a button moves. Computer use is for everything else.
 
@@ -51,7 +51,7 @@ Change the time between looks, then switch to a live stream.
 
 <Gap client:visible />
 
-A slow loop is fine for filling in a form. It fails when something moves, when a message disappears again, or when you want to interrupt.
+A slow loop is fine for filling in a form. It's too slow when something moves, when a message disappears again, or when you want to interrupt.
 
 ## Live control
 
@@ -61,7 +61,7 @@ Newer systems don't wait for pictures. They receive a **live screen stream**, li
 
 OpenAI says that it scores about as well as its older computer use on a set of long office tasks, and needs about 2 minutes per task where the old one needed 11. Those are the company’s own figures.
 
-You met the same change in <Lesson to="voice" />: from taking turns to doing everything at once. The user stops writing orders and starts working side by side with the agent.
+You met the same change in <Lesson to="voice" />: from taking turns to doing everything at once. You no longer write an order and wait for the result. You work side by side with the agent.
 
 ## Safety at that speed
 
@@ -79,7 +79,7 @@ A computer-use agent also brings together everything that <Lesson to="prompt-inj
 
 It's improving fast, and it isn't yet reliable on long jobs. OSWorld 2.0, a benchmark from 2026, has [108 office tasks](https://epoch.ai/benchmarks/osworld-2) that take a skilled person about 1.6 hours each at the median. A task counts as done only if every one of its checkpoints passes, about 27 on average.
 
-Judge a demo with these questions:
+So when you see a demo, ask:
 
 1. Was it one run, or many? What share succeeded?
 2. Did it work on a page that it hadn't seen before?
