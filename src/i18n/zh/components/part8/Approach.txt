@@ -1,50 +1,50 @@
 It can do this. Ask better.
-这件事它会做，要问得更好。
+这个它会，把话说清楚就行。
 
 It lacks a fact. Hand it over.
-它缺一个事实，递给它。
+它不知道，把资料给它。
 
 It lacks a habit. Practice.
-它缺一个习惯，让它练。
+它还没有这个习惯，让它练。
 
 The campus assistant doesn’t know this week\u2019s dining menu.
-校园助手不知道食堂这周的菜单。
+校园助手不知道食堂这周有什么菜。
 
 Someone proposes to fine-tune the model on the menu every Monday.
-有人提议每周一用菜单 fine-tune 一次模型。
+有人说，那每周一就用新菜单 fine-tune 一次吧。
 
 The menu is a set of facts that change. Look it up and put it in the prompt. A tuned model would still mix in last week\u2019s menu, couldn’t say where an answer came from, and would need new training every Monday.
-菜单是一组会变的事实，查出来放进 prompt 就好。调过的模型还是会混进上周的菜单，说不出答案的来源，而且每周一都得重新训练。
+菜单一直在变，查出来放进 prompt 就行了。要是去调模型，上周的菜还会混进来，问它从哪儿看到的它也说不上来，而且每周一都得重新练一遍。
 
 A large model writes event announcements for the campus calendar.
-一个大模型为校园日历写活动通知。
+有个大模型在给校园日历写活动通知。
 
 They’re good, but twice as long as the calendar allows. Nobody has told the model about the limit.
-写得不错，但长度是日历允许的两倍。没有人告诉过模型有这个限制。
+写得挺好，可是太长了，日历只放得下一半。有字数限制这件事，没人跟它说过。
 
 The model can write shorter text. It was never asked. Add the limit and one example of a good announcement, then look again.
-模型会写更短的，只是从来没人要求过。加上长度限制和一个好通知的例子，再看结果。
+短的它也会写，只是没人跟它提过。把字数限制加上，再给它看一个写得好的通知，看看怎么样。
 
 A small model sorts 200,000 messages a day into 40 categories.
-一个小模型每天把 200,000 条留言分成 40 类。
+有个小模型，每天要把 200,000 条留言分成 40 类。
 
 With a long prompt full of rules it gets 81% right. You have 20,000 messages that staff sorted by hand.
-用一个写满规则的长 prompt，它对了 81%。你手上有员工亲手分好的 20,000 条留言。
+规则写了一大堆，prompt 很长，它对了 81%。你手上还有 20,000 条留言，是员工自己分好类的。
 
 This is a narrow, stable task with many good examples and a lot of traffic. Tuning puts the rules into the model, so the prompt gets short and every one of the 200,000 calls gets cheaper.
-任务范围窄，又稳定，好例子多，流量也大。调过之后，规则就在模型里了，prompt 变短，200,000 次调用每一次都更便宜。
+就做这一件事，规则也不怎么变，好例子又多，每天量还很大。调过以后，规则它都记在模型里了，prompt 就短了，那 200,000 次调用，每一次都便宜一点。
 
 You want a chatbot to answer in the voice of your museum.
-你想让 chatbot 用你们博物馆的口吻回答。
+你想让 chatbot 说话有你们博物馆的味道。
 
 You have a style guide of two pages, 12 sample answers and no users yet.
-你有两页的风格指南、12 个示范回答，还没有用户。
+你有两页风格说明，12 个写好的回答，还没有人来用。
 
 Two pages and 12 samples fit easily in a prompt, and the style will change once real visitors use it. Tune later, if the prompt turns out to be too long, too slow or not reliable enough.
-两页加 12 个示范，prompt 里轻松放得下，而且真正的访客用起来之后，风格还会变。以后如果 prompt 太长、太慢或者不够稳定，再去调。
+两页加 12 个例子，prompt 里轻轻松松放得下。而且等真的有人来用，风格多半还要改。以后要是 prompt 太长、太慢，或者时好时坏，再去调也不迟。
 
 What would you try first?
-你会先试哪一样？
+你会先试哪个？
 
 What to try first
-先试哪一样
+先试哪个

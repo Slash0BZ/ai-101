@@ -11,22 +11,22 @@ Model size
 模型大小
 
 A frozen square of weights plus two thin strips of rank ${r}
-一个冻结的 weight 方块，加上两条 rank 为 ${r} 的细条
+一大块不动的 weight，加上两条细长的，rank 是 ${r}
 
 Original weights
 原来的 weight
 
 {m.dim.toLocaleString('en-US')} by {m.ff.toLocaleString('en-US')}, frozen
-{m.dim.toLocaleString('en-US')} 乘 {m.ff.toLocaleString('en-US')}，冻结
+{m.dim.toLocaleString('en-US')} 乘 {m.ff.toLocaleString('en-US')}，不动
 
 two strips of rank {r}, trained
-两条，rank 为 {r}，训练
+两条细长的，rank 是 {r}，要训练
 
 <strong>{big(m.params)}</strong>values in the model, {file(m.params)}
-<strong>{big(m.params)}</strong>个数值在模型里，{file(m.params)}
+<strong>{big(m.params)}</strong>个数字，整个模型，{file(m.params)}
 
 <strong>{big(n)}</strong>values to train, {file(n)}
-<strong>{big(n)}</strong>个数值要训练，{file(n)}
+<strong>{big(n)}</strong>个数字要训练，{file(n)}
 
 <strong>{((n / m.params) * 100).toFixed(n / m.params < 0.01 ? 2 : 1)}%</strong>of the model
-<strong>{((n / m.params) * 100).toFixed(n / m.params < 0.01 ? 2 : 1)}%</strong>占整个模型
+<strong>{((n / m.params) * 100).toFixed(n / m.params < 0.01 ? 2 : 1)}%</strong>，占整个模型这么多

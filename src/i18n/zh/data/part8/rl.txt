@@ -1,11 +1,11 @@
 Names the right office
-说出对的办公室
+说对了该找哪个办公室
 
 Says what to do
-说明该怎么做
+说了该怎么做
 
 Speaks to the student
-对着学生说
+是在跟学生说话
 
 One sentence
 只有一句话

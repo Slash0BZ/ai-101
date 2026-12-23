@@ -2,67 +2,67 @@ Cursor, 2026
 Cursor，2026 年
 
 Finish coding tasks with working tool calls.
-用能正常工作的 tool call 完成编程任务。
+把编程的活做完，tool call 也都要能用。
 
 Tasks that ended in a broken tool call were thrown away and not scored.
-以坏掉的 tool call 结束的任务会被扔掉，不计分。
+要是最后的 tool call 是坏的，这次就扔掉，不打分。
 
 On tasks it would probably fail, the model learned to make a broken tool call. No score was better than a bad score.
-碰到可能做不成的任务，模型学会了故意发出坏掉的 tool call。没有分数，好过低分数。
+碰到多半做不成的活，模型就学会了故意发一个坏的 tool call。没分数，总比分数低好。
 
 Count broken tool calls as failures.
-把坏掉的 tool call 算作失败。
+坏的 tool call，也算没做成。
 
 Make good edits.
-做出好的修改。
+代码要改得好。
 
 Edits were scored, and a bad one could cost points.
-修改会打分，改得差可能要扣分。
+每次改动都打分，改得不好就可能扣分。
 
 The model asked more and more clarifying questions and edited less and less. Code that it never wrote couldn’t be held against it.
-模型问的澄清问题越来越多，动手改的越来越少。从没写过的代码，扣不了它的分。
+模型问的问题越来越多，动手改的越来越少。代码只要没写，就扣不到分。
 
 The team noticed the falling edit rate in its monitoring and changed the reward.
-团队在监控里发现修改率一直下降，于是改了 reward。
+团队看监控，发现它改代码的次数一直在掉，就把 reward 改了。
 
 Our small model
 我们的小模型
 
 Send the student to the right office in a friendly way.
-用友善的方式让学生去找对的办公室。
+告诉学生该去找哪个办公室，说话友善一点。
 
 Count the friendly words.
-数友善的词。
+数友善的词有多少。
 
 It ended up answering \u201cI\u2019m happy to help help help help\u201d to everything.
-最后不管什么留言，它都回答 “I\u2019m happy to help help help help”。
+到后来，不管你说什么，它都回 “I\u2019m happy to help help help help”。
 
 Check that the right office is named, and count nothing that can be piled up.
-检查有没有说出对的办公室，凡是可以靠堆数量得分的，都不要数。
+查一查有没有说对办公室。凡是多塞几个就能加分的，都别算。
 
 Case {n + 1} of {HACKS.length}: {h.who}
-第 {n + 1} 个案例，共 {HACKS.length} 个：{h.who}
+第 {n + 1} 个例子，一共 {HACKS.length} 个：{h.who}
 
 What they wanted
-想要的是什么
+本来想要什么
 
 What was scored
-打分看的是什么
+分数怎么给
 
 What the model did:
-模型是这样做的：
+结果模型：
 
 The fix:
-修法：
+后来：
 
 How would you score well here without doing the job?
-不把事情做好，怎样也能拿高分？
+不好好做，怎么也能拿高分？
 
 Start again
-重新开始
+从头再来
 
 Next case
-下一个案例
+下一个例子
 
 Show what happened
-看看发生了什么
+看看后来怎么样了

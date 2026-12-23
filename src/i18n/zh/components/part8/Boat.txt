@@ -1,5 +1,5 @@
 Points for finishing
-到达终点得几分
+到终点给几分
 
 Points lost per move
 每走一步扣几分
@@ -23,13 +23,13 @@ Race
 <strong>{p.score} 分</strong>，走了 {i} 步，最多 {TIME} 步，撞到 {p.hits} 个目标
 
 Each target pays ${TARGET} points and comes back after a few moves. Set the score, then start the race.
-每个目标值 ${TARGET} 分，撞掉以后过几步又会回来。先定好怎么给分，再让船出发。
+撞一个目标 ${TARGET} 分，撞掉以后，过几步又会冒出来。先定好怎么给分，再让船出发。
 
 It never finished. It circles where the points are.
-它一直没到终点。哪里有分，它就在哪里转圈。
+它一直没到终点，哪儿有分，就在哪儿转圈。
 
 It finished, on move ${end}. Until then it kept circling, because the prize for finishing wasn’t going anywhere.
-它在第 ${end} 步到了终点。在那之前它一直在转圈，因为终点的奖励又不会跑掉。
+到第 ${end} 步，它总算到了终点。在那之前一直在转圈，反正终点的奖励又跑不掉。
 
 It raced, and finished on move ${end}. Now that every move costs something, circling no longer pays.
-它认真比赛了，第 ${end} 步到达终点。现在每一步都要扣分，转圈就不划算了。
+这回它真的在比赛了，第 ${end} 步就到了终点。每走一步都要扣分，再转圈就不划算了。

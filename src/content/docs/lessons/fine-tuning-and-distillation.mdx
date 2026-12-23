@@ -47,7 +47,7 @@ Training a small model on the output of a larger one is called **distillation**.
 
 <StudentCurve client:visible />
 
-Twelve examples take the student from 9 to 33. Sixty take it to 53, and after that each step brings less. That shape is typical, so start with a few dozen good examples and see how far they carry you before you collect thousands.
+Twelve examples take the student from 9 to 33. Sixty take it to 53, and after that each step brings less. Most jobs look like this, so before you collect thousands of examples, try a few dozen good ones and see how far they get you.
 
 The teacher gets 59 of the 60. It files "Can I renew my loan online?" under Money, although we meant a library loan. The fully trained student makes the same mistake. A student has no other source of truth, so check what the teacher does before you copy it.
 
@@ -93,7 +93,7 @@ You rarely write the training code yourself. Services such as [Together, Firewor
 
 The hosted closed models are moving the other way. OpenAI [closed its self-serve fine-tuning service](https://developers.openai.com/api/docs/deprecations) on December 15, 2026. Better prompting and larger context windows now cover many jobs that needed tuning a few years ago. What remains is mostly small, open models that do one thing in very large numbers, and that is where fine-tuning is strongest.
 
-A tuned model also ties you down. When a better base model comes out, your examples and your test set move with you, but the training has to be done again. Keep both, because they're worth more than the weights.
+A tuned model also ties you down. When a better base model comes out, you can take your examples and your test set with you, but you have to train again. So look after those two. You can always make new weights from them.
 
 ## Is it ready?
 

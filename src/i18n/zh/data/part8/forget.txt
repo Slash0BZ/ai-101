@@ -1,23 +1,23 @@
 Before training
-训练之前
+训练前
 
 The original model.
-原来的模型。
+就是原来那个模型。
 
 Adapter only
 只用 adapter
 
 A LoRA adapter, trained for 40 steps on nothing but messages.
-一个 LoRA adapter，只用留言训练了 40 步。
+一个 LoRA adapter，练了 40 步，全是留言。
 
 Careless
-马虎的做法
+随便练
 
 Every weight free to move, trained for 80 steps.
-所有 weight 都能动，训练了 80 步。
+所有 weight 都能动，练了 80 步。
 
 Adapter and a mix
-Adapter 加混合
+Adapter，再混一点别的
 
 An adapter again, with ordinary questions mixed in between the messages.
-还是 adapter，但在留言之间混进了普通问题。
+还是 adapter，不过留言中间混了一些普通问题。

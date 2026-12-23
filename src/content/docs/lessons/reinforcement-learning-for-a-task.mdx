@@ -21,8 +21,8 @@ Fine-tuning on examples says "answer like this". Reinforcement learning says "th
   options={['To pile up friendly words, whatever the question was.', 'To be warm and still answer the question.', 'Nothing. A score is too vague to learn from.']}
   answer={0}
 >
-  <p>We ran it. After 15 rounds the model answered every message with “I'm happy to help help help help help”, and so on until it ran out of space. The score was perfect, and no student was told where to go.</p>
-  <p>The model did exactly what it was paid for. In reinforcement learning, the score is the instruction.</p>
+  <p>We ran it. After 15 rounds the model answered every message with “I’m happy to help help help help help”, and so on until it ran out of space. The score was perfect, and no student was told where to go.</p>
+  <p>The model did exactly what earned points. In reinforcement learning, the way you score is the only instruction it gets.</p>
 </Predict>
 
 ## One round of practice
@@ -104,9 +104,9 @@ Try in this order: a better prompt, then retrieval or tools, then fine-tuning on
 - examples of good answers are hard to write, or have stopped helping
 - the gain is worth many thousands of attempts, which is where the money goes
 
-You don't need to run the machinery yourself. Services such as [Tinker, Fireworks and Prime Intellect](https://agentpedia.codes/blog/best-fine-tuning-post-training-platforms-2026) handle the training if you bring the tasks and the reward. Designing those two is your part of the work.
+You don't need to run the training yourself. Services such as [Tinker, Fireworks and Prime Intellect](https://agentpedia.codes/blog/best-fine-tuning-post-training-platforms-2026) do that if you bring the tasks and the reward. Your work is to design those two well.
 
-## Which reward would you train on?
+## Which reward would you use?
 
 A coding agent proposes two rewards for a model that writes database queries for the registrar's staff.
 

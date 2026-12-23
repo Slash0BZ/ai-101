@@ -5,10 +5,10 @@ Reward: five checks
 Reward：五项检查
 
 Training step
-训练步数
+练到第几步
 
 At step ${snap.step} the reward is ${snap.reward.toFixed(2)} and ${snap.good} of ${exam.length} replies do the job
-第 ${snap.step} 步，reward 是 ${snap.reward.toFixed(2)}，${exam.length} 个回复里有 ${snap.good} 个把事情做到了
+第 ${snap.step} 步，reward 是 ${snap.reward.toFixed(2)}，${exam.length} 个回复里有 ${snap.good} 个把事办到了
 
 step 0
 第 0 步
@@ -20,16 +20,16 @@ step {end}
 <i class="new" />训练用的 reward：{Math.round(snap.reward * 100)}%
 
 <i class="p8-w" />replies that do the job: {snap.good} of {exam.length}
-<i class="p8-w" />把事情做到的回复：{snap.good} / {exam.length}
+<i class="p8-w" />把事办到的回复：{snap.good} / {exam.length}
 
 Read a reply
-读一个回复
+读一条看看
 
 (empty)
 （空）
 
 Sends the student to the ${exam[q].office}.
-让学生去找 ${exam[q].office}。
+告诉学生去找 ${exam[q].office}。
 
 Should send the student to the ${exam[q].office} in one clear sentence.
-应该用一句清楚的话，让学生去找 ${exam[q].office}。
+应该用一句话说清楚，让学生去找 ${exam[q].office}。

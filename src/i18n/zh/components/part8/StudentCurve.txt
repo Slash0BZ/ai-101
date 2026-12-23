@@ -1,17 +1,17 @@
 Practice examples
-练习的例子
+看几个例子
 
 None
-没有
+一个都不看
 
 Right answers out of ${tests.length}: ${runs.map((x) => `${x.score} after ${x.n} examples`).join(', ')}. The teacher gets ${teacher.score}.
-${tests.length} 条里答对的数量：${runs.map((x) => `${x.n} 个例子之后 ${x.score}`).join('，')}。Teacher 答对 ${teacher.score} 条。
+${tests.length} 条里答对几条：${runs.map((x) => `看了 ${x.n} 个例子，对 ${x.score} 条`).join('；')}。Teacher 对 ${teacher.score} 条。
 
 Right answers on {tests.length} messages the student never saw, by number of practice examples
-Student 从没见过的 {tests.length} 条留言里答对几条，按练习例子的数量排列
+{tests.length} 条 student 没见过的留言，看了多少例子，能答对几条
 
 Student with {run.n || 'no'} practice examples, message {q + 1}
-练过 {run.n || '0'} 个例子的 student，第 {q + 1} 条留言
+看过 {run.n || '0'} 个例子的 student，第 {q + 1} 条留言
 
 Message
 留言
@@ -26,4 +26,4 @@ Message ${i + 1}, ${run.answers[i] === x.g ? 'right' : 'wrong'}
 <br />正确答案：{t.g}
 
 See 12 of the practice examples the teacher wrote
-看看 teacher 写的 12 个练习例子
+看看 teacher 写的例子，这里有 12 个
