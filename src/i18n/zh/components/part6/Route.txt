@@ -2,70 +2,70 @@ One search
 搜一次
 
 The answer sits in one passage
-答案在一个段落里
+答案就在一段话里
 
 Search in a loop
-循环搜索
+反复搜索
 
 One result decides what to look for next
-一个结果决定接下来找什么
+看到一个结果，才知道下一步找什么
 
 Count, add up or compare records
-计数、求和或比较记录
+要数、要加，或者要比较记录
 
 A knowledge graph
 Knowledge graph
 
 Follow links between known things
-顺着已知事物之间的关系走
+谁跟谁有关系，顺着找
 
 Read everything first
 先全部读一遍
 
 The question is about the whole pile
-问题问的是整堆内容
+问的是所有内容合在一起怎么样
 
 It isn’t in your data, or changes daily
-你的数据里没有，或者每天都在变
+你自己的资料里没有，或者每天都在变
 
 How many students dropped a course in the first week, by department?
-第一周各系分别有多少学生退课？
+开学第一周，每个系各有多少学生退课？
 
 It’s a count over records. Passages about dropping courses wouldn’t contain the number, and a model reading rows would lose count.
-这是在记录里计数。讲退课的段落里不会有这个数字，让模型一行行读记录，它又会数错。
+这得去记录里数。讲退课的段落里不会写这个数字，让模型一行行看，它也会数错。
 
 What does the housing contract say about subletting?
-住宿合同对转租是怎么规定的？
+住宿合同里，能不能转租是怎么写的？
 
 One clause in one document answers it. Anything more would be slower and no better.
-一份文件里的一条就能回答。再多做什么都更慢，也不会更好。
+就一份合同里的一条，搜一次就能找到，别的办法只会更慢。
 
 What themes come up in this year’s 3,000 exit interviews?
-今年 3,000 份离校访谈里反复出现哪些主题？
+今年做了 3,000 份毕业离校访谈，大家提得最多的是什么？
 
 No single interview holds the answer, and the top five would be a tiny sample. Sort or summarize all of them in advance.
-没有哪一份访谈含有答案，前五名只是极小的样本。得事先把全部分类或总结一遍。
+哪一份里都不会有答案，只看最像的五份又太少了。得事先把所有的都分好类，或者写好总结。
 
 Our login fails only for guest accounts. Which part of the code causes it?
-登录只在 guest 账号上失败，是代码的哪个部分引起的？
+只有 guest 账号登录不了，是哪段代码的问题？
 
 Each file you read tells you where to look next. This is what coding agents do.
-读完一个文件，才知道下一个该看哪里。Coding agent 就是这样做的。
+看完一个文件，才知道下一个该看哪个，coding agent 就是这样干活的。
 
 If the chemistry building closes, which degree programs lose a required course?
-如果化学楼关闭，哪些学位项目会缺一门必修课？
+化学楼要是关了，哪些学位项目会缺一门必修课？
 
 It goes from a building to rooms, courses and programs. If those links already sit in database tables, a SQL join does the same job.
-要从一栋楼走到教室、课程，再到项目。如果这些关系已经在数据库的表里，一条 SQL join 就能办到。
+得从楼找到教室，找到课，再找到项目。要是这些关系本来就在数据库的表里，写一条 SQL join 也一样。
 
 Is the train to the airport running right now?
-去机场的火车现在通车吗？
+去机场的火车，现在开不开？
 
 No document of yours knows this. It needs a live source.
-你的文档都不知道，需要实时的来源。
+你的文档里不会有，得去查实时的消息。
 
 Way to find it
-怎么去找
+用什么去找
 
 Which would you reach for first?
 你会先用哪一种？

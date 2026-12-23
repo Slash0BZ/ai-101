@@ -1,11 +1,11 @@
 Right passage: <strong>number {res.rank}</strong>
-对的段落：<strong>第 {res.rank} 名</strong>
+对的那段：<strong>第 {res.rank} 名</strong>
 
 Follow-up questions
-后续问题
+接着问的问题
 
 Searched as typed
-照原样搜
+原样去搜
 
 Rewritten by the model first
-先由模型改写
+模型先改一改再搜

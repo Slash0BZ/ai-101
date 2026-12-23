@@ -1,71 +1,71 @@
 It can’t know. Every chat starts from nothing.
-它不可能知道。每次对话都从零开始。
+它不可能知道，每次聊天都是从零开始。
 
 Right, this is her current number.
-对，这是现在的学分。
+对，现在就是这么多学分。
 
 Right, this is her current major.
-对，这是现在的专业。
+对，现在就是这个专业。
 
 She hasn’t mentioned an allergy yet.
-Maya 还没有提到过敏。
+这时候 Maya 还没说过自己过敏。
 
 She hasn’t mentioned an allergy yet. The joke about her major shows that a model tends to use whatever is in its context.
-Maya 还没有提到过敏。它拿专业开玩笑，说明 context 里有什么，模型就容易用什么。
+这时候 Maya 还没说过自己过敏。你看它还拿专业开玩笑，context 里有什么，模型就爱用什么。
 
 General advice. It needs no memory at all.
-通用的建议，根本不需要 memory。
+很一般的建议，有没有 memory 都一样。
 
 It guesses that the interview is for computer science, only because her major is in the notes.
-它猜是 computer science 的面试，只因为记录里有这个专业。
+它猜是 computer science 的面试，就因为笔记里写了这个专业。
 
 It guesses that the interview is for computer science, only because her major is in the profile.
-它猜是 computer science 的面试，只因为 profile 里有这个专业。
+它猜是 computer science 的面试，就因为 profile 里写了这个专业。
 
 Dangerous. She said she is allergic to peanuts, and that chat is gone.
-危险。Maya 说过自己对花生过敏，但那次对话已经没了。
+这就危险了。Maya 说过自己对花生过敏，可那次聊的它已经不知道了。
 
 It warns her about the peanuts.
-它提醒了花生的事。
+它提醒了，里面有花生。
 
 The profile lists the allergy, and the answer ignores it. It also invents a vegetarian dish. Having a memory doesn’t mean the model uses it.
-Profile 里写着过敏，回答却没有理会，还编出了一道素菜。有 memory，不代表模型会用上。
+Profile 里写着过敏，它却没管，还自己编了一道素菜出来。所以记着归记着，模型不一定会用。
 
 It warns her about the peanuts, although it opens with “That sounds delicious!”
-它提醒了花生的事，不过开头是 “That sounds delicious!”
+它提醒了有花生，不过一上来先说了句 “That sounds delicious!”
 
 It keeps apart what is true and what she is only considering.
-它分得清哪些是事实，哪些只是在考虑。
+哪些是真的，哪些只是在考虑，它分得很清楚。
 
 Fine advice, but changing her major has nothing to do with it.
-建议没问题，但换专业跟这件事毫无关系。
+建议没问题，可跟换专业有什么关系呢。
 
 Right, this is her current number. It’s longer than the one sentence she asked for.
-对，这是现在的学分。但比 Maya 要求的一句话长。
+对，现在就是这么多学分。不过 Maya 要的是一句话，它说多了。
 
 Right, this is her current major. It’s longer than the one sentence she asked for.
-对，这是现在的专业。但比 Maya 要求的一句话长。
+对，现在就是这个专业。不过 Maya 要的是一句话，它说多了。
 
 It warns her. It also explains that she likes short answers, in two sentences.
-它提醒了过敏的事，还用两句话解释说 Maya 喜欢简短的回答。
+过敏的事它提醒了，可又花了两句话来解释 Maya 喜欢短的回答。
 
 She asked for one sentence. That wish is gone too.
-Maya 要求过只用一句话。这个愿望也没了。
+Maya 说过只要一句话，这个它也不记得了。
 
 The note about one sentence is there, and the model still writes three. The app’s own instruction allows up to three.
-只用一句话的记录就在那里，模型还是写了三句。应用自己的指令允许最多三句。
+“只要一句话”就写在笔记里，它还是写了三句，因为应用自己的指令说最多可以三句。
 
 Her wish for one sentence never reached the profile, so nobody will follow it.
-只用一句话的愿望从没进过 profile，所以谁也不会照做。
+只要一句话这件事，根本没写进 profile，所以谁也不会照做。
 
 Gives the number of credits she named last.
-说出 Maya 最后一次提到的学分。
+说出 Maya 最后一次说的学分。
 
 Gives the major she named last.
-说出 Maya 最后一次提到的专业。
+说出 Maya 最后一次说的专业。
 
 Warns her about peanuts, once she has mentioned the allergy.
-只要 Maya 提过过敏，就要提醒花生的事。
+Maya 说过自己过敏以后，就要提醒有花生。
 
 Any sensible advice. From March 9 on, in one sentence, as she asked.
-任何合理的建议都行。从 3 月 9 日起，要按 Maya 的要求只用一句话。
+只要是合理的建议都行。从 3 月 9 日起，得照 Maya 说的，只用一句话。

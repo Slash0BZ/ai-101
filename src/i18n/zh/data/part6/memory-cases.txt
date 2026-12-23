@@ -1,14 +1,14 @@
 “My major is computer science” in September, and “I changed to biology today” in February.
-九月说 “My major is computer science”，二月说 “I changed to biology today”。
+九月说的是 “My major is computer science”，二月说的是 “I changed to biology today”。
 
 The second sentence should have replaced the first. The credits are old as well. A new fact has to overwrite the old one, or at least carry a later date.
-第二句应该替换掉第一句。学分也是旧的。新的事实得覆盖旧的，至少要带上更晚的日期。
+有了第二句，第一句就该换掉了，学分也是旧的。有新的情况，就该盖掉旧的，至少也得写上日期，让人看得出哪个更新。
 
 The allergy is on the last line, and the answer doesn’t mention it. The memory did its job and the model didn’t. For something this serious, let code check the menu.
-过敏就写在最后一行，回答里却没提。Memory 尽了责，模型没有。这么严重的事，让代码去检查菜单。
+过敏就写在最后一行，它回答的时候却没提。Memory 没问题，是模型没用上。这么要紧的事，应该让代码去查菜单。
 
 Maybe became a decision. Good notes keep the doubt: “considering biology or nursing”.
-“也许”变成了决定。好的记录会把不确定留下来：“considering biology or nursing”。
+本来只是“也许”，记下来就变成定了。笔记写得好，会把这种不确定也留着：“considering biology or nursing”。
 
 The allergy is nowhere in the memory, so the model can’t know. Look at what gets written down. It’s the same question as in the case with the vegetarian option, with a different cause and a different fix.
-Memory 里哪里都没有过敏，所以模型不可能知道。要看写下来的是什么。问题和提到素菜的那个案例一样，原因不同，修法也不同。
+Memory 里哪儿都没写过敏，模型当然不知道，所以要去看当初是怎么记的。提到素菜的那个例子也是问同样的事，可原因不一样，修法也就不一样。

@@ -25,7 +25,7 @@ It's Sunday, 9 pm. A student asks Fernbrook's help assistant: “I got error FB-
 
 RAG with a single search works when one passage holds the answer. This lesson is about the other questions.
 
-## Search in a loop
+## Search, read, search again
 
 Give the model the search as a tool and let it decide. It searches, reads, notices what is missing and searches again. This is **agentic search**, also called **agentic RAG**.
 
@@ -40,7 +40,7 @@ It also shows the two ways such loops go wrong:
 - **It stops too early.** Asked about the broken heater, it finds the repair page and never checks whether space heaters are allowed.
 - **It doesn't stop.** Asked where to borrow a laptop, it runs six searches in nearly the same words and learns nothing new.
 
-So the loop isn't simply better. It gets five of ten right, and the other two ways get four each, on different questions. One question more or less means nothing with only ten. Having the text isn't enough either. For the Sunday question, the full collection contained both facts and the model didn't connect them. This is a small model, and stronger ones handle all three ways better. The kinds of failure stay the same.
+So the loop doesn't win everywhere. It gets five of ten right, and the other two ways get four each, on different questions. With only ten, one question more or less means nothing. Having the text isn't enough either. For the Sunday question, the full collection contained both facts and the model didn't connect them. This is a small model, and stronger ones handle all three ways better, but they fail in the same ways.
 
 The costs differ a lot. On average, one search read about 220 tokens per question, the loop 1,740 and the full collection 2,260.
 
@@ -85,7 +85,7 @@ A broken query gives an error, which is easy to notice. The dangerous kind runs 
 
 <SqlCheck client:visible />
 
-We asked ten questions in all. Knowing only the table and column names, the model got 2 right. With four lines of notes about the data, it got 6. Same model, same questions.
+We asked ten questions in all. Knowing only the table and column names, the model got 2 right. With four lines of notes about the data, the same model got 6 of the same questions right.
 
 What helps in practice:
 
@@ -94,7 +94,7 @@ What helps in practice:
 - **Give read-only access,** limited to the tables and rows this user may see.
 - **Test with questions whose answers you know.**
 
-Public benchmarks look very good. The leading system on [Spider 2.0-Snow](https://www.nl2sql.ai/news/genloop-spider2-snow-9670-method-disclosure-gap), a set of 547 questions on realistic company databases, reached 96.7% in October 2026. Your own database has its own codes and habits, so measure on it.
+Scores on public benchmarks look very good. The leading system on [Spider 2.0-Snow](https://www.nl2sql.ai/news/genloop-spider2-snow-9670-method-disclosure-gap), a set of 547 questions on realistic company databases, reached 96.7% in October 2026. But your own database has its own codes and habits, so test on that.
 
 ## Follow the links
 
@@ -106,7 +106,7 @@ This graph was extracted by a model from 16 short passages. Pick a question, or 
 
 The first question needs five links. A search finds the robotics passage and a few neighbors, but nothing tells it how far the chain goes. Code that follows links simply continues until there are none left. The second question runs backwards, from a building to a lab, a person and two courses. The third needs one link, and there a plain search is just as good.
 
-Building a graph is real work. Someone decides which kinds of links matter, the model misses or invents a few, and two names for one person have to be merged. It pays off when the links are the point, as in fraud, supply chains, medicine and code. If the links already sit in database tables, SQL can follow them.
+Building a graph takes real work. Someone decides which kinds of links matter, the model misses or invents a few, and two names for one person have to be merged. It pays off when the links are what you're after, as in fraud, supply chains, medicine and code. If the links already sit in database tables, SQL can follow them.
 
 ## Ask about the whole collection
 

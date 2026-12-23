@@ -2,37 +2,37 @@ Maya is allergic to peanuts.
 Maya 对花生过敏。
 
 A fact that holds until something changes it.
-一个事实，在有什么改变它之前一直成立。
+这是一个事实，没变之前一直都算数。
 
 On October 10, Maya left a class and asked about her room.
 10 月 10 日，Maya 退了一门课，还问了宿舍的事。
 
 An event with a date. It stays true, even after her credits change again.
-一个带日期的事件。以后学分再变，它也仍然是真的。
+这是哪天发生了什么。后来学分又变了，这件事也还是发生过。
 
 Keep answers to one sentence.
-回答只用一句话。
+回答只要一句话。
 
 It tells the assistant how to behave.
-它告诉助手该怎么做。
+这是在告诉助手该怎么做。
 
 Last time, the refund form was rejected because the date was missing.
-上次的退费表格因为没填日期被退回了。
+上次的退费表格被退回来了，因为没填日期。
 
 It records what happened once. Turn it into “always fill in the date” and it becomes procedural.
-它记录的是发生过一次的事。改成“每次都要填日期”，就变成 procedural 了。
+这是发生过一次的事。要是改成“每次都要填日期”，那就是 procedural 了。
 
 To move an exam, write to the registrar first, then to the instructor.
-要改考试时间，先写信给教务处，再写给老师。
+想改考试时间，先写信给教务处，再写给老师。
 
 Steps for doing a task. Agents often keep these in instruction files or skills.
-完成一件事的步骤。Agent 常把这些放在 instruction file 或 skill 里。
+这是一件事该分几步做。Agent 常常把这种写在 instruction file 或 skill 里。
 
 Maya’s major is biology.
 Maya 的专业是 biology。
 
 A fact about her, and one that has already changed once.
-关于 Maya 的一个事实，而且已经变过一次了。
+这是关于 Maya 的一个事实，不过已经变过一次了。
 
 What kind of memory is each line? <span class="p6-count">{right} of {ITEMS.length} right</span>
-每一行是哪种 memory？<span class="p6-count">{ITEMS.length} 个里对了 {right} 个</span>
+每一行是哪种 memory？<span class="p6-count">{ITEMS.length} 个对了 {right} 个</span>

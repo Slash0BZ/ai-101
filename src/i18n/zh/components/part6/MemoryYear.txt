@@ -2,7 +2,7 @@ No memory
 没有 memory
 
 Keep every note
-每条都留
+每条都记
 
 Keep one profile
 只留一份 profile
@@ -11,28 +11,28 @@ Chats so far
 聊到第几次
 
 ${v + 1} of ${data.steps.length}, ${data.steps[v].date}
-${data.steps.length} 次里的第 ${v + 1} 次，${data.steps[v].date}
+第 ${v + 1} 次，一共 ${data.steps.length} 次，${data.steps[v].date}
 
 Kind of memory
-Memory 的种类
+用哪种 memory
 
 Nothing is kept. The next chat starts empty.
-什么都不留。下一次对话从空白开始。
+什么都不留，下次聊天又是从零开始。
 
 After each chat the model adds notes. ${lines.length} so far, newest on top here.
-每次对话之后，模型添加记录。目前 ${lines.length} 条，最新的在最上面。
+每次聊完，模型就加几条笔记。现在有 ${lines.length} 条，最新的在最上面。
 
 After each chat the model rewrites one short profile.
-每次对话之后，模型改写一份简短的 profile。
+每次聊完，模型就把这份很短的 profile 重写一遍。
 
 Empty.
-空的。
+什么都没有。
 
 Ask in a new chat
-在新的对话里提问
+开个新的对话来问
 
 Asked in a new chat, right after this one
-就在这次之后，在一个新的对话里问
+这次聊完，马上开个新的对话问它
 
 A right answer:
-正确的回答：
+怎样算对：

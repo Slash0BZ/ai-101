@@ -2,22 +2,22 @@ Search once
 搜一次
 
 One search with the question as typed, three passages.
-照原样把问题搜一次，取三个段落。
+问题原样拿去搜一次，取前三段。
 
 Search in a loop
-循环搜索
+反复搜索
 
 The model chooses each search, up to six.
-每次搜什么由模型决定，最多六次。
+每次搜什么，模型自己定，最多六次。
 
 Send everything
 全部发过去
 
 All ${data.open} passages a student may read, no search.
-学生可以看的 ${data.open} 个段落全发，不搜索。
+学生能看的 ${data.open} 段全发过去，不用搜。
 
 Ten questions, one square each
-十个问题，每个一个方块
+十个问题，一个方块一个
 
 Right
 对
@@ -32,19 +32,19 @@ Student question
 学生的问题
 
  Yellow marks a passage the answer needs.
-黄色标出回答时需要的段落。
+黄色的是回答要用到的段落。
 
 Search {i + 1}
-第 {i + 1} 次搜索
+第 {i + 1} 次搜
 
 See the answer
-看回答
+看看它怎么答
 
 Next step
 下一步
 
 A right answer:
-正确的回答：
+怎样算对：
 
 {run.note} It read {run.sent.toLocaleString('en-US')} tokens.
-{run.note} 它读了 {run.sent.toLocaleString('en-US')} 个 token。
+{run.note} 一共读了 {run.sent.toLocaleString('en-US')} 个 token。

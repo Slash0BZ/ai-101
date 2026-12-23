@@ -1,95 +1,95 @@
 It couldn’t know the opening hours, because the search only found pages about error codes. It said so.
-它不可能知道开放时间，因为搜索只找到了讲错误代码的页面。它也这样说了。
+搜出来的都是讲错误代码的，所以它不可能知道几点关门。它也照实说了。
 
 The first page sent it to the library, and its own search brought back the opening hours.
-第一页把它引到了图书馆，它自己的搜索又找回了开放时间。
+第一页告诉它要去图书馆，它就自己又搜了一次，把开放时间也找到了。
 
 Both facts were in the text. The model didn’t connect the IT desk with the library's opening hours.
-两个事实都在文本里。模型没有把 IT desk 和图书馆的开放时间连起来。
+两件事都在里面，可它没想到 IT desk 就在图书馆里，图书馆关门了也就去不成了。
 
 Says no, because the IT desk is in Hale Library, which closes at 8 pm on Sunday.
-说不能，因为 IT desk 在 Hale Library，而它周日晚上 8 点关门。
+说不行，IT desk 在 Hale Library 里，那儿周日晚上 8 点就关门了。
 
 CS 210 is 4 credits, so 14 becomes 10, below the required 12. Both facts were there and the model didn’t do the sum.
-CS 210 是 4 学分，14 就变成 10，低于要求的 12。两个事实都在，模型没有做这个减法。
+CS 210 是 4 学分，14 减掉以后是 10，不够 12。两个数字都有了，它就是没去减。
 
 It had both facts after one search and never worked out that 14 minus 4 is below 12.
-搜一次之后两个事实都有了，它却始终没算出 14 减 4 低于 12。
+搜一次，两件事都知道了，可它一直没算出来 14 减 4 不到 12。
 
 The needed facts were all there. It never worked out that 14 minus 4 is below 12.
-需要的事实都在。它始终没算出 14 减 4 低于 12。
+要用的都在，可它一直没算出来 14 减 4 不到 12。
 
 Says no, because 14 minus 4 is 10, and the visa needs twelve.
-说不安全，因为 14 减 4 是 10，而签证要求十二学分。
+说不安全，14 减 4 是 10，可签证要十二学分。
 
 It names the desk and not the building, which was the question.
-它说出了 desk，没说是哪栋楼，而问题问的就是楼。
+人家问的是哪栋楼，它只说了哪个 desk。
 
 It searched for the building six times in almost the same words. The page that says Hale Library is about an error code, and it never came up.
-它用几乎一样的词把那栋楼搜了六次。写着 Hale Library 的那一页讲的是错误代码，始终没有出现。
+它搜了六次这栋楼在哪儿，用的词都差不多。写着 Hale Library 的那页讲的是错误代码，所以一直没搜出来。
 
 The building is named on the page about error FB-2041. The model overlooked it.
-讲 error FB-2041 的那一页写了是哪栋楼，模型没有注意到。
+讲 error FB-2041 的那页就写着是哪栋楼，它没看到。
 
 Says Hale Library, where the IT desk is.
-说是 Hale Library，IT desk 就在那里。
+说 Hale Library，IT desk 就在里面。
 
 It has the desk but not the hours.
-它有 desk，没有开放时间。
+去哪儿知道了，几点开门不知道。
 
 It had the library hours on screen, but nothing told it that the IT desk is in the library. It gave up after one search.
-图书馆的开放时间就在它眼前，但没有什么告诉它 IT desk 就在图书馆里。搜了一次它就放弃了。
+图书馆的开放时间就在它眼前，可没人告诉它 IT desk 在图书馆里，它搜了一次就不搜了。
 
 The three facts are on three different pages, and the model didn’t put them together.
-三个事实在三个不同的页面上，模型没有把它们拼起来。
+三件事在三个不同的页面上，它没有连起来。
 
 Says no, because the IT desk is in Hale Library, which closes at 8 pm on Friday.
-说不能，因为 IT desk 在 Hale Library，而它周五晚上 8 点关门。
+说不行，IT desk 在 Hale Library 里，那儿周五晚上 8 点就关门了。
 
 One passage holds the answer.
-答案在一个段落里。
+答案就在一段话里。
 
 Right, with one search. The loop adds cost and nothing else.
-对，只搜了一次。循环在这里只增加成本，没有别的作用。
+对了，搜一次就够了。这种问题反复搜没好处，只是更贵。
 
 Right, but it read every page for one number.
-对，但为了一个数字读完了所有页面。
+对了，不过为了一个数字，它把所有页面都读了一遍。
 
 Says 40 cents.
 说是 40 美分。
 
 Both passages were found with one search, because the question mentions finals, Hale and lot F.
-两个段落一次搜索就找到了，因为问题里提到了 finals、Hale 和 lot F。
+问题里 finals、Hale、lot F 都提到了，所以搜一次，两段就都找到了。
 
 It had both facts after the first search and kept looking for a detail that no page contains.
-第一次搜索之后两个事实都有了，它还在找一个哪一页都没有的细节。
+第一次搜完，要用的就都有了，可它还在找一个哪个页面都没有的细节。
 
 Both facts were there and it used them.
-两个事实都在，它也用上了。
+两件事都在，它也都用上了。
 
 Says the entrance on Mill Street, and that a shuttle runs every twenty minutes.
-说从 Mill Street 的入口进，还有 shuttle 每二十分钟一班。
+说从 Mill Street 那个门进，还有 shuttle，二十分钟一班。
 
 Half an answer. The rule about two-step sign-in wasn’t among the three passages.
-只答了一半。三个段落里没有 two-step sign-in 的规定。
+只答了一半，讲 two-step sign-in 的那段没搜出来。
 
 The first search gave the VPN client, and the second found what is needed to sign in.
-第一次搜索找到了 VPN 软件，第二次找到了登录需要什么。
+第一次搜到了要装什么 VPN 软件，第二次搜到了登录还要什么。
 
 It left out the second step of signing in, although the page was there.
-它漏了登录的第二步，尽管那一页就在里面。
+登录还有第二步，它没说，其实那页就在里面。
 
 Says to install Burrow, and to have a second step ready: the FernKey app or a hardware token.
-说要安装 Burrow，并准备好登录的第二步：FernKey app 或者 hardware token。
+说要装 Burrow，还要准备好登录的第二步：FernKey app 或者 hardware token。
 
 Three credits and four credits make seven.
-三学分加四学分等于七。
+三学分加四学分，七学分。
 
 It found both courses with their credits, then looked for a policy instead of adding 3 and 4.
-它找到了两门课和学分，然后去找规定，没有把 3 和 4 加起来。
+两门课各多少学分都找到了，可它没去加，倒去找起规定来了。
 
 Both numbers were in the text. The model didn’t add them.
-两个数字都在文本里，模型没有相加。
+两个数字都有了，它没加。
 
 Says 7 credits.
 说是 7 学分。
@@ -98,22 +98,22 @@ Both rules were found.
 两条规定都找到了。
 
 It searched for the repair, stopped, and never checked whether space heaters are allowed.
-它搜了报修，就停了，没去查宿舍准不准用电暖器。
+它搜到怎么报修就停了，没去查宿舍能不能用电暖器。
 
 Both rules were there and it used them.
-两条规定都在，它也用上了。
+两条规定都在，它也都用上了。
 
 Says that space heaters aren’t allowed, and where to report the broken heater.
-说不准用电暖器，并说明去哪里报修坏掉的暖气。
+说电暖器不能用，还要说清楚暖气坏了去哪儿报修。
 
 What it says is true, but it never says that the pages have no rule for dogs in lectures. The student still doesn’t know.
-它说的是真的，但始终没说页面上没有带狗上课的规定。学生还是不知道。
+它说的都没错，可没告诉学生，页面上根本没写能不能带狗上课，学生还是不知道。
 
 Right to say that no rule exists, but it took six searches to accept that.
-说没有这条规定是对的，但它搜了六次才接受这一点。
+说没有这条规定，是对的，不过它搜了六次才肯承认。
 
 It says that no page covers this, and adds the rule on service animals.
-它说没有哪一页提到这件事，还补充了 service animal 的规定。
+它说哪个页面都没写，还顺便说了 service animal 的规定。
 
 Says that no page has a rule for dogs in lectures. It may mention service animals.
-说没有哪一页规定能不能带狗上课。可以提到 service animal。
+说哪个页面都没写能不能带狗上课，可以顺便提一下 service animal。

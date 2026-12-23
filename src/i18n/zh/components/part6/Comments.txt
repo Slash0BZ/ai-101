@@ -2,16 +2,16 @@ How to answer
 怎么回答
 
 Search, send the top five
-搜索，发最好的五条
+搜一次，发最像的五条
 
 Read all 40 in advance
-事先读完全部 40 条
+40 条事先全读一遍
 
 Forty student comments
 四十条学生留言
 
  Sorted under {data.labels[hot]}.
-归在“{data.labels[hot]}”。
+归到了“{data.labels[hot]}”。
 
 The model’s answer
-模型的回答
+模型是这么答的

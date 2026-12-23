@@ -1,5 +1,5 @@
 Dinner hours come first, because one comment about them was in the sample. Eleven comments about the internet became “poor signal”, in second place.
-食堂开放时间排在第一，因为样本里有一条提到它。关于网络的十一条留言变成了 “poor signal”，排在第二。
+食堂的开放时间排到了第一，就因为这五条里有一条提到了。抱怨网络的其实有十一条，到这里只剩一句 “poor signal”，排第二。
 
 Counting all 40 gives the clear winner. Second place is wrong, though: four comments were sorted under the wrong topic, such as “open a second register at lunch” under registration. Sorted by hand, food comes second.
-把 40 条全数一遍，第一名很清楚。不过第二名是错的：有四条分错了主题，比如 “open a second register at lunch” 归到了 registration 下面。手工归类的话，第二是 food。
+40 条全数一遍，第一名就很清楚了。不过第二名不对，有四条分错了，比如 “open a second register at lunch” 被分到了 registration。我们自己分的话，第二是 food。
