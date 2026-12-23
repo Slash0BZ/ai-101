@@ -1,14 +1,14 @@
 Tools connected
-连接了多少 tool
+接了多少个 tool
 
 Load every definition
-加载全部 definition
+Definition 全部加载
 
 Tokens read on each model call
-每次调用模型要读的 token
+每次调用模型，要读多少 token
 
 One search tool, plus the ${LOADED} tools it found
-一个搜索 tool，加上它找到的 ${LOADED} 个 tool
+一个搜索 tool，再加上找到的 ${LOADED} 个
 
 In a job with ten model calls, loading everything adds up to {(all * 10).toLocaleString('en-US')} tokens of definitions. Tool search adds {(some * 10).toLocaleString('en-US')}.
-一个要调用十次模型的任务，全部加载的话，光是 definition 就有 {(all * 10).toLocaleString('en-US')} 个 token。用 tool search 是 {(some * 10).toLocaleString('en-US')} 个。
+要是一件事得调用十次模型，全部加载的话，光 definition 就要 {(all * 10).toLocaleString('en-US')} 个 token，用 tool search 只要 {(some * 10).toLocaleString('en-US')} 个。

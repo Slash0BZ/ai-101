@@ -1,11 +1,11 @@
 Seven jobs
-七个任务
+七件事
 
 Job
-任务
+要做的事
 
 Jobs done right
-做对的任务
+做对了几件
 
 {good('flow')} of 7
 7 个里 {good('flow')} 个
@@ -14,16 +14,16 @@ Jobs done right
 7 个里 {good('agent')} 个
 
 Model calls
-模型调用次数
+调用了几次模型
 
 Searched for “{r.flow.query}”, read {r.flow.pages.length || 'no'} {r.flow.pages.length === 1 ? 'page' : 'pages'}, then answered.
-搜索 “{r.flow.query}”，读了 {r.flow.pages.length || '0'} 页，然后回答。
+搜了 “{r.flow.query}”，读了 {r.flow.pages.length || '0'} 页，然后回答。
 
 Used ${r.agent.tools.join(', ')}.
 用了 ${r.agent.tools.join(', ')}。
 
 Used no tools.
-没有用工具。
+一个工具都没用。
 
 What a good result needs:
-好的结果需要：
+怎样才算做对：

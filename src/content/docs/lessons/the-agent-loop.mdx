@@ -21,7 +21,7 @@ A model can't do this in one go. It doesn't know her courses, their prices or th
   answer={2}
 >
   <p>Three times. First it asked for her list of courses, which also names prices and instructors. Then it asked to send the email. After that it was called once more, to tell Maya that it was done. Between the calls, ordinary code ran the tool and added the result to the conversation.</p>
-  <p>That circle is all there is to an agent: a model, some tools and a loop.</p>
+  <p>An agent isn’t much more than that: a model, some tools and a loop.</p>
 </Predict>
 
 ## Watch it work
@@ -30,13 +30,13 @@ An **agent** is a model that works in a loop. It chooses an action, sees the res
 
 <LoopStepper client:load />
 
-Notice three things.
+As you click through, you'll see how it works:
 
 - **The model starts from zero each time.** It gets the whole conversation again on every call, including all earlier results. That's why the token count climbs so quickly.
 - **It writes a reason before it acts.** Mixing reasoning and actions like this is called **ReAct**, short for “reason and act”. The reason steers the next action, and it lets you see where a run went wrong. Newer models often do this in a hidden thinking step.
 - **Nobody wrote down the steps.** The order came from the model. That's what makes agents flexible, and also what makes them unpredictable.
 
-The third run is the one to remember. No step failed and no error appeared. The model counted correctly at the end, reported 10 credits, and didn't notice that this was exactly what Maya had ruled out.
+Look closely at the third run. No step failed and no error appeared. The model counted correctly at the end, reported 10 credits, and didn't notice that Maya had ruled out exactly this.
 
 ## Workflow or agent?
 
@@ -85,9 +85,9 @@ We ran the seven requests ten times each. Move the limit and see what a stricter
 
 <StepLimit client:visible />
 
-With a limit of three calls, 31 runs end well. Raising it to eight brings 6 more good results and 12 more bad ones, and costs a quarter more tokens. A run that has been going for a long time is often a run that is lost.
+With a limit of three calls, 31 runs end well. Raising it to eight brings 6 more good results and 12 more bad ones, and costs a quarter more tokens. If a run has been going for a long time, it has often lost its way.
 
-Look at the yellow squares as well. Those runs ended by themselves, with a confident final message, and the job wasn't done. A step limit protects you from endless loops. It doesn't protect you from wrong answers. <Lesson to="evaluating-agents" /> comes back to these runs.
+Look at the yellow squares as well. Those runs ended by themselves, with a confident final message, and the job wasn't done. So a step limit protects you from endless loops, but not from wrong answers. <Lesson to="evaluating-agents" /> comes back to these runs.
 
 ## Words to know
 

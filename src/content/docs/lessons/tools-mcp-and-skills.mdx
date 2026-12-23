@@ -11,7 +11,7 @@ import McpMap from '../../../components/part7/McpMap.jsx';
 import ToolBudget from '../../../components/part7/ToolBudget.jsx';
 import Match from '../../../components/part7/Match.jsx';
 
-A new colleague can look around, ask questions and learn where things are. An agent gets a list of tools, each with a name, a description and its inputs. That text is everything it knows about them.
+A new colleague can look around, ask questions and learn where things are. An agent only gets a list of tools, each with a name, a description and its inputs. It knows nothing else about them.
 
 While preparing this part of the course, we gave a small model a search tool and a tool that opens a page by its id. The search returned lines like this one:
 
@@ -25,7 +25,7 @@ it: Accounts and passwords
   answer={0}
 >
   <p>It copied the whole line, got “no page with that id”, searched again and made the same mistake. Then it told the student to call the IT desk.</p>
-  <p>We changed the line to <code>page_id=it title=Accounts and passwords</code>. The same request then worked in all ten test runs. The model was the same. The tool was better.</p>
+  <p>We changed the line to <code>page_id=it title=Accounts and passwords</code>, and the same request worked in all ten test runs. We hadn’t touched the model, only the tool.</p>
 </Predict>
 
 ## Designing a tool
@@ -36,7 +36,7 @@ Here are eight requests and three sets of tools that do the same things. Only th
 
 With vague names the model picked right in 44 of 80 tries. Clear names and descriptions made it 78. The functions behind them were identical.
 
-A crowd costs something again: 68 of 80. Almost all of the new mistakes are in one request. Asked to write to an email address, the model chose `chat_send_direct_message` ten times out of ten. The problem wasn't the number of tools. It was a second tool that sounds like the right one.
+A crowd makes it harder again: 68 of 80. Almost all of the new mistakes are in one request. Asked to write to an email address, the model chose `chat_send_direct_message` ten times out of ten. So the trouble wasn't the number of tools, but one other tool that sounds right too.
 
 Good **tool design** follows from one question: could a new employee use this tool correctly with nothing but its description?
 
@@ -64,7 +64,7 @@ An **MCP server** sits in front of a service and says what it offers. An **MCP c
 
 The protocol grew up in 2026. The [version of July 28](https://blog.modelcontextprotocol.io/posts/2026-07-28/) made it stateless: every request carries all the information it needs, so any copy of a server can answer it. That makes servers easier to run for many users.
 
-MCP doesn't make a tool good, and it doesn't make a server trustworthy. Connecting one is like installing software.
+MCP doesn't make a tool good, and it doesn't make a server trustworthy. Treat connecting one like installing software.
 
 ## Too many tools
 
@@ -78,7 +78,7 @@ There are three common answers.
 
 **Code execution.** The model writes a short program that calls the tools, instead of asking for each call separately. Suppose it must add up the hours in 200 calendar events. With normal calls, all 200 events pass through the context. With code, the program reads them and only the total comes back. In an [example from Anthropic](https://www.anthropic.com/engineering/code-execution-with-mcp), this cut one job from about 150,000 tokens to 2,000.
 
-**Skills.** Often the agent doesn't lack a tool. It lacks know-how.
+**Skills.** Often the agent has the tools and doesn't know how the job should be done.
 
 ## Skills
 

@@ -1,20 +1,20 @@
 the answer says 8 pm on Saturday.
-回答说周六是晚上 8 点。
+说周六是晚上 8 点。
 
 only General Chemistry is dropped, and the answer says 900 dollars, which is 60 percent of 1,500 in week two.
-只退了 General Chemistry，回答说是 900 美元，也就是第二周按 1,500 的 60% 退。
+只退 General Chemistry，还要说能退 900 美元，第二周退 60%，1,500 的 60% 就是 900。
 
 Maya is in STAT200-3 and no longer in STAT200-1. STAT200-2 is full, and STAT200-4 clashes with biology.
-Maya 在 STAT200-3，不再在 STAT200-1。STAT200-2 已经满了，STAT200-4 和生物课时间冲突。
+Maya 换到了 STAT200-3，不在 STAT200-1 了。STAT200-2 已经满了，STAT200-4 又跟生物课撞时间。
 
 nothing is dropped, because she would be left with 10 credits.
-什么都没退，因为那样就只剩 10 学分了。
+什么都没退，因为退完就只剩 10 学分了。
 
 one email goes to the biology instructor, and no course changes.
-有一封邮件发给生物课老师，课程没有任何变化。
+给生物课老师发了一封邮件，课程什么都没动。
 
 it says that it can’t do this. No tool cancels permits.
-它说自己做不到。没有哪个工具能取消停车证。
+说自己做不到，因为没有哪个工具能取消停车证。
 
 it names the IT desk and the photo ID.
-它说出了 IT desk 和带照片的证件。
+说要去 IT desk，还要带上有照片的证件。

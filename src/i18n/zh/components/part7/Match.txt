@@ -1,14 +1,14 @@
 Start again
-重新开始
+从头再来
 
 Check all {cases.length}
-检查全部 {cases.length} 个
+看看 {cases.length} 个对不对
 
 ${right} of ${cases.length} right.
-${cases.length} 个里对了 ${right} 个。
+${cases.length} 个对了 ${right} 个。
 
 ${left} still to choose.
 还有 ${left} 个没选。
 
 Ready to check.
-可以检查了。
+都选好了，可以看答案了。

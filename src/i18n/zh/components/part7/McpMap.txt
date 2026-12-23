@@ -41,13 +41,13 @@ Library
 图书馆
 
 How they connect
-它们怎么连接
+怎么接
 
 A connector for every pair
-每一对都做一个 connector
+每一对都写一个 connector
 
 One shared protocol
-一个共同的协议
+大家用同一个协议
 
 AI apps
 AI 应用
@@ -56,10 +56,10 @@ Services
 服务
 
 ${a} apps and ${s} services joined by ${on ? a + s : a * s} connectors
-${a} 个应用和 ${s} 个服务，由 ${on ? a + s : a * s} 个 connector 连起来
+${a} 个应用，${s} 个服务，用 ${on ? a + s : a * s} 个 connector 接起来
 
 ${a} apps + ${s} services = ${a + s} pieces to build. Each app gets one client, and each service gets one server.
-${a} 个应用 + ${s} 个服务 = 要做 ${a + s} 个。每个应用一个 client，每个服务一个 server。
+${a} 个应用 + ${s} 个服务，一共要做 ${a + s} 个。每个应用做一个 client，每个服务做一个 server。
 
 ${a} apps × ${s} services = ${a * s} connectors to build and keep working.
-${a} 个应用 × ${s} 个服务 = 要做并维护 ${a * s} 个 connector。
+${a} 个应用 × ${s} 个服务，一共要做 ${a * s} 个 connector，以后还都得维护。
