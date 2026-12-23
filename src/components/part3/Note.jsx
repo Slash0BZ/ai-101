@@ -22,7 +22,7 @@ export default function Note() {
         <img src={media(`note-${photo}-${note.toLowerCase() || 'none'}.webp`)} width="720" height="480" alt={note ? `The same photo with a paper note that says ${note}` : 'The photo without a note'} />
         <ul>{data.labels.map((l, i) => <li key={l} class={i === top ? 'top' : ''}><span>{l}</span><span class="track"><i style={{ width: `${scores[i] * 100}%` }} /></span><output>{Math.round(scores[i] * 100)}%</output></li>)}</ul>
       </div>
-      <p aria-live="polite">{!note ? 'Six captions to choose from, and the model picks the right one without any doubt.' : fooled ? 'The thing itself is still in full view. The model goes by the note.' : 'This time the photo wins. A motorcycle fills the picture, and the note doesn’t cover much of it.'}</p>
+      <p aria-live="polite">{!note ? 'Six captions to choose from, and the model picks the right one without any doubt.' : fooled ? 'The thing itself is still in full view, but the model believes the note.' : 'This time the photo wins. A motorcycle fills the picture, and the note doesn’t cover much of it.'}</p>
     </figure>
   );
 }

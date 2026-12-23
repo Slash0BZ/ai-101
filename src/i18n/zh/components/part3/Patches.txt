@@ -11,10 +11,10 @@ Question
 问题
 
 Hide the patches
-隐藏 patch
+不看 patch
 
 Show the patches
-显示 patch
+看看 patch
 
 Picture size
 图片大小
@@ -26,10 +26,10 @@ A spring timetable, ${s.w} pixels wide
 春季课程表，宽 ${s.w} 像素
 
 ${s.tokens} image tokens followed by the words of the question
-先是 ${s.tokens} 个图片 token，后面跟着问题里的词
+前面是 ${s.tokens} 个图片 token，后面跟着问题里的词
 
 The model answers: <strong>{a.a}</strong>
 模型的回答：<strong>{a.a}</strong>
 
 Each square is one patch. Real answers from Qwen3.5 4B, asked at each size.
-每个方块是一个 patch。回答来自 Qwen3.5 4B，每种大小都真的问过。
+一个方块就是一个 patch。回答来自 Qwen3.5 4B，每种大小都真的问过一遍。

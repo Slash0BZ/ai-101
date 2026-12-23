@@ -29,7 +29,7 @@ export default function Experts() {
       <div class="p2-key"><b><i class="b" />{text(other).label}</b>{line(other)}</div>
       <Seg label="Compare English with" options={PAIRS} value={other} onChange={(v) => { setOther(v); setAt(null); }} />
       <Slider label="Layer" min={0} max={shown.length - 1} step={1} value={l} onInput={setL} format={(v) => `${shown[v]} of 40`} />
-      <div class="p2-experts" role="img" aria-label={`64 experts. The two texts share ${both} of their 8 favourites`}>
+      <div class="p2-experts" role="img" aria-label={`64 experts. The two texts share ${both} of their 8 favorites`}>
         {Array.from({ length: experts }, (_, e) => <i key={e} class={now ? (now.includes(e) ? 'tok' : '') : `${a.includes(e) ? 'a' : ''} ${b.includes(e) ? 'b' : ''}`} />)}
       </div>
       <p aria-live="polite">{now ? <>For “<strong>{text(side).words[at].trim() || 'space'}</strong>”, this layer runs 6 of its 64 experts. The other 58 do nothing. Tap the word again to see the whole texts.</> : <>Marked are the 8 experts each text uses most in this layer. The two texts have <strong>{both} of 8</strong> in common. Tap a word to see its own experts.</>}</p>

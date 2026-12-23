@@ -5,13 +5,13 @@ Read a clock
 读时钟
 
 Count crossings
-数交点
+数交叉点
 
 Follow a line
-跟着一条线走
+顺着一条线走
 
 Count circles
 数圆圈
 
 Count rows and columns
-数行和列
+数几行几列

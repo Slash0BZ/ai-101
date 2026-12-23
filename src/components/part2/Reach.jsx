@@ -7,7 +7,7 @@ const KINDS = [
   { value: 'window', label: 'Sliding window', see: (r, c) => r - c < 5, work: (n) => Math.min(n, 4096), note: 'Each token sees only the most recent ones. Work stays flat. Older facts can still travel forward from layer to layer, but some get lost.' },
   { value: 'sparse', label: 'Sparse', see: (r, c) => r - c < 3 || PICKED.includes(c), work: (n) => Math.min(n, 2048) + n / 128, note: 'Each token looks at its neighbors and at a selected set of older tokens that seem relevant. The selection itself costs a little.' },
   { value: 'hybrid', label: 'Hybrid', see: (r, c, layer) => (layer === 3 ? true : r - c < 5), work: (n) => (3 * Math.min(n, 4096) + n) / 4, note: 'Most layers are cheap, and every fourth one is full. This picture shows three cheap layers with a full one behind them.' },
-  { value: 'state', label: 'State space', see: (r, c) => r === c, state: true, work: () => 1024, note: 'No looking back at all. Each token updates a fixed-size summary and passes it on. Work and memory stay flat, but the summary has to leave things out.' },
+  { value: 'state', label: 'State space', see: (r, c) => r === c, state: true, work: () => 1024, note: 'No looking back at all. Each token updates a fixed-size summary and passes it on. Work and memory stay flat, but some things have to be left out of the summary.' },
 ];
 const PICKED = [1, 6, 7, 13, 18];
 const LENGTHS = [1000, 4000, 16000, 64000, 256000, 1000000];

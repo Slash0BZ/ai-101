@@ -1,11 +1,11 @@
 What happened to the file on its way to you?
-这个文件到你手里之前经历了什么？
+这个文件到你手里之前，都经历过什么？
 
 What happened
 经历了什么
 
 The picture after: ${c.label}
-处理之后的图片：${c.label}
+后来的图：${c.label}
 
 Label in the file:
 文件里的标签：
@@ -17,7 +17,7 @@ gone
 没了
 
 <strong>Watermark in the pixels:</strong> {c.found ? 'found' : 'not found'}, {c.bits} of 32 bits match
-<strong>像素里的 watermark：</strong>{c.found ? '找到了' : '没找到'}，32 个 bit 里有 {c.bits} 个对上
+<strong>像素里的 watermark：</strong>{c.found ? '找到了' : '没找到'}，32 个 bit 里对上了 {c.bits} 个
 
 Guessing at random matches about 16 of 32 bits. We count 28 or more as found.
-随便猜，32 个 bit 大约能对上 16 个。我们把 28 个或以上算作找到。
+瞎猜的话，32 个 bit 大约也能对上 16 个。对上 28 个以上，我们才算找到。

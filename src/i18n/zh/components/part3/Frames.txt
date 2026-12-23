@@ -1,17 +1,17 @@
 Every frame matches the prompt. Together they’re eight different boats on eight different lakes.
-每一帧都符合 prompt。合在一起，却是八个不同湖上的八条不同的船。
+单看哪一帧都符合 prompt，放在一起就成了八个湖上的八条船。
 
 The boat stays the same boat, but it never sails. Small errors pile up instead: compare the trees and the hills in the first and last frames.
-船还是那条船，却一直没往前走。小误差倒是越积越多：对比第一帧和最后一帧的树和山。
+船倒还是那条船，可一直没往前开。小毛病却越攒越多：看看第一帧和最后一帧的树和山。
 
 Method
 方法
 
 Each frame from scratch
-每一帧都从头画
+每一帧都重新画
 
 Each frame from the last one
-每一帧都从上一帧改
+每一帧都接着上一帧改
 
 Frame ${j + 1} of ${s.n}: a sailboat on a lake
 第 ${j + 1} / ${s.n} 帧：湖上的帆船

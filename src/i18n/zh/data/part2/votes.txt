@@ -2,22 +2,22 @@ Seats
 座位
 
 10 of the 15 attempts agree, and they’re right. The wrong ones scatter over 96, 108 and 2.
-15 次里有 10 次一致，而且是对的。错误的答案散在 96、108 和 2 上。
+15 次里有 10 次答得一样，而且是对的。错的那些有 96，有 108，也有 2。
 
 Water tank
 水箱
 
 12 of the 15 attempts agree. One attempt would nearly always have been enough, and you pay for all 15.
-15 次里有 12 次一致。其实几乎每次只试一遍就够了，你却要付 15 遍的钱。
+15 次里有 12 次答得一样。其实随便试一次基本就对了，你却付了 15 次的钱。
 
 Digits
 数字
 
 Five answers share first place with two votes each. Only two of the 15 attempts are right.
-五个答案并列第一，各得两票。15 次里只有两次是对的。
+五个答案并列第一，各两票。15 次里只有两次是对的。
 
 Calendar
 日历
 
 Fifteen attempts, fifteen different answers, and none of them is right.
-试了十五次，得到十五个不同的答案，没有一个是对的。
+试了十五次，十五个答案都不一样，一个对的都没有。

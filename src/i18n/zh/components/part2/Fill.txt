@@ -20,16 +20,16 @@ ${v} of ${frames.length}
 ${v} / ${frames.length}
 
 All nine words were chosen at the same moment, so none of them could take the others into account.
-九个词是在同一刻选定的，所以谁也没法考虑其他词。
+九个词是同时定下来的，谁也没法照顾谁。
 
 Better, but words that were fixed together still clash.
-好一些了，但同一轮定下的词还是会打架。
+好一点了，不过同一轮定下来的词还是会打架。
 
 With nine passes, each word could react to the ones before it. Notice that the sentence wasn’t filled in from left to right.
-分九轮，每个词都能根据前面定下的词来调整。注意，句子并不是从左往右填的。
+分九轮，每个词都能看着前面定好的词来选。你看，它并不是从左往右填的。
 
 Nine blanks. The text on both sides is already known, which a left-to-right model couldn’t use.
-九个空格。两边的文本都已经知道，从左往右写的模型是用不上右边这段的。
+九个空格。两边的文字都是已知的，换成从左往右写的模型，右边这段就用不上了。
 
 White words are fixed. Outlined words are guesses that can still change.
-白色的词已经定下，带边框的词是猜测，还可能变。
+白字已经定了，带框的还只是猜的，后面可能会变。

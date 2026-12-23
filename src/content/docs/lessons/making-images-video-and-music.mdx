@@ -21,8 +21,8 @@ You type “photo of a red fox sitting on a wooden bridge in a misty forest”. 
   options={['Photos of foxes and bridges that it finds and combines.', 'A blank canvas, which it fills from top to bottom.', 'Random noise, like an old television without a signal.']}
   answer={2}
 >
-  <p>It starts from noise, and removes a little of it at a time until a picture is left. It doesn’t look anything up. What it knows about foxes is in its weights.</p>
-  <p>Different noise gives a different fox. The number that picks the noise is called the <strong>seed</strong>, and the same seed with the same settings gives the same picture again.</p>
+  <p>It starts from noise, and removes a little of it at a time until a picture is left. It doesn’t look anything up. Whatever it knows about foxes is in its weights.</p>
+  <p>Different noise gives you a different fox. The number that picks the noise is called the <strong>seed</strong>, and the same seed with the same settings gives the same picture again.</p>
 </Predict>
 
 ## From noise to picture
@@ -31,7 +31,7 @@ The method is called **diffusion**. In training, the model sees real pictures wi
 
 <Denoise client:load />
 
-Watch the right side during the first steps. The model decides on the layout and the main colors within a few steps, while the left side still looks like static. Details such as fur and wood grain come last.
+Watch the right side during the first steps. The model decides on the layout and the main colors almost at once, while the left side still looks like static. Details such as fur and wood grain come last.
 
 A language model writes from left to right and can't take a word back. A diffusion model works on the whole picture at the same time, from coarse to fine.
 
@@ -49,7 +49,7 @@ How hard should the model follow your words? At each step it makes two predictio
 
 <Dials client:visible />
 
-Look at four things.
+Try a few combinations and you'll notice some patterns.
 
 - **More guidance isn't better.** Very low values ignore the request. Very high values follow it so hard that the picture looks fake.
 - **The seed matters as much as the words.** Before you rewrite a prompt, try it with a few seeds. Otherwise you may be judging your luck.
@@ -76,7 +76,7 @@ To edit a picture, add some noise to it, and let the model remove that noise wit
 
 <Edit client:visible />
 
-There's no good setting. The picture loses its lamps before it gains any snow. This simple method has no way of knowing that you wanted to keep the building and the bicycle. Newer editing models are trained on pairs of pictures with an instruction, and get the original as an input next to the prompt. They keep much more in place, but the test is the same: compare the parts that you didn't ask to change.
+No setting works. The lamps disappear before any snow falls. This simple method has no way of knowing that you wanted to keep the building and the bicycle. Newer editing models are trained on pairs of pictures with an instruction, and get the original as an input next to the prompt. They keep much more in place, but you should check them the same way: compare the parts that you didn't ask to change.
 
 **Inpainting** limits the change to an area that you mark. When the rest must stay identical, as with a product photo or a face, this is the safe choice, because pixels outside the area can be copied from the original.
 
@@ -86,9 +86,9 @@ A video is a row of pictures, so why not make one picture after another? We trie
 
 <Frames client:visible />
 
-Neither works. This is the problem of **video consistency**: the boat has to stay the same boat, and move in a believable way. Video models therefore don't make single frames. They make a block of video at once. The patches now cover a small area over a short time, which OpenAI called [spacetime patches](https://openai.com/index/video-generation-models-as-world-simulators/), and every patch can take all the others into account.
+Neither works. This is the problem of **video consistency**: the boat has to stay the same boat, and move in a believable way. That's why video models don't make single frames. They make a block of video at once. The patches now cover a small area over a short time, which OpenAI called [spacetime patches](https://openai.com/index/video-generation-models-as-world-simulators/), and every patch can take all the others into account.
 
-That's expensive, and it explains what you see in products. In December 2026, [Muse Video 2](https://www.sandbase.ai/blog/december-2026-video-model-leaderboard-2026/) makes clips of 4 to 30 seconds for about 8 cents a second, and [Gemini Omni Flash](https://ai.google.dev/gemini-api/docs/omni) extends a clip in pieces of 10 seconds. Longer films are put together from clips. When you check a video, look for the things that a single frame can't show: objects that change when they pass behind something, hands, liquids, and the number of people in a crowd.
+That's expensive, which is why the products you see have length limits. In December 2026, [Muse Video 2](https://www.sandbase.ai/blog/december-2026-video-model-leaderboard-2026/) makes clips of 4 to 30 seconds for about 8 cents a second, and [Gemini Omni Flash](https://ai.google.dev/gemini-api/docs/omni) extends a clip in pieces of 10 seconds. Longer films are put together from clips. When you check a video, look for the things that a single frame can't show: objects that change when they pass behind something, hands, liquids, and the number of people in a crowd.
 
 Some researchers see video models as a step toward models that understand how the world behaves. That's the topic of <Lesson to="world-models" />.
 
@@ -103,7 +103,7 @@ The same recipe works for sound. [Stable Audio 3](https://arxiv.org/abs/2605.179
 | Music | Noise or a starting token, a style, lyrics | Short slices of sound | Structure over minutes, such as a returning chorus |
 | Speech | Text and a sample of a voice | Short slices of sound | See <Lesson to="voice" /> |
 
-Music is also where the question of training data is being fought hardest. Suno released its [v6 models](https://en.wikipedia.org/wiki/Suno_(platform)) in September 2026 with licenses from Warner Music and BMG. Nine days later, Universal and Sony sued over them. If your product uses generated media, ask what the model was trained on and what the license lets you do. <Lesson to="privacy-copyright-and-the-law" /> goes further.
+The fight over training data is at its fiercest in music. Suno released its [v6 models](https://en.wikipedia.org/wiki/Suno_(platform)) in September 2026 with licenses from Warner Music and BMG. Nine days later, Universal and Sony sued over them. If your product uses generated media, ask what the model was trained on and what the license lets you do. <Lesson to="privacy-copyright-and-the-law" /> goes further.
 
 ## Was this made by a machine?
 
@@ -113,9 +113,9 @@ We put a simple version of both into a generated picture. Then we did to it what
 
 <Mark client:visible />
 
-A mark that you find is good evidence. **A missing mark proves nothing**, as the last example shows. Our watermark is a simple, older one. Those in products are built to survive cropping and compression, but [redrawing the picture with an image model can still remove a watermark](https://arxiv.org/abs/2306.01953), and many open models add none.
+If you find a mark, that's good evidence. **If you don't, that proves nothing**, as the last example shows. Our watermark is a simple, older one. Those in products are built to survive cropping and compression, but [redrawing the picture with an image model can still remove a watermark](https://arxiv.org/abs/2306.01953), and many open models add none.
 
-Marking is now also a legal matter. In the EU, [providers must mark generated content](https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems) in a way that machines can read, and anyone who publishes a deepfake must say so. The rules started in August 2026, with time until December for systems that already existed.
+The law now cares about this too. In the EU, [providers must mark generated content](https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems) in a way that machines can read, and anyone who publishes a deepfake must say so. The rules started in August 2026, with time until December for systems that already existed.
 
 ### Deepfakes
 

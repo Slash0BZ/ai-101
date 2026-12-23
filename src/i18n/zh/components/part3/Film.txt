@@ -1,5 +1,5 @@
 Twelve seconds of a street. A green car passes, then a cyclist in under a second, then a yellow car, then a white car.
-街上的十二秒。先是一辆绿车，接着骑车的人不到一秒就过去了，然后是黄车，最后是白车。
+街上的十二秒。先开过一辆绿车，接着骑车的人不到一秒就过去了，然后是黄车，最后是白车。
 
 Frames
 帧数

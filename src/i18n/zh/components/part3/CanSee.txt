@@ -14,4 +14,4 @@ The model
 模型说
 
 White squares are right answers. Tap a square to see the picture and the answer.
-白色方块是答对的。点一个方块，看图片和回答。
+白色的方块是答对的。点一个，看看图和它的回答。

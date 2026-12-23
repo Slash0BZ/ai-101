@@ -14,7 +14,7 @@ import Film from '../../../components/part3/Film.jsx';
 import Story from '../../../components/Story.astro';
 import Note from '../../../components/part3/Note.jsx';
 
-A student sends the assistant a photo of the timetable on the wall and asks which room Chemistry 120 is in. The assistant answers “Hale 214”. That room is on the timetable, one line above the right one.
+A student sends the assistant a photo of the timetable on the wall and asks which room Chemistry 120 is in. The assistant answers “Hale 214”. That room is on the timetable, but it's one line above the right one.
 
 <Predict client:load
   question="What is the most likely reason?"
@@ -32,10 +32,10 @@ Change the size of the picture and watch what the model can still answer.
 
 <Patches client:load />
 
-The price of detail is tokens. At 192 pixels wide the picture costs 24 tokens, and at full size 1,260. In between, two things are worth noticing.
+You pay for detail in tokens. At 192 pixels wide the picture costs 24 tokens, and at full size 1,260. Try the sizes in between and you'll see two things.
 
-- **The model doesn't say that it can't read something.** At 256 pixels it answers “Oral 306”, and at 320 pixels it changes room 12 to room 10. Both sound certain.
-- **More pixels stop helping at some point.** From 448 pixels on, every answer is right, and the rest of the money buys nothing. It depends on the smallest thing that you need to read.
+- **The model doesn't tell you when it can't read something.** At 256 pixels it answers “Oral 306”, and at 320 pixels it changes room 12 to room 10. It sounds certain both times.
+- **More pixels stop helping at some point.** From 448 pixels on, every answer is right, so anything you spend beyond that is wasted. Where that point lies depends on the smallest thing you need to read.
 
 Every company has its own rule for counting. In August 2026, Claude counted [one token for every 28 × 28 pixels](https://www.digitalapplied.com/blog/multimodal-input-billing-reference), and Gemini counted 258 tokens for each tile of a large picture. Many services also shrink pictures above some limit without telling you. If the small print matters, crop to the part you need and send that.
 
@@ -51,13 +51,13 @@ Guess first: is it harder to read a clock or to count circles? We gave one small
 
 <CanSee client:visible />
 
-The model reads every chart, and almost every clock. Counting is shaky from seven upward. Every wrong count is exactly one too low, which is the kind of error that nobody notices. When it misreads the clock at ten to two, it says ten to three, the same mistake a child makes.
+The model reads every chart, and almost every clock. Counting is shaky from seven upward. Every wrong count is exactly one too low, which is the kind of mistake nobody notices. When it misreads the clock at ten to two, it says ten to three, as a child might.
 
-As in <Lesson to="how-models-fail" />, the skill is uneven, and your own sense of what is hard doesn't predict it. Counting many similar things and following one line through a tangle are common weak spots. When a count matters, use ordinary image-processing code or a model made for finding objects.
+As in <Lesson to="how-models-fail" />, the skill is uneven, and your own sense of what's hard doesn't predict it. Models often struggle to count many similar things, or to follow one line through a tangle. When a count matters, use ordinary image-processing code or a model made for finding objects.
 
-These results have a date. In a [well-known study](https://arxiv.org/abs/2407.06581) from 2024, the best models of the time often failed to count how many times two lines cross. Clocks moved even faster. On a harder test with unusual clock faces, the best model read [50% of the clocks](https://www.humai.blog/the-ai-paradox-of-2026-gold-medals-at-the-math-olympiad-coin-flips-at-the-clock-face/) in March 2026. By December, the best one reached [88%, and people average 91%](https://clockbench.ai/).
+Results like these don't last. In a [well-known study](https://arxiv.org/abs/2407.06581) from 2024, the best models of the time often failed to count how many times two lines cross. Clocks moved even faster. On a harder test with unusual clock faces, the best model read [50% of the clocks](https://www.humai.blog/the-ai-paradox-of-2026-gold-medals-at-the-math-olympiad-coin-flips-at-the-clock-face/) in March 2026. By December, the best one reached [88%, and people average 91%](https://clockbench.ai/).
 
-So a list of things that models can't see goes out of date within months. Keep a small set of your own pictures, and run it again when the model changes.
+So any list of things that models can't see is out of date within months. Keep a small set of your own pictures instead, and run it again when the model changes.
 
 <Story year="2021" title="The apple that became an iPod">
 
@@ -71,7 +71,7 @@ To a model, words in a picture are part of the picture. Someone can use that on 
 
 ## Reading documents
 
-Much of the world’s information is in scans, PDFs and photos of forms. There are two ways to get it out.
+Much of the world’s information is stuck in scans, PDFs and photos of forms. There are two ways to get it out.
 
 **OCR**, optical character recognition, finds letters and returns text. **Document parsing** goes further. It returns the structure as well: which number is in which column, which box is ticked, and what belongs together. Vision-language models are good at this, and small specialized ones, such as [PaddleOCR-VL](https://imgtotable.com/blog/recent-ocr-model-updates-2026-oct-to-dec) with 0.9 billion parameters, do it cheaply for millions of pages.
 
@@ -89,7 +89,7 @@ An answer in words is hard to check. It's easier when the model shows where it l
 
 <Point client:visible />
 
-The boxes for real things are very good. Then ask for the scissors. The question said that there were scissors, so the model found some. Ask first whether the thing is there at all, and draw the box second.
+The boxes for real things are very good. Now ask for the scissors. There are none, but since the question assumed there were, the model found some. So first ask whether the thing is there at all, and only then ask for a box.
 
 Grounding is also how an agent finds the button that it should click. See <Lesson to="computer-use" />.
 
@@ -103,11 +103,11 @@ The cyclist crosses the picture in less than a second. With one frame every 2 or
 
 So before you trust “that did not happen” about a video, ask how many frames the model received. A common default is one frame a second.
 
-Sound is a separate input. A model that gets only frames can't know what was said. Some models take the sound track too, which you should check before you build a meeting summary on one.
+Sound is a separate input. A model that gets only frames can't know what was said. Some models take the sound track too, so check that before you build a meeting summary on one.
 
 ## Which test would you trust?
 
-The registry receives 3,000 scanned forms a month. Two coding agents each report that their reader is ready.
+The registry receives 3,000 scanned forms a month. Two coding agents each report that their form reader is ready.
 
 <Judge client:visible
   setup="Both reports are honest. One of them doesn’t support its conclusion. Which one?"

@@ -1,26 +1,26 @@
 Nothing
-什么也没发生
+什么都没动
 
 Straight from the image model.
-直接来自图像模型。
+图像模型刚做出来的样子。
 
 Posted on a website
 发到了网站上
 
 The site saved a new copy and dropped the label. Many sites do.
-网站重新保存了一份，把标签丢了。很多网站都这样。
+网站自己重新存了一份，标签就没了。很多网站都这样。
 
 Someone took a screenshot
 有人截了图
 
 A screenshot copies the pixels and nothing else.
-截图只复制像素，别的什么都不带。
+截图只留下像素，别的都带不走。
 
 Shrunk to half size
 缩小了一半
 
 The pattern was tied to the exact pixel grid. Shrinking mixes neighboring pixels, and the pattern is lost.
-图案和精确的像素网格绑在一起。缩小会把相邻的像素混在一起，图案就没了。
+这层图案是跟每个像素的位置绑在一起的。一缩小，旁边的像素混到了一起，图案就没了。
 
 Cropped at the edges
 裁掉了边缘

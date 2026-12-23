@@ -1,26 +1,26 @@
 Reader
-读取方式
+怎么读
 
 Classic OCR
 传统 OCR
 
 Model: copy the page
-模型：照抄整页
+模型：整页照抄
 
 Model: fill in fields
-模型：填写字段
+模型：填字段
 
 A scanned fee statement for Maya Okafor. The library fine is crossed out by hand, the total of 2,992.50 is corrected to 2,980.00, the box for three parts is ticked, and a stamp says received 14 December 2026.
 Maya Okafor 的一份费用单扫描件。图书馆罚款用笔划掉了，总额 2,992.50 改成了 2,980.00，“分三期”的框打了勾，还有一个章写着 2026 年 12 月 14 日收到。
 
 Tap every line that you wouldn’t trust.
-点出每一行你信不过的内容。
+哪一行你信不过，就点哪一行。
 
 Check my reading
-检查我的判断
+看看判得对不对
 
 You caught {found} of {wrong.length}{false_ ? `, and flagged ${false_} that ${false_ > 1 ? 'are' : 'is'} fine` : ''}.
-{wrong.length} 处错误你找到了 {found} 处{false_ ? `，还有 ${false_} 处其实没问题` : ''}。
+{wrong.length} 处错误，你抓到了 {found} 处{false_ ? `，还有 ${false_} 处其实没错` : ''}。
 
 Every line is right{false_ ? ', so your flags were false alarms' : ''}.
-每一行都是对的{false_ ? '，你标出来的都是误报' : ''}。
+每一行都没错{false_ ? '，你冤枉它了' : ''}。

@@ -5,22 +5,22 @@ Reading corner
 阅读角
 
 The finished picture
-完成的图片
+画好的图
 
 The noisy picture before step ${STEPS[n] + 1}
-第 ${STEPS[n] + 1} 步之前的噪点图
+第 ${STEPS[n] + 1} 步之前，满是噪点的图
 
 What the model is given
-交给模型的图
+给模型看的
 
 The model’s guess at step ${STEPS[n] + 1}
-模型在第 ${STEPS[n] + 1} 步的猜测
+第 ${STEPS[n] + 1} 步，模型猜的样子
 
 Nothing left to remove
-已经没有噪点可去了
+没有噪点可去了
 
 What it thinks is under the noise
-它认为噪点下面是什么
+它觉得噪点底下是什么
 
 Step
 步数
@@ -38,13 +38,13 @@ Play
 播放
 
 The guess is only a blur, but the bright and dark areas are already close to their final places.
-猜测还是一团模糊，但明暗的位置已经接近最终结果。
+猜出来的还是糊成一片，但哪里亮、哪里暗，已经跟最后差不多了。
 
 Shapes settle. The layout is mostly fixed by now.
-形状稳定下来，构图基本定了。
+形状定下来了，构图基本不会再变。
 
 Thirty steps from pure noise.
-从纯噪点出发，走了三十步。
+从一片噪点开始，一共走了三十步。
 
 Only texture and fine detail are still changing.
-只剩纹理和细节还在变。
+只剩纹理和一些小细节还在动。

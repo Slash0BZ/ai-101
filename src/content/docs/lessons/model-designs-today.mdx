@@ -11,17 +11,17 @@ import Reach from '../../../components/part2/Reach.jsx';
 import Loops from '../../../components/part2/Loops.jsx';
 import Fill from '../../../components/part2/Fill.jsx';
 
-A model released in December 2026 is called Qwen4-35B-A3B. The name is a description: 35 billion weights in the core of the model, and 3 billion of them active for each token.
+A model released in December 2026 is called Qwen4-35B-A3B. The name tells you what it is: 35 billion weights in the core of the model, and 3 billion of them active for each token.
 
 <Predict client:load
   question="What are the other 32 billion weights doing while one token is processed?"
   options={['Nothing. They wait for tokens that need them.', 'They check the answer of the 3 billion.', 'They hold the text so far.']}
   answer={0}
 >
-  <p>They sit in memory and do no work for this token. The next token may use some of them. The model knows as much as a large one and computes about as much as a small one.</p>
+  <p>They sit in memory and do no work for this token, though the next one may use some of them. So the model knows as much as a large one and computes about as much as a small one.</p>
 </Predict>
 
-Almost every new design has the same aim: less work for each token, without losing quality. There are only a few places to save.
+Almost every new design is trying to do less work for each token without losing quality. There are only a few places to save.
 
 ## Use only part of the model: mixture of experts
 
@@ -31,9 +31,9 @@ The model in this figure has 64 experts in each layer and uses 6 for each token.
 
 <Experts client:visible />
 
-Move the layer slider with Spanish selected. In the first and the last layers, the two languages use different experts. In the middle, around layer 16, they share 7 of their 8 favourites. Now switch to Python: the overlap stays small. In the middle layers this model seems to sort by meaning, and at both ends by the form of the text.
+Move the layer slider with Spanish selected. In the first and the last layers, the two languages use different experts. In the middle, around layer 16, they share 7 of their 8 favorites. Now switch to Python: the overlap stays small. The middle layers of this model seem to sort by meaning, and the layers at both ends by the form of the text.
 
-An expert isn't a specialist that you could name, such as “the biology expert”. The router learned its choices, and most experts have no obvious subject.
+Don't expect to find a “biology expert” in there. The router learned its choices by itself, and most experts have no obvious subject.
 
 **What it means for you:** an MoE model is fast for its size, but all its weights still have to fit in memory. Look at the total to see which hardware you need, and at the active number to judge speed.
 
@@ -67,7 +67,7 @@ Try one pass first, then three, then nine.
 
 <Fill client:visible />
 
-This is the central trade-off. Fewer passes are faster, and words that are fixed at the same moment can't adapt to each other.
+That's the trade-off with this design. Fewer passes are faster, but words that are fixed at the same moment can't adapt to each other.
 
 Google’s [DiffusionGemma](https://ai.google.dev/gemma/docs/diffusiongemma/model_card) works on 256 tokens at a time with up to 48 passes, and Google reports more than 1,100 tokens per second on one graphics card. It also publishes the price of that speed: 69% on a competition math test, against 88% for the ordinary model of the same size. Inception reports a similar speed for [Mercury 2.5](https://inceptionlabs.ai/blog/introducing-mercury-2-5).
 
@@ -86,9 +86,9 @@ Many jobs for a language model are only choices. Is this message spam? Which tea
 
 The first one to get wide attention was [Jev](https://openrouter.ai/blog/insights/what-is-jev/), from the company TypeSafe, in September 2026. It's meant to be **calibrated**, which means that of all the cases it rates at 0.9, about 90% are right. You can then let software act above a limit and send the rest to a person. Its maker hasn't published how it is built, so test the calibration on your own cases.
 
-## Reading a design line
+## Reading the design line
 
-Announcements mention these ideas in one dense line. Here are four from the last months of 2026.
+Announcements squeeze these ideas into one dense line. Here are four from the last months of 2026.
 
 | Model | Design line | In plain words |
 | --- | --- | --- |

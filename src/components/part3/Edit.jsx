@@ -8,7 +8,7 @@ const NOTE = [
   'Still summer. Only small details have moved.',
   'Still no snow, but the roof has changed and the lamps by the door are gone.',
   'The first snow lies on the pavement. The bicycle is now a different one, and a fir tree has appeared.',
-  'Winter at last. It’s also another building, and the bench is gone.',
+  'Winter at last. But now it’s another building, and the bench is gone.',
 ];
 
 export default function Edit() {
