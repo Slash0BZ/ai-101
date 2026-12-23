@@ -13,29 +13,29 @@ import Photos from '../../../components/part2/Photos.jsx';
 import Story from '../../../components/Story.astro';
 import Analogy from '../../../components/part2/Analogy.jsx';
 
-A student types “My laptop won't start”. The help page is called “The computer is not turning on”. The two share no important word, yet a good search finds the page.
+A student types “My laptop won't start”. The help page is called “The computer is not turning on”. The two have no important word in common, yet a good search finds the page.
 
-It works because a model has turned both texts into numbers, and the numbers are close. You can ask such a model how alike any two sentences are.
+That's because a model has turned both texts into numbers, and the numbers are close. You can ask such a model how alike any two sentences are.
 
 <Predict client:load
   question="Which pair does the model find more alike?"
   options={['“The patient is allergic to penicillin” and “The patient is not allergic to penicillin”', '“My laptop won\'t start” and “The computer is not turning on”', 'About the same']}
   answer={0}
 >
-  <p>The two sentences about penicillin score 0.95 out of 1. The two about the laptop score 0.67. The model measures what a text is about, and both patients are about the same thing. It’s a poor judge of whether two texts agree.</p>
+  <p>The two sentences about penicillin score 0.95 out of 1. The two about the laptop score 0.67. The model measures what a text is about, and both of the first two are about a patient and penicillin. It’s bad at noticing that they say opposite things.</p>
 </Predict>
 
 ## Meaning as a list of numbers
 
 An **embedding** is a list of numbers that stands for the meaning of a text. A list of numbers is also called a **vector**, and the number of entries is its **dimension**. The small model in this lesson gives every text 384 numbers, whether it is one word or a paragraph. Larger models use about 1,000 to 4,000.
 
-Nobody decides what each number means. During training the model saw many pairs of texts that belong together, such as a question and its answer. It adjusted itself until such pairs got similar numbers and random pairs didn't.
+Nobody decides what each number means. During training the model saw many pairs of texts that belong together, such as a question and its answer, and it adjusted itself until those pairs got similar numbers and random pairs didn't.
 
 Guess how alike each pair is before you look.
 
 <Pairs client:visible />
 
-Keep three of these in mind. The model is good at spotting the **same topic in different words**. It's weak on **small words that change everything**: “not”, “am” or “pm”, who bit whom. And it only knows **the languages it was trained on**.
+The model is good at spotting the **same topic in different words**. It's weak on **small words that change everything**: “not”, “am” or “pm”, who bit whom. And it only knows **the languages it was trained on**.
 
 ## Measuring closeness
 
@@ -43,9 +43,9 @@ Think of each embedding as an arrow. Two texts are alike when their arrows point
 
 <Angle client:visible />
 
-The figure has two dimensions and the real arrows have hundreds, but the calculation is the same.
+The real arrows have hundreds of dimensions instead of two, but the calculation is the same.
 
-There's no fixed score that means “similar”. One model puts unrelated texts near 0, and another puts them near 0.6. Compare scores from the same model with each other, and choose any cutoff by testing it on your own examples.
+There's no fixed score that means “similar”. One model puts unrelated texts near 0, and another puts them near 0.6. So only compare scores from the same model, and if you need a cutoff, test it on your own examples.
 
 ## A space with directions
 
@@ -53,7 +53,7 @@ If every text has a position, then all texts together form a **semantic space**,
 
 <Animals client:visible />
 
-We gave the model only the names. That sharks are dangerous and live in the sea was learned from text. Some directions are clean and others are muddled, so check a direction on known cases before you rely on it.
+We gave the model only the names. It had picked up from text that sharks are dangerous and live in the sea. Some directions are clean and others are muddled, so check a direction on known cases before you rely on it.
 
 <Story year="2013" title="King minus man plus woman">
 
@@ -61,17 +61,17 @@ This is the most famous sum in the field. Take the vector of “king”, subtrac
 
 <Analogy client:visible />
 
-The [usual code removes the words you put in](https://www.arxiv.org/pdf/1905.09866) before it answers, and the famous examples rarely mention it. Directions do carry meaning. When a demo looks perfect, ask what it wasn't allowed to show.
+The [usual code removes the words you put in](https://www.arxiv.org/pdf/1905.09866) before it answers, and people who show the famous examples rarely mention it. Directions do carry meaning. But when a demo looks perfect, ask what it wasn't allowed to show.
 
 </Story>
 
 ## Pictures in the same space
 
-Nothing limits this idea to text. A **multimodal embedding** model places pictures and text in one space, so a caption lands near a matching photo. Pick a caption and see which photo comes first.
+You can do this with more than text. A **multimodal embedding** model places pictures and text in one space, so a caption lands near a matching photo. Pick a caption and see which photo comes first.
 
 <Photos client:visible />
 
-Nobody labelled these photos for the search. The model is CLIP, a design OpenAI published in 2021, which was trained on pictures from the web together with the text beside them. The same idea is used when an image generator follows your words.
+Nobody labelled these photos for the search. The model is CLIP, a design OpenAI published in 2021, and it was trained on pictures from the web together with the text beside them. Image generators use the same idea to follow your words.
 
 Newer models go further. [Gemini Embedding 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/), released in March 2026, puts text, images, video, audio and documents into one space of 3,072 dimensions. You can search a video archive by typing a sentence.
 
@@ -87,7 +87,7 @@ Newer models go further. [Gemini Embedding 2](https://blog.google/innovation-and
 
 Before you choose an embedding model, check that it covers your languages and your kind of data. Embeddings from two models can't be compared, even if they have the same length. If you change the model, you have to embed everything again.
 
-Language models also start this way. The first thing a chat model does with each token is look up its embedding. What happens after that is the subject of <Lesson to="attention-and-the-transformer" />.
+Language models start this way too. The first thing a chat model does with each token is look up its embedding. <Lesson to="attention-and-the-transformer" /> picks up from there.
 
 ## Which plan is safe?
 
@@ -98,8 +98,8 @@ A clinic receives hundreds of messages a day, and many are repeats. Two coding a
   a={{ title: 'Plan A', lines: ['Compare each new message with the ones from the last week.', 'If the similarity is above 0.95, treat it as a repeat and delete the newer one.', 'In a test, this removed 31 percent of the messages.'] }}
   b={{ title: 'Plan B', lines: ['Compare each new message with the ones from the last week.', 'Show the three closest ones beside it, and let the staff merge them with one click.', 'In a test, staff merged 24 percent of the messages.'] }}
   broken="a"
-  why="“My appointment is at 9 am” and “My appointment is at 9 pm” score about 0.98. Plan A would delete the correction and keep the mistake. The 31 percent only counts what was removed, not what was removed wrongly."
-  tell="a similarity score that makes a final decision by itself. Embeddings are good at finding candidates. Something else has to decide."
+  why="“My appointment is at 9 am” and “My appointment is at 9 pm” score about 0.98. If a patient writes again to correct the time, Plan A deletes the correction and keeps the mistake. The 31 percent only counts what was removed, not what was removed wrongly."
+  tell="a similarity score that makes a final decision by itself. Embeddings are good at finding candidates, but something else has to decide."
 />
 
 ## Words to know

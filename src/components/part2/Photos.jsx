@@ -4,7 +4,7 @@ import data from '../../data/part2/photos.json';
 const files = import.meta.glob('../../data/part2/photo-*.webp', { eager: true, import: 'default' });
 const src = (n) => files[`../../data/part2/photo-${n}.webp`].src;
 const ALT = { cat: 'A tabby cat', coffee: 'A cup of coffee', rocket: 'A rocket lifting off', coins: 'Rows of old coins', motorcycle: 'A motorcycle in a garage', galaxies: 'Galaxies in deep space', moon: 'Craters on the moon', grass: 'A lawn from above' };
-const NOTE = { 'a dog': 'There’s no dog here, so nothing scores well. The search still has a first place: something is always closest. The low score is the only warning.', money: 'Right, but only just. The lawn is close behind.', 'something warm to drink': 'The caption never says “coffee”.' };
+const NOTE = { 'a dog': 'There’s no dog here, so nothing scores well. The search still picks a winner, because something is always closest. Only the low score warns you.', money: 'Right, but only just. The lawn is close behind.', 'something warm to drink': 'The caption never says “coffee”.' };
 
 export default function Photos() {
   const [c, setC] = useState(1);

@@ -1,26 +1,26 @@
 The step was too big and the weight flew off the chart. In a real run, the loss shoots up and the run is ruined.
-步子太大，weight 直接飞出了图外。在真正的训练里，loss 会猛涨，整次训练就废了。
+步子太大，weight 直接飞出图外了。真训练的时候，loss 会一下子冲上天，这次训练就白做了。
 
 It has settled in the shallow valley. Every small step from here leads uphill, so it stays, although a better valley exists.
-它停在了浅谷。从这里迈任何一小步都是上坡，所以它不动了，尽管旁边就有更好的谷。
+它停在浅谷里了。从这儿往哪边迈一小步都是上坡，所以它不动了，其实旁边还有个更深的谷。
 
 It has settled in the deep valley. This is the best this curve offers.
-它停在了深谷。这是这条曲线上最好的位置。
+它停在深谷里了，这条曲线上没有比这更低的地方。
 
 It keeps jumping across the valley. The steps are too big to settle.
-它在谷的两边跳来跳去。步子太大，停不下来。
+它在谷的两边来回跳，步子太大，停不下来。
 
 The dot is one weight, and the height is the loss. Take a few steps, then start over with another step size.
-圆点是一个 weight，高度是 loss。先走几步，再重来，换一个步长试试。
+圆点是一个 weight，高度就是 loss。先走几步，再重来，换个步子试试。
 
 Each step goes downhill, and it’s longer where the slope is steep.
-每一步都往坡下走，坡越陡，步子越长。
+每一步都是往下走，坡越陡，步子就越大。
 
 Loss curve. The weight is ${w.toFixed(2)} and the loss is ${f(w).toFixed(2)}
 Loss 曲线。Weight 是 ${w.toFixed(2)}，loss 是 ${f(w).toFixed(2)}
 
 Step size (learning rate)
-步长（learning rate）
+步子多大（learning rate）
 
 Take a step
 走一步

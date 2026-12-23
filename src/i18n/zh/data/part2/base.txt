@@ -1,44 +1,44 @@
 A fact
-一个事实
+一个常识
 
 It writes a list of quiz questions. “Paris” even turns up in one of them, and still it doesn’t answer.
-它写了一串问答题。其中一次连 “Paris” 都出现了，它还是没有回答。
+它写了一串问答题。有一次连 “Paris” 都写出来了，可还是没回答你。
 
 It answers at once, and then invents a misconception that nobody has. Post-training gives manners, not accuracy.
-它立刻回答了，然后又编出一个根本没人有过的“误解”。Post-training 教的是礼貌，不是准确。
+马上就答了，接着又编了个谁也没有过的“误解”。Post-training 教的是礼貌，不是准确。
 
 A how-to
-怎么做某事
+怎么做一件事
 
 It writes an article about boiling eggs that never gets to the point.
-它写了一篇关于煮鸡蛋的文章，始终没说到正题。
+写了一大篇煮鸡蛋的文章，就是不说正题。
 
 It gives the times in a list. The headings and the cheerful “Okay” also come from post-training.
-它把时间列成清单。那些小标题和热情的 “Okay” 也是 post-training 教出来的。
+时间都列好了。小标题和那句热情的 “Okay”，也是 post-training 教出来的。
 
 An email
 一封邮件
 
 It takes the request for part of a longer text, about a poem in one run and as homework in the other.
-它把请求当成一篇更长文本的一部分：一次写到了一首诗，另一次当成了作业。
+它以为你这句话是一篇长文里的一段，一次扯到了一首诗，另一次当成了作业。
 
 It offers several versions with blanks to fill in, which is more than you asked for.
-它给了好几个版本，还留了空让你填，比你要的还多。
+一下给了好几个版本，还留了空让你填，比你要的还多。
 
 A problem
-一个故障
+出了个问题
 
 It writes a forum thread, with invented users who have the same problem.
-它写了一个论坛帖子，还编出几个遇到同样问题的用户。
+写了个论坛帖子，还编出几个碰到同样问题的网友。
 
 It gives steps to follow, with the easiest ones first.
-它给出了可以照着做的步骤，最简单的排在前面。
+给了一步步的办法，最简单的放在最前面。
 
 A translation
 一句翻译
 
 It writes a worksheet with more exercises. The translation never comes.
-它写了一张练习题，题目越来越多，翻译却始终没出现。
+写了张练习卷，题越出越多，就是不翻译。
 
 It translates correctly. In the second run, the “more formal” version is the same sentence again.
-翻译是对的。第二次里，所谓 “more formal” 的版本其实就是同一句话。
+翻译是对的。不过第二次那个 “more formal” 的版本，其实跟前面是同一句。

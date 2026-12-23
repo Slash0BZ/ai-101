@@ -32,7 +32,7 @@ export default function Weights() {
           );
         })}
       </div>
-      <p aria-live="polite">{right === 6 ? 'All six are right. These three numbers now hold a rule that nobody wrote down: a link is suspicious unless you know the sender.' : 'A total above zero means spam. If a message is wrong, ask which of its inputs should count for more, or against.'}</p>
+      <p aria-live="polite">{right === 6 ? 'All six are right. These three numbers now hold a rule that nobody wrote down: don’t trust a link unless you know the sender.' : 'A total above zero means spam. If a message is wrong, ask which of its inputs should count for more, or against.'}</p>
     </figure>
   );
 }

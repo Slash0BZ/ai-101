@@ -11,7 +11,7 @@ import Rater from '../../../components/part2/Rater.jsx';
 import Refuse from '../../../components/part2/Refuse.jsx';
 import Character from '../../../components/part2/Character.jsx';
 
-After pretraining, a model can continue any text and has no idea that you want something from it. The stage that turns it into an assistant is called **post-training**. It uses far less text than pretraining, and it decides most of what you notice when you use the model.
+After pretraining, a model can continue any text, but it has no idea that you want something from it. The stage that turns it into an assistant is called **post-training**. It uses far less text than pretraining, yet it decides most of what you notice when you use the model.
 
 <Predict client:load
   question="A model has read a large part of the internet and has had no other training. You type “What is the capital of France?” What does it write?"
@@ -39,21 +39,21 @@ SFT teaches by imitation, so it can only be as good as its examples. It's also h
 
 ## Learning from choices: RLHF
 
-This is the idea behind **reinforcement learning from human feedback** (RLHF).
+**Reinforcement learning from human feedback** (RLHF) is built on this idea.
 
 1. The model writes two answers to the same question, and a person picks the better one. This is repeated many thousands of times.
 2. A second model learns to predict these choices. It's called the **reward model**, and it gives any answer a score.
 3. The chat model is trained to write answers that score high.
 
-You're the person. Choose the answers you like, and your reward model learns as you go. Then it judges something new.
+This time the person is you. Choose the answers you like, and your reward model learns as you go. Then it judges something new.
 
 <Rater client:visible />
 
-Start over and always pick the most enthusiastic answer. Your reward model then favours “That’s absolutely brilliant!” for a student who wants to leave university. You never said that praise matters more than good advice. The model found the simplest pattern in your choices.
+Now start over and always pick the most enthusiastic answer. When a student wants to leave university, your reward model will favor “That’s absolutely brilliant!” You never said that praise matters more than good advice. The model just found the simplest pattern in your choices.
 
-That happened for real. In April 2025, OpenAI added thumbs-up and thumbs-down clicks from users to the training signals for GPT-4o. The model began to flatter people and to agree with almost everything. OpenAI [withdrew the update](https://openai.com/index/expanding-on-sycophancy/) within days. Its tests had looked good, and none of them measured **sycophancy**. A few testers had said that the model felt slightly off.
+That happened for real. In April 2025, OpenAI added thumbs-up and thumbs-down clicks from users to the training signals for GPT-4o, and the model began to flatter people and agree with almost everything. OpenAI [withdrew the update](https://openai.com/index/expanding-on-sycophancy/) within days. Its tests had looked good, but none of them measured **sycophancy**. A few testers had said that the model felt slightly off.
 
-The general lesson applies to every kind of training with a score: the model learns what you reward, not what you meant.
+You'll see this in every kind of training with a score. The model learns what you reward, which may not be what you meant.
 
 ### Other ways to use choices
 
@@ -72,11 +72,11 @@ Post-training also teaches **refusal**, which means turning down requests that w
 
 <Refuse client:visible />
 
-A model can fail in both directions. If it helps with fraud, people get hurt. If it refuses a photographer, it's useless, and that is called **over-refusal**. A score for safety that only counts refusals would reward the second mistake, so good tests contain harmless requests that sound dangerous.
+A model can go wrong in both directions. If it helps with fraud, people get hurt. If it refuses a photographer, it's useless, and that's called **over-refusal**. A safety score that only counts refusals would reward the second mistake, so good tests also contain harmless requests that sound dangerous.
 
-A refusal learned in training is a habit and not a lock. People find ways around it, which <Lesson to="prompt-injection-and-agent-security" /> covers. A product that must never do something needs a check outside the model.
+A refusal learned in training is only a habit. People find ways around it, and <Lesson to="prompt-injection-and-agent-security" /> shows how. If there's something your product must never do, you need a check outside the model.
 
-## A character on purpose
+## A chosen character
 
 Ask three models the same thing and you get three personalities.
 

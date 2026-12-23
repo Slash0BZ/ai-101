@@ -8,16 +8,16 @@ space
 空格
 
 Guess the first letter. A wrong guess is shown in yellow, and you go on to the next letter.
-先猜第一个字母。猜错的字母显示成黄色，然后接着猜下一个。
+先猜第一个字母。猜错了会变黄，接着猜下一个就行。
 
 <strong>You got {count(got)} of {n}.</strong> Shannon’s reader got {theirs}. Look at where you went wrong. It’s probably at the start of words, where many letters are possible. After that, the rest of the word is easy.
-<strong>{n} 个里你猜对了 {count(got)} 个。</strong> Shannon 的读者猜对了 {theirs} 个。看看你错在哪里：多半是每个词的开头，因为那里可能的字母很多。开头一出来，后面就容易了。
+<strong>{n} 个里你猜对了 {count(got)} 个。</strong> Shannon 找的人猜对了 {theirs} 个。看看你错在哪儿，多半是每个词的开头，因为那里什么字母都有可能。开头一出来，后面就好猜了。
 
 <strong>{count(got)} of {n} right.</strong> Shannon’s reader had {theirs} at this point.
-<strong>{n} 个里猜对 {count(got)} 个。</strong> 到这里，Shannon 的读者猜对了 {theirs} 个。
+<strong>{n} 个里猜对了 {count(got)} 个。</strong> 到这儿，Shannon 找的人猜对了 {theirs} 个。
 
 Start over
 重新开始
 
 Let Shannon’s reader finish
-剩下的让 Shannon 的读者来
+剩下的让 Shannon 找的人来猜

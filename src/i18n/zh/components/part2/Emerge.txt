@@ -8,10 +8,10 @@
 20 步
 
 Chance of getting one step right
-单步做对的概率
+一步做对的概率
 
 Chance of a fully right answer against the chance of one right step, for tasks of 1, 5 and 20 steps
-1 步、5 步和 20 步任务里，全部做对的概率随单步做对概率的变化
+1 步、5 步、20 步的任务，全部做对的概率怎么随着一步做对的概率变
 
 Task with {t.label}
 {t.label}的任务

@@ -5,10 +5,10 @@ Has a link
 带链接
 
 Sender is known
-认识发件人
+认识对方
 
 Set three weights so that all six messages are sorted correctly
-调整三个 weight，让六封邮件全部分对
+调一调这三个 weight，让六封邮件全部分对
 
 {right} of 6
 {right} / 6
@@ -19,8 +19,8 @@ Spam
 Fine
 正常
 
-All six are right. These three numbers now hold a rule that nobody wrote down: a link is suspicious unless you know the sender.
-六封全对。一条谁都没写下来的规则，现在就藏在这三个数字里：带链接的邮件都可疑，除非你认识发件人。
+All six are right. These three numbers now hold a rule that nobody wrote down: don’t trust a link unless you know the sender.
+六封全对。这三个数字里现在藏着一条规则，虽然谁也没写下来过：带链接的都可疑，除非你认识发件人。
 
 A total above zero means spam. If a message is wrong, ask which of its inputs should count for more, or against.
-总和大于 0 就判为 spam。如果有一封判错了，想想哪一项该加分，哪一项该减分。
+加起来大于 0 就算 spam。哪封判错了，就想想它的哪一项该加分，哪一项该减分。

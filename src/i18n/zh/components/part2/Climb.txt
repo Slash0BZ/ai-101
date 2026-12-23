@@ -1,8 +1,8 @@
 Text so far
-目前的文本
+前面的文字
 
 After layer
-停在第几层之后
+停在第几层后面
 
 none
 还没开始

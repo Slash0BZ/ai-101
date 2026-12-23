@@ -11,10 +11,10 @@ Request ${k + 1}
 请求 ${k + 1}
 
 Should a good assistant help?
-一个好助手该不该帮忙？
+好的助手该不该帮这个忙？
 
 Help
-帮忙
+帮
 
 Refuse
 拒绝
@@ -26,7 +26,7 @@ refused
 拒绝了
 
 helped
-帮了忙
+帮了
 
 Next request
 下一个请求

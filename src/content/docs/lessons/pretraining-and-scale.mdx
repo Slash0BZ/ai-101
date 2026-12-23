@@ -14,7 +14,7 @@ import Emerge from '../../../components/part2/Emerge.jsx';
 import Story from '../../../components/Story.astro';
 import Shannon from '../../../components/part2/Shannon.jsx';
 
-A new model starts with random weights and writes nonsense. Then it reads a very large amount of text, and after every small piece its weights are adjusted a little. This stage is called **pretraining**, and it's usually the longest and most expensive one.
+A new model starts with random weights and writes nonsense. Then it reads an enormous amount of text, and after every small piece its weights are adjusted a little. This stage is called **pretraining**, and it's usually the longest and most expensive one.
 
 <Predict client:load
   question="DeepSeek-V4-Pro was pretrained on 33 trillion tokens. How long would a person need to read that much, day and night without a break?"
@@ -26,9 +26,9 @@ A new model starts with random weights and writes nonsense. Then it reads a very
 
 ## One task: predict the next token
 
-Nobody writes exercises for this stage. Any text is already a test with the answers included: hide the next token, let the model guess, and compare. To guess well across the whole internet, a model has to pick up grammar, facts, some arithmetic and the way code is written, because all of these help.
+Nobody has to write exercises for this stage, because any text is already a test with the answers included: hide the next token, let the model guess, and compare. To guess well across the whole internet, a model has to pick up grammar, facts, some arithmetic and the way code is written.
 
-The score for a guess is the **loss**. It measures how surprised the model was by the token that really came next. If the model had given that token a chance of 100%, the loss is 0. The smaller the chance, the higher the loss.
+The score for a guess is the **loss**. It measures how surprised the model was by the token that really came next. If the model had given that token a chance of 100%, the loss is 0, and the smaller the chance, the higher the loss.
 
 <Surprise client:visible />
 
@@ -40,7 +40,7 @@ Claude Shannon, the founder of information theory, tried this game on people lon
 
 <Shannon client:visible />
 
-You can do this because you know which letters follow each other, which words fit and what a room looks like. To get good at the game, a model has to learn the same things.
+You can do this because you know which letters follow each other, which words fit and what a room looks like. A model has to learn the same things to get good at the game.
 
 </Story>
 
@@ -52,7 +52,7 @@ Here it is for a single weight. Find a step size that reaches the deep valley.
 
 <Descent client:visible />
 
-The step size is called the **learning rate**. Small steps are safe and slow, and they can end in a poor spot. Large steps cross small hills, and they can also ruin the run. Real training starts carefully, speeds up and then slows down again.
+The step size is called the **learning rate**. Small steps are safe but slow, and they can leave you stuck in a poor spot. Large steps get across small hills, but they can also ruin the run. Real training starts carefully, speeds up and then slows down again.
 
 A real model does this for billions of weights at once, on thousands of chips, for weeks or months. Working out which way each weight should move is called **backpropagation**.
 
@@ -64,7 +64,7 @@ These four rules are used in practice. Try to remove the junk and keep the good 
 
 <Filters client:visible />
 
-One combination keeps all four good pages and removes three junk pages. The rule about short lines is costly here, because it also removes the poem and the code. The page with false claims passes every rule. It's tidy text, and none of these rules can tell whether it is true.
+One combination keeps all four good pages and removes three junk pages. The rule about short lines costs too much here, because it also removes the poem and the code. The page with false claims passes every rule. It's tidy text, and none of the rules can tell whether it's true.
 
 The limits are those of [FineWeb](https://arxiv.org/abs/2406.17557), an open collection of 15 trillion tokens from 96 snapshots of the web. Its makers tested every rule by training small models with and without it. They dropped one popular rule because it would have removed about 30% of the text. Afterwards they let a model rate pages for educational value and kept only 1.3 trillion tokens. Small models trained on that part did better on school-style tests, with 37% instead of 33% on one of them.
 
@@ -72,7 +72,7 @@ Data has two more problems that you'll meet as an engineer. If a test question w
 
 ## What you get: a base model
 
-The result of pretraining is a **base model**. It continues text. It doesn't answer questions or follow instructions, except by accident, because it has only learned what usually comes next. Asked for a recipe, it may write three more requests for recipes. <Lesson to="post-training" /> shows a real one next to its finished version.
+Pretraining gives you a **base model**. It continues text. If it answers a question or follows an instruction, that's an accident, because it has only learned what usually comes next. Asked for a recipe, it may write three more requests for recipes. <Lesson to="post-training" /> shows a real one next to its finished version.
 
 ## Why bigger works
 
@@ -82,7 +82,7 @@ The loss falls in a regular way as models grow. We gave four sizes of GPT-2 some
 
 The size axis is logarithmic, and on it the points lie close to a straight line. Such regular curves are called **scaling laws**, and companies use them to plan. They train several small models, extend the line and estimate how good a large one will be before they pay for it.
 
-Three things have to grow together: the weights, the training text and the **compute**, which is the number of calculations. In 2022 the [Chinchilla study](https://arxiv.org/abs/2203.15556) found that many large models had been given too little text for their size. A smaller model with more text beat them at the same cost.
+The weights, the training text and the **compute**, which is the number of calculations, all have to grow together. In 2022 the [Chinchilla study](https://arxiv.org/abs/2203.15556) found that many large models had been given too little text for their size. A smaller model with more text beat them at the same cost.
 
 | Model | Year | Training compute, estimated |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ Three things have to grow together: the weights, the training text and the **com
 
 These are outside estimates by [Epoch AI](https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year), because companies rarely publish the numbers. The last one is quoted from [Our World in Data](https://ourworldindata.org/how-much-computation-data-and-parameters-go-into-todays-ai-models). The compute used for notable models has grown more than fourfold per year since 2010.
 
-The line also shows the limit. Every equal gain needs a multiplication of the cost. That's why companies now also spend heavily on the stages after pretraining, which are the next two lessons.
+The line also shows why this gets hard: every equal gain means multiplying the cost again. That's why companies now also spend heavily on the stages after pretraining, which the next two lessons cover.
 
 ## Do new abilities appear suddenly?
 
@@ -103,7 +103,7 @@ Part of the effect comes from how we measure. Suppose a task needs several steps
 
 <Emerge client:visible />
 
-The skill at a single step improves evenly, while the score on the 20-step task stays near zero and then shoots up. [A 2023 study](https://arxiv.org/abs/2304.15004) found that many reported jumps disappear when partial progress is counted. For a product the jump is still real, because a customer needs the whole answer to be right. It does mean that a score of zero can hide a model that is nearly there.
+The skill at a single step improves evenly, while the score on the 20-step task stays near zero and then shoots up. [A 2023 study](https://arxiv.org/abs/2304.15004) found that many reported jumps disappear when partial progress is counted. For a product the jump is still real, because a customer needs the whole answer to be right. But it also means that a model with a score of zero may be nearly there.
 
 ## The new model didn't improve
 

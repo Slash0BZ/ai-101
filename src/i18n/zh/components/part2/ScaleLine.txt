@@ -1,8 +1,8 @@
 Three sizes of GPT-2 read the same text. What loss will the largest one get?
-三种大小的 GPT-2 读了同样的文本。最大的那个，loss 会是多少？
+三种大小的 GPT-2 都读了同一段文本。你猜最大的那个 loss 是多少？
 
 Loss against model size, with size on a scale where each step is a multiplication
-Loss 随模型大小变化的图，横轴每一格代表乘以一个倍数
+Loss 跟模型大小的关系，横轴每走一格就是乘一个倍数
 
 Your guess for 1.6B
 你猜 1.6B 的 loss
@@ -11,10 +11,10 @@ Guess again
 再猜一次
 
 Show the result
-显示结果
+看结果
 
 It got <strong>{last.y.toFixed(2)}</strong>{off < 0.04 ? ', and you were close' : `, and you said ${g.toFixed(2)}`}. Each doubling of the size takes off about 0.1.
-实际是 <strong>{last.y.toFixed(2)}</strong>{off < 0.04 ? '，你猜得很接近' : `，你猜的是 ${g.toFixed(2)}`}。大小每翻一倍，loss 大约降 0.1。
+实际是 <strong>{last.y.toFixed(2)}</strong>{off < 0.04 ? '，你猜得很准' : `，你猜的是 ${g.toFixed(2)}`}。模型每大一倍，loss 就降 0.1 左右。
 
 Lower is better. Each label on the bottom is roughly two to three times the one before.
-越低越好。横轴上每个刻度大约是前一个的两到三倍。
+越低越好。横轴上每个数大约是前一个的两三倍。

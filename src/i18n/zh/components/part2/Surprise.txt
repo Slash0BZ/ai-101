@@ -5,10 +5,10 @@ Text
 文本
 
 An ordinary evening
-一个平常的夜晚
+普普通通的一晚
 
 A strange one
-一个离奇的夜晚
+离奇的一晚
 
 Model
 模型
@@ -29,7 +29,7 @@ Lower is better
 越低越好
 
 Expected
-意料之中
+料到了
 
 Surprising
-出乎意料
+没料到

@@ -1,32 +1,32 @@
 As in the demo
-演示的样子
+平时演示的样子
 
 Show every word
 显示所有的词
 
 Queen comes first, as promised.
-Queen 排第一，和传说的一样。
+Queen 排第一，果然跟大家说的一样。
 
 The word closest to the result is king, the word we started from. The sum moved it a little toward queen, and not all the way.
-离结果最近的其实是 king，也就是出发的那个词。这一加一减把它往 queen 那边挪了一点，但没有挪到。
+离结果最近的其实是 king，也就是一开始那个词。加加减减，只把它往 queen 那边挪了一点，还没到。
 
 Tokyo. “Toyko” is there too, because the vectors were learned from news articles, typing errors included.
-Tokyo。“Toyko” 也在里面，因为这些向量是从新闻里学来的，连错别字也一起学了。
+Tokyo。连 “Toyko” 都在里面，因为这些向量是拿新闻训练的，错别字也一起学进去了。
 
 This one needs no help. Tokyo is first even when every word may answer.
-这一道不用帮忙。所有的词都能参加，Tokyo 还是第一。
+这道题不用帮忙，所有词都能参加，Tokyo 照样第一。
 
 The direction from Japan to Germany leads from sushi to schnitzel.
-从 Japan 到 Germany 的方向，把 sushi 带到了 schnitzel（炸肉排）。
+从 Japan 到 Germany 走一趟，sushi 就成了 schnitzel（炸肉排）。
 
 Sushi itself is still a little closer.
-Sushi 自己还是更近一点。
+还是 sushi 自己更近一点。
 
 This looks like a shocking prejudice, and it was often quoted as one.
-看上去是很吓人的偏见，也常常有人拿它当例子。
+看着是很离谱的偏见，以前也常有人拿它当例子。
 
 The closest word is doctor. The demo wasn’t allowed to say so. Nurse is still near, so there is a real bias in the vectors, but the demo made it look larger.
-最接近的词是 doctor，只是演示不许它这么答。Nurse 仍然很近，所以向量里确实有偏见，但演示把它放大了。
+离得最近的其实是 doctor，只是演示不让它这么答。Nurse 也确实很近，说明向量里真有偏见，但演示把它夸大了。
 
 Sum
 算式

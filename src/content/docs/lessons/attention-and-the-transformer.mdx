@@ -31,13 +31,13 @@ It does that in many small steps, called layers. In an open model you can stop a
 
 A **neural network** is a large calculation with adjustable numbers in it. Its basic step is simple: multiply each input by a number, and add up the results. Those numbers are the **weights**, and everything the model has learned is in them.
 
-Here is the smallest useful example, with one unit and three weights. You're doing by hand what training does automatically.
+Here is about the smallest example that does something useful, with one unit and three weights. You're doing by hand what training does automatically.
 
 <Weights client:visible />
 
 A **layer** is many such units side by side, all reading the same inputs. A network is a stack of layers, each working on the output of the one before. After each layer comes a small bend in the calculation, such as setting negative results to zero. Without it, a hundred layers could do no more than one.
 
-GPT-2 Large has 774 million weights. The largest open models have more than a trillion, and they still multiply and add.
+GPT-2 Large has 774 million weights. The largest open models have more than a trillion, but they're still just multiplying and adding.
 
 ## Attention
 
@@ -47,7 +47,7 @@ Until 2017, most language models read a text one word at a time and tried to rem
 
 <Heads client:visible />
 
-Nobody programmed these jobs. The heads settled into them during training because it helped to predict the next word. GPT-2 Large has 720 heads. A few have a job that is easy to name, and most don't.
+Nobody programmed these jobs. The heads settled into them during training because it helped to predict the next word. GPT-2 Large has 720 heads, and only a few have a job that's easy to name.
 
 Words to the right are always grey. A model that writes from left to right may not look ahead, because during training that would mean peeking at the answer.
 
@@ -67,40 +67,40 @@ The nearest noun is “cabinet”, yet “keys” wins. Links like this one keep
 
 ### Word order
 
-There's a gap in this scheme. Comparing queries with keys says nothing about where a word stands, so “dog bites man” and “man bites dog” would look much the same. Models therefore add a **position encoding**, which mixes each word’s position into its numbers. GPT-2 learned one vector for each position. Most current models use **rotary position embedding** (RoPE), which turns the query and the key by an angle that depends on the position, so that a match also reflects how far apart two words are.
+There's a gap in this scheme. Comparing queries with keys says nothing about where a word stands, so “dog bites man” and “man bites dog” would look much the same. That's why models add a **position encoding**, which mixes each word’s position into its numbers. GPT-2 learned one vector for each position. Most current models use **rotary position embedding** (RoPE), which turns the query and the key by an angle that depends on the position, so that a match also reflects how far apart two words are.
 
 ## Layer by layer
 
-The result of attention is added to the word’s vector. A small network then works on each word alone, and that result is added too. This is one layer, and the next one starts from the improved vectors.
+The result of attention is added to the word’s vector. Then a small network works on each word alone, and that result is added too. That's one layer, and the next one starts from the improved vectors.
 
 Move the slider to see what GPT-2 would say if it stopped early.
 
 <Climb client:visible />
 
-Look for three stages. First the model repeats or finds filler words. Then it finds words of the right kind, such as places or things in a kitchen. In the last third it settles on an answer. In the milk example, “fridge” only wins near the end.
+The slider passes through roughly three stages. First the model repeats itself or finds filler words. Then it finds words of the right kind, such as places or things in a kitchen. Only in the last third does it settle on an answer. In the milk example, “fridge” wins just before the end.
 
-The final layers often make the model less sure. After layer 30, Canberra has 59%, and after layer 36 only 22%, because the last layers bring back other ways to continue the sentence.
+Oddly, the final layers often make the model less sure. After layer 30, Canberra has 59%, and after layer 36 only 22%, because the last layers bring back other ways to continue the sentence.
 
-This is one reason why deeper models can do more, and it returns in <Lesson to="model-designs-today" />, where some models run the same layers several times.
+This is one reason why deeper models can do more. It comes up again in <Lesson to="model-designs-today" />, where some models run the same layers several times.
 
-## The whole machine
+## Putting the parts together
 
 These are all the parts, from the text to the next token. Tap each one.
 
 <Stack client:visible />
 
-This whole pass runs once for every token the model writes. Two consequences matter in practice.
+This whole pass runs once for every token the model writes. In practice, that means two things.
 
 - **Long texts cost more.** Every word is compared with every earlier word, so twice the text means about four times the comparisons. <Lesson to="inside-inference" /> explains how systems avoid repeating most of that work.
-- **You can't read the reason off the attention.** A head that looks at “keys” is a clue, not an explanation. There are hundreds of heads, and they work together. <Lesson to="alignment-and-interpretability" /> covers what researchers can read so far.
+- **Attention won't tell you the model's reasons.** If a head looks at “keys”, that's a clue, but there are hundreds of heads working together. <Lesson to="alignment-and-interpretability" /> covers what researchers can read so far.
 
 <Story year="2017" title="The picture you’ll see everywhere">
 
-This is the original diagram from [Attention Is All You Need](https://arxiv.org/abs/1706.03762), a title that plays on a Beatles song. The paper has been [cited more than 250,000 times](https://en.wikipedia.org/wiki/Attention_Is_All_You_Need), and its drawing turns up in talks, blog posts and job interviews. You can now read it.
+This is the original diagram from [Attention Is All You Need](https://arxiv.org/abs/1706.03762), a title that plays on a Beatles song. The paper has been [cited more than 250,000 times](https://en.wikipedia.org/wiki/Attention_Is_All_You_Need), and its drawing turns up in talks, blog posts and job interviews. By now you can read it.
 
 <Original client:visible />
 
-“Masked” means that a word may not look ahead. “Add & Norm” adds each result to the word’s vector and keeps the numbers in a steady range. Details have changed since 2017, such as where that step sits, but the parts are still these.
+“Masked” means that a word may not look ahead. “Add & Norm” adds each result to the word’s vector and keeps the numbers in a steady range. Some details have changed since 2017, such as where that step sits, but models still use the same parts.
 
 </Story>
 
