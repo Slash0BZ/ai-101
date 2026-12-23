@@ -20,7 +20,7 @@ An agent is asked to move Maya to a later statistics class. It reports: “I suc
   <p>The message is true, and the job is still not done. The agent added the new class and never dropped the old one, so Maya now has two statistics classes. Only the records show that.</p>
 </Predict>
 
-The first rule for testing agents is to **check the world and not the words**. **Task success** means that the final state is right: the right rows in the database, the right file, the right email sent and nothing else changed.
+So the first rule for testing agents is: **don't go by what the agent says, look at what it did**. **Task success** means that the final state is right: the right rows in the database, the right file, the right email sent and nothing else changed.
 
 To check that, you need a **test environment**: a copy of the systems the agent works with, filled with known data, that you can reset before every run.
 
@@ -55,7 +55,7 @@ A **simulated user** is a second model that plays the customer. It gets a goal a
 
 <SimUser client:visible />
 
-Two of the three conversations end badly, and both times the agent reports success. The final records show the mistake at once. The messages don't.
+Two of the three conversations end badly, and both times the agent reports success. You'd never guess it from the messages, but the final records show the mistake at once.
 
 The person in the test was a model as well, and it made things up. So read a few of these conversations before you trust the score.
 
@@ -77,7 +77,7 @@ This happens to everyone. OpenAI looked closely at 138 hard tasks in a well-know
 | **τ-bench** | Help a simulated customer and follow the shop’s rules | Made pass^k popular |
 | **OSWorld** | Use a normal desktop computer | Tasks in version 2 take people more than an hour |
 
-A benchmark score belongs to a model *and* a harness, with a certain budget. It tells you which systems to try. Your own twenty tasks tell you which one to use.
+A benchmark score belongs to a model *and* a harness, with a certain budget. Use it to decide which systems to try. To decide which one to use, run your own twenty tasks.
 
 ## Words to know
 

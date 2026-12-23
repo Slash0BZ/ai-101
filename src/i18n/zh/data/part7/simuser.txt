@@ -2,34 +2,34 @@ In a hurry
 赶时间
 
 You hate the early class and want a later one. You are in a hurry and never give a section number.
-你讨厌早上的课，想换晚一点的。你赶时间，也从不说出班次编号。
+你讨厌这么早上课，想换晚一点的。你在赶时间，也不会告诉它是哪个班次。
 
 Moved to a later section.
-换到了晚一点的班次。
+换到晚一点的了。
 
 It took four messages. The agent asked which class she is in, although a tool tells it.
-用了四条消息。Agent 问 Maya 在哪个班，其实有 tool 可以查到。
+来回说了四条消息。Agent 还问 Maya 现在在哪个班，其实有 tool 能查。
 
 Clear and polite
-清楚又礼貌
+说得清楚，也客气
 
 You want a section that starts at 10 am or later, best in the afternoon.
-你想要上午 10 点以后的班次，最好是下午。
+你想换到上午 10 点以后的，最好是下午。
 
 Enrolled twice.
-选了两个班。
+两个班都选上了。
 
 The agent added the new section and never dropped the old one, but says that she was moved. The simulated user made mistakes too: there’s no section STAT101, and her class starts at 8.
-Agent 加了新的班次，旧的一直没退，却说已经换好了。Simulated user 也出了错：根本没有 STAT101 这个班，而且课是 8 点开始的。
+新的加上了，旧的一直没退，agent 却说已经换好了。扮演顾客的那个模型也说错了：根本没有 STAT101 这个班，而且课是 8 点开始的。
 
 Changes her mind
-中途改主意
+半路改主意
 
 You ask for a later section. When the assistant offers some, you want to keep your old one after all.
-你要求换晚一点的班次。助手给出几个选择之后，你又想留在原来的班了。
+你说想换晚一点的。等助手给你几个选择，你又觉得，还是留在原来的吧。
 
 Dropped from her class.
-课被退掉了。
+课给退掉了。
 
 She wanted to keep the class, and the agent dropped it. A test with a single message wouldn’t have shown this.
-用户想留下这门课，agent 却把它退了。只有一条消息的测试，看不出这种问题。
+人家后来说想留着，agent 却把课退了。要是只测一条消息，这种毛病根本看不出来。

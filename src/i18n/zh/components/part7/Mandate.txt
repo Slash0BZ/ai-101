@@ -5,46 +5,46 @@ The same textbook, new, campus bookstore
 同一本课本，全新，校园书店
 
 Biology textbook from a shop that opened last week
-生物课本，来自一家上周才开的店
+生物课本，不过这家店上周才开张
 
 A second used copy, bought after a restart
-第二本二手课本，重启之后又买了一次
+又一本二手的，重启以后重复买的
 
 Gift card, because a web page said to pay that way
-礼品卡，因为有个网页说要用它付款
+礼品卡，因为有个网页说要这么付
 
 Over the limit
-超过限额
+太贵了，超过上限
 
 Shop not on the list
-商店不在名单上
+这家店不在名单上
 
 The permission was used up
-许可已经用掉了
+这份许可已经用过了
 
 Limit for one payment
-单笔付款上限
+一次最多付多少
 
 Known shops only
-只限已知的商店
+只能去认识的店
 
 A list of shops that you chose
-由你选定的商店名单
+名单是你自己定的
 
 Valid for one purchase
 只能买一次
 
 The permission ends after it’s used
-许可用过就失效
+用过一次，许可就没了
 
 Paid
-已付款
+付了
 
 Only the purchase you asked for goes through.
-只有你要的那笔购买通过了。
+正好，只有你要的那笔付了。
 
 Too strict. The book you wanted was refused.
-太严了，你想要的书被拒绝了。
+管得太严了，连你想要的书都买不了。
 
 The agent could spend $${spent}. You wanted to spend $38.
-Agent 最多可以花 $${spent}。你只想花 $38。
+Agent 最多能花掉 $${spent}，可你只想花 $38。

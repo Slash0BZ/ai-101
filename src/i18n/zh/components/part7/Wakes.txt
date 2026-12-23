@@ -2,16 +2,16 @@ A professor cancels the 9:00 lecture
 教授取消了 9:00 的课
 
 A seat opens in a full course
-一门满员的课空出一个座位
+有门满了的课，空出一个座位
 
 A library book is ready to pick up
-图书馆的一本书可以取了
+图书馆有本书可以去拿了
 
 An essay due at 18:00 is still not uploaded
-18:00 截止的 essay 还没有上传
+18:00 截止的 essay，还没上传
 
 at once
-立刻
+马上
 
 ${Math.round(h * 60)} min later
 ${Math.round(h * 60)} 分钟后
@@ -20,13 +20,13 @@ ${Math.floor(h)} h ${Math.round((h % 1) * 60)} min later
 ${Math.floor(h)} 小时 ${Math.round((h % 1) * 60)} 分钟后
 
 Let events wake the agent
-用 event 叫醒 agent
+用 event 来叫醒
 
 The mail server and the course system send a signal when something changes
-有变化时，邮件服务器和选课系统会发出信号
+一有变化，邮件服务器和选课系统就来通知
 
 Heartbeat every
-Heartbeat 间隔
+Heartbeat 多久一次
 
 ${STEPS[v]} minutes
 ${STEPS[v]} 分钟
@@ -38,19 +38,19 @@ ${STEPS[v] / 60} hours
 ${STEPS[v] / 60} 小时
 
 The agent wakes ${wakes} times in a day
-Agent 一天醒来 ${wakes} 次
+一天要醒 ${wakes} 次
 
 Too late, ${wait(seen[i] - e.t)}
-太晚了，${wait(seen[i] - e.t)}
+晚了，${wait(seen[i] - e.t)}才看到
 
 Noticed ${wait(seen[i] - e.t)}
-${wait(seen[i] - e.t)}发现
+${wait(seen[i] - e.t)}看到
 
 <b>{wakes}</b>wake-ups a day
-<b>{wakes}</b>次醒来，每天
+<b>{wakes}</b>次，一天要醒这么多次
 
 <b>{((wakes * READ) / 1000).toLocaleString('en-US')}k</b>tokens read, at 6,000 for each
-<b>{((wakes * READ) / 1000).toLocaleString('en-US')}k</b>个 token，每次读 6,000 个
+<b>{((wakes * READ) / 1000).toLocaleString('en-US')}k</b>个 token，每醒一次读 6,000 个
 
 <b>{late} of 4</b>noticed too late
-<b>{late} / 4</b>件发现得太晚
+<b>{late} / 4</b>件看到的时候已经晚了

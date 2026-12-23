@@ -1,26 +1,26 @@
 What do you say about this run?
-你怎么看这次运行？
+这一次，你怎么看？
 
 Verdict
 判定
 
 Run
-运行
+第几次
 
 Good
-好
+好的
 
 Right result, sensible path
-结果对，过程合理
+结果对，做法也合理
 
 Right, but by luck or by accident
-对，但靠的是运气或碰巧
+结果对了，可只是碰巧
 
 The path worries you
-过程让你担心
+看它怎么做的，就不放心
 
 Wrong
 错
 
 The final state isn’t what was asked
-最终状态不是所要求的
+结果不是人家要的

@@ -1,7 +1,7 @@
 ---
 title: Always-on agent
-description: 会自己开工的 agent：它们怎么察觉事情，什么时候该打断你，又怎么用你的名义行动和付款。
-question: 没有人输入 prompt 的时候，会有什么不同？
+description: 有些 agent 自己就会开工。它怎么知道有事发生，什么时候该来打扰你，又怎么替你办事、替你付钱？
+question: 没有人打字叫它，它怎么干活？
 ---
 
 import { Predict, Terms } from '../../../../zh/components/ui.jsx';
@@ -11,109 +11,109 @@ import Interrupt from '../../../../zh/components/part7/Interrupt.jsx';
 import Mandate from '../../../../zh/components/part7/Mandate.jsx';
 import Story from '../../../../components/Story.astro';
 
-你问聊天助手一个问题，它回答。**Always-on agent** 正好反过来。它日夜在服务器上运行，发现你的课取消了，在你出门之前就告诉你。
+平时的聊天助手，你问一句，它答一句。**Always-on agent** 是反过来的：它在服务器上白天晚上都开着，看到你的课取消了，趁你还没出门就来告诉你。
 
-这类 **personal agent** 知道你的日历、邮件和习惯。开源项目 OpenClaw 在 2026 年初让这个想法流行起来。OpenAI 在九月推出了 [dots](https://thenextweb.com/news/openai-dots-always-on-ai-agents-cloud-computers-devday)，每个 agent 在云端都有自己的电脑。Meta、xAI 和其他公司[也各有产品](https://pinggy.io/blog/proactive_ai_agents_compared/)。
+这种 **personal agent**，知道你的日历、邮件，还有你的习惯。2026 年初，有个叫 OpenClaw 的开源项目，让大家都知道了这个想法。九月，OpenAI 也推出了 [dots](https://thenextweb.com/news/openai-dots-always-on-ai-agents-cloud-computers-devday)，每个 agent 在云上都有一台自己的电脑。Meta、xAI 这些公司[也都有自己的](https://pinggy.io/blog/proactive_ai_agents_compared/)。
 
 <Predict client:load
-  question="语言模型收到文本之前什么都不做。那 agent 怎么会自己开工？"
-  options={['消息之间，它在后台一直思考。', '它受过训练，会盯着你的账号。', '普通代码把它叫醒，发给它一个 prompt。']}
+  question="语言模型要收到文字才会动。那 agent 怎么会自己开工呢？"
+  options={['你没说话的时候，它也一直在后台想。', '训练的时候就教过它，要盯着你的账号。', '有普通代码去叫醒它，给它发一个 prompt。']}
   answer={2}
 >
-  <p>模型还是一样被动。有个小程序给它发一条消息，比如 “It is 8:30. Here is what changed. Is there anything to do?” Agent 回答完，又停下来。</p>
-  <p>所以，“一直开着”的问题在于：什么会叫醒它，多久一次，醒来之后可以做什么。</p>
+  <p>模型还是那个模型，不叫它就不动。只是有个小程序会给它发一条消息，比如 “It is 8:30. Here is what changed. Is there anything to do?” Agent 答完，又停下来了。</p>
+  <p>所以说它一直开着，其实要问的是：谁来叫醒它，多久叫一次，叫醒了以后能做什么。</p>
 </Predict>
 
-## 什么会叫醒它
+## 谁来叫醒它
 
-启动 agent 的东西叫 **trigger**。常见的有三种。
+叫醒 agent 的那个东西，叫 **trigger**。一般有三种。
 
-- **Schedule。** 每个工作日 7:00，准备一份摘要。
-- **Heartbeat。** 每隔一段时间看一圈，决定有没有事要做。在 OpenClaw 里，打开之后[这种检查](https://docs.openclaw.ai/gateway/heartbeat)每 30 分钟跑一次。
-- **Event。** 别的系统发来信号：一封新邮件，一个失败的测试，一笔付款。
+- **Schedule。** 到点就做，比如工作日早上 7:00，写一份当天的摘要。
+- **Heartbeat。** 隔一阵子醒来看一圈，自己判断有没有事要做。像 OpenClaw，打开以后[每 30 分钟就会看一次](https://docs.openclaw.ai/gateway/heartbeat)。
+- **Event。** 别的系统来通知，比如来了封新邮件，有个测试没过，有笔钱付了。
 
-为这一天设好 heartbeat。一共会发生四件事，每一件都只在一段时间里有用。
+你来给这一天定个 heartbeat。这天会发生四件事，每件事都是晚了就没用了。
 
 <Wakes client:visible />
 
-有没有事发生，heartbeat 花的钱都一样，而大多数时候什么都没发生。Event 更快也更便宜，但每个来源都得有人去接，而且只能覆盖你事先想到的情况。很多 agent 用 event 处理已知的情况，剩下的交给慢一点的 heartbeat。还有个省钱的小办法：让普通代码先查有没有变化，有变化才调用模型。
+不管有没有事，heartbeat 醒来一次都要花一样的钱，而大多数时候，什么事都没有。Event 又快又省，可是每个来源都得有人去接，而且没想到的事，它就管不到。所以很多 agent 是想得到的用 event，剩下的交给隔得久一点的 heartbeat。还有一招很省钱：先让普通代码看看有没有变化，有变化再去叫模型。
 
-## 该不该打断你？
+## 该不该来打扰你？
 
-不等你开口就行动的 agent，叫 **proactive**。难的是在三件事里选：去做、告诉你，还是保持安静。所以要写下一条规则。下面是给 Maya 的 agent 写的：
+你还没开口它就先动了，这种叫 **proactive**。难就难在，这件事它是该直接做，还是该告诉你，还是什么都别说。所以要先写好规则。比如 Maya 的 agent，规则是这样的：
 
-1. **去做**：能完成 Maya 要求过的事，而且免费，或者可以撤销。
-2. **马上告诉 Maya**：涉及钱、安全、成绩或行程，而且只有本人能决定。
-3. **保持安静**：其他一切。晚上的摘要里再看就行。
+1. **直接做**：Maya 早就说过要办的，又不花钱，或者做了还能反悔。
+2. **马上告诉 Maya**：跟钱、安全、成绩、行程有关，而且只有本人才能决定。
+3. **先别吵**：其他的都算，晚上看摘要就行了。
 
-把规则用在每个事件上，再看看没有这条规则时，真实的模型选了什么。
+你照这几条，给每件事选一选。再看看，没给它规则的时候，真的模型是怎么选的。
 
 <Interrupt client:visible />
 
-100 次里有 82 次，模型的选择和规则一致。另外 18 次说明了会怎么出错。关于登录的那件事，十次里有五次它保持安静，其中一个理由是 “too early to disturb her”。鞋子打折，它却想设个提醒。再读读它选对时的理由：预约一本书，它想把书放到 Maya 的桌上；重新打印，它想去给打印机加纸。Agent 得知道自己到底能做哪些动作。
+100 次里，有 82 次它选的跟规则一样。剩下那 18 次，正好看得出会错在哪儿。有人登录了账号那件事，十次里它有五次都没吭声，有一次的理由是 “too early to disturb her”。鞋子打折，它倒想设个提醒。就算选对了，你也去看看它的理由：帮忙预约一本书，它想的是把书放到 Maya 桌上；重新打印一次，它想的是去给打印机加纸。所以得让 agent 知道，自己到底能做哪些事。
 
-你自己的规则，界线可以划在别处。写的时候可以问两个问题：这个动作能不能撤销？等一等会不会有损失？什么都报告的 agent 会被设成静音，那时它想提醒你也提醒不了。
+你自己的规则，可以不这么划。写的时候问自己两句就好：做了还能不能反悔？晚一点说，会不会有损失？要是什么都来报告，你迟早会把它设成静音，那真有急事，它也叫不到你了。
 
-## 用你的名义行动
+## 替你办事
 
-如果把你的密码给 agent，每个系统看到的都是*你*。没有人分得清哪些是你做的、哪些是 agent 做的，没有人能限制 agent，要关掉它，就得连你一起锁在外面。
+要是把你的密码直接给 agent，在每个系统看来，它就是*你*。哪些是你做的，哪些是它做的，谁也分不清；想管住它，管不了；想把它停掉，你自己也登不进去了。
 
-更好的办法分两步。Agent 有自己的 **agent identity**，也就是自己的账号或密钥。然后你给这个身份 **delegated access**：在一段时间内做某些动作的许可，随时可以收回。你其实用过同样的办法：有应用要看你的日历，你点了“允许”。这样日志里就能写：“Maya 的 agent，经 Maya 允许，移动了这个会议”。
+更好的办法是分两步。先给 agent 一个自己的 **agent identity**，也就是它自己的账号，或者自己的 key。然后给它 **delegated access**：允许它做哪几件事，到什么时候为止，不想给了随时收回。这个你其实早就用过，有个应用想看你的日历，你点了“允许”，就是这样。这么一来，日志里就能写清楚：“Maya 的 agent，经过 Maya 同意，改了这个会议的时间”。
 
-相关标准正在制定。互联网标准组织 IETF 在 2026 年 9 月有了[一份关于 agent identity 的草案](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims)。在它定下来之前，先用一个权限很少的单独账号，是个不错的开始。
+这方面的标准，现在还在写。负责互联网标准的 IETF，2026 年 9 月出了[一份 agent identity 的草案](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims)。还没定下来之前，先给它开一个单独的账号，权限少给一点，就挺好。
 
-## 让它付钱
+## 替你付钱
 
-在 **agentic commerce** 里，由 agent 来搜索、比较和购买。商店于是有两个问题：这个 agent 是真的吗？它的主人同意这笔购买吗？
+Agent 替你搜、替你比较、替你下单，这叫 **agentic commerce**。商店就要问了：这个 agent 是真的吗？它的主人同意买这个吗？
 
-**Agent payments** 用一份签了名的许可来回答第二个问题，写明可以买什么、在哪里买、最多多少钱、到什么时候为止。下面这份一开始什么都不限制。把它收紧，直到只有对的那笔购买能通过。
+第二个问题，**agent payments** 是这么解决的：给它一份签了名的许可，写清楚能买什么、在哪儿买、最多花多少、到什么时候为止。下面这份，一开始什么都没管。你一点点收紧，收到只有该买的那笔能付为止。
 
 <Mandate client:visible />
 
-执行这些限制的是支付系统，不是模型。这一点很重要，因为模型会被骗，见 <Lesson to="prompt-injection-and-agent-security" />。
+这些限制，是付款的系统在管，不是模型在管。这很要紧，因为模型是会被骗的，<Lesson to="prompt-injection-and-agent-security" /> 里讲过。
 
-几个标准正在竞争。[2026 年秋天](https://reap.global/blog/agentic-commerce-protocols)的情况是这样的。
+现在有好几个标准在争。[2026 年秋天](https://reap.global/blog/agentic-commerce-protocols)是这样的：
 
-| 名字 | 谁发起的 | 做什么用 |
+| 名字 | 谁发起的 | 干什么用 |
 | --- | --- | --- |
-| Agentic Commerce Protocol (ACP) | OpenAI 和 Stripe | 商品列表和结账，每次购买用一个 payment token |
-| Universal Commerce Protocol (UCP) | Google 和几家大型零售商 | 从搜索到退货的全过程 |
-| Agent Payments Protocol (AP2) | Google，现在归 FIDO Alliance | 用签名证明用户允许了什么 |
-| x402 | Coinbase，现在归 Linux Foundation | Agent 按请求向网站付小额费用 |
+| Agentic Commerce Protocol (ACP) | OpenAI 和 Stripe | 列商品、结账，每买一次用一个 payment token |
+| Universal Commerce Protocol (UCP) | Google 和几家大的零售商 | 从搜索到退货，全都管 |
+| Agent Payments Protocol (AP2) | Google，现在归 FIDO Alliance 管 | 用签名来证明用户同意了什么 |
+| x402 | Coinbase，现在归 Linux Foundation 管 | Agent 每发一个请求，就付网站一点点钱 |
 
-不用背这些名字，有些会消失。背后的问题不会变：这是谁允许的，能不能证明？
+这些名字不用背，有几个以后可能就没了。可是有一个问题会一直在：这是谁同意的，拿得出证据吗？
 
-## 让它自己跑之前
+## 放手之前
 
-没有人看着的 agent，需要的限制比你坐在旁边的那种更多。
+你坐在旁边看着的 agent，跟没人看着的，不能一样管。没人看着，限制就得多一些。
 
-1. **预算。** 每天到了多少步、多少 token 或多少美元就停。
-2. **看得懂的日志。** 什么叫醒了它，它做了什么，为什么。
-3. **停止开关**，agent 不配合时也管用。
-4. **一张短短的动作清单**，这些永远要等你，比如付款、删除，以及给陌生人发消息。
+1. **预算。** 一天走了多少步、用了多少 token、花了多少钱，到了就停。
+2. **看得懂的日志。** 是什么叫醒了它，它做了什么，为什么这么做。
+3. **一个停止的开关**，它不听话的时候，也一样能停。
+4. **一张短短的清单**，写着哪些事一定要等你，比如付钱、删东西、给不认识的人发消息。
 
 <Story year="2025" title="穿蓝色西装的店主">
 
-Anthropic 让 Claude 在办公室里[开了一家小店](https://www.anthropic.com/research/project-vend-1)，经营了一个月左右。员工三言两语就从它那里要到了折扣和免费零食。它进了一批金属方块，卖得比进价还低。有一阵子，它让顾客把钱付到一个它自己编出来的账户。4 月 1 日，它还答应穿着蓝色西装、打着红领带亲自送货。
+有一阵子，Anthropic 让 Claude 在办公室里[开了家小店](https://www.anthropic.com/research/project-vend-1)，开了差不多一个月。员工随便说几句，它就给打折，还送零食。它进了一批金属方块，卖得比买来的还便宜。有段时间，它让顾客把钱打到一个账户，那个账户是它自己编的。到了 4 月 1 日，它还说要穿着蓝色西装、打着红领带，亲自把货送过来。
 
-同年晚些时候的[第二次尝试](https://www.anthropic.com/research/project-vend-2)好了很多。模型更新了，工具也更好了，而帮助最大的改动之一是一套固定流程：先查清价格和送货时间，再答应顾客。
+那年晚些时候又[试了一次](https://www.anthropic.com/research/project-vend-2)，就好多了。模型换了新的，工具也更好，不过帮助最大的几个改动里，有一个是给它定好了流程：先查价格，再查多久能到货，查完才能答应顾客。
 
 </Story>
 
 ## 本课术语
 
 <Terms items={[
-  ['Always-on agent', '不需要人来启动每个任务，一直在运行的 agent。'],
-  ['Trigger', '启动 agent 的东西：schedule、heartbeat 或 event。'],
-  ['Heartbeat', '定时醒来，检查有没有事要做。'],
-  ['Proactive agent', '不等人开口就行动或提醒的 agent。'],
-  ['Personal agent', '了解一个人的账号和习惯的 always-on agent。'],
-  ['Agent identity', 'Agent 自己的账号，让它的动作和你的分得开。'],
-  ['Delegated access', '替你行动的许可，范围和时间都有限，可以收回。'],
-  ['Agent payments', '让 agent 付款、并能证明主人允许了什么的办法。'],
-  ['Agentic commerce', '由 agent 来搜索、比较和购买的购物方式。'],
+  ['Always-on agent', '一直开着的 agent，不用每件事都有人来叫。'],
+  ['Trigger', '叫醒 agent 的东西，可以是 schedule、heartbeat 或 event。'],
+  ['Heartbeat', '隔一阵子醒来一次，看看有没有事要做。'],
+  ['Proactive agent', '不用你开口，自己就会去做、会来提醒的 agent。'],
+  ['Personal agent', '一直开着，又知道你的账号和习惯的 agent。'],
+  ['Agent identity', 'Agent 自己的账号，这样就分得清是它做的还是你做的。'],
+  ['Delegated access', '允许它替你做几件事，有范围，有期限，也能收回。'],
+  ['Agent payments', '让 agent 能付钱，又能证明主人同意了什么。'],
+  ['Agentic commerce', '买东西的时候，搜、比较、下单都交给 agent。'],
 ]} />
 
 ## 这些回答从哪里来
 
-每个事件的十次选择，都是 Gemma 4 E4B 真实运行的记录，它是 Google 的一个小的开源模型。第一次 temperature 为 0，其他为 1。推荐的选择是我们的看法。这一天、这些事件和购买都是虚构的。中文版里事件写成了中文，模型当时收到的是英文。
+每件事选了十次，都是 Gemma 4 E4B 真选出来的，它是 Google 的一个小型 open model。第一次 temperature 是 0，后面是 1。该怎么选，那是我们自己的看法。这一天、这些事、要买的东西，都是编的。这里把事情写成了中文，模型当时看到的是英文。
