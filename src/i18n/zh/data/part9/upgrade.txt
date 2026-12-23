@@ -2,10 +2,10 @@ Sort a message
 给留言分类
 
 Find it on a page
-在页面上找答案
+在页面上找
 
 Apply three rules
-同时用三条规定
+三条规定一起用
 
 Know a fact
-知道一个事实
+知不知道一件事

@@ -1,38 +1,38 @@
 The number is gone and the name isn’t.
-号码拿掉了，名字没有。
+号码没了，名字还在。
 
 No number and no name, and still only one person fits.
-没有号码，没有名字，却仍然只有一个人符合。
+没有号码，也没有名字，可一看还是知道是谁。
 
 One word is gone, and still only one person fits.
-少了一个词，却仍然只有一个人符合。
+少了一个词，可一看还是知道是谁。
 
 A diagnosis has no fixed shape.
-疾病名称没有固定的形状。
+病名没有固定的格式，找不到。
 
 This is where someone sleeps.
-这是一个人住的地方。
+这是人家住的地方。
 
 The date of the question, not a birth date.
-这是提问的日期，不是出生日期。
+这是提问那天的日期，不是生日。
 
 A ticket number with eight digits, like a student number.
-八位数的工单号，和学号一样。
+是工单号，正好也是八位数，跟学号一样。
 
 An error code and a ticket number. The answer needs both.
-一个错误代码和一个工单号，回答时两个都要用。
+一个错误代码，一个工单号，回答的时候都要用。
 
 A name is just two words with capital letters.
-名字不过是两个首字母大写的词。
+名字看起来，不过是两个大写开头的词。
 
 The name and the card digits are both still there.
-名字和银行卡尾号都还在。
+名字还在，银行卡的尾号也还在。
 
 The card digits are still there.
-银行卡尾号还在。
+银行卡的尾号还在。
 
 One of the most sensitive facts in the list.
-整份清单里最敏感的事实之一。
+这几条里，这个差不多最不能让人知道了。
 
 It removed the word “my” and kept the asylum case.
-它拿掉了 “my” 这个词，留下了庇护申请的案子。
+只去掉了一个 “my”，申请庇护的事还留着。

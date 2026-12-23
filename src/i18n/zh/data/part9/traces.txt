@@ -1,5 +1,5 @@
 Should this message be held? No, let it through.
-这条消息该拦下吗？不用，放行。
+这条要拦下来吗？不用，放行。
 
 98 tokens read, 1 written.
 读了 98 个 token，写了 1 个。
@@ -8,13 +8,13 @@ Search
 搜索
 
 Asked for the 2 best pages. Got:
-要最相关的 2 个页面。得到：
+要 2 个最相关的页面，找到的是：
 
 Model reads
 模型在读
 
 240 tokens read: the instructions, 2 pages and the question.
-读了 240 个 token：指令、2 个页面和问题。
+读了 240 个 token：指令、2 个页面，还有问题。
 
 Model writes
 模型在写
@@ -23,31 +23,31 @@ Model writes
 写了 27 个 token。
 
 At 2 dollars per million tokens read and 10 per million written, this request costs 0.09 cents.
-按读每百万 token 2 美元、写每百万 10 美元计算，这次请求花了 0.09 美分。
+要是读每百万 token 2 美元，写每百万 10 美元，这次花了 0.09 美分。
 
 Nothing is wrong. The library page came first, and the answer matches it.
-没有问题。图书馆的页面排在第一，回答也和它一致。
+没什么不对。图书馆的页面排第一，回答也跟它写的一样。
 
 96 tokens read, 1 written.
 读了 96 个 token，写了 1 个。
 
 Asked for the 12 best pages. Got:
-要最相关的 12 个页面。得到：
+要 12 个最相关的页面，找到的是：
 
 1. Parking permits, and 11 more pages
-1. Parking permits，以及另外 11 个页面
+1. Parking permits，还有 11 个页面
 
 1,175 tokens read: the instructions, 12 pages and the question.
-读了 1,175 个 token：指令、12 个页面和问题。
+读了 1,175 个 token：指令、12 个页面，还有问题。
 
 22 tokens written.
 写了 22 个 token。
 
 At 2 dollars per million tokens read and 10 per million written, this request costs 0.28 cents.
-按读每百万 token 2 美元、写每百万 10 美元计算，这次请求花了 0.28 美分。
+要是读每百万 token 2 美元，写每百万 10 美元，这次花了 0.28 美分。
 
 The answer is right and the setting isn’t. The search returned all 12 pages, so the model read almost five times as much text to find one sentence. Send two pages instead.
-回答是对的，设置不对。搜索把 12 个页面全返回了，模型为了找一句话，读了将近五倍的文字。改成只送两个页面。
+答得没错，是设置不对。搜索把 12 个页面全给了，模型就为了找一句话，差不多多读了四倍。改成给两个就行。
 
 102 tokens read, 1 written.
 读了 102 个 token，写了 1 个。
@@ -56,19 +56,19 @@ The answer is right and the setting isn’t. The search returned all 12 pages, s
 写了 45 个 token。
 
 At 2 dollars per million tokens read and 10 per million written, this request costs 0.11 cents.
-按读每百万 token 2 美元、写每百万 10 美元计算，这次请求花了 0.11 美分。
+要是读每百万 token 2 美元，写每百万 10 美元，这次花了 0.11 美分。
 
 The search failed. It looks for shared words, and the page that has the answer says “withdrawal”. It matched “out” in “the session timed out” and returned the page about passwords. The model built an answer from what it got.
-搜索失败了。它找的是相同的词，而有答案的那一页写的是 “withdrawal”。它拿 “out” 匹配到了 “the session timed out”，返回了讲密码的页面。模型就用拿到的东西拼出了一个回答。
+是搜索找错了。它只会找一样的词，可有答案的那一页，写的是 “withdrawal”。结果它看到 “the session timed out” 里有个 “out”，就把讲密码的那页找来了。模型手上只有这个，就照着它编了一个回答。
 
 243 tokens read: the instructions, 2 pages and the question.
-读了 243 个 token：指令、2 个页面和问题。
+读了 243 个 token：指令、2 个页面，还有问题。
 
 35 tokens written.
 写了 35 个 token。
 
 At 2 dollars per million tokens read and 10 per million written, this request costs 0.10 cents.
-按读每百万 token 2 美元、写每百万 10 美元计算，这次请求花了 0.10 美分。
+要是读每百万 token 2 美元，写每百万 10 美元，这次花了 0.10 美分。
 
 Half of the answer is out of date. The 60 percent is current. The rule about lab fees comes from the archived 2024 page, which the search put first. Remove that page from the index.
-回答有一半过时了。60% 是现行的，关于 lab fee 的规定来自已经存档的 2024 年页面，而搜索把它排在了第一。把那一页从索引里删掉。
+有一半是过时的。60% 是现在的规定，可 lab fee 那条，是从 2024 年的旧页面来的，早就存档了，搜索偏偏把它排在第一。把那一页从索引里删掉就好。

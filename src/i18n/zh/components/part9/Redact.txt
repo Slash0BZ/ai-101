@@ -1,23 +1,23 @@
 Who removes the personal data
-由谁来拿掉个人数据
+谁来去掉个人数据
 
 Patterns in code
-代码里的固定模式
+用代码找固定格式
 
 A small model
 一个小模型
 
 Hide the check
-隐藏检查结果
+先不看对错
 
 Check the result
-检查结果
+看看对不对
 
 Removed
-已拿掉
+去掉了
 
 <strong>{missed} of {rows.length} messages still give something private away.</strong> {extra} {extra === 1 ? 'lost' : 'lost'} something harmless that the answer needs.
-<strong>{rows.length} 条消息里，仍有 {missed} 条泄露了隐私。</strong>另有 {extra} 条丢了无害的、回答却用得上的内容。
+<strong>{rows.length} 条里，还有 {missed} 条漏了隐私。</strong>另外有 {extra} 条，把没关系、回答又要用到的也去掉了。
 
 Read the messages as a stranger would. What do you still learn about someone?
-像一个陌生人那样读这些消息。你还能知道关于谁的什么事？
+当你是个不认识他们的人，再来读一遍。还看得出是谁、出了什么事吗？

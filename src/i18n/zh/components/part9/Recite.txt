@@ -2,13 +2,13 @@ Text
 文字
 
 {t.title}. The model gets the first words and is asked to go on.
-{t.title}。给模型开头的几个词，让它接着写。
+{t.title}。给它开头几个词，让它往下写。
 
 Let it continue
-让它接着写
+让它往下写
 
 {t.run} words in a row are the original.
-连续 {t.run} 个词和原文一样。
+连着 {t.run} 个词，跟原文一样。
 
 Will it write the original, or something of its own?
-它会写出原文，还是自己编？
+它会照原文写，还是自己编？

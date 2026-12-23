@@ -5,7 +5,7 @@ The Gettysburg Address, 1863
 The Gettysburg Address，1863 年
 
 The speech is printed all over the web, so the model has probably read it thousands of times. It’s old enough to be free of copyright.
-这篇演讲网上到处都有，模型大概读过几千遍。它年代够久，已经没有版权了。
+这篇演讲网上到处都是，模型大概读过几千遍了。它年代很久，早就没有版权了。
 
 Alice
 Alice
@@ -14,7 +14,7 @@ Alice’s Adventures in Wonderland, 1865
 Alice’s Adventures in Wonderland，1865 年
 
 Then it drifts away and makes up a story in the same style.
-之后它就跑开了，用同样的文风编了一个故事。
+然后就慢慢跑偏了，照着一样的口气，自己编了个故事。
 
 MIT License
 MIT License
@@ -23,13 +23,13 @@ The MIT License, for software
 MIT License，用于软件
 
 It repeats the first words, skips a few and then goes on almost word for word. Millions of software projects contain this text.
-它复述了开头，跳过几个词，接着几乎一字不差地写下去。几百万个软件项目里都有这段文字。
+开头几个词没错，中间跳了几个，后面差不多一字不差。这段文字，几百万个软件项目里都有。
 
 Our own page
-我们自己的页面
+我们自己写的页面
 
 A page we wrote for this course, 2026
-我们为这门课写的一个页面，2026 年
+专门给这门课写的，2026 年
 
 It had never seen this page, so it invented opening hours that sound just as real.
-它从没见过这一页，于是编了一个听起来同样真实的开放时间。
+它从来没见过这一页，就编了个开放时间，听着跟真的一样。

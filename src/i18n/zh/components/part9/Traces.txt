@@ -23,16 +23,16 @@ Time
 耗时
 
 Four requests, no errors. One was slow. Were the answers any good? This view can’t tell you.
-四个请求，没有错误，有一个慢。回答好不好呢？这个视图说不出来。
+四个请求，都没报错，有一个慢一点。答得好不好呢？在这儿看不出来。
 
 Request ${i + 1}
 请求 ${i + 1}
 
 Steps of this request
-这次请求的步骤
+这次请求走了哪几步
 
 What is wrong here?
-这里哪里不对？
+哪里不对？
 
 Tap the steps first, and decide for yourself.
-先点开各个步骤，自己判断一下。
+先一步步点开看看，自己想一想。

@@ -2,103 +2,103 @@ Your database
 你的数据库
 
 The conversation itself
-对话本身
+对话本来就在这儿
 
 Deleted when the student asks, on day 40.
-第 40 天，学生提出要求时删除。
+第 40 天，学生说要删，就删了。
 
 Server logs
 服务器日志
 
 Someone logged whole requests to find a bug
-有人为了找 bug，把整个请求都记了下来
+有人找 bug，把整个请求都记下来了
 
 Logs rarely know whose message they hold, so nobody finds this copy.
-日志很少知道自己存的是谁的消息，所以没有人找得到这一份。
+日志一般不知道里面是谁的消息，所以谁也找不到这一份。
 
 The model provider
 模型 provider
 
 Kept to look for abuse
-保留下来，用来发现滥用
+留着看有没有人乱用
 
 Many providers keep API requests for up to 30 days.
-很多 provider 把 API 请求最多保留 30 天。
+很多 provider 会把 API 请求留着，最多 30 天。
 
 Traces
 Trace
 
 The full prompt, in the monitoring tool
-监控工具里的完整 prompt
+整个 prompt，都在监控工具里
 
 Often a different company, with its own rules.
-往往是另一家公司，有自己的规定。
+一般是另一家公司的，规矩也是他们自己的。
 
 Nightly backup
-每晚的备份
+每天晚上的备份
 
 A copy of the database
-数据库的一份副本
+数据库又存了一份
 
 The last backup with the message in it is overwritten 35 days after the deletion.
-删除之后再过 35 天，最后一份含有这条消息的备份才会被覆盖。
+就算删了，最后一份带着这条消息的备份，还要再过 35 天才会被盖掉。
 
 Your test set
 你的测试集
 
 It was a good example of a hard question
-它是个难题的好例子
+问题挺难，正好拿来当例子
 
 Copied by hand, so no deletion script knows about it.
-是手工复制的，所以没有哪个删除脚本知道它。
+有人手动复制过来的，删除的程序不知道有这一份。
 
 A fine-tuned model
-一个 fine-tune 过的模型
+Fine-tune 过的模型
 
 Trained on last month\u2019s conversations
-用上个月的对话训练的
+用上个月的对话练的
 
 You can’t delete one message from trained weights. In practice you train again without it.
-你没法从训练好的 weight 里删掉一条消息。实际的做法是去掉它，重新训练。
+练好的 weight 里，没法只删掉一条。真要删，只能拿掉它，再从头练一遍。
 
 Remove personal data before reusing messages
-再次使用消息之前，先拿掉个人数据
+消息要拿来做别的，先去掉个人数据
 
 Delete logs and traces after 30 days
-日志和 trace 30 天后删除
+日志和 trace，30 天就删
 
 Ask the provider to keep nothing
-要求 provider 什么都不保留
+让 provider 什么都别留
 
 I have epilepsy and I missed the chemistry final. Can I take it later?
 I have epilepsy and I missed the chemistry final. Can I take it later?
 
 Days since the message
-消息发出后的天数
+消息发出去几天了
 
 Still there
 还在
 
 Deleted
-已删除
+删了
 
 Not yet
-还没有
+还没到
 
 Not kept
-没有保留
+没有留
 
 Not personal
-不含个人数据
+没有个人数据了
 
 ${left} ${left === 1 ? 'copy' : 'copies'} on day ${day}.
-第 ${day} 天有 ${left} 份副本。
+第 ${day} 天，还有 ${left} 份。
 
 No copies on day ${day}.
-第 ${day} 天一份副本都没有。
+第 ${day} 天，一份都没有了。
 
 On day 40 the student asks you to delete everything.
-第 40 天，学生要求你删除一切。
+第 40 天，学生说，请把我的都删掉。
 
 The student asked you to delete everything on day 40. ${rows.filter((r) => r.state === 'here').map((r) => r.note)[0] ?? 'Now you can say that you did.'}
-第 40 天，学生要求你删除一切。${rows.filter((r) => r.state === 'here').map((r) => r.note)[0] ?? '现在你可以说，已经删了。'}
+第 40 天，学生说，请把我的都删掉。${rows.filter((r) => r.state === 'here').map((r) => r.note)[0] ?? '现在你可以说，真的都删了。'}

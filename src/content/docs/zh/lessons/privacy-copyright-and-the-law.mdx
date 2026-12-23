@@ -1,7 +1,7 @@
 ---
-title: 隐私、版权与法律
-description: 个人数据在 AI 产品里最后都去了哪里，法院怎么看训练和版权，license 和 EU AI Act 对你有什么要求，以及谁来负责。
-question: 什么可以放进去？出来的东西，你又要负什么责？
+title: 隐私、版权和法律
+description: 用户的个人数据，最后都留在了哪些地方？拿别人的作品来训练，法院怎么说？License 和 EU AI Act 要你做什么，出了事又算谁的？
+question: 什么能放进去？它说出来的话，又算谁的？
 ---
 
 import { Predict, NextStep, Terms } from '../../../../zh/components/ui.jsx';
@@ -11,134 +11,134 @@ import Redact from '../../../../zh/components/part9/Redact.jsx';
 import Recite from '../../../../zh/components/part9/Recite.jsx';
 import RiskSort from '../../../../zh/components/part9/RiskSort.jsx';
 
-2022 年，Jake Moffatt 为了参加家人的葬礼，向 Air Canada 的 chatbot 询问票价。Bot 说，折扣可以在飞完之后再申请。航空公司自己的政策页面说的正好相反，公司拒绝付钱。
+2022 年，Jake Moffatt 家里有人过世，要坐飞机去参加葬礼，就去问 Air Canada 的 chatbot 机票有什么优惠。Bot 说，飞完了再申请折扣也行。可航空公司自己的规定页面上，写的正好相反，公司就不肯给钱。
 
 <Predict client:load
-  question="Air Canada 主张，chatbot 应该为自己说的话负责。仲裁庭怎么裁决？"
-  options={['顾客本该去看政策页面。', '航空公司必须付。网站上的一切都由它负责。', '做 chatbot 的那家公司必须付。']}
+  question="Air Canada 说，chatbot 说的话，该由它自己负责。仲裁庭是怎么判的？"
+  options={['顾客自己应该去看一眼规定页面。', '航空公司要赔，自己网站上说的话，都得自己负责。', '要赔的是做 chatbot 的那家公司。']}
   answer={1}
 >
-  <p>2024 年 2 月，British Columbia 的仲裁庭[裁定航空公司赔钱](https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot)。错误的话出自网页还是出自 chatbot，没有任何区别。</p>
+  <p>2024 年 2 月，British Columbia 的仲裁庭[判航空公司赔钱](https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot)。话说错了就是说错了，写在网页上，还是 chatbot 说的，都一样。</p>
 </Predict>
 
-这就是 **accountability**：模型没法负责，所以负责的是人或公司。这一课讲你最常碰到的规定。这是 2026 年 12 月的概览，不是法律意见。做真正的产品，请尽早问律师。
+这就叫 **accountability**：模型负不了责，所以得有人，或者有公司来负。这一课讲的，是你最常碰到的那些规定，照 2026 年 12 月的情况来说，不算法律意见。要是真的要做产品，早点去问律师。
 
 ## 个人数据
 
-**个人数据**（personal data）是跟一个可以认出来的人有关的任何信息。名字算，“化学系唯一一个坐轮椅的学生”也算。健康、宗教这类信息，在欧洲的隐私法 GDPR 之下受到额外的保护。
+只要认得出是谁，跟这个人有关的都算**个人数据**（personal data）。名字当然算，“化学系唯一一个坐轮椅的学生”，这句话也算。像健康、宗教这些，欧洲的隐私法 GDPR 管得还要更严。
 
-人们会对助手说很多事。跟着一条消息走一遍产品，再打开下面的三条规则。
+大家什么都会跟助手说。你跟着一条消息走一遍，看它都去了哪儿，再把下面三条规则打开试试。
 
 <Copies client:visible />
 
-这是一个典型的产品，只是举例。你自己的清单会不一样，所以上线之前要列一份。每一份副本保留多久，叫 **data retention**。
+这是我们举的例子，产品一般都差不多是这样。你自己的肯定不太一样，所以上线之前，先列一张清单出来。每一份要留多久，叫 **data retention**。
 
-模型 provider 也在清单上。OpenAI 会把 API 请求[最多保留 30 天](https://developers.openai.com/api/docs/guides/your-data)，用来发现滥用，除非你同意，不会拿来训练。有些客户可以申请 **zero data retention**。Anthropic 从 2026 年 6 月起，对它最强的那些模型[要求保留 30 天](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models)，有一些例外。同一家公司的不同模型，条款也不同，所以要读你用的那个模型的。
+别忘了，模型 provider 那儿也有一份。OpenAI 会把 API 请求[最多留 30 天](https://developers.openai.com/api/docs/guides/your-data)，看有没有人乱用，你不同意，就不会拿去训练。有些客户可以申请 **zero data retention**，也就是一点都不留。Anthropic 最强的那几个模型，从 2026 年 6 月开始，[规定要留 30 天](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models)，也有一些例外。就算是同一家公司，不同模型的条款也不一样，所以你用哪个，就去看哪个的。
 
-三个习惯能避免大部分麻烦：
+养成三个习惯，大部分麻烦都能躲开：
 
-- **少收集。** 从没存过的数据，不会泄露，也永远不用删。
-- **定好删除日期**，每一份副本都要，包括日志。
-- **再次使用之前先问。** 一个人写消息是为了求助，不是为了训练模型。
+- **能不收就不收。** 没存过的东西，既不会泄露，也不用去删。
+- **每一份都定好哪天删**，日志也算。
+- **拿来做别的事，先问一声。** 人家写这条消息，是来找你帮忙的，没说可以拿去训练模型。
 
 ## 把个人数据拿掉
 
-你想把难题留下来放进测试集，但不要里面的人。这叫 **redaction**。比较两种做法之前，先写下哪些必须拿掉：名字、属于某一个人的号码、健康状况、法律案件、住在哪里，以及任何只符合一个人的描述。其余的都留下，因为回答可能用得上。下面是 12 条消息。
+有些问题挺难，你想留下来放进测试集，可里面的人不能一起留下来。把这些拿掉，叫 **redaction**。有两种做法，比之前先说好，哪些一定要拿掉：名字，只属于一个人的号码，健康，打官司的事，住在哪儿，还有一说就知道是谁的描述。别的都留着，回答的时候说不定用得上。下面有 12 条。
 
 <Redact client:visible />
 
-固定模式能找到一切形状固定的东西。所以它们也会把一个长得像学号的工单号涂黑。模型认得名字和疾病，却漏掉了银行卡尾号和那个庇护申请的案子。真实的工具两种都用，还会由人抽查一部分。
+用固定的格式去找，长得一样的都找得到，所以有个工单号跟学号长得像，也给涂掉了。模型认得名字，也认得病，可银行卡的尾号，还有申请庇护的那件事，它都漏了。真正在用的工具，是两种一起上，再找人抽几条来看。
 
-留意坐轮椅的那条消息。模型涂黑了一个词，可那句话仍然只指向一个人。
+再看看坐轮椅的那条。模型是涂掉了一个词，可剩下那句话，还是一看就知道是谁。
 
 ## 版权
 
-模型是从别人创作的文字和图片里学来的。这样做允不允许，法院现在正在判，答案也因国家而异。
+模型是读着别人写的字、看着别人画的图学出来的。这样行不行，法院现在还在判，而且每个国家说的不一样。
 
-先看这为什么会成为问题。模型会存下训练时读过的文字吗？
+先看看为什么会有人告。模型会把训练时读过的东西存下来吗？
 
 <Recite client:visible />
 
-大多数文字，模型并没有留一份副本。但如果一段话在训练数据里出现了很多次，它确实会背下来。这叫 **memorization**。
+大部分文字，它并没有存一份。可要是一段话，训练的时候反复出现过很多次，它是真的能背下来，这叫 **memorization**。
 
-| 问题 | 2026 年 12 月的情况 |
+| 问题 | 到 2026 年 12 月，说到哪儿了 |
 | --- | --- |
-| 在美国，可以拿受版权保护的作品来训练吗？ | 还没有定论。2025 年，一位法官认为，用合法买来的书训练属于 fair use。2026 年 9 月，一家上诉法院[判 Ross 败诉](https://advertisinglaw.foxrothschild.com/2026/12/rehearing-denied-the-third-circuits-landmark-ai-fair-use-ruling-in-thomson-reuters-v-ross-stands-is-the-supreme-court-next/)，它用 Westlaw 的文字训练了一个与之竞争的法律搜索工具。法院说明，这项判决只适用于不生成文字的 AI。 |
-| 可以拿盗版来训练吗？ | 代价很大。Anthropic 因为下载的书[以 15 亿美元和解](https://thenextweb.com/news/anthropic-1-5-billion-copyright-settlement-approved)，2026 年 7 月获得批准。 |
-| 模型复述了受保护的文字呢？ | 慕尼黑一家法院[在 2025 年裁定](https://www.nortonrosefulbright.com/en/knowledge/publications/656613b2/germany-delivers-landmark-copyright-ruling-against-openai-what-it-means-for-ai-and-ip)，歌词存在 OpenAI 的模型里，又被 ChatGPT 复述出来，侵犯了版权。这项裁决当时还可以上诉。 |
-| 模型做出来的东西归谁？ | 在美国，作品必须有人类作者。2026 年 3 月，最高法院[拒绝改变这一点](https://www.morganlewis.com/pubs/2026/03/us-supreme-court-declines-to-consider-whether-ai-alone-can-create-copyrighted-works)。要有多少人的工作才算够，一案一议。 |
+| 在美国，能不能拿有版权的东西来训练？ | 还没定。2025 年有个法官说，书要是合法买来的，拿去训练算 fair use。可 2026 年 9 月，有个上诉法院[判 Ross 输了](https://advertisinglaw.foxrothschild.com/2026/12/rehearing-denied-the-third-circuits-landmark-ai-fair-use-ruling-in-thomson-reuters-v-ross-stands-is-the-supreme-court-next/)，它拿 Westlaw 的文字，训练了一个法律搜索工具，又去跟 Westlaw 抢生意。不过法院也说了，这次只管不生成文字的 AI。 |
+| 拿盗版的来训练呢？ | 会赔很多钱。Anthropic 下载过盗版书，最后[赔了 15 亿美元和解](https://thenextweb.com/news/anthropic-1-5-billion-copyright-settlement-approved)，2026 年 7 月法院批准了。 |
+| 模型把受保护的文字又背出来了呢？ | 2025 年，慕尼黑有家法院[判过这么一个案子](https://www.nortonrosefulbright.com/en/knowledge/publications/656613b2/germany-delivers-landmark-copyright-ruling-against-openai-what-it-means-for-ai-and-ip)：歌词存在 OpenAI 的模型里，ChatGPT 又给背了出来，这算侵权。不过当时还可以上诉。 |
+| 模型做出来的东西，算谁的？ | 在美国，得有人来创作，才算作品。2026 年 3 月，最高法院[没有接这个案子](https://www.morganlewis.com/pubs/2026/03/us-supreme-court-declines-to-consider-whether-ai-alone-can-create-copyrighted-works)，所以还是照旧。人要做多少才算，一个案子一个案子来看。 |
 
-对你自己的产品来说，归结起来就是几个问题。你索引的那些文档，你有权使用吗？训练数据从哪里来，你说得清吗？输出有没有大段照抄，你检查吗？
+放到你自己的产品上，就问自己这几句：放进索引的那些文档，你有权用吗？训练数据是哪儿来的，你说得清吗？输出里有没有一大段照抄的，你查过吗？
 
-## License 与供应链
+## License 和供应链
 
-下载一个模型就像安装一个 package：它带着条款，而且你得信任它的来源。这些条款就是 **model license**。
+下载一个模型，跟装一个 package 差不多，都带着条款，也都得看看是从哪儿来的、信不信得过。模型的条款，叫 **model license**。
 
-| License | 允许你做什么 | 例子 |
+| License | 可以怎么用 | 比如 |
 | --- | --- | --- |
-| Apache 2.0 或 MIT | 使用、修改、出售。保留声明即可。 | [Gemma 4](https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html) |
-| 公司自己的 license | 可以商用，但有条件 | [Llama 4](https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE)：要标明 “Built with Llama”，月活跃用户超过 7 亿的，要先问 Meta |
-| 非商用 | 只能用于研究和私人项目 | 很多研究用的模型 |
+| Apache 2.0 或 MIT | 能用、能改、能卖，留着声明就行 | [Gemma 4](https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html) |
+| 公司自己写的 license | 能拿来做生意，不过有条件 | [Llama 4](https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE)：得写上 “Built with Llama”，要是每个月有超过 7 亿人用，得先问过 Meta |
+| 不能商用 | 只能做研究，或者自己玩玩 | 很多做研究用的模型 |
 
-看清楚你用的是哪个版本。这门课里很多图用的是 Gemma 3，它带的是 Google 自己的条款，Gemma 4 则换成了 Apache 2.0。
+用的是哪个版本，也要看清楚。这门课里很多图是用 Gemma 3 做的，它用的是 Google 自己的条款，到了 Gemma 4，就换成 Apache 2.0 了。
 
-你的产品由哪些东西搭成，合起来就是它的**供应链**（supply chain）：模型、数据集、package、工具和托管服务。每一样都是一个入口。2026 年 3 月，攻击者发布了两个被动过手脚的 [LiteLLM](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm) 版本，那是一个很多人用的 model gateway。它们在网上只待了大约三个小时，就从装了它们的机器上偷走了 key 和密码。
+做一个产品，要用到模型、数据集、package、工具，还有别家的服务，这些合起来叫**供应链**（supply chain），随便哪一个，都可能让人钻进来。[LiteLLM](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm) 是个很多人都在用的 model gateway，2026 年 3 月，有人发布了两个动过手脚的版本。一共只挂了三个小时左右，装过的机器，key 和密码就都给偷走了。
 
-Coding agent 又带来一种新问题。它们有时会 import 一个并不存在的 package，攻击者就去注册这个编出来的名字。这叫 [slopsquatting](https://www.techtarget.com/it-strategy/feature/Slopsquatting-explained-When-AI-code-turns-malicious)。把安装的版本号固定下来，每个新的 dependency 都查一查，再列一份清单，写明产品里都有什么。
+有了 coding agent，又多出一种新的。它有时候会 import 一个根本不存在的 package，坏人就去把这个编出来的名字注册下来，等着你装，这叫 [slopsquatting](https://www.techtarget.com/it-strategy/feature/Slopsquatting-explained-When-AI-code-turns-malicious)。所以装哪个版本，要写死；每次多了一个新的 dependency，都去查一查；产品里到底有些什么，也列一张清单。
 
-## 这张图从哪里来？
+## 这张图是哪儿来的？
 
-**Provenance** 是一份记录：内容从哪里来，又被怎样改过。两种常见的办法，你在 <Lesson to="making-images-video-and-music" /> 里试过：一种是文件里带签名的说明，叫 Content Credentials；另一种是藏在像素或声音里的 watermark。[OpenAI 现在给自己的图片两种都用](https://openai.com/index/advancing-content-provenance)。
+一样东西是哪儿来的，后来又怎么改过，把这些记下来，叫 **provenance**。常见的办法有两种，你在 <Lesson to="making-images-video-and-music" /> 里都试过了：一种是在文件里放一份签了名的说明，叫 Content Credentials；另一种是把 watermark 藏在像素里，或者藏在声音里。[OpenAI 自己做的图片，现在两种都用](https://openai.com/index/advancing-content-provenance)。
 
-两种都能证明某样东西是用 AI 做的，却都不能证明某样东西不是。没有标记，说明不了什么。
+有标记，就知道是 AI 做的。可没有标记，你什么都不知道，不能说它就不是。
 
 ## EU AI Act
 
-欧盟的 AI 法律适用于在欧盟使用的产品，不管公司在哪里。它看的是用途，不是模型。下面这些，你会放在哪一级？
+只要是在欧盟用的产品，不管公司在哪儿，都归欧盟这部 AI 法律管。它看的是你拿来做什么，跟用哪个模型没关系。下面这些，你觉得该算哪一级？
 
 <RiskSort client:visible />
 
-2026 年日期有变动。[透明度方面的义务](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force)从 2026 年 8 月 2 日起适用，已有的生成内容的系统，可以到 12 月 2 日再加上机器可读的标记。列在[高风险清单](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3)上的用途，义务则[推迟到了 2027 年 12 月 2 日](https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/)。做通用模型的公司另有自己的义务。
+2026 年，有些日子又改了。[透明度那部分](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force)，8 月 2 日就开始了；会生成内容的旧系统，机器能读的那种标记，可以拖到 12 月 2 日再加。[高风险清单](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3)上的那些用途，要做的事[往后推到了 2027 年 12 月 2 日](https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/)。做通用模型的公司，还有另外的要求。
 
-美国没有一部统一的 AI 法律。很多公司遵循标准机构 NIST 的 **AI Risk Management Framework**，它是自愿的。[各州在制定自己的法律](https://crimsonumbrella.com/insights/state-ai-laws-in-2027)。比如从 2027 年 1 月起，Colorado 要求公司在 AI 对一项关于某人的重要决定有实质影响时告诉本人，并提供由人复核的机会。
+美国没有一部管所有 AI 的法律。很多公司照着标准机构 NIST 的 **AI Risk Management Framework** 来做，不过那是自愿的。[各个州自己也在立法](https://crimsonumbrella.com/insights/state-ai-laws-in-2027)。比如 Colorado，从 2027 年 1 月起，要是一件大事怎么定，AI 起了很大作用，公司就得告诉当事人，还得让人能要求找个真人再看一遍。
 
 ## 偏见
 
-这些法律大多担心同一件事：一个系统对某些人比对另一些人差。**偏见**（bias）指的是，错误或决定不均匀地落在某个群体身上。模型是从训练文字里学来的。
+这些法律担心的，大多是同一件事：系统对有些人，就是比对别人差。同样的错，同样的决定，老是落在某一群人头上，就叫**偏见**（bias）。模型是从训练的文字里学来的。
 
-在 [2024 年的一项研究](https://www.washington.edu/news/2024-10-31/ai-bias-resume-screening-race-gender)里，三个语言模型比较真实的简历，里面只换了名字。它们 85% 的时候更喜欢让人联想到白人的名字，只有 9% 的时候更喜欢让人联想到黑人的名字。
+[2024 年有个研究](https://www.washington.edu/news/2024-10-31/ai-bias-resume-screening-race-gender)，拿真的简历给三个语言模型来比，里面只把名字换了。换成听起来像白人的名字，它们 85% 的时候更喜欢；换成听起来像黑人的，就只有 9%。
 
-你也可以做同样的测试。在测试用例里只改名字、性别或语言，看结果变不变。光把名字拿掉不够，因为学校或地址也会透露同样的信息。
+这种测试，你也可以做。别的都不动，只改名字、性别，或者语言，看看结果会不会跟着变。光把名字拿掉可不够，从哪个学校毕业的，住在哪儿，一样看得出来。
 
-## 一个有用的主意，和它的麻烦
+## 主意不错，可是
 
 <NextStep client:visible
-  question="一位同事想用去年的 40,000 段学生对话来 fine-tune 一个模型，让它说话更像你们的 help desk。你先做什么？"
+  question="有个同事想拿去年学生的 40,000 段对话，去 fine-tune 一个模型，让它说话更像你们的 help desk。先做什么？"
   best={1}
   options={[
-    { label: '去掉名字，开始训练。', why: 'Redaction 会漏掉什么，你已经看到了。留在训练数据里的东西可能被背下来，而一条消息没法从训练好的模型里删掉。' },
-    { label: '问清楚当初是怎么告诉学生的，他们的消息会作什么用。', why: '如果没有人跟他们说过会用来训练，那么数据再干净，答案也可能是不行。弄清这一点只要一个下午。训练完了才发现，就得从头再来。' },
-    { label: '改用指令加几个写好的例子来试。', why: '这很可能是更好的方案，如果只是为了语气，往往就够了，而且完全不需要学生的数据。第一个问题有了答案，马上就可以提出来。' },
-    { label: '选一家有 zero data retention 的 provider。', why: '日常使用时很好，在这里帮不上忙。不管数据由谁保存，拿去训练都是一种新的用途。' },
+    { label: '把名字去掉，开始训练。', why: 'Redaction 会漏掉什么，你刚刚看过了。留在里面的，模型可能就背下来了。而且模型一练好，想再从里面删掉一条，就做不到了。' },
+    { label: '先问问，当初是怎么跟学生说的，这些消息会拿来做什么。', why: '要是没人说过会拿去训练，那数据再干净，也可能不能用。这个一下午就问清楚了。要是练完了才发现，就得从头再来。' },
+    { label: '先不训练，写几句指令，加几个例子试试。', why: '多半这个才更好，只是想改改说话的口气，常常这样就够了，学生的数据一点都不用。等第一个问题问清楚了，马上就可以提。' },
+    { label: '找一家有 zero data retention 的 provider。', why: '平常用是很好，可在这里没用。拿去训练，是另一种用法，数据放在谁那儿都一样。' },
   ]}
 />
 
 ## 本课术语
 
 <Terms items={[
-  ['Personal data', '跟一个可以认出来的人有关的任何信息，没有名字也算。'],
-  ['Data retention', '每一份数据保留多久。Zero data retention 的意思是 provider 什么都不留。'],
-  ['Redaction', '把个人数据从文字里拿掉。'],
-  ['Memorization', '模型把一段话背了下来，能够复述。'],
-  ['Fair use', '美国的一条规则，允许在某些情况下不经许可使用受保护的作品。'],
-  ['Model license', '使用、修改模型，以及出售基于它的产品时要遵守的条款。'],
-  ['Supply chain', '你的产品所依赖的全部模型、数据、package 和服务。'],
-  ['Provenance', '一份记录：内容从哪里来，又被怎样改过。'],
-  ['EU AI Act', '欧洲的法律，按用途的风险高低给 AI 系统规定义务。'],
-  ['Bias', '错误或决定不均匀地落在某个群体身上。'],
-  ['Accountability', '系统做了什么，由人或公司来负责。'],
+  ['Personal data', '只要认得出是谁，跟这个人有关的都算，没写名字也算。'],
+  ['Data retention', '每一份数据留多久。Zero data retention 就是 provider 一点都不留。'],
+  ['Redaction', '把文字里的个人数据拿掉。'],
+  ['Memorization', '一段话模型背下来了，能照着背出来。'],
+  ['Fair use', '美国的规定，有些情况下，不用问过作者也能用有版权的东西。'],
+  ['Model license', '模型的条款，写着能怎么用、怎么改，做出来的东西能不能卖。'],
+  ['Supply chain', '你的产品用到的模型、数据、package 和服务，全都算。'],
+  ['Provenance', '一份记录，写着东西是哪儿来的，后来怎么改过。'],
+  ['EU AI Act', '欧盟的法律，AI 用来做的事越危险，要求就越多。'],
+  ['Bias', '出的错、做的决定，老是对某一群人更不利。'],
+  ['Accountability', '系统做了什么，得有人或者公司来负责。'],
 ]} />
 
 ## 这些运行从哪里来
 
-Redaction 和续写的文字，是 Gemma 3 4B 在 temperature 0 下的真实记录。对错按图上方列出的那份清单来定。消息是虚构的，Fernbrook University 也是。第一张图里的天数，是一个典型产品的例子。对 AI 系统的攻击见 <Lesson to="prompt-injection-and-agent-security" />。
+Redaction 和接着往下写的那些文字，都是 Gemma 3 4B 真写出来的，temperature 是 0。对还是错，就看图上面列的那几条。消息是编的，Fernbrook University 也是编的。第一张图里的天数，是按一般的产品举的例子。AI 系统会被人怎么攻击，看 <Lesson to="prompt-injection-and-agent-security" />。
