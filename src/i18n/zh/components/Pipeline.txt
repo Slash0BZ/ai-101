@@ -11,43 +11,43 @@ Student question
 学生的问题
 
 Passage length
-段落长度
+每段多长
 
 Passages sent to the model
-发给模型几个段落
+给模型发几段
 
 Cut the pages into passages
-把页面切成段落
+把页面切成一段一段的
 
 <i class="kept" /> sent to the model <i class="holds" /> holds the answer
-<i class="kept" /> 发给模型 <i class="holds" /> 含有答案
+<i class="kept" /> 发给了模型 <i class="holds" /> 答案在这里
 
 Rank them by closeness in meaning
-按意思的接近程度排名
+看意思有多接近，排个名次
 
 holds the answer
-含有答案
+答案在这里
 
 The answer made the cut.
-答案入选了。
+有答案的那段选上了。
 
 The passage with the answer is ranked ${rank}. The model will never see it.
-含有答案的段落排第 ${rank}。模型永远看不到它。
+有答案的那段排第 ${rank}，模型根本看不到。
 
 No page answers this question. Search still returns its closest matches.
-没有哪一页回答这个问题，搜索照样返回最接近的结果。
+哪个页面都没写这件事，可搜索还是会给出最像的几段。
 
 Hand the winners to the model
-把入选的交给模型
+把选上的交给模型
 
 Question
 问题
 
 The archived 2024 refund page is in here too, and nothing marks it as old.
-已归档的 2024 年退费页也在里面，而且没有任何标记说明它是旧的。
+2024 年的旧退费页也混进来了，而且哪儿都没写它是旧的。
 
 The model answers from what it was given
-模型根据收到的内容回答
+模型照着收到的来回答
 
 Recording this answer.
 这个回答正在录制。

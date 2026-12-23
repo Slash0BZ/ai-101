@@ -66,7 +66,7 @@ Here are all 24 questions. Each square is one question, and white means found. T
 
 No method wins everywhere. Keyword search gets all the codes and one of the reworded questions in first place. Vector search is almost the mirror image. Together with the reranker they get 22 of 24.
 
-The switch at the top matters as well. If you send three passages to the model instead of one, plain hybrid search is nearly as good as the reranked version. Reranking pays off most when only a few passages fit or when the collection is large.
+Try the switch at the top as well. If you send three passages to the model instead of one, plain hybrid search is nearly as good as the reranked version. Reranking pays off most when only a few passages fit or when the collection is large.
 
 Bigger tests point the same way. In [Anthropic's measurements from 2024](https://www.anthropic.com/engineering/contextual-retrieval), search missed the needed passage 5.7% of the time with embeddings alone and 1.9% with keyword search and reranking added. That setup also put a short note in front of each passage to say which document it came from.
 
@@ -78,7 +78,7 @@ Some questions about a passage have nothing to do with meaning. Is it current? M
 
 Turn on both filters. If the system searches first, it finds three passages and then throws two away. If it filters first, it searches only what is allowed and returns three good ones.
 
-Permissions always belong in the filter. A sentence in the prompt such as “do not show staff pages to students” is a request, and a model can be talked out of it. A passage that was never retrieved can't leak.
+Permissions always belong in the filter. If you write “do not show staff pages to students” in the prompt, you're only asking, and a model can be talked out of it. A passage that was never retrieved can't leak.
 
 ## Millions of passages
 
@@ -88,13 +88,13 @@ The most common kind is a graph called **HNSW**. Every passage is linked to a fe
 
 <GraphWalk client:visible />
 
-Press “Another question”. The second walk stops in the wrong group of points and finds none of the five closest. Move the slider to 6 and it finds all of them. The fourth question needs 16. Keeping more candidates makes the walk explore further before it gives up. That one number trades speed against recall, the share of the true matches that is found.
+Press “Another question”. The second walk stops in the wrong group of points and finds none of the five closest. Move the slider to 6 and it finds all of them. The fourth question needs 16. When it keeps more candidates, the walk explores further before it gives up. So this one number decides between speed and recall, the share of the true matches that is found.
 
 The same thing happens on real data. These are the one-line descriptions of about 67,000 Ubuntu software packages, searched on one processor core.
 
 <AnnBoard client:visible />
 
-With 40 candidates the index compares about 1% of the descriptions and still finds 97% of the right ones. A missed passage raises no error, so an engineer should know this setting and measure it.
+With 40 candidates the index compares about 1% of the descriptions and still finds 97% of the right ones. A missed passage raises no error, though, so you should know that this setting exists and measure it.
 
 ## Which database?
 
@@ -125,7 +125,7 @@ Changing the embedding model is more work than changing the database. Vectors fr
   ]}
 />
 
-Splitting the numbers this way, found at all and then found near the top, tells you which half to fix. <Lesson to="rag-end-to-end" /> follows a passage the rest of the way, into the model's answer.
+It helps to split the number in two like this: was the passage found at all, and was it near the top? Then you know which half to fix. <Lesson to="rag-end-to-end" /> follows a passage the rest of the way, into the model's answer.
 
 ## Words to know
 

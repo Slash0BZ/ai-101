@@ -2,58 +2,58 @@ The pages
 页面
 
 Missing, wrong or out of date
-缺了、错了或者过期了
+没写、写错了，或者过期了
 
 Cutting and search
-切分和搜索
+切段和搜索
 
 The answer never reached the model
-答案没有送到模型手里
+答案没给到模型
 
 The model
 模型
 
 It had the answer and missed it
-答案在它手里，它没看出来
+答案就在眼前，它没看到
 
 Nothing broke
-没有哪里断了
+都没出问题
 
 This is the right behavior
-这就是正确的表现
+本来就该这样
 
 The library closes at 8 pm on Saturday.
 图书馆周六晚上 8 点关门。
 
 Neither passage says 8 pm. The sentence with the hours was cut in half, and its second half came third in the ranking. The model filled the gap with the reading room\u2019s time. Longer passages, or sending three, would fix it.
-两个段落都没有写 8 pm。讲开放时间的那句话被切成了两半，后半句在排名里排第三。模型用阅览室的时间填补了空白。段落切长一些，或者发三个，都能解决。
+两段里都没有 8 pm。写开放时间的那句话被切成了两半，后半句排第三，没发出去，模型就拿阅览室的时间凑上了。切长一点，或者发三段，都能解决。
 
 The refund in week two is 60 percent.
 第二周退课，退 60%。
 
 Search and model both did their jobs. The passage really says 75 percent, but it comes from the archived 2024 policy, which was never removed. Fix the collection: delete old pages, or label them and filter by date.
-搜索和模型都尽了责。段落里确实写着 75%，但它来自已归档的 2024 年规定，一直没有删掉。要修的是文档库：删掉旧页面，或者做上标记，按日期过滤。
+搜索和模型都没做错。那段里确实写着 75%，可它是 2024 年的旧规定，一直没人删。所以要改的是文档：把旧的删掉，或者标上年份，按日期过滤。
 
 The answer is right there in the third passage, and the model still said midnight. The hours are split across two passages, with other times in between. Whole sentences, fewer passages or a stronger model would all help.
-答案就在第三个段落里，模型还是说午夜。开放时间分散在两个段落里，中间又夹着别的时间。保持整句、少发几个段落，或者换更强的模型，都会有帮助。
+答案就在第三段里，模型还是说了午夜。开放时间分在了两段里，中间还夹着别的时间。别把句子切断、少发几段，或者换个强一点的模型，都会好一些。
 
 No page covers dogs in lectures.
-没有哪一页提到带狗上课。
+能不能带狗上课，哪个页面都没写。
 
 Search always returns something, even when nothing fits. The model noticed that the passages don’t answer the question and said so. That’s what you want. The next step is to ask whether a page on animals should exist.
-哪怕没有合适的，搜索也总会返回些什么。模型发现这些段落没有回答问题，并且说了出来。这正是你想要的。下一步该问的是，要不要写一页关于动物的规定。
+哪怕没有合适的，搜索也总会给你点什么。模型看出来这几段答不了这个问题，就照实说了，这样最好。接下来倒是可以想想，要不要补一页动物的规定。
 
 Case {n + 1} of {CASES.length}
-第 {n + 1} 个案例，共 {CASES.length} 个
+第 {n + 1} 个，一共 {CASES.length} 个
 
 The facts:
-事实是：
+实际情况：
 
 Read what the model was given. Where did it break?
-看看模型收到了什么。是哪里断了？
+看看模型收到了什么。是哪一步出了问题？
 
 Where it broke
-哪里断了
+哪一步出了问题
 
 Right.
 对。
@@ -62,7 +62,7 @@ The answer is \u201c${STAGES.find((s) => s.id === c.kind).label}\u201d.
 答案是“${STAGES.find((s) => s.id === c.kind).label}”。
 
 Start again
-重新开始
+从头再来
 
 Next case
-下一个案例
+下一个

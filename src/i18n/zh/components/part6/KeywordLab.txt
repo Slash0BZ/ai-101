@@ -5,19 +5,19 @@ Examples
 例子
 
 ignored, too common
-太常见，忽略
+太常见了，不算
 
 in ${t.df} of 60, worth ${t.weight.toFixed(1)}
-60 个里有 ${t.df} 个包含，值 ${t.weight.toFixed(1)} 分
+60 段里有 ${t.df} 段出现过，值 ${t.weight.toFixed(1)} 分
 
 in no passage
-没有段落包含
+哪段都没有
 
 type a word
-输入一个词
+打个词试试
 
 Matched: {h.parts.map((p) => p.w).join(', ')}
-匹配到：{h.parts.map((p) => p.w).join(', ')}
+都有的词：{h.parts.map((p) => p.w).join(', ')}
 
 No passage shares a word with this.
-没有哪个段落和它有共同的词。
+没有哪一段跟它有相同的词。

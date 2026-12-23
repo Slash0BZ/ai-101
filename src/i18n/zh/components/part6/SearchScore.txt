@@ -2,16 +2,16 @@ Names and codes
 名字和代码
 
 Other words
-换了说法
+换了个说法
 
 A bit of both
-两者都有一点
+两样都沾一点
 
 Is the right passage in the results?
-对的段落在结果里吗？
+对的那段，搜出来了吗？
 
 How many results count
-算前几个结果
+看前几名
 
 First place
 只看第一名
@@ -20,7 +20,7 @@ Top three
 看前三名
 
 Of 24
-24 个里
+一共 24 个
 
 Found
 找到
@@ -32,4 +32,4 @@ Found it: {first.title}.
 找到了：{first.title}。
 
 First place went to “{first.title}”. The right passage, “{data.passages[q.gold].title}”, {q.rank[mid] ? `was number ${q.rank[mid]}` : 'wasn’t on the list at all'}.
-排第一的是 “{first.title}”。对的段落是 “{data.passages[q.gold].title}”，{q.rank[mid] ? `排在第 ${q.rank[mid]}` : '根本不在名单上'}。
+排第一的是 “{first.title}”。对的那段是 “{data.passages[q.gold].title}”，{q.rank[mid] ? `排在第 ${q.rank[mid]}` : '名单上根本没有'}。

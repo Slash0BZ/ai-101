@@ -1,11 +1,11 @@
 Tap anywhere to ask from there
-点任意位置，从那里提问
+随便点一下，就从那里提问
 
 Another question
 换一个问题
 
 A map of ${N} passages. The search looked at ${run.seen.length} of them and found ${right} of the ${K} closest.
-一张有 ${N} 个段落的地图。搜索看了其中 ${run.seen.length} 个，最近的 ${K} 个里找到了 ${right} 个。
+地图上有 ${N} 段。搜索看了其中 ${run.seen.length} 段，最近的 ${K} 段里找到了 ${right} 段。
 
 <i class="me">+</i>your question
 <i class="me">+</i>你的问题
@@ -14,19 +14,19 @@ A map of ${N} passages. The search looked at ${run.seen.length} of them and foun
 <i class="start" />起点
 
 <i class="seen" />looked at
-<i class="seen" />看过
+<i class="seen" />看过的
 
 <i class="found" />returned
-<i class="found" />返回
+<i class="found" />找出来的
 
 <i class="missed" />closer, but missed
-<i class="missed" />更近，但漏掉了
+<i class="missed" />其实更近，却漏了
 
 How many candidates to keep while walking
-走的过程中保留多少个候选
+一路上留多少个候选
 
 <strong>{run.seen.length} of {N}</strong>passages looked at
-<strong>{run.seen.length} / {N}</strong>个段落看过
+<strong>{run.seen.length} / {N}</strong>段看过了
 
 <strong>{right} of {K}</strong>closest passages found
-<strong>{right} / {K}</strong>个最近的段落找到了
+<strong>{right} / {K}</strong>段最近的，找到了

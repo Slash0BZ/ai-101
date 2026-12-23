@@ -17,12 +17,12 @@ A model has never read your university's rulebook. Ask it when the library close
 Fernbrook built its help assistant this way, on 12 short pages about campus rules. A student asks what time the library closes on Saturday, and the assistant says midnight. The library page says 8 pm.
 
 <Predict client:load
-  question="The right answer was in the assistant's own pages. Where would you look first?"
+  question="The right answer was in the assistant’s own pages. Where would you look first?"
   options={['The model. It misread the page, so try a better one.', 'What the model was given. Check whether that sentence ever reached it.', 'The page. Rewrite it more clearly.']}
   answer={1}
 >
-  <p>The model only sees what the search hands over, not all 12 pages. In this case it was given a passage that stopped halfway through the sentence about closing times. No model can read a sentence that was never sent.</p>
-  <p>Reading what was sent takes a minute. It also tells you whether the other two ideas are worth trying.</p>
+  <p>The model doesn’t see all 12 pages, only what the search hands over. In this case it was given a passage that stopped halfway through the sentence about closing times. No model can read a sentence that was never sent.</p>
+  <p>It takes a minute to read what was sent, and then you know whether the other two ideas are worth trying.</p>
 </Predict>
 
 ## Follow one question through
@@ -59,7 +59,7 @@ Two weaknesses of vector search matter a great deal here:
 
 Google had just put AI answers above its search results. Someone asked how to stop the cheese from sliding off a pizza, and was told to mix [“about 1/8 cup of non-toxic glue”](https://fortune.com/2024/05/23/googles-ai-search-terrible-advice/) into the sauce. The advice came from [a joke on Reddit, 11 years old](https://www.dailydot.com/news/google-search-results-reddit-pizza-glue-cheese/). Google then [cut back on satire and on posts by users](https://tech.yahoo.com/ai/articles/googles-head-search-says-those-205652704.html) as sources.
 
-The search had done its part and found a page about exactly this problem. The model had done its part and repeated what the page said. Nobody had asked whether the page deserved to be in there.
+The search had found a page about exactly this problem, and the model had repeated what the page said. So neither of them made a mistake. Nobody had asked whether a page like that should be in there at all.
 
 </Story>
 
@@ -69,7 +69,7 @@ Four real runs. For each one, read what the model was given before you decide.
 
 <TraceCases client:visible />
 
-The order of questions is what matters here:
+Ask these questions in order:
 
 1. **Is the right answer in the pages at all, and is it current?** If not, fix the pages.
 2. **Did it reach the model?** If not, fix the cutting or the search.
@@ -97,7 +97,7 @@ Fernbrook's assistant is RAG at its simplest. Most systems in use add some of th
 | Hybrid search, reranking and filters | Better search, as in <Lesson to="search-and-vector-databases" /> |
 | Citations | Links each claim to the passage it came from |
 
-RAG is also not the only way. If the pages fit in the context window, you can send all of them. With **agentic search**, the model decides what to look for, reads the results and searches again, which is how coding agents explore a codebase and how deep research tools work. The next lesson, <Lesson to="agentic-search-sql-and-graphs" />, compares these.
+You don't always need RAG. If the pages fit in the context window, you can send all of them. With **agentic search**, the model decides what to look for, reads the results and searches again, which is how coding agents explore a codebase and how deep research tools work. The next lesson, <Lesson to="agentic-search-sql-and-graphs" />, compares these.
 
 ## Which fix will last?
 

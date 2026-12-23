@@ -1,26 +1,26 @@
 How hard the index looks
-索引看得多仔细
+索引找得有多仔细
 
 keeps ${runs[v].ef} candidates
-保留 ${runs[v].ef} 个候选
+留 ${runs[v].ef} 个候选
 
 checks everything
-全部检查
+一个不漏全看
 
 <strong>{r.seen.toLocaleString('en-US')}</strong>of {ann.count.toLocaleString('en-US')} descriptions compared
-<strong>{r.seen.toLocaleString('en-US')}</strong>条说明比较过，共 {ann.count.toLocaleString('en-US')} 条
+<strong>{r.seen.toLocaleString('en-US')}</strong>条说明比过了，一共 {ann.count.toLocaleString('en-US')} 条
 
 <strong>{(r.recall * 100).toFixed(1)}%</strong>of the true ten closest found
-<strong>{(r.recall * 100).toFixed(1)}%</strong>真正最近的十条里找到的比例
+<strong>{(r.recall * 100).toFixed(1)}%</strong>最接近的十条，找到了这么多
 
 {r.ms.toFixed(2)} ms
 {r.ms.toFixed(2)} 毫秒
 
 per search, ${Math.round(exact.ms / r.ms)} times faster
-每次搜索，快 ${Math.round(exact.ms / r.ms)} 倍
+搜一次，快了 ${Math.round(exact.ms / r.ms)} 倍
 
 per search
-每次搜索
+搜一次
 
 What the search finds
-搜索找到了什么
+搜出来什么
