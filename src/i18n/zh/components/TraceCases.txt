@@ -50,7 +50,7 @@ The facts:
 事实是：
 
 Read what the model was given. Where did it break?
-读一读给了模型什么。是哪里断了？
+看看模型收到了什么。是哪里断了？
 
 Where it broke
 哪里断了

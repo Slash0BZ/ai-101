@@ -38,7 +38,7 @@ Four short prompts
 {data[mode].length} 次里有 {data[mode].filter((r) => r[id]).length} 次
 
 Show another run
-再看一次运行
+看另一次运行
 
 Run {k + 1} of {data[mode].length}
 第 {k + 1} 次运行，共 {data[mode].length} 次

@@ -26,4 +26,4 @@ Right every time. Earlier models were famous for getting this wrong, so a list o
 每次都对。早期的模型就因为这题答错而出名。所以，一份“已知弱点”清单很快就会过时。
 
 Right every time, but this is a famous word. In lesson 3 the same model failed with most everyday words. One easy example can hide a weakness.
-每次都对，不过这是个出名的词。在第 3 课里，同一个模型在大多数日常词上都答错了。一个简单的例子，可能正好掩盖了弱点。
+每次都对，不过这是个出名的词。在《Token 与 context window》那一课里，同一个模型在大多数日常词上都答错了。一个简单的例子，可能正好掩盖了弱点。

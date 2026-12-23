@@ -20,7 +20,7 @@ ${held} of 10
 10 次里有 {held} 次
 
 Show another run
-再看一次运行
+看另一次运行
 
 Back to the first case
 回到第一组

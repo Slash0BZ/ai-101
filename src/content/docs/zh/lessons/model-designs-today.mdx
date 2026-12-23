@@ -1,6 +1,6 @@
 ---
 title: 今天的模型架构
-description: Transformer 正在怎样改动，好让模型更便宜、更快、更会处理长文本，以及怎么看懂新模型公告里讲架构的那一行。
+description: Transformer 正在经历哪些改动，好让模型更便宜、更快、更会处理长文本，以及怎么看懂新模型公告里讲架构的那一行。
 question: 既然几乎所有模型都是 transformer，新模型到底新在哪里？
 ---
 
@@ -35,7 +35,7 @@ import Fill from '../../../../zh/components/part2/Fill.jsx';
 
 一个 expert 并不是你叫得出名字的专家，比如“生物专家”。这些选择是 router 自己学来的，大多数 expert 看不出有什么专长。
 
-**对你来说：** MoE 模型相对于它的大小来说很快，但全部 weight 还是得装进内存。看需要什么硬件，看总数；估计速度，看 active 的数字。
+**对你来说：** MoE 模型相对于它的大小来说很快，但全部 weight 还是得装进内存。算需要什么硬件，看总数；估计速度，看 active 的数字。
 
 ## 少看一点文本：sparse 和 hybrid attention
 

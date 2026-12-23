@@ -47,4 +47,4 @@ Write another
 再写一句
 
 Six tokens, six separate choices. The model gave this exact continuation a <strong>1 in {Math.round(1 / chance).toLocaleString('en-US')}</strong> chance.
-六个 token，六次独立的选择。模型恰好写出这一串的概率是 <strong>1/{Math.round(1 / chance).toLocaleString('en-US')}</strong>。
+六个 token，选了六次。模型恰好写出这一串的概率是 <strong>1/{Math.round(1 / chance).toLocaleString('en-US')}</strong>。
