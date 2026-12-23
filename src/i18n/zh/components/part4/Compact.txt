@@ -1,8 +1,8 @@
 What the model receives
-模型收到什么
+模型收到了什么
 
 {v.tokens.toLocaleString('en-US')} tokens, {right} of {v.answers.length} answers right.
-{v.tokens.toLocaleString('en-US')} 个 token，{v.answers.length} 个回答里对了 {right} 个。
+{v.tokens.toLocaleString('en-US')} 个 token，{v.answers.length} 个问题答对了 {right} 个。
 
 Assistant
 助手

@@ -1,17 +1,17 @@
 Your app sends the question and a description of each function
-你的应用发出问题，以及每个函数的说明
+你的应用把问题发过去，附上每个函数的说明
 
 The model writes a tool call and stops
-模型写出一个 tool call，然后停下
+模型写了一个 tool call，就停下来等
 
 Your app checks the call, runs the lookup and adds the result
-你的应用检查这个调用，执行查询，把结果加进去
+你的应用检查一下，去查，再把结果放进对话
 
 What the lookup returns
-查询返回什么
+查出来的结果
 
 The model reads everything again and answers
-模型把所有内容重读一遍，给出回答
+模型从头再读一遍，写出回答
 
 Your code
 你的代码
@@ -23,10 +23,10 @@ Next step
 下一步
 
 Start again
-重新开始
+从头再来
 
 Step ${n + 1} of ${steps.length}
-第 ${n + 1} 步，共 ${steps.length} 步
+第 ${n + 1} 步，一共 ${steps.length} 步
 
 Go back up to step 3 and change what the lookup returns.
-回到上面第 3 步，换一个查询结果试试。
+往上翻到第 3 步，换个查询结果试试。

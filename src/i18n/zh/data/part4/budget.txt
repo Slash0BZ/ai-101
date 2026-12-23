@@ -2,34 +2,34 @@ An instruction file
 一个 instruction file
 
 This is the length of our own README. It’s short, and it’s sent with every request.
-这是我们自己的 README 的长度。它不长，但每次请求都会发。
+这是我们自己的 README 的长度。不长，但每次请求都得带上。
 
 Five connected services
 接上五个服务
 
 GitHub, Slack and three others describe 58 tools between them. Anthropic counted about 55,000 tokens, before anyone has asked anything.
-GitHub、Slack 和另外三个服务，一共描述了 58 个工具。按 Anthropic 的统计，大约 55,000 个 token，这时还没人问过任何问题。
+GitHub、Slack，再加另外三个服务，一共带来 58 个工具的说明。Anthropic 数过，大约 55,000 个 token，这时候还谁都没开口呢。
 
 The source code of this website
 这个网站的源代码
 
 42 files as they were before this part of the course was written. A company's codebase can be thousands of times larger.
-42 个文件，是写课程这一部分之前的状态。一家公司的 codebase 可能大几千倍。
+一共 42 个文件，是写这一部分课程之前的样子。公司里的 codebase，大上几千倍都不奇怪。
 
 One file opened by accident
-不小心打开的一个文件
+不小心打开了一个文件
 
 package-lock.json lists every package this website uses. No model needs to read it.
-package-lock.json 列出了这个网站用到的所有 package。没有哪个模型需要读它。
+package-lock.json 里列着这个网站用到的所有 package，哪个模型都用不着看它。
 
 A 40-page report
 一份 40 页的报告
 
 An estimate. Claude's documentation gives 1,500 to 3,000 tokens for the text of one PDF page, and pictures come on top.
-这是估算。按 Claude 的文档，PDF 一页的文字是 1,500 到 3,000 个 token，图片另算。
+这是估的。照 Claude 的文档，PDF 一页的文字要 1,500 到 3,000 个 token，图片还得另外算。
 
 Room for thinking and the answer
-留给 reasoning 和回答的空间
+留给 reasoning 和回答的地方
 
 What the model writes has to fit in the same window, so apps keep some of it free. How much is your choice.
-模型写的东西也要装进同一个 window，所以应用会留出一些空间。留多少由你决定。
+模型自己写的东西也得装在同一个 window 里，所以应用会空出一块来。空多少，你自己定。

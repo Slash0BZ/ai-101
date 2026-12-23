@@ -31,13 +31,13 @@ Treat the window as a budget. Turn things on and watch what they take.
 
 <Budget client:visible />
 
-A few things to notice:
+Some of these sizes are surprising:
 
 - Five connected services take more room than the source code of this website, before anyone has asked a question.
 - One wrong file can fill half of a small window.
 - In the large window almost everything fits. You still pay for it on every turn, and it still competes for the model's attention.
 
-A **context budget** sets a limit for each kind of content, and says what is shortened first when the limit is reached.
+A **context budget** sets a limit for each kind of content, and says what to cut first when you reach it.
 
 ## Where a fact sits
 
@@ -65,9 +65,9 @@ Maya has planned her semester with the assistant in 14 messages. Compare four wa
 
 The two summaries were written by the same model from the same conversation. One was asked to “summarize this conversation”, the other to write notes for an assistant that has to continue. The second takes 171 tokens instead of 1,109 and lost nothing we asked about.
 
-Notice how the gaps show. With the plain summary, the model never said that something was missing. It gave a time for BIO 110 that appears nowhere, in the same tone as a correct answer.
+Look at what happens where the plain summary has gaps. The model never said that something was missing. It gave a time for BIO 110 that appears nowhere in the conversation, and it sounded just as sure as when it was right.
 
-So when an agent shortens its own conversation, read the summary as if you had never seen the rest. If you couldn't continue the work from it, neither can the model.
+So when an agent shortens its own conversation, read the summary as if you'd never seen the rest. If you couldn't continue the work from it, the model can't either.
 
 <Story year="2026" title="The inbox speed run">
 
@@ -75,7 +75,7 @@ Summer Yue, a security researcher at Meta AI, asked an agent to go through an ov
 
 The same agent had behaved well on a small test inbox. Yue’s explanation is that the real one was so large that it triggered compaction, and that the instruction not to act was lost in the summary. Reporters couldn't check the story independently.
 
-If breaking a rule would be expensive, don't keep the rule only in the conversation. Take away the permission instead.
+If breaking a rule would be expensive, don't just say so in the conversation. Take away the permission.
 
 </Story>
 
@@ -95,11 +95,11 @@ The same idea has several names. A tool search loads a tool's definition only wh
 
 ## Instruction files
 
-Coding agents read an **instruction file** at the start of every session, usually called `AGENTS.md` or `CLAUDE.md`. It holds what you would tell a new colleague. Since it takes up space in every session, each line should earn its place. Go through this one.
+Coding agents read an **instruction file** at the start of every session, usually called `AGENTS.md` or `CLAUDE.md`. It says what you'd tell a new colleague. It takes up space in every session, so leave out whatever isn't useful. Decide what to do with each line of this one.
 
 <InstructionFile client:visible />
 
-More isn't better here. In [a 2026 study of such files](https://arxiv.org/html/2602.11988), files written by a model didn't raise the success rate of coding agents and made the work about 20% more expensive. Files written by developers helped a little, but not clearly. The agents did follow the instructions, so rules they couldn't have guessed are what the file is for.
+Longer isn't better here. In [a 2026 study of such files](https://arxiv.org/html/2602.11988), files written by a model didn't raise the success rate of coding agents and made the work about 20% more expensive. Files written by developers helped a little, but not clearly. The agents did follow the instructions, though, so use the file for rules they couldn't have guessed.
 
 ## Words to know
 

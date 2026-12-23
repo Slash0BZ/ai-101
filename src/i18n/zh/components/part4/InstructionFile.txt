@@ -5,34 +5,34 @@ Cut
 删掉
 
 Move out
-移出去
+挪出去
 
 The agent would guess `npm test` and believe a result that means little.
-Agent 会以为是 `npm test`，然后相信一个没什么意义的结果。
+不写的话，它会以为是 `npm test`，跑出来的结果没什么意义，它却当真了。
 
 The agent sees that as soon as it opens a file.
-Agent 一打开文件就看得出来。
+打开随便哪个文件，它自己就看出来了。
 
 It names nothing to do or avoid, so nobody can check whether it was followed.
-没说要做什么、不要做什么，所以谁也没法检查它有没有照做。
+到底要做什么、别做什么，一句没说，所以有没有照做，谁也查不出来。
 
 A mistake that looks fine until the next build. Nothing in the code warns about it.
-这种错看着没事，到下次 build 才会露馅。代码里没有任何提示。
+这么改，当时看着没事，下次 build 就全没了，代码里也没有哪儿提醒过它。
 
 Needed once a month. Put it in its own file and leave one line here that says where it is.
-一个月才用一次。放进单独的文件，这里留一行说明在哪儿。
+一个月才用一次。单独放一个文件，这里留一行，说清楚在哪儿就行。
 
 A list of folders goes out of date, and the agent can list them itself. In the study below, such overviews didn’t help.
-文件夹清单会过时，而且 agent 自己就能列出来。下面提到的研究里，这类概览没有帮助。
+文件夹会变，单子很快就过时了，再说它自己列一下就有。下面提到的那项研究里，这种介绍也没起什么作用。
 
 Nothing in the data shows this. 03/04 looks right either way.
-数据里看不出这一点。03/04 按哪种读法都像是对的。
+光看数据是看不出来的，03/04 怎么读都像是对的。
 
 Useful when writing help texts and dead weight in every other session.
-写帮助文档时有用，其他时候都是累赘。
+写帮助文档的时候有用，其他时候只是白占地方。
 
 {now.toLocaleString('en-US')} tokens in every session
-每次开工都要读 {now.toLocaleString('en-US')} 个 token
+每次开工都得读 {now.toLocaleString('en-US')} 个 token
 
 You chose “{ACTS.find((a) => a[0] === picks[i])[1].toLowerCase()}”. 
 你选了“{ACTS.find((a) => a[0] === picks[i])[1].toLowerCase()}”。
@@ -41,4 +41,4 @@ Line ${i + 1}
 第 ${i + 1} 行
 
 <strong>You agreed with us on {same} of {LINES.length}.</strong> The file went from {all.toLocaleString('en-US')} tokens to {now}. What is left are three things the agent couldn’t have found out by looking.
-<strong>{LINES.length} 行里，你和我们的选择有 {same} 行相同。</strong> 文件从 {all.toLocaleString('en-US')} 个 token 减到 {now} 个。留下的三件事，都是 agent 自己看不出来的。
+<strong>{LINES.length} 行里，有 {same} 行你跟我们选的一样。</strong>文件从 {all.toLocaleString('en-US')} 个 token 减到了 {now} 个，剩下三件事，都是 agent 自己看不出来的。

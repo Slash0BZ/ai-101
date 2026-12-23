@@ -8,16 +8,16 @@ Doesn’t fit
 装不下
 
 Less than 1% full
-用了不到 1%
+才用了不到 1%
 
 ${Math.round((used / size) * 100)}% full
 用了 ${Math.round((used / size) * 100)}%
 
 ${n(used)} of ${n(size)} tokens used
-用了 ${n(used)} 个 token，共 ${n(size)} 个
+用了 ${n(used)} 个 token，一共 ${n(size)} 个
 
 <strong>{n(used)}</strong> of {n(size)} tokens. {over ? 'The app has to cut something before it can send this.' : `At $2 per million, reading this costs ${((used * 2) / 1e4).toFixed(used < 5000 ? 1 : 0)} cents on every turn, before any caching.`}
-<strong>{n(used)}</strong> / {n(size)} 个 token。{over ? '应用得先砍掉一些才能发出去。' : `按每百万 $2 算，每一轮光是读这些就要 ${((used * 2) / 1e4).toFixed(used < 5000 ? 1 : 0)} 美分，还没算 caching。`}
+<strong>{n(used)}</strong> / {n(size)} 个 token。{over ? '得先砍掉一些，应用才发得出去。' : `按每百万 $2 算，光是读这些，每一轮就要 ${((used * 2) / 1e4).toFixed(used < 5000 ? 1 : 0)} 美分，这还没算 caching。`}
 
 {n(x.tok)} tokens
 {n(x.tok)} 个 token

@@ -12,7 +12,7 @@ import ToolTrip from '../../../components/part4/ToolTrip.jsx';
 import RoundTrips from '../../../components/part4/RoundTrips.jsx';
 import CheckCall from '../../../components/part4/CheckCall.jsx';
 
-A student writes “Is there still a seat in BIO 110?” The assistant answers that three seats are left. The registrar's database confirms it. Yet all the model can do is write text.
+A student writes “Is there still a seat in BIO 110?” The assistant answers that three seats are left, and the registrar's database agrees. But all the model can do is write text. So how did it know?
 
 <Predict client:load
   question="How did the number get into the answer?"
@@ -32,11 +32,11 @@ A model can write JSON. The question is whether it does so every time. We asked 
 
 <JsonModes client:visible />
 
-Naming the keys helps, and a third of the answers still have the wrong shape. With a schema, the shape is always right. The values are another matter. In every run the model calls a swap a “drop”, and it gives the student without a number a number, usually 1.
+Naming the keys helps, but a third of the answers still have the wrong shape. With a schema, the shape is always right. The values are another matter. In every run the model calls a swap a “drop”, and it makes up a number for the student who gave none, usually 1.
 
-Go back to “Just ask” and look at the same message. There the model wrote “Unknown”. A schema that demands a number takes this honest answer away. So a schema needs a way to say that something is missing, usually `null`. For this small model even that wasn't enough.
+Go back to “Just ask” and look at the same message. There the model wrote “Unknown”, which is honest. A schema that demands a number takes that answer away. So a schema needs a way to say that something is missing, usually `null`. For this small model even that wasn't enough.
 
-With the same request and the same schema, a larger model of the same family gets all 18 right. The schema takes care of the shape, and the values depend on the model.
+With the same request and the same schema, a larger model of the same family gets all 18 right. So the schema handles the shape, but getting the values right is still up to the model.
 
 ### How a schema is enforced
 
@@ -46,7 +46,7 @@ With the same request and the same schema, a larger model of the same family get
 
 Skip through the vetoes. The first removes the marks that models like to put around code. The next two keep the name `student` and a number without quotes. Then the model wants to write “request”, and only the listed actions are allowed, so it ends up with “drop”.
 
-This gives a guarantee about the shape and none about the truth. A schema can require that the student number is a whole number. It can't know that it's Priya's.
+So the shape is guaranteed, but the content isn't. A schema can require that the student number is a whole number. It can't know whether it's Priya's.
 
 ## Tool calls
 
@@ -58,7 +58,7 @@ Follow one question all the way, and see who does what.
 
 In step 3, try an empty result. The model says that no seats are left, although the lookup only failed to find anything. It also accepts a result for the wrong course. A model tends to believe what a tool returns, so the text your code sends back deserves as much care as the prompt.
 
-The model never runs anything. It writes a request, and your code decides what happens. That gives you a place to check, refuse, log or ask a person, and most of the safety of an AI product is built there.
+The model never runs anything. It writes a request, and your code decides what happens. That gives you a place to check, refuse, log or ask a person, and it's where most of the safety of an AI product is built.
 
 ### Several at once
 

@@ -1,35 +1,35 @@
 Finished
-完成
+写完了
 
 Token ${i + 1} of ${data.steps.length}
-第 ${i + 1} 个 token，共 ${data.steps.length} 个
+第 ${i + 1} 个 token，一共 ${data.steps.length} 个
 
 Start over
-重新开始
+从头再来
 
 What the model wants to write next
 模型接下来想写什么
 
 ruled out
-被划掉
+划掉
 
 The first allowed token, <code>{vis(s.pick)}</code>, was number {s.rank + 1} on the model’s list.
-第一个允许的 token 是 <code>{vis(s.pick)}</code>，在模型的名单上排第 {s.rank + 1}。
+能用的里面排最前的是 <code>{vis(s.pick)}</code>，在模型自己的排名里是第 {s.rank + 1}。
 
 <strong>Valid from the first character to the last.</strong> At {blocked} of {data.steps.length} steps the schema overruled the model’s first choice. Everywhere else the model wrote what it wanted.
-<strong>从第一个字符到最后一个都合法。</strong> {data.steps.length} 步里有 {blocked} 步，schema 否决了模型的首选。其他地方，模型写的就是它想写的。
+<strong>从头到尾，格式都没问题。</strong>一共 {data.steps.length} 步，有 {blocked} 步模型最想写的被 schema 划掉了，其他的都是它自己想写的。
 
 Next token
 下一个 token
 
 Skip to the end
-跳到结尾
+直接看结果
 
 Skip to the next veto
-跳到下一次否决
+跳到下一处划掉的地方
 
 The first choice doesn’t fit the schema, so <code>{vis(s.pick)}</code> is written instead.
-首选不符合 schema，所以改写 <code>{vis(s.pick)}</code>。
+它最想写的不符合 schema，所以写了 <code>{vis(s.pick)}</code>。
 
 The first choice fits the schema.
-首选符合 schema。
+它最想写的，正好符合 schema。

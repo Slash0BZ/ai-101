@@ -2,28 +2,28 @@ Just ask
 直接问
 
 Name the keys
-说明 key 的名字
+告诉它 key 的名字
 
 Enforce a schema
-强制 schema
+用 schema 管住
 
 Allow null
 允许 null
 
 Larger model
-更大的模型
+换大一点的模型
 
 Parses as JSON
-能解析成 JSON
+读得出来，是 JSON
 
 Has the right shape
-形状正确
+格式对
 
 Has the right values
-值正确
+值也对
 
 How we asked
-我们怎么问的
+我们是怎么问的
 
 {v} of {all.length}
 {v} / {all.length}
@@ -32,19 +32,19 @@ Message
 留言
 
 Run
-运行
+第几次
 
 Run ${i + 1}
-第 ${i + 1} 次运行
+第 ${i + 1} 次
 
 A program that expects JSON would crash here.
-等着读 JSON 的程序，在这里会崩溃。
+程序等着读 JSON，看到这个就直接崩了。
 
 Valid JSON, but the keys or types aren’t the ones your code reads.
-是合法的 JSON，但 key 或类型不是你的代码要读的。
+是 JSON 没错，可 key 或者类型跟你的代码要的不一样。
 
 The shape is right and a value is wrong. It should be <code>{msg.want}</code>
-形状对，但有一个值错了。应该是 <code>{msg.want}</code>
+格式对了，有个值不对，应该是 <code>{msg.want}</code>
 
 Everything is right.
-全部正确。
+全对。
