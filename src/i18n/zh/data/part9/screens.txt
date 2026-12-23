@@ -2,16 +2,16 @@ Book a room
 订房间
 
 Three inputs and a button. The model never drew a button. It asked for one, and the app has its own.
-三个输入框和一个按钮。按钮不是模型画的，它只是要了一个，app 用的是自己的。
+三个输入框，一个按钮。按钮不是模型画的，它只是说要一个，app 用的是自己的。
 
 Compare refunds
-比较退款
+比一比退款
 
 Three cards, one for each week. The numbers come from the refund page, and nothing on this screen checks them.
-三张卡片，每周一张。数字来自退费页面，而这个界面上没有什么在检查它们。
+三张卡片，一周一张。数字是从退费页面来的，可对不对，这个界面上谁也没查。
 
 Library hours
-图书馆开放时间
+图书馆几点开门
 
 One sentence is enough here, and the model saw that. Most questions don’t need a screen.
-这里一句话就够了，模型也看出来了。大多数问题不需要专门的界面。
+这个说一句话就行了，模型也看出来了。大多数问题，其实都用不着专门做个界面。

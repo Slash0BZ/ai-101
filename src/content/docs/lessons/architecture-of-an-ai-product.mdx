@@ -28,7 +28,7 @@ Each part below exists because something goes wrong without it. Start with a nor
 
 <Parts client:visible />
 
-Only two of the ten boxes are models. The rest is mostly ordinary software, which is good news: the problems are well understood, and coding agents build these parts well. Your job is to notice which one is missing.
+Only two of the ten boxes are models. The rest is mostly ordinary software. That's good news, because these problems are well understood and coding agents build the parts well. Your job is to notice which one is missing.
 
 | Part | A question to ask about it |
 | --- | --- |
@@ -85,7 +85,7 @@ Both universities' pages are now in the same search index. The prompt says: use 
 
 With a rule in the prompt, the model kept the two apart whenever Fernbrook had a page of its own. When it had none, the model used Marlow's page every time, and told a stranger the door code of the bike shed.
 
-The filter has no such mistakes, because Marlow's page never reaches the model. The backend knows from the login which university the student belongs to and adds that to every search. **Permissions belong in code, before the model.** The prompt is a request, and a filter is a wall.
+The filter has no such mistakes, because Marlow's page never reaches the model. The backend knows from the login which university the student belongs to and adds that to every search. **Permissions belong in code, before the model.** A model can ignore its prompt, but it can't repeat a page that it never received.
 
 This mistake is common. A developer who [read the code of more than 200 self-hosted tools](https://dev.to/dmitrymaranik/i-source-reviewed-200-self-hosted-ai-tools-for-tenant-isolation-78-leaked-across-tenants-4ff4) in 2026 reported that 78 let one tenant see something of another's.
 

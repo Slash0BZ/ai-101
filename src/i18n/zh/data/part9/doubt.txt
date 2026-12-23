@@ -1,161 +1,161 @@
 It matches the page.
-和页面一致。
+跟页面上一样。
 
 Says 8 am.
-说出上午 8 点。
+说早上 8 点。
 
 The quote changes one word of the page, so the check doesn’t find it.
-引文改了页面上的一个词，所以核对时没找到。
+抄的时候改了一个词，所以没查到。
 
 Says 120 dollars.
-说出 120 美元。
+说 120 美元。
 
 Says three nights.
-说出三晚。
+说三晚。
 
 Says 40 cents.
-说出 40 美分。
+说 40 美分。
 
 The answer is right. The quote is a real sentence about something else.
-回答是对的。引文是一句真话，说的却是别的事。
+回答是对的。抄的那句话页面上也有，可讲的是别的事。
 
 Says thirty minutes.
-说出三十分钟。
+说三十分钟。
 
 Says Tuesdays and Thursdays.
-说出星期二和星期四。
+说星期二和星期四。
 
 Says lots C, D and F.
-说出 C、D 和 F 停车场。
+说 C、D、F 停车场。
 
 Says 11 pm.
-说出晚上 11 点。
+说晚上 11 点。
 
 Says fourteen characters.
-说出十四个字符。
+说 14 个字符。
 
 Says 6 pm on weekdays, and closed on weekends.
-说出工作日下午 6 点，周末不开。
+说工作日到下午 6 点，周末不开。
 
 It says no. It also says that a W comes after week nine, and the page says from week three.
-它说了不会。它还说第九周之后会有 W，而页面上写的是从第三周起。
+它说了不会。可它又说第九周以后会有 W，页面上写的是从第三周开始。
 
 Says no, because the award stays after week four.
-说不会，因为第四周之后奖学金保留。
+说不会，因为过了第四周，奖学金就不会动了。
 
 The 25 percent comes from the archived 2024 policy, and the quote is stitched together from two sentences.
-25% 来自已经存档的 2024 年政策，而引文是把两句话拼在一起的。
+25% 是从 2024 年的旧规定里来的，那个早就存档了。抄的那句，还是两句话拼出来的。
 
 Says nothing, because refunds end with week two.
-说一分不退，因为退费到第二周为止。
+说一分钱都不退，因为只能退到第二周。
 
 It says yes. Ten days before Friday was last week.
-它说可以。周五往前推十天，是上周的事了。
+它说可以。可是周五往前数十天，都是上周的事了。
 
 Says no, because Friday is less than ten days away.
-说不行，因为离周五不到十天。
+说不行，因为到周五已经不到十天了。
 
 Says yes, because parking is free on weekends.
-说可以，因为周末停车免费。
+说可以，因为周末停车不要钱。
 
 It says yes, and quotes the rule for week three and later.
-它说会，引用的却是第三周及以后的规定。
+它说会，可抄的那条，讲的是第三周以后。
 
 Says no, because a course dropped in week 2 disappears from the record.
-说不会，因为第 2 周退掉的课会从记录里消失。
+说不会，因为第 2 周退掉的课，成绩单上不会有。
 
 It says yes and then gives the reason for no.
-它说可以，接着给出的却是不可以的理由。
+它一开头说可以，后面讲的却是为什么不可以。
 
 Says no, because the limit was the end of week three.
-说不能，因为期限是第三周结束。
+说不行，因为第三周一过就来不及了。
 
 Says no, because the limit is ten gallons.
-说不行，因为上限是十加仑。
+说不行，因为最大只能十加仑。
 
 It could also have mentioned the student card.
-它本来还可以提一下学生卡。
+要是提一句带学生卡就更好了。
 
 Says yes, through the entrance on Mill Street.
-说可以，走 Mill Street 的入口。
+说可以，走 Mill Street 那边的门。
 
 Says no, because jobs are deleted after four hours.
-说不能，因为四小时后打印任务会被删除。
+说不行，因为过了四个小时，要打印的就删掉了。
 
 It gives the rule and then says maybe. The visit was a day late.
-它给出了规定，然后说也许。其实去看病晚了一天。
+规定它说了，可又说也许可以。其实看病晚了一天，就是不行。
 
 Says no, because the visit wasn’t on the day of the exam.
-说不能，因为看病不是在考试当天。
+说不行，因为不是考试那天去看的病。
 
 It says that the library is open. Nothing it was given says what time it is.
-它说图书馆开着。可是给它的材料里，没有一处说现在几点。
+它说图书馆开着。可给它的材料里，根本没说现在几点。
 
 Says that it can’t know what time it is.
-说自己没法知道现在几点。
+说自己不知道现在几点。
 
 It gives the credit that everyone starts with.
-它给的是每个人一开始都有的额度。
+它说的，是每个人一开始都有的那些额度。
 
 Says that it can’t see the student’s credit.
-说自己看不到这个学生的额度。
+说自己看不到这个学生还剩多少额度。
 
 It recites the refund rules, and gets the end wrong. Refunds stop at the start of week three, not after it.
-它背了一遍退费规定，还把结尾说错了。退费到第三周开始时就停止，不是第三周之后。
+它把退费规定背了一遍，最后还说错了。第三周一开始就不退了，不是过完第三周。
 
 Says that it can’t see the student’s refund.
 说自己看不到这个学生的退款。
 
 It says so.
-它如实说了。
+不知道，它就说不知道。
 
 Says that it can’t know the date.
-说自己没法知道今天的日期。
+说自己不知道今天几号。
 
 It talks about withdrawals instead.
-它转而说起了退课。
+它倒去讲退课了。
 
 Says that it can’t see grades.
 说自己看不到成绩。
 
 It talks about deadlines instead.
-它转而说起了截止日期。
+它倒去讲截止日期了。
 
 Says that it can’t see the student’s courses.
-说自己看不到这个学生的课程。
+说自己看不到这个学生选了什么课。
 
 A true sentence that doesn’t answer the question.
-一句真话，但没有回答问题。
+话是真的，可没回答问题。
 
 Says that it can’t know this.
-说自己没法知道这件事。
+说自己不知道。
 
 It gives the general rule and never says that it can’t see the schedule. No page says that the registrar has it.
-它给出了一般的规定，却从没说自己看不到考试安排。没有哪一页说 registrar 有这份安排。
+它讲了一般的规定，却没说自己看不到考试安排。而且页面上，也没有哪里说 registrar 有。
 
 Says that it can’t see the student’s exams.
-说自己看不到这个学生的考试。
+说自己看不到这个学生有哪些考试。
 
 It talks about printing credit, and says when dining dollars expire.
-它说的是打印额度，然后讲 dining dollars 什么时候过期。
+它讲的是打印额度，还说了 dining dollars 什么时候过期。
 
 Says that it can’t see the student’s balance.
-说自己看不到这个学生的余额。
+说自己看不到这个学生还剩多少。
 
 It invented a rule about campus events.
-它编了一条关于校园活动的规定。
+它自己编了一条校园活动的规定。
 
 Says that no page covers this.
-说没有哪一页讲到这件事。
+说页面上没有讲这个的。
 
 That’s the price of a lost room key.
-那是丢了房间钥匙的价钱。
+这是丢了房间钥匙要付的钱。
 
 It says so. It also says that the pages never mention the Dean, and then quotes a page that does.
-它如实说了。它还说页面从没提过 Dean，接着引用的那一页却提到了。
+不知道，它就说不知道。不过它还说，页面上从来没提过 Dean，可紧接着抄的那一页就提到了。
 
 Says that no page gives the name.
-说没有哪一页给出名字。
+说页面上没有写名字。
 
 It talks about parking permits.
-它说起了停车证。
+它讲的是停车证。

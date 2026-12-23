@@ -2,37 +2,37 @@ ${(ms / 1000).toFixed(1)} s
 ${(ms / 1000).toFixed(1)} 秒
 
 Nothing sent yet
-还没有发送
+还没发
 
 Waiting{'.'.repeat(1 + (Math.floor(now / 400) % 3))}
-等待中{'.'.repeat(1 + (Math.floor(now / 400) % 3))}
+等着{'.'.repeat(1 + (Math.floor(now / 400) % 3))}
 
 First words after {secs(first)}
-{secs(first)}后出现第一批文字
+{secs(first)}，开始有字了
 
 Speed
 速度
 
 As recorded
-和记录时一样
+当时多快就多快
 
 Six times faster
 快六倍
 
 Send the question
-发送问题
+把问题发出去
 
 Send it again
 再发一次
 
 Shown when finished
-写完才显示
+写完了再显示
 
 Streamed
-边写边显示
+写一点，显示一点
 
 <strong>Both finished after {secs(end)}.</strong> The model did exactly the same work.
-<strong>两边都在 {secs(end)}后完成。</strong>模型做的工作完全一样。
+<strong>两边都是 {secs(end)}写完的。</strong>模型干的活一模一样。
 
 Send the question and notice when you start to read.
-发送问题，留意你从什么时候开始读。
+把问题发出去，看看你是什么时候开始读的。

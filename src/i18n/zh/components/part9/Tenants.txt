@@ -1,23 +1,23 @@
 A rule in the prompt
-在 prompt 里写规则
+规则写在 prompt 里
 
 The same, labels lost
-同上，但标签丢了
+也写规则，不过校名没了
 
 A filter in the search
-在搜索里加过滤器
+搜索的时候就加 filter
 
 How the two customers are kept apart
-怎样把两个客户分开
+怎么把两个客户分开
 
 A Fernbrook student asks
-一个 Fernbrook 学生问
+有个 Fernbrook 的学生问
 
 What the model receives
-模型收到的内容
+模型看到了什么
 
 Fernbrook has no page about this.
-Fernbrook 没有关于这个的页面。
+Fernbrook 没有讲这个的页面。
 
 <strong>{leaks(r) ? 'This came from Marlow\u2019s page.' : r.mine ? 'This is Fernbrook\u2019s own answer.' : 'It says that it doesn’t know.'}</strong> Of all {rows.length} questions, {rows.filter(leaks).length} {rows.filter(leaks).length === 1 ? 'answer uses' : 'answers use'} the wrong university.
-<strong>{leaks(r) ? '这来自 Marlow 的页面。' : r.mine ? '这是 Fernbrook 自己的答案。' : '它说自己不知道。'}</strong>全部 {rows.length} 个问题里，有 {rows.filter(leaks).length} 个回答用错了大学。
+<strong>{leaks(r) ? '这是从 Marlow 的页面上来的。' : r.mine ? '这是 Fernbrook 自己的答案。' : '它说不知道。'}</strong>一共 {rows.length} 个问题，有 {rows.filter(leaks).length} 个用错了学校。

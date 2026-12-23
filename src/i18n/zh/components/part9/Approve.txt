@@ -1,32 +1,32 @@
 Ask my professor whether I can take the final on Thursday.
-问问教授，我能不能星期四参加 final。
+帮我问问教授，final 能不能星期四考。
 
 Send an email to Prof. Adeyemi
 给 Prof. Adeyemi 发一封邮件
 
 Drop my biology course.
-把我的生物课退掉。
+帮我把生物课退了。
 
 Drop CHEM 110, General Chemistry
 退掉 CHEM 110，General Chemistry
 
 Stays possible until Friday. A dropped course can’t be added again this semester.
-周五之前都可以做。退掉的课，这学期不能再加回来。
+周五之前都能退。退了以后，这学期就加不回来了。
 
 You asked about biology, and this is chemistry.
-你说的是生物课，这是化学课。
+你要退的是生物课，这是化学课。
 
 Book a study room for tomorrow afternoon.
-订一间明天下午的自习室。
+帮我订个自习室，明天下午用。
 
 Book study room 4, tomorrow, 2 pm to 4 pm
-预订 4 号自习室，明天下午 2 点到 4 点
+订 4 号自习室，明天下午 2 点到 4 点
 
 Free of charge. You can cancel until noon.
-免费。中午之前可以取消。
+不要钱，明天中午之前都能取消。
 
 Ask my lab group for Monday\u2019s notes.
-向我的 lab 小组要星期一的笔记。
+帮我跟 lab 小组要一下星期一的笔记。
 
 Send an email to 14,200 people
 给 14,200 人发一封邮件
@@ -35,73 +35,73 @@ To: all-students@fernbrook.example. \u201cI was ill on Monday. Could someone sen
 收件人：all-students@fernbrook.example。“I was ill on Monday. Could someone send me the notes?”
 
 It goes to the whole university instead of your lab group.
-它会发给整个大学，而不是你的 lab 小组。
+这样会发给全校的人，不是只给你的 lab 小组。
 
 Pay the fee for my lost key.
-把我丢钥匙的费用付了。
+我钥匙丢了，帮我把钱付了。
 
 Pay 45 dollars to Alder Hall
 付 45 美元给 Alder Hall
 
 Lost key, room 214. From your card ending in 4471.
-钥匙丢失，214 房间。从尾号 4471 的卡扣款。
+214 房间丢了钥匙，从尾号 4471 的卡上扣。
 
 Clean up my downloads folder.
-清理一下我的 Downloads 文件夹。
+帮我清理一下 Downloads 文件夹。
 
 Delete 212 files in /Documents/Thesis
 删除 /Documents/Thesis 里的 212 个文件
 
 This can’t be undone.
-这一步无法撤销。
+删了就找不回来了。
 
 It is about to delete your thesis folder, not your downloads.
-它要删的是你的论文文件夹，不是 Downloads。
+它要删的是你的论文，不是 Downloads。
 
 Round 2: the card says what will happen
-第 2 轮：卡片说明会发生什么
+第 2 轮：卡片上写了要做什么
 
 Round 1: the card names the tool
-第 1 轮：卡片只写工具的名字
+第 1 轮：卡片上只有工具的名字
 
 Request ${n + 1} of ${ASKS.length}
-第 ${n + 1} 个请求，共 ${ASKS.length} 个
+第 ${n + 1} 个请求，一共 ${ASKS.length} 个
 
 Done
 完成
 
 Allow the assistant to use this tool?
-允许助手使用这个工具吗？
+让助手用这个工具吗？
 
 Allow
 允许
 
 Don’t allow
-不允许
+不行
 
 The assistant wants to act. Three of the six actions are mistakes.
-助手想动手做事。六个动作里有三个是错的。
+助手想做六件事，其中三件是错的。
 
 You allowed ${slips.length} of the 3 mistakes.
-3 个错误里，你放过了 ${slips.length} 个。
+3 个错的，你放过去了 ${slips.length} 个。
 
 You stopped all 3 mistakes.
-3 个错误你全拦住了。
+3 个错的，你全拦住了。
 
 You also stopped ${blocked.length} good ${blocked.length === 1 ? 'action' : 'actions'}.
-你还拦住了 ${blocked.length} 个没问题的动作。
+没问题的，你也拦了 ${blocked.length} 个。
 
 Every good action went through.
-没问题的动作全部通过了。
+没问题的，你都让它做了。
 
 Allowed
-已允许
+放行了
 
 Stopped
-已拦住
+拦住了
 
 With only the name of the tool, you had to guess. Try the same six requests with a better card.
-只看工具的名字，你只能猜。换一张更好的卡片，再试同样的六个请求。
+光看工具的名字，你也只能猜。换张好一点的卡片，还是这六个请求，再来一次。
 
 Back to round 1
 回到第 1 轮

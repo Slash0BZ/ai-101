@@ -12,7 +12,7 @@ import Approve from '../../../components/part9/Approve.jsx';
 import Screens from '../../../components/part9/Screens.jsx';
 import Story from '../../../components/Story.astro';
 
-A chat window is the easiest interface to build, so it is where most AI products start. It's slow to read, it hides doubt, and it makes every answer look equally good. Each part of this lesson fixes one of those problems.
+A chat window is the easiest interface to build, so most AI products start there. But it's slow to read, it hides doubt, and it makes every answer look equally good. This lesson takes on those problems one by one.
 
 ## Show the words as they come
 
@@ -56,7 +56,7 @@ ELIZA was one of the first chatbots. It looked for keywords and turned what you 
 
 Joseph Weizenbaum, who built it at MIT, was alarmed by how seriously people took it. His own secretary reportedly [asked him to leave the room](https://en.wikipedia.org/wiki/ELIZA), so that she could have a real conversation with it.
 
-People trust a machine that talks well, even a very simple one. So the screen has to show them where to be careful.
+People trust a machine that talks well, even a very simple one. That's why the screen has to show them where to be careful.
 
 </Story>
 
@@ -66,7 +66,7 @@ An assistant that can act needs a moment when a person says yes. This is the **a
 
 <Approve client:visible />
 
-The same six requests, and a very different chance to catch the mistakes. A good approval card says what will happen, to whom, and whether it can be undone. It's written by your code from the real parameters of the call. If the model writes the summary itself, the summary can be as wrong as the action.
+These are the same six requests, but the second round gives you a real chance to catch the mistakes. A good approval card says what will happen, to whom, and whether it can be undone. Your code should write it from the real parameters of the call. If the model writes the summary itself, the summary can be as wrong as the action.
 
 Asking about everything doesn't work either. In <Lesson to="the-harness" /> you saw that users of a coding agent approved 93% of the requests. People who click yes all day stop reading. This is **approval fatigue**.
 
